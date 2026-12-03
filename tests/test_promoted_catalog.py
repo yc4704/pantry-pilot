@@ -12,8 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_review_batch_is_complete_and_promoted_sources_reach_catalog():
     catalog = load_catalog()
     review = catalog['reviewed_sources']
-    assert len(review) == 60
-    assert sum(r['language'] == 'zh' for r in review) == 20
+    original = json.loads((ROOT/'data/reviewed_supplement.json').read_text(encoding='utf-8'))['reviewed_sources']
+    assert len(original) == 60
+    assert sum(r['language'] == 'zh' for r in original) == 20
+    assert all(record in review for record in original)
     ids = {r['id'] for r in catalog['recipes']}
     assert len(ids) > 20
     for record in review:

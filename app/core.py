@@ -14,15 +14,19 @@ DATA_DIR = Path(__file__).resolve().parents[1] / 'data'
 def load_catalog(directory=DATA_DIR):
     catalog = {key: json.loads((Path(directory) / f'{key}.json').read_text(encoding='utf-8'))
                for key in ('ingredients', 'recipes')}
-    supplement = Path(directory) / 'reviewed_supplement.json'
-    if supplement.exists():
+    quality_rules = {}
+    for filename in ('reviewed_supplement.json', 'quick_supplement.json'):
+        supplement = Path(directory) / filename
+        if not supplement.exists():
+            continue
         reviewed = json.loads(supplement.read_text(encoding='utf-8'))
         if set(catalog['ingredients']) & set(reviewed['ingredients']):
             raise ValueError('Review supplement must not silently replace ingredient identities')
         catalog['ingredients'].update(reviewed['ingredients'])
         catalog['recipes'].extend(reviewed['recipes'])
-        catalog['reviewed_sources'] = reviewed['reviewed_sources']
+        catalog.setdefault('reviewed_sources', []).extend(reviewed['reviewed_sources'])
         catalog['catalog_revision'] = reviewed['catalog_revision']
+        quality_rules.update(reviewed.get('meal_quality_rules', {}))
         for group in reviewed.get('food_identity_groups', []):
             for key in group:
                 catalog['ingredients'][key]['food_identity'] = group[0]
@@ -30,6 +34,9 @@ def load_catalog(directory=DATA_DIR):
     quality_file = Path(directory) / 'meal_quality.json'
     if quality_file.exists():
         catalog['meal_quality_policy'] = json.loads(quality_file.read_text(encoding='utf-8'))
+        if quality_rules.keys() & catalog['meal_quality_policy']['recipes'].keys():
+            raise ValueError('Quick-meal rules must not replace existing portion policies')
+        catalog['meal_quality_policy']['recipes'].update(quality_rules)
     return catalog
 
 

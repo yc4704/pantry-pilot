@@ -1,0 +1,342 @@
+{
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "release": "SR Legacy April 2018",
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "foods": [
+    {
+      "fdc_id": 168878,
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "per_100g": {
+        "protein_g": 2.69,
+        "fat_g": 0.28,
+        "carbs_g": 28.17,
+        "kcal": 130.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "158"
+        }
+      ]
+    },
+    {
+      "fdc_id": 169655,
+      "description": "Sugars, granulated",
+      "per_100g": {
+        "protein_g": 0.0,
+        "fat_g": 0.0,
+        "kcal": 387.0,
+        "carbs_g": 99.98
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "serving packet",
+          "gram_weight": "2.8"
+        },
+        {
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "4.2"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "200"
+        },
+        {
+          "amount": "1",
+          "modifier": "serving 1 cube",
+          "gram_weight": "2.3"
+        }
+      ]
+    },
+    {
+      "fdc_id": 170005,
+      "description": "Onions, spring or scallions (includes tops and bulb), raw",
+      "per_100g": {
+        "kcal": 32.0,
+        "fat_g": 0.19,
+        "protein_g": 1.83,
+        "carbs_g": 7.34
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "cup, chopped",
+          "gram_weight": "100"
+        },
+        {
+          "amount": "1",
+          "modifier": "tbsp chopped",
+          "gram_weight": "6"
+        },
+        {
+          "amount": "1",
+          "modifier": "large",
+          "gram_weight": "25"
+        },
+        {
+          "amount": "1",
+          "modifier": "medium (4-1/8\" long)",
+          "gram_weight": "15"
+        },
+        {
+          "amount": "1",
+          "modifier": "small (3\" long)",
+          "gram_weight": "5"
+        }
+      ]
+    },
+    {
+      "fdc_id": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "per_100g": {
+        "carbs_g": 3.89,
+        "kcal": 18.0,
+        "fat_g": 0.2,
+        "protein_g": 0.88
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "cup cherry tomatoes",
+          "gram_weight": "149"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup, chopped or sliced",
+          "gram_weight": "180"
+        },
+        {
+          "amount": "1",
+          "modifier": "Italian tomato",
+          "gram_weight": "62"
+        },
+        {
+          "amount": "1",
+          "modifier": "cherry",
+          "gram_weight": "17"
+        },
+        {
+          "amount": "1",
+          "modifier": "large whole (3\" dia)",
+          "gram_weight": "182"
+        },
+        {
+          "amount": "1",
+          "modifier": "medium whole (2-3/5\" dia)",
+          "gram_weight": "123"
+        },
+        {
+          "amount": "1",
+          "modifier": "slice, medium (1/4\" thick)",
+          "gram_weight": "20"
+        },
+        {
+          "amount": "1",
+          "modifier": "plum tomato",
+          "gram_weight": "62"
+        },
+        {
+          "amount": "1",
+          "modifier": "small whole (2-2/5\" dia)",
+          "gram_weight": "91"
+        },
+        {
+          "amount": "1",
+          "modifier": "slice, thick/large (1/2\" thick)",
+          "gram_weight": "27"
+        },
+        {
+          "amount": "1",
+          "modifier": "wedge (1/4 of medium tomato)",
+          "gram_weight": "31"
+        },
+        {
+          "amount": "1",
+          "modifier": "slice, thin/small",
+          "gram_weight": "15"
+        },
+        {
+          "amount": "1",
+          "modifier": "NLEA serving",
+          "gram_weight": "148"
+        }
+      ]
+    },
+    {
+      "fdc_id": 170933,
+      "description": "Spices, pepper, white",
+      "per_100g": {
+        "protein_g": 10.4,
+        "fat_g": 2.12,
+        "carbs_g": 68.61,
+        "kcal": 296.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "tsp, ground",
+          "gram_weight": "2.4"
+        },
+        {
+          "amount": "1",
+          "modifier": "tbsp, ground",
+          "gram_weight": "7.1"
+        }
+      ]
+    },
+    {
+      "fdc_id": 171016,
+      "description": "Oil, sesame, salad or cooking",
+      "per_100g": {
+        "protein_g": 0.0,
+        "fat_g": 100.0,
+        "carbs_g": 0.0,
+        "kcal": 884.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "tablespoon",
+          "gram_weight": "13.6"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "218"
+        },
+        {
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "4.5"
+        }
+      ]
+    },
+    {
+      "fdc_id": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "per_100g": {
+        "kcal": 143.0,
+        "protein_g": 12.56,
+        "fat_g": 9.51,
+        "carbs_g": 0.72
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "large",
+          "gram_weight": "50"
+        },
+        {
+          "amount": "1",
+          "modifier": "extra large",
+          "gram_weight": "56"
+        },
+        {
+          "amount": "1",
+          "modifier": "jumbo",
+          "gram_weight": "63"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup (4.86 large eggs)",
+          "gram_weight": "243"
+        },
+        {
+          "amount": "1",
+          "modifier": "medium",
+          "gram_weight": "44"
+        },
+        {
+          "amount": "1",
+          "modifier": "small",
+          "gram_weight": "38"
+        }
+      ]
+    },
+    {
+      "fdc_id": 172336,
+      "description": "Oil, canola",
+      "per_100g": {
+        "fat_g": 100.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "kcal": 884.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "tbsp",
+          "gram_weight": "14"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "218"
+        },
+        {
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "4.5"
+        }
+      ]
+    },
+    {
+      "fdc_id": 173468,
+      "description": "Salt, table",
+      "per_100g": {
+        "protein_g": 0.0,
+        "fat_g": 0.0,
+        "carbs_g": 0.0,
+        "kcal": 0.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "6"
+        },
+        {
+          "amount": "1",
+          "modifier": "tbsp",
+          "gram_weight": "18"
+        },
+        {
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "292"
+        },
+        {
+          "amount": "1",
+          "modifier": "dash",
+          "gram_weight": "0.4"
+        }
+      ]
+    },
+    {
+      "fdc_id": 175112,
+      "description": "Alcoholic beverage, wine, dessert, dry",
+      "per_100g": {
+        "protein_g": 0.2,
+        "fat_g": 0.0,
+        "carbs_g": 11.67,
+        "kcal": 152.0
+      },
+      "portions": [
+        {
+          "amount": "1",
+          "modifier": "fl oz",
+          "gram_weight": "29.5"
+        },
+        {
+          "amount": "1",
+          "modifier": "glass (3.5 fl oz)",
+          "gram_weight": "103"
+        }
+      ]
+    }
+  ]
+}

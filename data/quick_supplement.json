@@ -1,0 +1,1010 @@
+{
+  "catalog_revision": "quick-meals-2026-12-03",
+  "ingredients": {
+    "tuna_water_5oz_can": {
+      "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+      "unit": "count",
+      "price_per_unit": 1.1,
+      "allergens": [
+        "fish"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/"
+    },
+    "egg_noodles_dry_oz": {
+      "name": "Egg noodles, dry",
+      "unit": "oz",
+      "price_per_unit": 0.15,
+      "allergens": [
+        "egg",
+        "wheat"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/"
+    },
+    "cream_chicken_10_5oz_can": {
+      "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+      "unit": "count",
+      "price_per_unit": 1.1,
+      "allergens": [
+        "milk",
+        "wheat",
+        "soy"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/"
+    },
+    "prepared_mustard_tbsp": {
+      "name": "Prepared mustard",
+      "unit": "tbsp",
+      "price_per_unit": 0.06,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/"
+    },
+    "chicken_bouillon_tsp": {
+      "name": "Chicken bouillon; check label",
+      "unit": "tsp",
+      "price_per_unit": 0.08,
+      "allergens": [
+        "soy",
+        "wheat"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/"
+    },
+    "scallion_count": {
+      "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+      "unit": "count",
+      "price_per_unit": 0.15,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/"
+    },
+    "carrot_grated_cup": {
+      "name": "Carrot, grated",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/"
+    },
+    "wholewheat_english_muffin": {
+      "name": "Whole-wheat English muffin, one whole muffin; check label",
+      "unit": "count",
+      "price_per_unit": 0.5,
+      "allergens": [
+        "wheat",
+        "milk",
+        "soy"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/"
+    },
+    "potato_medium_count": {
+      "name": "Medium potato, about 5 x 2.5 inches (source size)",
+      "unit": "count",
+      "price_per_unit": 0.45,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/"
+    },
+    "black_beans_drained_cup": {
+      "name": "Black beans, cooked/canned, drained and rinsed",
+      "unit": "cup",
+      "price_per_unit": 0.65,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/"
+    },
+    "white_pepper_tsp": {
+      "name": "白胡椒粉 / Ground white pepper",
+      "unit": "tsp",
+      "price_per_unit": 0.1,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/"
+    },
+    "dry_sherry_tbsp": {
+      "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+      "unit": "tbsp",
+      "price_per_unit": 0.12,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/"
+    },
+    "oyster_sauce_tbsp": {
+      "name": "蚝油 / Oyster sauce; check label",
+      "unit": "tbsp",
+      "price_per_unit": 0.12,
+      "allergens": [
+        "shellfish",
+        "soy",
+        "wheat"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://omnivorescookbook.com/chicken-and-broccoli/"
+    },
+    "broccoli_head": {
+      "name": "西兰花 / Broccoli, one head; source does not specify mass",
+      "unit": "count",
+      "price_per_unit": 1.6,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://omnivorescookbook.com/chicken-and-broccoli/"
+    },
+    "ginger_minced_tsp": {
+      "name": "鲜姜末 / Fresh ginger, minced",
+      "unit": "tsp",
+      "price_per_unit": 0.06,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://omnivorescookbook.com/chicken-and-broccoli/"
+    },
+    "flour_tortilla_10in": {
+      "name": "Flour tortilla, 10-inch; check label",
+      "unit": "count",
+      "price_per_unit": 0.35,
+      "allergens": [
+        "wheat",
+        "soy"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/"
+    },
+    "refried_beans_fatfree_cup": {
+      "name": "Fat-free refried beans, prepared; check label",
+      "unit": "cup",
+      "price_per_unit": 0.65,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/"
+    },
+    "tomato_medium_count": {
+      "name": "Tomato, medium, one whole (selected size)",
+      "unit": "count",
+      "price_per_unit": 0.55,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Reviewed source state/unit; packaged products still need label checks.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/"
+    }
+  },
+  "recipes": [
+    {
+      "id": "medlineplus:breakfast-burritos",
+      "title": "Breakfast Burritos",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/",
+      "source_sha256": "ff20a5b1deee6858a02c26e0fd2bd73abc24810b03a17e09da56c3af778a7e80",
+      "source_servings": 8.0,
+      "minutes": 25.0,
+      "meal_types": [
+        "breakfast"
+      ],
+      "cuisine": "general",
+      "ingredients": [
+        {
+          "ingredient_id": "egg",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "skim_milk",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "flour_tortilla_10in",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "refried_beans_fatfree_cup",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 2,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "tomato_medium_count",
+          "quantity": 1,
+          "unit": "count"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "App-selected unseasoned variant: omit all three unquantified to-taste seasonings; choose nonfat milk and one medium tomato. Measured skillet oil retained. Original macro label is an estimate, not an exact analysis of this variant.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "1/2 burrito (121g)",
+      "instructions": [
+        "For this explicitly unseasoned variant, omit the source salt, pepper and chili powder to taste; no guessed amounts are added.",
+        "Beat eggs with milk and scramble in the measured oil until set. Warm tortillas and beans separately.",
+        "Divide beans, eggs, cheddar and chopped tomato among four tortillas, roll, and cut each in half. The batch makes eight source half-burrito portions."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 210.0,
+        "protein_g": 9.0,
+        "carbs_g": 23.0,
+        "fat_g": 8.0
+      },
+      "nutrition_basis": "MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.",
+      "time_basis": "Published prep + cooking total; package/microwave performance may vary."
+    },
+    {
+      "id": "medlineplus:stovetop-tuna-casserole",
+      "title": "Stovetop Tuna Casserole",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/",
+      "source_sha256": "7b8c234cccdcdb840ae56a27ad5b128a84b91f2e9f9070ac8d356c791ad0e7bb",
+      "source_servings": 7.0,
+      "minutes": 25.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "ingredients": [
+        {
+          "ingredient_id": "egg_noodles_dry_oz",
+          "quantity": 8,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "peas_frozen",
+          "quantity": 2,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "tuna_water_5oz_can",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "cream_chicken_10_5oz_can",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "skim_milk",
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "prepared_mustard_tbsp",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "chicken_bouillon_tsp",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_powder",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.125,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "fish",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Nonfat milk selected. Can sizes are unopened purchase units, not drained edible weights. Noodle cooking water is discarded.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "1 cup (155g)",
+      "instructions": [
+        "Cook noodles according to the package, adding peas for the final three minutes; drain.",
+        "Mix the remaining ingredients into the noodles and heat gently, stirring until hot."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 220.0,
+        "protein_g": 11.0,
+        "carbs_g": 33.0,
+        "fat_g": 4.5
+      },
+      "nutrition_basis": "MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.",
+      "time_basis": "Published prep + cooking total; package/microwave performance may vary."
+    },
+    {
+      "id": "medlineplus:tuna-veggie-melt",
+      "title": "Tuna Veggie Melt",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/",
+      "source_sha256": "ed86c4c2e56962cd8799bae1cf25fc6b5078e760bb7e4e44285d611a1f3efe64",
+      "source_servings": 3.0,
+      "minutes": 20.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "ingredients": [
+        {
+          "ingredient_id": "tuna_water_5oz_can",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "celery_chopped",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "scallion_count",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "carrot_grated_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "mayonnaise",
+          "quantity": 0.0625,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "wholewheat_english_muffin",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 2,
+          "unit": "oz"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "fish",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Three whole muffins = six halves. Use 2 oz cheddar from the source equivalent, not 0.5 oz. One tuna can is 5 oz before draining.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "2 muffin halves (174g)",
+      "instructions": [
+        "Combine drained tuna, chopped vegetables, mayonnaise and pepper.",
+        "Split the muffins, distribute the mixture and cheese over the halves, then broil until melted, about three minutes."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 300.0,
+        "protein_g": 20.0,
+        "carbs_g": 30.0,
+        "fat_g": 12.0
+      },
+      "nutrition_basis": "MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.",
+      "time_basis": "Published prep + cooking total; package/microwave performance may vary."
+    },
+    {
+      "id": "medlineplus:southwestern-stuffed-potatoes",
+      "title": "Southwestern Stuffed Potatoes",
+      "source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/",
+      "source_sha256": "a237f8bf522de4967293b418b44ae55d33dba6a04c3c38eefef5fb8384a3b808",
+      "source_servings": 4.0,
+      "minutes": 15.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "ingredients": [
+        {
+          "ingredient_id": "potato_medium_count",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "black_beans_drained_cup",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "salsa",
+          "quantity": 0.75,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "corn",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 2,
+          "unit": "oz"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Frozen corn and cheddar selected. Cheese 1/2 cup = 2 oz uses the explicit grated-cheddar equivalence in the reviewed tuna recipe. Optional meat/toppings excluded.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "1 potato half (250g)",
+      "instructions": [
+        "Scrub and pierce potatoes. Microwave five minutes, turn, and cook another three to five minutes until tender.",
+        "Heat beans, salsa and frozen corn in a microwave-safe bowl for two to three minutes. Split potatoes and distribute filling and cheddar."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 240.0,
+        "protein_g": 10.0,
+        "carbs_g": 40.0,
+        "fat_g": 5.0
+      },
+      "nutrition_basis": "MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.",
+      "time_basis": "Published prep + cooking total; package/microwave performance may vary."
+    },
+    {
+      "id": "cn-tomato-egg-quick-rice",
+      "title": "番茄炒蛋饭 / Tomato egg with ready-cooked rice",
+      "source_url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+      "source_sha256": "582be6c1c405f813c6834cccb8934ba8111167ab4926c6acc7ebdedc3972abed",
+      "source_servings": 2,
+      "minutes": 15,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "Chinese 中式",
+      "ingredients": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "scallion_count",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.75,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "white_pepper_tsp",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "sesame_oil",
+          "quantity": 0.16666666666666666,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "dry_sherry_tbsp",
+          "quantity": 0.3333333333333333,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 9,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "water",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 400,
+          "unit": "g"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "sesame"
+      ],
+      "quantities_complete": true,
+      "data_notes": "App rice combination: original two-serving stir-fry plus 200 g already-cooked rice per person. Fix large eggs, medium scallion, canola oil, dry sherry alternative and lower water amount. Nutrition recomputed; source label not used. No raw-rice cooking included.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "Half stir-fry batch + 200 g cooked rice",
+      "nutrition_per_serving": {
+        "kcal": 666.937,
+        "protein_g": 20.313,
+        "carbs_g": 72.027,
+        "fat_g": 32.724
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 500,
+          "fdc_id": 170457,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "scallion_count",
+          "quantity": 1,
+          "fdc_id": 170005,
+          "grams_per_unit": 15
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 4,
+          "fdc_id": 171287,
+          "grams_per_unit": 50
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.75,
+          "fdc_id": 173468,
+          "grams_per_unit": 6
+        },
+        {
+          "ingredient_id": "white_pepper_tsp",
+          "quantity": 0.25,
+          "fdc_id": 170933,
+          "grams_per_unit": 2.4
+        },
+        {
+          "ingredient_id": "sesame_oil",
+          "quantity": 0.16666666666666666,
+          "fdc_id": 171016,
+          "grams_per_unit": 13.6
+        },
+        {
+          "ingredient_id": "dry_sherry_tbsp",
+          "quantity": 0.3333333333333333,
+          "fdc_id": 175112,
+          "grams_per_unit": 14.75
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 9,
+          "fdc_id": 172336,
+          "grams_per_unit": 4.666666666666667
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 2,
+          "fdc_id": 169655,
+          "grams_per_unit": 4.2
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 400,
+          "fdc_id": 168878,
+          "grams_per_unit": 1
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient estimates; total divided by 2. Water has zero macros; no cooking-retention adjustment. Dry sherry selected instead of Shaoxing wine. Oil conversion uses 14 g per tbsp / 3 tsp.",
+      "time_basis": "Source total 10 min + authored 5 min rice reheating/assembly allowance, using already-cooked rice. Not timed in a home kitchen.",
+      "instructions": [
+        "按本页整批食材准备两份；米饭必须已熟，份量倍数按每人计算。鸡蛋打散，番茄切块，小葱切细。",
+        "用总油量的三分之二炒熟鸡蛋后盛出；余油炒番茄和葱，加入糖、盐、水及调味料。",
+        "鸡蛋回锅，与番茄炒至熟透、汁稍浓；配每人 200 g 已熟米饭。该时间不包括从生米煮饭。"
+      ]
+    },
+    {
+      "id": "cn-chicken-broccoli-quick-rice",
+      "title": "西兰花鸡肉饭 / Chicken broccoli with ready-cooked rice",
+      "source_url": "https://omnivorescookbook.com/chicken-and-broccoli/",
+      "source_sha256": "4233f6134b6c588a6ca4ecd15e353a67e7d643514240d6de155ee9e53edeb469",
+      "source_servings": 1,
+      "minutes": 30,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "Chinese 中式 (Chinese-American)",
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 0.375,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "dry_sherry_tbsp",
+          "quantity": 1.125,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.28125,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "cornstarch",
+          "quantity": 1.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "oyster_sauce_tbsp",
+          "quantity": 1.125,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "soy_sauce",
+          "quantity": 0.1875,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "chicken_broth",
+          "quantity": 0.09375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 1.125,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "broccoli_head",
+          "quantity": 0.375,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 2.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 1.5,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "ginger_minced_tsp",
+          "quantity": 0.375,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "water",
+          "quantity": 0.125,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        }
+      ],
+      "allergens": [
+        "shellfish",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "App meal = 1.5 of four original stir-fry servings + 250 g already-cooked rice. Select chicken breast, vegetable oil (no peanut oil), dry sherry and regular soy sauce alternatives. Broccoli remains measured by head, not guessed grams. Includes steaming water from instructions.",
+      "price_status": "scenario_only",
+      "review_status": "reviewed_quick_meal",
+      "source_serving_size": "1.5 source stir-fry servings + 250 g cooked rice",
+      "nutrition_per_serving": {
+        "kcal": 694.0,
+        "protein_g": 44.225,
+        "carbs_g": 85.425,
+        "fat_g": 15.4
+      },
+      "source_component_nutrition": {
+        "kcal": 246,
+        "protein_g": 25,
+        "carbs_g": 10,
+        "fat_g": 9.8
+      },
+      "source_component_servings": 1.5,
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "quantity": 250,
+          "grams_per_unit": 1
+        }
+      ],
+      "nutrition_basis": "Published stir-fry label x 1.5 + USDA cooked-rice estimate. Approximate source label across stated alternatives; not recomputed from broccoli head weight.",
+      "time_basis": "Source total 25 min (includes concurrent 10-min marinade) + authored 5 min rice reheating/assembly, using already-cooked rice. Not timed in a home kitchen.",
+      "instructions": [
+        "本页食材是一份组合餐，约 170 g 生鸡胸肉、3/8 颗西兰花和 250 g 已熟米饭。按本页用量，不再套用来源整批数量。",
+        "鸡肉切薄片，用本页料酒替代品的三分之一、盐的三分之二和淀粉的四分之一腌 10 分钟；同时切蔬菜并将其余调味料调成汁。",
+        "用本页水量蒸炒西兰花至嫩后盛出。加入食用油炒鸡肉，加入蒜姜，再倒回西兰花及料汁；翻炒至鸡肉熟透、汁浓，搭配已熟米饭。"
+      ]
+    }
+  ],
+  "reviewed_sources": [
+    {
+      "id": "medlineplus:breakfast-burritos",
+      "title": "Breakfast Burritos",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/",
+      "source_sha256": "ff20a5b1deee6858a02c26e0fd2bd73abc24810b03a17e09da56c3af778a7e80",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "medlineplus:breakfast-burritos"
+      ],
+      "planning_ids": [
+        "medlineplus:breakfast-burritos"
+      ],
+      "review_notes": "App-selected unseasoned variant: omit all three unquantified to-taste seasonings; choose nonfat milk and one medium tomato. Measured skillet oil retained. Original macro label is an estimate, not an exact analysis of this variant. Published prep + cooking total; package/microwave performance may vary.",
+      "raw_ingredients": [
+        "4 eggs",
+        "1/4 cup nonfat or 1% milk",
+        "salt, pepper and chili powder to taste",
+        "1 teaspoon vegetable oil",
+        "4 (10-inch) flour tortillas",
+        "1 cup fat-free refried beans",
+        "1/2 cup (2 ounces) grated cheddar cheese",
+        "1 tomato, chopped"
+      ]
+    },
+    {
+      "id": "medlineplus:stovetop-tuna-casserole",
+      "title": "Stovetop Tuna Casserole",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/",
+      "source_sha256": "7b8c234cccdcdb840ae56a27ad5b128a84b91f2e9f9070ac8d356c791ad0e7bb",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "medlineplus:stovetop-tuna-casserole"
+      ],
+      "planning_ids": [
+        "medlineplus:stovetop-tuna-casserole"
+      ],
+      "review_notes": "Nonfat milk selected. Can sizes are unopened purchase units, not drained edible weights. Noodle cooking water is discarded. Published prep + cooking total; package/microwave performance may vary.",
+      "raw_ingredients": [
+        "8 ounces egg noodles (4 1/2 cups dry)",
+        "2 cups frozen peas",
+        "1 can (5 ounces) tuna in water, drained",
+        "1 can (10.5 ounces) condensed cream of chicken soup",
+        "1/3 cup nonfat or 1% milk",
+        "1 Tablespoon prepared mustard",
+        "1 teaspoon chicken bouillon",
+        "1/2 teaspoon onion powder",
+        "1/8 teaspoon pepper"
+      ]
+    },
+    {
+      "id": "medlineplus:tuna-veggie-melt",
+      "title": "Tuna Veggie Melt",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/",
+      "source_sha256": "ed86c4c2e56962cd8799bae1cf25fc6b5078e760bb7e4e44285d611a1f3efe64",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "medlineplus:tuna-veggie-melt"
+      ],
+      "planning_ids": [
+        "medlineplus:tuna-veggie-melt"
+      ],
+      "review_notes": "Three whole muffins = six halves. Use 2 oz cheddar from the source equivalent, not 0.5 oz. One tuna can is 5 oz before draining. Published prep + cooking total; package/microwave performance may vary.",
+      "raw_ingredients": [
+        "1 can (5 ounces) tuna in water, drained",
+        "1/4 cup chopped celery (about 1 stalk)",
+        "1 green onion, sliced",
+        "1/2 cup grated carrot",
+        "1 Tablespoon mayonnaise",
+        "1/4 teaspoon pepper",
+        "3 whole-wheat English muffins",
+        "1/2 cup (2 ounces) grated cheddar cheese"
+      ]
+    },
+    {
+      "id": "medlineplus:southwestern-stuffed-potatoes",
+      "title": "Southwestern Stuffed Potatoes",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/",
+      "source_sha256": "a237f8bf522de4967293b418b44ae55d33dba6a04c3c38eefef5fb8384a3b808",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "medlineplus:southwestern-stuffed-potatoes"
+      ],
+      "planning_ids": [
+        "medlineplus:southwestern-stuffed-potatoes"
+      ],
+      "review_notes": "Frozen corn and cheddar selected. Cheese 1/2 cup = 2 oz uses the explicit grated-cheddar equivalence in the reviewed tuna recipe. Optional meat/toppings excluded. Published prep + cooking total; package/microwave performance may vary.",
+      "raw_ingredients": [
+        "2 medium potatoes (each about 5 inches x 2 1/2 inches)",
+        "1 cup black beans, rinsed and drained",
+        "3/4 cup salsa",
+        "1 cup corn (canned and drained, frozen, or fresh cooked)",
+        "1/2 cup shredded cheese (try cheddar, pepper jack, or Mexican blend)"
+      ]
+    },
+    {
+      "id": "woksoflife:tomato-egg",
+      "title": "番茄炒蛋饭 / Tomato egg with ready-cooked rice",
+      "language": "en",
+      "source_url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+      "source_sha256": "582be6c1c405f813c6834cccb8934ba8111167ab4926c6acc7ebdedc3972abed",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "cn-tomato-egg-quick-rice"
+      ],
+      "planning_ids": [
+        "cn-tomato-egg-quick-rice"
+      ],
+      "review_notes": "App rice combination: original two-serving stir-fry plus 200 g already-cooked rice per person. Fix large eggs, medium scallion, canola oil, dry sherry alternative and lower water amount. Nutrition recomputed; source label not used. No raw-rice cooking included. Source total 10 min + authored 5 min rice reheating/assembly allowance, using already-cooked rice. Not timed in a home kitchen.",
+      "raw_ingredients": [
+        "4 small to medium tomatoes ((about 500 g, 1 pound))",
+        "1 scallion",
+        "4 eggs",
+        "3/4 tsp salt ((divided, or to taste))",
+        "1/4 tsp white pepper",
+        "1/2 tsp sesame oil",
+        "1 tsp shaoxing wine",
+        "3 tbsp vegetable oil ((divided))",
+        "2 tsp sugar",
+        "1/4-1/2 cup water"
+      ]
+    },
+    {
+      "id": "omnivore:chicken-broccoli",
+      "title": "西兰花鸡肉饭 / Chicken broccoli with ready-cooked rice",
+      "language": "en",
+      "source_url": "https://omnivorescookbook.com/chicken-and-broccoli/",
+      "source_sha256": "4233f6134b6c588a6ca4ecd15e353a67e7d643514240d6de155ee9e53edeb469",
+      "decision": "accepted_quick_meal",
+      "production_ids": [
+        "cn-chicken-broccoli-quick-rice"
+      ],
+      "planning_ids": [
+        "cn-chicken-broccoli-quick-rice"
+      ],
+      "review_notes": "App meal = 1.5 of four original stir-fry servings + 250 g already-cooked rice. Select chicken breast, vegetable oil (no peanut oil), dry sherry and regular soy sauce alternatives. Broccoli remains measured by head, not guessed grams. Includes steaming water from instructions. Source total 25 min (includes concurrent 10-min marinade) + authored 5 min rice reheating/assembly, using already-cooked rice. Not timed in a home kitchen.",
+      "raw_ingredients": [
+        "1 lb boneless skinless chicken breast ((or thigh))",
+        "1 tablespoon Shaoxing wine ((or dry sherry))",
+        "1/2 teaspoon salt",
+        "1 teaspoon cornstarch",
+        "3 tablespoons oyster sauce",
+        "2 tablespoons Shaoxing wine ((or dry sherry))",
+        "1/2 tablespoon dark soy sauce ((or soy sauce))",
+        "1/4 cup chicken stock",
+        "1 tablespoon sugar",
+        "1 tablespoon cornstarch",
+        "1/4 teaspoon salt",
+        "1 head broccoli (, chopped into bite-sized florets)",
+        "2 tablespoons peanut oil ((or vegetable oil))",
+        "4 cloves garlic  (, minced)",
+        "1 teaspoon ginger (, minced)"
+      ]
+    }
+  ],
+  "meal_quality_rules": {
+    "medlineplus:breakfast-burritos": {
+      "min": 2,
+      "max": 3,
+      "preferred": 2.5,
+      "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+    },
+    "medlineplus:stovetop-tuna-casserole": {
+      "min": 2.25,
+      "max": 3,
+      "preferred": 2.5,
+      "note": "Source cup is 155 g; 2.5 portions = 388 g, cap 465 g / 3.43 oz dry noodles. Source batch has 7 cups."
+    },
+    "medlineplus:tuna-veggie-melt": {
+      "min": 1.5,
+      "max": 2,
+      "preferred": 2,
+      "note": "1 source portion = one whole muffin / 174 g. Cap at two muffins / 348 g, 600 kcal."
+    },
+    "medlineplus:southwestern-stuffed-potatoes": {
+      "min": 2,
+      "max": 2.5,
+      "preferred": 2,
+      "note": "1 source portion = half a filled potato / 250 g. Preferred one potato / 500 g; maximum 1.25 potatoes / 625 g."
+    },
+    "cn-tomato-egg-quick-rice": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "family": "rice-egg-plate",
+      "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+    },
+    "cn-chicken-broccoli-quick-rice": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "family": "chicken-broccoli-rice",
+      "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+    }
+  },
+  "food_identity_groups": [
+    [
+      "potato_raw",
+      "potato_boiled_diced",
+      "potato_medium_count"
+    ],
+    [
+      "carrot_small",
+      "carrot_grated_cup"
+    ],
+    [
+      "green_onion_diced",
+      "scallion_count"
+    ],
+    [
+      "ground_ginger",
+      "ginger_minced_tsp"
+    ],
+    [
+      "broccoli_chopped",
+      "broccoli_head"
+    ],
+    [
+      "dry_mustard",
+      "prepared_mustard_tbsp"
+    ],
+    [
+      "chicken_breast_raw",
+      "chicken_cooked_diced",
+      "chicken_broth",
+      "cream_chicken_10_5oz_can",
+      "chicken_bouillon_tsp"
+    ],
+    [
+      "tomato_raw_g",
+      "tomato_diced",
+      "tomato_large",
+      "tomatoes_diced_canned",
+      "tomatoes_stewed_canned",
+      "tomato_sauce",
+      "tomato_medium_count",
+      "salsa",
+      "marinara_g",
+      "pasta_sauce_cup"
+    ]
+  ]
+}
