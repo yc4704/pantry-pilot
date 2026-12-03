@@ -4,6 +4,8 @@ models
 state
 artifacts
 .git
+.env
+.env.*
 __pycache__
 .pytest_cache
 data/sources

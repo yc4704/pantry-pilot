@@ -32,10 +32,23 @@
 <div class="table-scroll"><table><thead><tr><th>Ingredient</th><th>Required</th><th>From pantry</th><th>To buy</th><th>Est. cost</th></tr></thead><tbody id="groceries"><tr><td colspan="5">Your shopping list appears after a menu check.</td></tr></tbody></table></div>
 <p class="small disclosure">Nutrition uses source labels or documented USDA ingredient estimates. Default prices are classroom scenarios, not current shop prices. Costs exclude package sizes, tax and delivery. Planning does not consume pantry stock. Ingredient exclusions cover related food forms; pantry quantities stay specific to each listed preparation and unit.</p>
 </section>
-<section id="pantry-view" hidden><h2>What is already in your kitchen?</h2><p>Enter usable quantities in the listed units. Keep dry, cooked and canned ingredients separate.</p><p class="callout">Every default price below is a classroom scenario. Replace it with your own quote to test your budget. These are ingredient-unit costs, not package totals.</p><div class="table-scroll"><table><thead><tr><th>Ingredient</th><th>Unit</th><th>In pantry</th><th>Price per unit ($)</th><th>Exclude</th></tr></thead><tbody id="pantry-body"></tbody></table></div></section>
+<section id="pantry-view" hidden><h2>What is already in your kitchen?</h2><p>Enter usable quantities in the listed units. Keep dry, cooked and canned ingredients separate.</p>
+<section class="photo-entry" aria-labelledby="photo-heading">
+<h3 id="photo-heading">Add ingredients from a photo · 拍照录入</h3>
+<p id="vision-status" class="small">Checking photo service configuration…</p>
+<p class="small">Choose a clear photo of a few ingredients. Clicking “Send photo to recognize” sends it to BigModel. The app removes image metadata and does not save your photo. Recognition can be wrong; confirm names and enter quantities yourself.</p>
+<label for="pantry-photo">Ingredient photo (JPEG, PNG or WebP · up to 5 MB / 16 megapixels)</label><input id="pantry-photo" type="file" accept="image/jpeg,image/png,image/webp">
+<img id="photo-preview" alt="Selected ingredient photo preview" hidden>
+<div class="actions"><button id="recognize-photo" type="button" disabled>Send photo to recognize</button><button id="cancel-photo" type="button">Discard photo</button></div>
+<p id="photo-message" role="status" aria-live="polite">Your pantry changes only after you review and confirm.</p>
+<div id="photo-review" hidden><p><strong>Confirm usable totals, not extra amounts.</strong> Selected values replace those pantry totals. Leave unknown ingredients out; raw and cooked foods are not interchangeable.</p>
+<div class="table-scroll"><table class="photo-table"><thead><tr><th>Detected item</th><th>Catalog match</th><th>Your quantity</th></tr></thead><tbody id="photo-candidates"></tbody></table></div>
+<button id="confirm-photo" type="button" class="primary" disabled>Confirm pantry quantities</button></div>
+</section>
+<p class="callout">Every default price below is a classroom scenario. Replace it with your own quote to test your budget. These are ingredient-unit costs, not package totals.</p><div class="table-scroll"><table><thead><tr><th>Ingredient</th><th>Unit</th><th>In pantry</th><th>Price per unit ($)</th><th>Exclude</th></tr></thead><tbody id="pantry-body"></tbody></table></div></section>
 <section id="recipes-view" hidden><h2>Reviewed recipes & meal combinations</h2><p id="catalog-counts"></p><p>Menu portions multiply one published serving or one explicitly defined meal combination. Nutrition is an estimate; prices are classroom scenarios unless edited.</p><div id="recipe-list"></div><h2>60-source review log</h2><p>Every reviewed source is listed here. A blocked recipe is excluded from planning; a component can only enter through a listed meal combination.</p><div id="source-review-list"></div></section>
 </main>
 </div>
 <dialog id="interpret-dialog"><h2>Review your request</h2><p>These are proposed form changes. Check them before applying.</p><pre id="interpret-result"></pre><div class="actions"><button id="apply-interpret" class="primary">Apply to form</button><button id="cancel-interpret">Cancel</button></div></dialog>
-<footer>PantryPilot · Course MVP · Local, single-user workspace</footer><script src="/static/app.js" defer></script>
+<footer>PantryPilot · Course MVP · Local, single-user workspace</footer><script src="/static/pantry-review.js" defer></script><script src="/static/app.js" defer></script><script src="/static/vision.js" defer></script>
 </body></html>

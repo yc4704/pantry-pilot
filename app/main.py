@@ -1,15 +1,17 @@
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
 from .agent import run_agent, interpret
 from .core import load_catalog, assess, validate_catalog
 from .model import LocalModel, ModelError
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal
 from .store import Store, Conflict
+from .vision import ZhipuVision, VisionError, api_key, MAX_IMAGE_BYTES, MODEL as VISION_MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,6 +22,28 @@ def create_app(catalog=None, db_path=None, model=None):
     store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
     model = model or LocalModel()
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
+
+    @app.exception_handler(VisionError)
+    async def vision_error(request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=exc.status, content={'detail': str(exc)})
+
+    @app.get('/api/vision-status')
+    def vision_status():
+        return {'configured': bool(api_key()), 'provider': 'BigModel', 'model': VISION_MODEL,
+                'max_image_bytes': MAX_IMAGE_BYTES}
+
+    @app.post('/api/pantry/recognize')
+    async def recognize_photo(request: Request):
+        if request.headers.get('content-type', '').split(';')[0].lower() not in {'image/jpeg', 'image/png', 'image/webp'}:
+            raise HTTPException(415, 'Use a JPEG, PNG or WebP photo.')
+        raw = bytearray()
+        async for chunk in request.stream():
+            if len(raw) + len(chunk) > MAX_IMAGE_BYTES:
+                raise HTTPException(413, 'Choose a photo of at most 5 MB.')
+            raw.extend(chunk)
+        # Recognition never creates a proposal or modifies the saved plan/pantry.
+        return await run_in_threadpool(ZhipuVision().recognize, bytes(raw), catalog['ingredients'])
 
     @app.exception_handler(ModelError)
     async def model_error(request, exc):

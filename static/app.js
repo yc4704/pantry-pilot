@@ -24,6 +24,7 @@ function setBusy(value) {
   busy=value;
   document.querySelectorAll('button,input,select,textarea').forEach(el => el.disabled=value);
   if (!value) $('approve').disabled=!proposal?.assessment?.passed;
+  if (typeof refreshPhotoControls === 'function') refreshPhotoControls();
 }
 async function run(action) {
   if(busy) return;
@@ -48,6 +49,7 @@ function profile() {
     cuisine_preference:$('cuisine_preference').value,preferences:$('preferences').value,pantry,prices};
 }
 function applyProfile(p) {
+  if (typeof clearPhotoReview === 'function') clearPhotoReview();
   for(const id of ['budget','kcal_min','kcal_max','protein_min','max_minutes','cuisine_preference','preferences']) $(id).value=p[id]??'';
   document.querySelectorAll('#allergens input').forEach(i=>i.checked=(p.allergens||[]).includes(i.value));
   for(const [id,ingredient] of Object.entries(catalog.ingredients)) {

@@ -6,7 +6,7 @@
 
 A local meal-planning web app with an open-weight AI assistant. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
 
-**Current evidence:** 58 tests and real browser/Docker checks pass after recipe promotion. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
+**Current evidence:** 72 Python tests and 3 photo-confirmation JavaScript tests pass. Photo-provider tests use simulated responses; real recognition quality awaits an API key and an image evaluation set. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
 
 **Production catalog:** 23 selectable meal options (previously 9), within 34 production records including components/reference recipes. All 40 English + 20 Chinese-language prioritized sources were reviewed: 19 source recipes accepted, 5 explicit meal combinations built; 15 source recipes participate in planning directly or through combinations, 4 remain component-only, 41 have specific unresolved blockers. The full 612-record import remains a source archive, not the production catalog. Read `docs/60条菜谱复核与接入结果.md` and `data_import/cleaned/reviewed_60.csv`.
 
@@ -70,6 +70,12 @@ For manual-only mode, `docker compose up --build -d` starts the app without a mo
 
 If port 8000 is already occupied by `start.ps1`, stop that app before starting Compose, or change the host-side port in compose.yaml.
 
+## Optional photo-assisted pantry entry
+
+The **Pantry & prices** tab accepts a JPEG, PNG or WebP photo. BigModel's `glm-4.6v-flash` suggests ingredient names and catalog matches; the user corrects matches and supplies quantities before applying them. Confirmed amounts replace pantry totals in the current draft, invalidate old checks and feed the existing meal planner. Photos never automatically change saved plans.
+
+Copy `.env.example` to `.env` only if `.env` does not already exist, then set `ZHIPU_API_KEY` to a **standard BigModel API** key. Never commit or share it. For Docker, run `docker compose up -d --force-recreate app` after changing the key. The optional photo service sends the normalized image to BigModel; manual tools and local meal planning do not require this key. See [中文配置与使用说明](docs/智谱拍照录入配置.md). Model availability and account limits are controlled by the provider; there is no automatic paid fallback.
+
 ## What the MVP does
 
 - Structured targets: calorie range, minimum protein, weekly budget, cooking-time limit, ingredient exclusions and the nine named allergen groups.
@@ -88,7 +94,7 @@ The production catalog combines the original ten records with `data/reviewed_sup
 
 Default ingredient prices are explicitly **classroom scenario assumptions**, not observed retail prices. Users can enter price quotes in canonical units. Budget means proportional ingredient amounts needed after pantry subtraction. It does not estimate package checkout totals, delivery, tax or promotions. Dry/cooked/canned states and different canonical units are kept separate. No universal cup-to-gram conversion is used.
 
-Allergen tags are manual screening for the listed recipe ingredients, not a guarantee about brands, substitutions or cross-contact. Cuisine coverage and variety are limited. The system does not infer calorie targets from health/body data or provide medical meal plans. Image recognition and CNN/LLM fine-tuning are out of scope.
+Allergen tags are manual screening for the listed recipe ingredients, not a guarantee about brands, substitutions or cross-contact. Cuisine coverage and variety are limited. The system does not infer calorie targets from health/body data or provide medical meal plans. Photo recognition is assisted input, not weight estimation or food-safety assessment. CNN/LLM fine-tuning is out of scope.
 
 ## Technical architecture
 

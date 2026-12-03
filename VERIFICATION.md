@@ -1,4 +1,16 @@
-# Verification record — recipe promotion update
+# Verification record
+
+## Photo-assisted pantry input — 2026-12-03
+
+- Full Python suite: **72 passed** (one existing Starlette/AnyIO deprecation warning). Node confirmation tests: **3 passed**. The provider adapter, malformed uploads, sanitized upstream errors, image metadata removal, draft-only suggestions and unchanged saved plans have automated coverage.
+- Docker image rebuilt successfully with Pillow; the updated app is running at localhost:8000. The live page displays the missing-key setup message and still exposes manual pantry tools.
+- Actual browser interaction on an isolated localhost:8002 server with **simulated provider results** verified file selection/preview, candidate review, missing-quantity rejection, applying egg total 4, clearing quantity after changing the ingredient/unit, and discard preserving total 4. No browser console errors were observed in this flow. No production inventory was modified by this fixture.
+- Source review found no actionable issues. The reviewer's separate Python invocation stalled; the full passing suite above was run by the implementer.
+- **Not yet verified:** a real BigModel request, real-photo ingredient accuracy, or mobile layout for the new review table. The key was not configured during these checks. Mocked responses prove integration behavior, not model accuracy. Photos do not estimate weights or create new catalog ingredients.
+
+Setup and limitations: [智谱拍照录入配置](docs/智谱拍照录入配置.md).
+
+## Recipe promotion update
 
 Current recipe promotion: **58 tests passed**, real browser regression and Docker HTTP checks passed. Production contains **34 records / 23 selectable meal options**. All 60 prioritized sources have explicit decisions; 19 source recipes were accepted and 5 app-authored meal combinations added. Of the 60 sources, 15 participate in planning, 4 remain components, 41 remain blocked for documented reasons. See `docs/60条菜谱复核与接入结果.md`.
 
