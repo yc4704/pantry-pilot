@@ -1,0 +1,56 @@
+{
+  "checked_at_utc": "2026-12-03T21:37:19.215387+00:00",
+  "cases": [
+    {
+      "case": "initial",
+      "http_status": 503,
+      "seconds": 0.36,
+      "result": {
+        "detail": "BigModel rate limit reached. Try again later; manual planning still works."
+      }
+    },
+    {
+      "case": "changed_requirements",
+      "http_status": 503,
+      "seconds": 0.33,
+      "result": {
+        "detail": "BigModel rate limit reached. Try again later; manual planning still works."
+      }
+    },
+    {
+      "case": "infeasible_zero_budget",
+      "http_status": 503,
+      "seconds": 1.39,
+      "result": {
+        "detail": "BigModel rate limit reached. Try again later; manual planning still works."
+      }
+    }
+  ],
+  "note": "Real provider, synthetic development profiles. Not a held-out benchmark. No approval calls.",
+  "model_status": {
+    "ready": true,
+    "model": "glm-4.6v-flash",
+    "manual_mode_available": true,
+    "provider": "BigModel",
+    "configured": true,
+    "connection_verified": false
+  },
+  "interpretation": {
+    "http_status": 200,
+    "seconds": 1.34,
+    "result": {
+      "suggested_fields": {
+        "budget": 60.0,
+        "protein_min": null,
+        "max_minutes": 30,
+        "allergens": [
+          "peanut"
+        ],
+        "cuisine_preference": "中餐",
+        "preferences": "每周预算60美元，不要花生，每道菜最多30分钟"
+      },
+      "requires_confirmation": true
+    }
+  },
+  "saved_plan_unchanged": true
+}

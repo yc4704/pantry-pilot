@@ -1,12 +1,24 @@
 # Verification record
 
+## GLM text migration and local Qwen removal — 2026-12-03
+
+- Default text provider: **GLM-4.7-Flash through BigModel**. Photo recognition remains **GLM-4.6V-Flash**, using the same server-side standard API key. No local model is required for normal startup.
+- Final automated checks: **88 Python tests passed**, one upstream Starlette/AnyIO deprecation warning; **3 Node confirmation tests passed**; JavaScript syntax check passed. A review finding concerning malformed provider choices was fixed and covered by regression tests.
+- Real HTTP/API evidence: `artifacts/glm-text-smoke-20261203T214102Z.json`. Chinese request extraction succeeded in 4.47s. Initial seven-day planning passed independent numerical checks in 20.48s (one planning attempt, scenario purchase cost $37.54). A changed profile with $60 budget, peanut exclusion, a 30-minute cooking limit and four pantry eggs passed in 23.94s (two planning attempts, scenario purchase cost $56.51). Both returned 21 meals and met the configured daily calorie/protein checks.
+- The zero-budget, empty-pantry case stopped after three planning attempts and returned `needs_changes`, preserving the budget violation. A manual portion edit was recalculated and correctly failed the updated checks. Saved-plan state remained unchanged throughout the smoke test; generated drafts were not approved automatically.
+- Earlier failures are retained in the other timestamped GLM smoke files. GLM-4.6V-Flash text requests encountered provider busy errors; GLM-4.7-Flash is now the fixed text model. Only recognized transient rate/busy errors receive bounded retries (at most three HTTP requests per model call). There is no automatic paid-model or Qwen fallback.
+- The final app container was rebuilt. Browser inspection confirmed the GLM configuration indicator and cloud-data disclosure, with no captured console errors. Configuration status does not claim that a future API request will succeed.
+- Removed the project's local Qwen GGUF weights, native llama runtime and runtime archive (1,264,406,344 bytes total, about 1.26 GB), plus its Compose model container and unreferenced pinned Docker model image. Qwen adapter code and historical evaluation artifacts remain for comparison; running it again requires downloading the model/runtime again. Normal startup does not do that automatically.
+- **Limits:** these are development smoke cases, not a held-out success-rate study. Repeated meals and excessive portions remain possible despite passing numerical constraints. Costs use authored scenario prices. Hosted availability and latency vary; manual planning remains available when the API fails.
+
 ## Photo-assisted pantry input — 2026-12-03
 
 - Full Python suite: **72 passed** (one existing Starlette/AnyIO deprecation warning). Node confirmation tests: **3 passed**. The provider adapter, malformed uploads, sanitized upstream errors, image metadata removal, draft-only suggestions and unchanged saved plans have automated coverage.
 - Docker image rebuilt successfully with Pillow; the updated app is running at localhost:8000. The live page displays the missing-key setup message and still exposes manual pantry tools.
 - Actual browser interaction on an isolated localhost:8002 server with **simulated provider results** verified file selection/preview, candidate review, missing-quantity rejection, applying egg total 4, clearing quantity after changing the ingredient/unit, and discard preserving total 4. No browser console errors were observed in this flow. No production inventory was modified by this fixture.
 - Source review found no actionable issues. The reviewer's separate Python invocation stalled; the full passing suite above was run by the implementer.
-- **Not yet verified:** a real BigModel request, real-photo ingredient accuracy, or mobile layout for the new review table. The key was not configured during these checks. Mocked responses prove integration behavior, not model accuracy. Photos do not estimate weights or create new catalog ingredients.
+- Subsequent real API smoke test: after configuring the key and recreating the app container, two public Fruits-360 photos were submitted through the actual `/api/pantry/recognize` endpoint. Both returned HTTP 200 from GLM-4.6V-Flash: banana in 5.34 seconds mapped to `banana`; tomato in 6.83 seconds was named `tomato_large` but remained unmatched (`ingredient_id: null`). User confirmation remained required and no quantities were inferred. Evidence: `artifacts/vision-live-smoke-2026-12-03.json`, including source links. These are two simple isolated-object images, not an accuracy benchmark or a cluttered-kitchen evaluation.
+- **Not yet verified:** real-world ingredient accuracy across a held-out image set or mobile layout for the new review table. Photos do not estimate weights or create new catalog ingredients. Text planning was subsequently migrated to GLM as documented above.
 
 Setup and limitations: [智谱拍照录入配置](docs/智谱拍照录入配置.md).
 

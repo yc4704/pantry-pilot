@@ -8,7 +8,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .agent import run_agent, interpret
 from .core import load_catalog, assess, validate_catalog
-from .model import LocalModel, ModelError
+from .model import get_model, ModelError
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal
 from .store import Store, Conflict
 from .vision import ZhipuVision, VisionError, api_key, MAX_IMAGE_BYTES, MODEL as VISION_MODEL
@@ -20,7 +20,7 @@ def create_app(catalog=None, db_path=None, model=None):
     catalog = load_catalog() if catalog is None else catalog
     validate_catalog(catalog)
     store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
-    model = model or LocalModel()
+    model = model or get_model()
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
 
     @app.exception_handler(VisionError)
@@ -66,7 +66,11 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.get('/api/model-status')
     def model_status():
-        return {'ready': model.ready(), 'model': model.name, 'manual_mode_available': True}
+        available = model.ready()
+        hosted = getattr(model, 'provider', '') == 'BigModel'
+        return {'ready': available, 'model': model.name, 'manual_mode_available': True,
+                'provider': getattr(model, 'provider', 'local'),
+                'configured': available, 'connection_verified': False if hosted else available}
 
     @app.get('/api/catalog')
     def get_catalog():

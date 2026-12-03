@@ -18,7 +18,7 @@ try {
     if (-not $browserApp.HasExited) { Stop-Process -Id $browserApp.Id }
     Remove-Item Env:STATE_DB -ErrorAction SilentlyContinue
 }
-docker compose --profile ai up --build -d
+docker compose up --build -d app
 if ($LASTEXITCODE -ne 0) { throw 'Docker build/start failed' }
 $appReady = $false
 for ($probe = 0; $probe -lt 60; $probe++) {

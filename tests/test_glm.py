@@ -1,0 +1,138 @@
+import json
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from app import model as models
+from app.main import create_app
+from app.schemas import ExtractedPreferences
+
+
+def glm():
+    assert hasattr(models, 'GlmModel'), 'GLM text adapter is not implemented'
+    return models.GlmModel()
+
+
+def test_default_glm_and_explicit_local_selection(monkeypatch):
+    assert hasattr(models, 'get_model'), 'Provider selection is not implemented'
+    monkeypatch.delenv('MODEL_PROVIDER', raising=False)
+    assert isinstance(models.get_model(), models.GlmModel)
+    monkeypatch.setenv('MODEL_PROVIDER', 'local')
+    assert isinstance(models.get_model(), models.LocalModel)
+    monkeypatch.setenv('MODEL_PROVIDER', 'typo')
+    with pytest.raises(ValueError):
+        models.get_model()
+
+
+def test_glm_sends_schema_and_only_standard_key(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    original = [{'role': 'user', 'content': 'Budget 60'}]
+    expected = dict(budget=60, protein_min=None, max_minutes=None, allergens=[], cuisine_preference='', preferences='')
+    def post(url, **kwargs):
+        assert url == 'https://open.bigmodel.cn/api/paas/v4/chat/completions'
+        assert kwargs['headers']['Authorization'] == 'Bearer test-secret'
+        body = kwargs['json']
+        assert body['model'] == 'glm-4.7-flash'
+        assert body['thinking'] == {'type': 'disabled'}
+        assert 'budget' in body['messages'][0]['content']
+        assert 'test-secret' not in json.dumps(body)
+        return httpx.Response(200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(expected)}}]})
+    monkeypatch.setattr(httpx, 'post', post)
+    raw = glm().complete(original, ExtractedPreferences)
+    assert models.parse_model_json(raw, ExtractedPreferences).budget == 60
+    assert original == [{'role': 'user', 'content': 'Budget 60'}]
+
+
+def test_missing_key_never_calls_provider(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', '')
+    def forbidden(*args, **kwargs):
+        pytest.fail('Missing key must not trigger network calls')
+    monkeypatch.setattr(httpx, 'post', forbidden)
+    instance = glm()
+    assert not instance.ready()
+    with pytest.raises(models.ModelError, match='ZHIPU_API_KEY'):
+        instance.complete([], ExtractedPreferences)
+
+
+@pytest.mark.parametrize('status', [401, 403, 429, 500])
+def test_provider_errors_do_not_leak_secret_or_fallback(monkeypatch, status):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'private-test-key')
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(
+        status, request=httpx.Request('POST', url), text='private-test-key upstream detail'))
+    with pytest.raises(models.ModelError) as error:
+        glm().complete([], ExtractedPreferences)
+    assert 'private-test-key' not in str(error.value)
+    assert 'upstream detail' not in str(error.value)
+
+
+@pytest.mark.parametrize('choice', [
+    None,
+    'not-an-object',
+    {'finish_reason': 'length', 'message': {'content': '{}'}},
+    {'finish_reason': 'stop', 'message': {'content': None}},
+    {'finish_reason': 'stop', 'message': {'content': ''}},
+])
+def test_incomplete_or_empty_response_is_error(monkeypatch, choice):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(
+        200, request=httpx.Request('POST', url), json={'choices': [choice]}))
+    with pytest.raises(models.ModelError):
+        glm().complete([], ExtractedPreferences)
+
+
+def test_glm_generation_and_tool_feedback_revision(tmp_path, catalog, profile, meals, monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    bad = [dict(m) for m in meals]
+    bad[0]['recipe_id'] = 'invented'
+    outputs = iter([{'meals': bad}, {'meals': meals}])
+    prompts = []
+    def post(url, **kw):
+        prompts.append(kw['json']['messages'])
+        return httpx.Response(200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(next(outputs))}}]})
+    monkeypatch.setattr(httpx, 'post', post)
+    client = TestClient(create_app(catalog=catalog, db_path=tmp_path/'test.db', model=glm()))
+    result = client.post('/api/proposals', json={'profile': profile}).json()
+    assert result['model'] == 'glm-4.7-flash'
+    assert result['assessment']['passed']
+    assert len(result['trace']) == 2
+    assert 'unknown_recipe' in prompts[1][-1]['content']
+    assert result['profile']['budget'] == profile['budget']
+    assert client.get('/api/plans/latest').json() is None
+
+
+def test_glm_status_does_not_claim_live_connection(tmp_path, catalog, monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'configured-not-validated')
+    client = TestClient(create_app(catalog=catalog, db_path=tmp_path/'test.db', model=glm()))
+    status = client.get('/api/model-status').json()
+    assert status['provider'] == 'BigModel'
+    assert status['configured'] is True
+    assert status['connection_verified'] is False
+
+
+def test_transient_busy_retries_bounded_without_changing_model(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    import time
+    waits, calls = [], []
+    monkeypatch.setattr(time, 'sleep', waits.append)
+    def post(url, **kw):
+        calls.append(kw['json']['model'])
+        return httpx.Response(429, request=httpx.Request('POST', url), json={
+            'error': {'code': '1305', 'message': 'busy'}})
+    monkeypatch.setattr(httpx, 'post', post)
+    with pytest.raises(models.ModelError):
+        glm().complete([], ExtractedPreferences)
+    assert calls == ['glm-4.7-flash'] * 3
+    assert waits == [2, 4]
+
+
+def test_daily_quota_is_not_retried(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    import time
+    monkeypatch.setattr(time, 'sleep', lambda _: pytest.fail('Quota must not retry'))
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(
+        429, request=httpx.Request('POST', url), json={'error': {'code': '1304'}}))
+    with pytest.raises(models.ModelError):
+        glm().complete([], ExtractedPreferences)

@@ -1,0 +1,38 @@
+[
+  {
+    "expected": "Banana",
+    "source": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Banana%201/100_100.jpg",
+    "http_status": 200,
+    "seconds": 5.34,
+    "result": {
+      "items": [
+        {
+          "name": "Banana",
+          "ingredient_id": "banana",
+          "note": "Whole, yellow, with a small brown spot"
+        }
+      ],
+      "requires_confirmation": true,
+      "provider": "BigModel",
+      "model": "glm-4.6v-flash"
+    }
+  },
+  {
+    "expected": "Tomato",
+    "source": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Tomato%201/10_100.jpg",
+    "http_status": 200,
+    "seconds": 6.83,
+    "result": {
+      "items": [
+        {
+          "name": "tomato_large",
+          "ingredient_id": null,
+          "note": ""
+        }
+      ],
+      "requires_confirmation": true,
+      "provider": "BigModel",
+      "model": "glm-4.6v-flash"
+    }
+  }
+]

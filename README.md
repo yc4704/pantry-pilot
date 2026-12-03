@@ -4,82 +4,47 @@
 
 [中文组内交接](docs/组内交接说明_2026-12-03.md) · [Data review](docs/60条菜谱复核与接入结果.md) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
-A local meal-planning web app with an open-weight AI assistant. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
+A locally hosted meal-planning web app with GLM cloud API assistance. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
 
-**Current evidence:** 72 Python tests and 3 photo-confirmation JavaScript tests pass. Photo-provider tests use simulated responses; real recognition quality awaits an API key and an image evaluation set. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
+**Current evidence:** See `VERIFICATION.md` for the latest real GLM text/vision smoke checks and regression results. Two isolated-object photos have been tested; real kitchen-photo accuracy remains unmeasured. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
 
 **Production catalog:** 23 selectable meal options (previously 9), within 34 production records including components/reference recipes. All 40 English + 20 Chinese-language prioritized sources were reviewed: 19 source recipes accepted, 5 explicit meal combinations built; 15 source recipes participate in planning directly or through combinations, 4 remain component-only, 41 have specific unresolved blockers. The full 612-record import remains a source archive, not the production catalog. Read `docs/60条菜谱复核与接入结果.md` and `data_import/cleaned/reviewed_60.csv`.
 
-## Start on this Windows machine
+## Start with GLM API (default)
 
-**Cloning this repository on another computer?** Use the portable Docker steps below. Model weights, virtual environments, the Windows GPU runtime, and personal saved plans are intentionally excluded from Git.
+Both text and photo features use your **standard BigModel API key**. Text planning uses `glm-4.7-flash`; photo recognition uses `glm-4.6v-flash`. Both are officially listed free models, subject to provider availability and rate limits. There is no automatic paid or local-model fallback.
 
 ```sh
 git clone https://github.com/yc4704/pantry-pilot.git
 cd pantry-pilot
+```
+
+Copy `.env.example` to `.env` **only if `.env` does not already exist**, set `ZHIPU_API_KEY`, then:
+
+```sh
 docker compose up --build -d app
 ```
 
-Open `http://127.0.0.1:8000` for manual planning. To enable local AI, use Python 3.12+ (`python3` on many Mac/Linux systems):
+Open **http://127.0.0.1:8000** (API docs: **http://127.0.0.1:8000/docs**). After changing the key, run `docker compose up -d --force-recreate app`. `.env` is excluded from Git and the image build context. Do not share it or print expanded Compose configuration. A configured key is not proof of valid authentication; actual actions check the connection.
 
-```sh
-python scripts/download_model.py
-docker compose --profile ai up --build -d
-```
+Windows without Docker: run `.\setup.ps1`, configure `.env`, then `.\start.ps1`. The default no longer downloads or starts Qwen. Python 3.12+ is required. Manual tools work without a key. The app is a local single-user service; do not expose its unauthenticated port to the internet. `docker compose down` preserves approved plans in the named volume; do not use `down -v` unless you intend to erase them.
 
-The model download is approximately 1.12 GB and is SHA256-checked. Docker runs inference on CPU by default. This repository is code and data; it is not a hosted public web app. Never expose the unauthenticated single-user service directly to the internet.
+## Cloud data and photo confirmation
 
-The project has its own `.venv`, downloaded model in `models/`, and portable runtime in `.runtime/`. From this directory:
+Text AI actions send the request, confirmed planning profile (including pantry/preferences) and candidate recipe summaries to BigModel. Photo actions send a resized, metadata-stripped image. The app does not persist photos. Manual arithmetic and inventory edits stay local. Internet access is required for both GLM models.
 
-```powershell
-$env:LLAMA_DEVICE = 'Vulkan1' # verified RTX 4060 on this machine only
-.\start.ps1
-```
+In **Pantry & prices**, choose a JPEG/PNG/WebP photo, request recognition, correct catalog matches and enter quantities. Confirmed quantities replace pantry totals in the draft, invalidate prior checks and feed subsequent planning. They never silently add guessed weights or change saved plans. See [中文配置说明](docs/智谱拍照录入配置.md).
 
-Open **http://127.0.0.1:8000**. Interactive API docs: **http://127.0.0.1:8000/docs**.
-The service is for a single local user. Do not expose the unauthenticated app to the internet.
-The model starts in the background. Its logs are `artifacts/model.stderr.log`. Check `http://127.0.0.1:8081/health` if the UI says offline.
-On another Windows machine, inspect `.runtime/llama/llama-server.exe --list-devices` before setting `LLAMA_DEVICE`; omit the variable for automatic selection.
+## Optional Qwen comparison
 
-## Fresh installation
+The local Qwen adapter and historical evaluation files are retained. On this machine, the user requested removal of its downloaded weights/runtime and running service; re-download is required to run it again. Do not interpret old Qwen scores as current GLM results.
 
-Use Python 3.12 or newer. PowerShell:
-
-```powershell
-.\setup.ps1 -WithModel
-.\start.ps1
-```
-
-`setup.ps1` creates a project-only virtual environment and downloads the official Qwen model (~1.12 GB), checking its SHA256. The model is Qwen2.5-1.5B-Instruct Q4_K_M, Apache-2.0. No API key or paid service is required. Open weights do not remove local hardware and electricity costs. For CPU inference, Docker below avoids the Windows Vulkan runtime requirement.
-
-## Docker — course submission path
-
-After the model download:
-
-```sh
-docker compose --profile ai up --build -d
-curl http://localhost:8000/health
-curl http://localhost:8000/api/model-status
-```
-
-The app and model run in separate containers. The model container uses CPU by default, so it does not require an NVIDIA GPU. Initial image/model downloads need internet. After download, inference and application use local files. Allow adequate RAM; the quantized model alone is ~1.12 GB, with additional context/runtime and Docker memory overhead. CPU latency varies; requests time out after 300 seconds.
-
-For manual-only mode, `docker compose up --build -d` starts the app without a model. The UI explicitly reports the assistant offline. This is a diagnostic/manual mode, not a replacement for the Generative AI requirement.
-
-`docker compose down` stops the containers and preserves the named volume with approved plans. Do not use `down -v` unless you intend to erase saved plans. Model weights are not included in the app image or Git repository.
-
-If port 8000 is already occupied by `start.ps1`, stop that app before starting Compose, or change the host-side port in compose.yaml.
-
-## Optional photo-assisted pantry entry
-
-The **Pantry & prices** tab accepts a JPEG, PNG or WebP photo. BigModel's `glm-4.6v-flash` suggests ingredient names and catalog matches; the user corrects matches and supplies quantities before applying them. Confirmed amounts replace pantry totals in the current draft, invalidate old checks and feed the existing meal planner. Photos never automatically change saved plans.
-
-Copy `.env.example` to `.env` only if `.env` does not already exist, then set `ZHIPU_API_KEY` to a **standard BigModel API** key. Never commit or share it. For Docker, run `docker compose up -d --force-recreate app` after changing the key. The optional photo service sends the normalized image to BigModel; manual tools and local meal planning do not require this key. See [中文配置与使用说明](docs/智谱拍照录入配置.md). Model availability and account limits are controlled by the provider; there is no automatic paid fallback.
+To reproduce a local-model comparison deliberately: run `python scripts/download_model.py`, set `MODEL_PROVIDER=local` in your shell, then `docker compose --profile ai up --build -d`. The optional model container runs CPU inference and needs ~1.12 GB of downloaded weights plus runtime memory. On Windows, `setup.ps1 -WithModel` can reinstall the optional native runtime; set `$env:MODEL_PROVIDER='local'` before `start.ps1`. The normal GLM startup does not start it.
 
 ## What the MVP does
 
 - Structured targets: calorie range, minimum protein, weekly budget, cooking-time limit, ingredient exclusions and the nine named allergen groups.
-- Local model can extract proposed preference fields; the user reviews them before applying. Free text and cuisine are soft preferences; the confirmed form controls hard checks.
+- GLM can extract proposed preference fields; the user reviews them before applying. Free text and cuisine are soft preferences; the confirmed form controls hard checks.
 - Source-linked recipe library, original quantities/units/yield, and published per-serving nutrition.
 - 21 editable meal slots, adjustable serving multipliers, seven daily nutrition totals, aggregated ingredient demand, pantry subtraction once per week, estimated amount-to-buy costs.
 - One initial model proposal plus at most two model revisions. A numerical tool searches quarter-serving multipliers (0.25–4) for the chosen recipes before asking the LLM to revise further. Every model attempt and tool action is retained. An infeasible plan is marked with unmet constraints; constraints never change themselves.
@@ -101,7 +66,7 @@ Allergen tags are manual screening for the listed recipe ingredients, not a guar
 ```text
 Structured form / reviewed extracted preferences
   -> filtered recipe retrieval (lexical preference ranking for this small library)
-  -> local Qwen model chooses recipe IDs and serving multipliers
+  -> GLM-4.7-Flash chooses recipe IDs and serving multipliers
   -> Python verifies recipe coverage, nutrition, restrictions, time and net cost
   -> numerical portion search within the same recipes; full weekly recheck
   -> bounded model revision using structured feedback
@@ -110,7 +75,7 @@ Structured form / reviewed extracted preferences
 
 `app/core.py` contains model-free calculation tools. `app/portions.py` searches a bounded portion grid separately per day; it is a heuristic, not a globally optimal weekly diet solver. It allocates a seventh of pantry stock per day for ranking, then the authoritative verifier deducts actual pantry demand over the full week. `app/agent.py` is an explicit bounded Python state machine. **This implementation does not use LangGraph or FAISS**; do not claim those in the final report. These frameworks are optional future changes, not prerequisites to demonstrating the agent loop.
 
-`app/model.py` calls the local llama.cpp OpenAI-compatible `/v1/chat/completions` endpoint with a JSON schema, temperature 0 and seed 5560. Schema-constrained decoding helps valid structure; it does not guarantee correct recipe choice or arithmetic. Model outputs are validated again in Python. Model failures return a visible error, never a hidden rule-generated substitute.
+`app/model.py` defaults to the BigModel chat-completions API, with a JSON-schema instruction, temperature 0 and thinking disabled. This is prompt-based schema guidance, not guaranteed constrained decoding; all outputs are parsed and validated in Python. The explicit `MODEL_PROVIDER=local` option retains the llama.cpp adapter with seed 5560. Errors remain visible; failed revisions preserve the prior draft and error trace. There is no hidden model substitute.
 
 ## API examples
 
@@ -166,7 +131,9 @@ The earlier data/product audit is in `docs/数据与功能优先项审计.md`, w
 
 ## Sources and licenses
 
-- Model: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF (Apache-2.0).
+- GLM text: https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash
+- GLM vision: https://docs.bigmodel.cn/cn/guide/models/free/glm-4.6v-flash
+- Historical Qwen comparison: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF (Apache-2.0).
 - Model runtime: https://github.com/ggml-org/llama.cpp (MIT; portable build b12935 used locally).
 - FastAPI deployment reference: https://fastapi.tiangolo.com/deployment/docker/.
 - Recipe source URLs and attribution appear per record and in the data card. Repository code license does not override third-party data/model licenses.

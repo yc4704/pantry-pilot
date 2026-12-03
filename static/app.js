@@ -111,7 +111,7 @@ document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click
 }));
 $('profile-form').addEventListener('change',markDirty);
 $('profile-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>{
-  const p=profile();notice('Planning locally… The assistant may revise twice after checking. This can take a few minutes.');
+  const p=profile();notice('Planning with the configured AI… The assistant may revise twice after checking. This can take a few minutes.');
   const result=await api('/api/proposals',{profile:p});showProposal(result);
   notice(result.assessment.passed?'Draft ready. Review the menu and confirm to save.':'The assistant could not satisfy every target. Review the checks; your targets were not changed.',result.assessment.passed?'success':'error');
 });});
@@ -122,7 +122,7 @@ $('starter').onclick=()=>{
 $('check').onclick=()=>run(async()=>{const result=await api('/api/proposals/manual',{profile:profile(),meals});showProposal(result);notice(result.assessment.passed?'Checks passed. Review and confirm to save.':'Some targets are unmet. Edit the menu or explicitly adjust your form.',result.assessment.passed?'success':'error');});
 $('approve').onclick=()=>run(async()=>{if(!proposal)return;const saved=await api(`/api/proposals/${proposal.id}/approve`,{confirm:true});showProposal(saved);notice('Plan saved. Pantry quantities are unchanged.','success');});
 $('load-saved').onclick=()=>run(async()=>{const saved=await api('/api/plans/latest');if(!saved){notice('No saved plan yet. Build, check and confirm a draft first.');return;}applyProfile(saved.profile);showProposal(saved);notice('Loaded your last confirmed plan.','success');});
-$('interpret').onclick=()=>run(async()=>{notice('Reading your request locally…');const result=await api('/api/interpret',{text:$('preferences').value});suggested=result.suggested_fields;$('interpret-result').textContent=JSON.stringify(suggested,null,2);$('interpret-dialog').showModal();notice('Review suggested form changes before applying.');});
+$('interpret').onclick=()=>run(async()=>{notice('Reading your request with the configured AI…');const result=await api('/api/interpret',{text:$('preferences').value});suggested=result.suggested_fields;$('interpret-result').textContent=JSON.stringify(suggested,null,2);$('interpret-dialog').showModal();notice('Review suggested form changes before applying.');});
 $('cancel-interpret').onclick=()=>$('interpret-dialog').close();
 $('apply-interpret').onclick=()=>{for(const k of ['budget','protein_min','max_minutes','cuisine_preference'])if(suggested[k]!=null&&suggested[k]!=='')$(k).value=suggested[k];document.querySelectorAll('#allergens input').forEach(i=>{if(suggested.allergens.includes(i.value))i.checked=true;});$('interpret-dialog').close();markDirty();notice('Suggested fields applied. Review the confirmed form, then plan.');};
 $('export').onclick=()=>{if(!proposal){notice('Check this draft before exporting.','error');return;}download('pantrypilot-plan.json',JSON.stringify(proposal,null,2),'application/json');};
@@ -132,6 +132,7 @@ async function init(){
   $('allergens').innerHTML=['milk','egg','fish','shellfish','tree_nut','peanut','wheat','soy','sesame'].map(a=>`<label><input type="checkbox" value="${a}">${a.replace('_',' ')}</label>`).join('');
   drawPantry();drawRecipes();drawMenu();
   const saved=await api('/api/plans/latest');if(saved){applyProfile(saved.profile);showProposal(saved);}
-  const status=await api('/api/model-status');$('model-status').textContent=status.ready?'Local assistant ready':'Assistant offline · manual tools ready';
+  const status=await api('/api/model-status');$('model-status').textContent=status.provider==='BigModel'?(status.configured?'GLM API configured · connection checked on use':'GLM key missing · manual tools ready'):(status.ready?'Local assistant ready':'Assistant offline · manual tools ready');
+  $('ai-data-notice').textContent=status.provider==='BigModel'?'AI actions send your request, confirmed planning profile and candidate recipe data to BigModel. Review proposed changes before applying. Manual tools work without AI.':'Local Qwen comparison mode. Requests stay with the configured local model server.';
 }
 init().catch(e=>notice(e.message,'error'));

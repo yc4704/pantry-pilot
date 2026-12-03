@@ -28,8 +28,8 @@ def main():
         assert not empty.json()['passed']
         output = {'http_verified': True, 'health': health.json(), 'model_status': status,
                   'real_model_extraction': parsed.json(), 'empty_plan_rejected': True,
-                  'docker': 'app and CPU llama.cpp model, compose --profile ai'}
-        Path('artifacts/docker-verification.json').write_text(json.dumps(output, indent=2), encoding='utf-8')
+                  'docker': 'Compose app; configured provider: ' + status.get('provider', 'unknown')}
+        Path('artifacts/docker-verification-current.json').write_text(json.dumps(output, indent=2), encoding='utf-8')
         print(json.dumps(output, indent=2), flush=True)
 
 

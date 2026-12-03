@@ -1,8 +1,11 @@
-"""Free local inference; connection failures are errors, never fake plans."""
+"""Hosted GLM by default; explicit local Qwen adapter retained for comparisons."""
 import json
 import os
+import time
 
 import httpx
+
+from .vision import api_key, ENDPOINT
 
 
 class ModelError(RuntimeError):
@@ -19,6 +22,7 @@ def parse_model_json(text, schema):
 
 
 class LocalModel:
+    provider = 'local'
     def __init__(self, url=None, name=None):
         self.url = (url or os.getenv('MODEL_BASE_URL', 'http://127.0.0.1:8081/v1')).rstrip('/')
         self.name = name or os.getenv('MODEL_NAME', 'qwen2.5-1.5b-instruct')
@@ -45,3 +49,62 @@ class LocalModel:
             return response.status_code == 200
         except httpx.HTTPError:
             return False
+
+
+class GlmModel:
+    name = 'glm-4.7-flash'
+    provider = 'BigModel'
+
+    def ready(self):
+        # Configuration only. No paid/polling request and no connectivity claim.
+        return bool(api_key())
+
+    def complete(self, messages, schema):
+        key = api_key()
+        if not key:
+            raise ModelError('Set ZHIPU_API_KEY in the server .env file. Manual planning still works.')
+        instruction = ('Return only one JSON object matching this JSON Schema. No markdown or explanation. '
+                       'Use the specified field names and constraints exactly. JSON Schema: '
+                       + json.dumps(schema.model_json_schema(), ensure_ascii=False))
+        # Prompt schema is not constrained decoding; parse_model_json validates it locally.
+        payload = {'model': self.name, 'stream': False, 'temperature': 0,
+                   'max_tokens': 4096, 'thinking': {'type': 'disabled'},
+                   'messages': [{'role': 'system', 'content': instruction}] + messages}
+        try:
+            for attempt in range(3):
+                response = httpx.post(ENDPOINT, json=payload, headers={'Authorization': 'Bearer ' + key},
+                                      timeout=90, follow_redirects=False)
+                if response.status_code != 429 or attempt == 2:
+                    break
+                try:
+                    code = str(response.json().get('error', {}).get('code'))
+                except (ValueError, AttributeError):
+                    code = ''
+                if code not in {'1302', '1303', '1305'}:
+                    break  # Never retry daily quota, balance, auth, or unknown errors.
+                time.sleep(2 ** (attempt + 1))
+            if response.status_code in (401, 403):
+                raise ModelError('BigModel rejected the key or model access. Check the standard API key and permissions.')
+            if response.status_code == 429:
+                raise ModelError('BigModel rate limit reached. Try again later; manual planning still works.')
+            response.raise_for_status()
+            choice = response.json()['choices'][0]
+            if choice.get('finish_reason') == 'length':
+                raise ModelError('GLM output reached its token limit. No complete plan was returned.')
+            content = choice['message']['content']
+            if not isinstance(content, str) or not content.strip():
+                raise ModelError('GLM returned no usable text. Try again or use manual planning.')
+            return content
+        except httpx.TimeoutException:
+            raise ModelError('GLM request timed out. Try again later; manual planning still works.') from None
+        except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise ModelError('BigModel could not return a usable response. Try again or use manual planning.') from None
+
+
+def get_model():
+    provider = os.getenv('MODEL_PROVIDER', 'glm').strip().lower()
+    if provider == 'glm':
+        return GlmModel()
+    if provider == 'local':
+        return LocalModel()
+    raise ValueError('MODEL_PROVIDER must be glm or local')

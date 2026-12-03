@@ -17,4 +17,4 @@ if ($WithModel) {
     $modelHash = (Get-FileHash -LiteralPath $modelPath -Algorithm SHA256).Hash
     if ($modelHash -ne '6A1A2EB6D15622BF3C96857206351BA97E1AF16C30D7A74EE38970E434E9407E') { throw 'Model checksum mismatch; do not start inference.' }
 }
-Write-Host 'Setup complete. Run .\start.ps1 or docker compose --profile ai up --build.'
+Write-Host 'Setup complete. Add ZHIPU_API_KEY to .env, then run .\start.ps1 or docker compose up --build -d app. Qwen requires explicit MODEL_PROVIDER=local.'

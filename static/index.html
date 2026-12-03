@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PantryPilot · Weekly meal planner</title><link rel="stylesheet" href="/static/style.css"></head>
 <body>
-<header><a class="brand" href="/">PantryPilot<span>Make the week work.</span></a><div><span id="model-status" class="pill">Checking local assistant…</span><a href="/docs" target="_blank">API docs</a></div></header>
+<header><a class="brand" href="/">PantryPilot<span>Make the week work.</span></a><div><span id="model-status" class="pill">Checking assistant configuration…</span><a href="/docs" target="_blank">API docs</a></div></header>
 <div class="workspace">
 <aside>
 <h1>Your week, planned.</h1><p class="intro">Start with what you have. Build a menu you can check, change and shop for.</p>
@@ -13,6 +13,7 @@
 <label>Cuisine preference<input id="cuisine_preference" placeholder="Optional; library coverage is limited" maxlength="100"></label>
 <details><summary>Exclude allergens</summary><div id="allergens" class="checks"></div><p class="small">Checks listed ingredients only. Check package labels for brands and cross-contact.</p></details>
 <h2>Assistant</h2><label for="preferences">Tell us what would make this week easier</label><textarea id="preferences" rows="4" maxlength="1200" placeholder="Use my rice first. I prefer savory breakfasts."></textarea><button id="interpret" type="button" class="text-button">Read my request into the form</button>
+<p id="ai-data-notice" class="small">Default AI service: BigModel cloud API. AI actions send planning inputs to the provider; manual tools remain local.</p>
 <p class="small">Review extracted fields before applying. The confirmed form controls the checks; free text is a preference.</p>
 <button id="generate" type="submit" class="primary">Plan with AI</button>
 <button id="starter" type="button">Fill an editable starter</button><p class="small">The starter uses a simple rotation, no AI. It may need portion changes to meet your targets.</p>

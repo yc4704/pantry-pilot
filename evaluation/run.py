@@ -1,4 +1,4 @@
-"""Run real local model comparisons: python -m evaluation.run [--limit 2]."""
+"""Run real configured-model comparisons: python -m evaluation.run [--limit 2]."""
 import argparse
 import hashlib
 import json
@@ -8,7 +8,7 @@ from statistics import mean
 
 from app.agent import run_agent
 from app.core import load_catalog
-from app.model import LocalModel, ModelError
+from app.model import get_model, ModelError
 from app.schemas import Profile
 from app.schemas import Meal
 from app.portions import repair_portions
@@ -49,7 +49,7 @@ def main():
     parser.add_argument('--limit', type=int, default=6)
     parser.add_argument('--output', default='artifacts/evaluation-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json')
     args = parser.parse_args()
-    catalog, model = load_catalog(), LocalModel()
+    catalog, model = load_catalog(), get_model()
     rows = json.loads(Path('evaluation/profiles.json').read_text(encoding='utf-8'))[:args.limit]
     results = []
     summaries = {}
@@ -88,7 +88,7 @@ def main():
             for mode in ('one_shot', 'verify_only', 'tools_only', 'agent'):
                 results.append({'profile_id': row['id'], 'mode': mode, 'error': str(exc)})
         summaries = summarize(results)
-        output.write_text(json.dumps({'model': model.name, 'temperature': 0, 'seed': 5560,
+        output.write_text(json.dumps({'model': model.name, 'provider': model.provider, 'temperature': 0, 'seed': 5560 if model.provider == 'local' else None,
             'catalog_sha256': hashlib.sha256(json.dumps(catalog, sort_keys=True).encode()).hexdigest(),
             'note': 'Small synthetic-profile DEVELOPMENT study, not held-out. Portion tool was added after observing failures on these profiles. Same genuine initial draft reused across modes. tools_only isolates numerical repair from further model revision. Independent arithmetic, shared source labels. Zero budget intentionally infeasible. Failed calls retained.',
             'summary': summaries, 'runs': results}, indent=2, ensure_ascii=False), encoding='utf-8')
