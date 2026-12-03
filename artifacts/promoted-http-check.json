@@ -1,0 +1,790 @@
+{
+  "checked_at_utc": "2026-12-03T20:14:45.374403+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "catalog_revision": "review-60-v1",
+  "source_review_count": 60,
+  "selectable_options": 23,
+  "manual_draft": {
+    "profile": {
+      "budget": 75,
+      "kcal_min": 1800,
+      "kcal_max": 2400,
+      "protein_min": 80,
+      "max_minutes": null,
+      "allergens": [],
+      "excluded_ingredients": [],
+      "cuisine_preference": "",
+      "preferences": "",
+      "pantry": [
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "quantity": 300.0,
+          "unit": "g"
+        }
+      ],
+      "prices": {}
+    },
+    "meals": [
+      {
+        "day": 1,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 1,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 1,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 2,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 2,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 2,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "recipe_id": "medlineplus:skillet-granola",
+        "servings": 2.0
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "recipe_id": "cn-cauliflower-rice-egg",
+        "servings": 1.5
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "recipe_id": "medlineplus:stir-fried-beef-and-potatoes",
+        "servings": 2.0
+      }
+    ],
+    "assessment": {
+      "passed": true,
+      "violations": [],
+      "warnings": [
+        "Nutrition uses source labels or documented USDA ingredient estimates; it is not independently measured.",
+        "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+        "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+        "USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.",
+        "Combined meals are app-authored portions, not original source recipes. Rice and eggs are already cooked; unknown total preparation time fails any time-limit filter."
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 2,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 3,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 4,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 5,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 6,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        },
+        {
+          "day": 7,
+          "kcal": 1865.944,
+          "protein_g": 91.707,
+          "carbs_g": 250.732,
+          "fat_g": 55.995
+        }
+      ],
+      "estimated_purchase_cost": 60.53,
+      "groceries": [
+        {
+          "ingredient_id": "black_pepper",
+          "name": "Ground black pepper",
+          "unit": "tsp",
+          "required": 0.2917,
+          "pantry_used": 0,
+          "to_buy": 0.2917,
+          "unit_price": 0.08,
+          "estimated_cost": 0.0233,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "name": "菜籽油 / Canola oil",
+          "unit": "ml",
+          "required": 78.75,
+          "pantry_used": 0,
+          "to_buy": 78.75,
+          "unit_price": 0.006,
+          "estimated_cost": 0.4725,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "name": "花菜 / Cauliflower, raw edible florets",
+          "unit": "g",
+          "required": 1575.0,
+          "pantry_used": 300.0,
+          "to_buy": 1275.0,
+          "unit_price": 0.004,
+          "estimated_cost": 5.1,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "name": "水煮蛋 / Large hard-boiled egg, peeled",
+          "unit": "count",
+          "required": 21.0,
+          "pantry_used": 0,
+          "to_buy": 21.0,
+          "unit_price": 0.25,
+          "estimated_cost": 5.25,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "name": "Garlic clove",
+          "unit": "count",
+          "required": 18.0833,
+          "pantry_used": 0,
+          "to_buy": 18.0833,
+          "unit_price": 0.07,
+          "estimated_cost": 1.2658,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "honey",
+          "name": "Honey",
+          "unit": "tbsp",
+          "required": 2.8,
+          "pantry_used": 0,
+          "to_buy": 2.8,
+          "unit_price": 0.12,
+          "estimated_cost": 0.336,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "onion_large",
+          "name": "Onion, large",
+          "unit": "count",
+          "required": 4.6667,
+          "pantry_used": 0,
+          "to_buy": 4.6667,
+          "unit_price": 0.9,
+          "estimated_cost": 4.2,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "potato_boiled_diced",
+          "name": "Potatoes, already boiled and diced",
+          "unit": "cup",
+          "required": 7.0,
+          "pantry_used": 0,
+          "to_buy": 7.0,
+          "unit_price": 0.5,
+          "estimated_cost": 3.5,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "powdered_milk",
+          "name": "Powdered milk",
+          "unit": "cup",
+          "required": 0.2333,
+          "pantry_used": 0,
+          "to_buy": 0.2333,
+          "unit_price": 0.8,
+          "estimated_cost": 0.1867,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "raisins",
+          "name": "Raisins",
+          "unit": "cup",
+          "required": 0.9333,
+          "pantry_used": 0,
+          "to_buy": 0.9333,
+          "unit_price": 1,
+          "estimated_cost": 0.9333,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "name": "熟米饭 / White rice, already cooked",
+          "unit": "g",
+          "required": 2625.0,
+          "pantry_used": 0,
+          "to_buy": 2625.0,
+          "unit_price": 0.002,
+          "estimated_cost": 5.25,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "rolled_oats",
+          "name": "Rolled oats, uncooked",
+          "unit": "cup",
+          "required": 3.7333,
+          "pantry_used": 0,
+          "to_buy": 3.7333,
+          "unit_price": 0.65,
+          "estimated_cost": 2.4267,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "salt",
+          "name": "Salt",
+          "unit": "tsp",
+          "required": 0.2917,
+          "pantry_used": 0,
+          "to_buy": 0.2917,
+          "unit_price": 0.01,
+          "estimated_cost": 0.0029,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "name": "盐 / Salt",
+          "unit": "g",
+          "required": 15.75,
+          "pantry_used": 0,
+          "to_buy": 15.75,
+          "unit_price": 0.001,
+          "estimated_cost": 0.0158,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "sirloin_raw",
+          "name": "Lean sirloin steak, raw",
+          "unit": "lb",
+          "required": 3.5,
+          "pantry_used": 0,
+          "to_buy": 3.5,
+          "unit_price": 8,
+          "estimated_cost": 28.0,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "sunflower_seeds",
+          "name": "Sunflower seeds, hulled",
+          "unit": "cup",
+          "required": 0.4667,
+          "pantry_used": 0,
+          "to_buy": 0.4667,
+          "unit_price": 1.2,
+          "estimated_cost": 0.56,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "tomato_large",
+          "name": "Tomato, large",
+          "unit": "count",
+          "required": 2.3333,
+          "pantry_used": 0,
+          "to_buy": 2.3333,
+          "unit_price": 0.9,
+          "estimated_cost": 2.1,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "vanilla",
+          "name": "Vanilla extract",
+          "unit": "tsp",
+          "required": 0.9333,
+          "pantry_used": 0,
+          "to_buy": 0.9333,
+          "unit_price": 0.2,
+          "estimated_cost": 0.1867,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "name": "Vegetable oil",
+          "unit": "tsp",
+          "required": 19.6,
+          "pantry_used": 0,
+          "to_buy": 19.6,
+          "unit_price": 0.035,
+          "estimated_cost": 0.686,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "vinegar",
+          "name": "Vinegar",
+          "unit": "tsp",
+          "required": 2.3333,
+          "pantry_used": 0,
+          "to_buy": 2.3333,
+          "unit_price": 0.015,
+          "estimated_cost": 0.035,
+          "price_basis": "classroom scenario, not observed market price"
+        },
+        {
+          "ingredient_id": "water_ml",
+          "name": "Water (tap)",
+          "unit": "ml",
+          "required": 262.5,
+          "pantry_used": 0,
+          "to_buy": 262.5,
+          "unit_price": 0,
+          "estimated_cost": 0.0,
+          "price_basis": "classroom scenario, not observed market price"
+        }
+      ],
+      "unique_recipes": 3,
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.; Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+    },
+    "mode": "manual",
+    "model": null,
+    "trace": [],
+    "status": "ready_for_review",
+    "id": "53d1fe9856274d5bbeaa18fd87cc2cb1",
+    "base_version": 0
+  },
+  "edited_assessment": {
+    "passed": false,
+    "violations": [
+      {
+        "code": "calories",
+        "day": 1,
+        "message": "Day 1: 1793 kcal outside 1800–2400."
+      }
+    ],
+    "warnings": [
+      "Nutrition uses source labels or documented USDA ingredient estimates; it is not independently measured.",
+      "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+      "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+      "USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.",
+      "Combined meals are app-authored portions, not original source recipes. Rice and eggs are already cooked; unknown total preparation time fails any time-limit filter."
+    ],
+    "days": [
+      {
+        "day": 1,
+        "kcal": 1793.05,
+        "protein_g": 88.278,
+        "carbs_g": 258.149,
+        "fat_g": 45.265
+      },
+      {
+        "day": 2,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      },
+      {
+        "day": 3,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      },
+      {
+        "day": 4,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      },
+      {
+        "day": 5,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      },
+      {
+        "day": 6,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      },
+      {
+        "day": 7,
+        "kcal": 1865.944,
+        "protein_g": 91.707,
+        "carbs_g": 250.732,
+        "fat_g": 55.995
+      }
+    ],
+    "estimated_purchase_cost": 59.88,
+    "groceries": [
+      {
+        "ingredient_id": "black_pepper",
+        "name": "Ground black pepper",
+        "unit": "tsp",
+        "required": 0.2917,
+        "pantry_used": 0,
+        "to_buy": 0.2917,
+        "unit_price": 0.08,
+        "estimated_cost": 0.0233,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "canola_ml",
+        "name": "菜籽油 / Canola oil",
+        "unit": "ml",
+        "required": 67.5,
+        "pantry_used": 0,
+        "to_buy": 67.5,
+        "unit_price": 0.006,
+        "estimated_cost": 0.405,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "cauliflower_raw_g",
+        "name": "花菜 / Cauliflower, raw edible florets",
+        "unit": "g",
+        "required": 1350.0,
+        "pantry_used": 300.0,
+        "to_buy": 1050.0,
+        "unit_price": 0.004,
+        "estimated_cost": 4.2,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "egg_hardboiled",
+        "name": "水煮蛋 / Large hard-boiled egg, peeled",
+        "unit": "count",
+        "required": 21.0,
+        "pantry_used": 0,
+        "to_buy": 21.0,
+        "unit_price": 0.25,
+        "estimated_cost": 5.25,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "garlic_clove",
+        "name": "Garlic clove",
+        "unit": "count",
+        "required": 15.8333,
+        "pantry_used": 0,
+        "to_buy": 15.8333,
+        "unit_price": 0.07,
+        "estimated_cost": 1.1083,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "honey",
+        "name": "Honey",
+        "unit": "tbsp",
+        "required": 2.8,
+        "pantry_used": 0,
+        "to_buy": 2.8,
+        "unit_price": 0.12,
+        "estimated_cost": 0.336,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "onion_large",
+        "name": "Onion, large",
+        "unit": "count",
+        "required": 4.6667,
+        "pantry_used": 0,
+        "to_buy": 4.6667,
+        "unit_price": 0.9,
+        "estimated_cost": 4.2,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "potato_boiled_diced",
+        "name": "Potatoes, already boiled and diced",
+        "unit": "cup",
+        "required": 7.0,
+        "pantry_used": 0,
+        "to_buy": 7.0,
+        "unit_price": 0.5,
+        "estimated_cost": 3.5,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "powdered_milk",
+        "name": "Powdered milk",
+        "unit": "cup",
+        "required": 0.2333,
+        "pantry_used": 0,
+        "to_buy": 0.2333,
+        "unit_price": 0.8,
+        "estimated_cost": 0.1867,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "raisins",
+        "name": "Raisins",
+        "unit": "cup",
+        "required": 0.9333,
+        "pantry_used": 0,
+        "to_buy": 0.9333,
+        "unit_price": 1,
+        "estimated_cost": 0.9333,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "rice_cooked_g",
+        "name": "熟米饭 / White rice, already cooked",
+        "unit": "g",
+        "required": 2625.0,
+        "pantry_used": 0,
+        "to_buy": 2625.0,
+        "unit_price": 0.002,
+        "estimated_cost": 5.25,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "rolled_oats",
+        "name": "Rolled oats, uncooked",
+        "unit": "cup",
+        "required": 3.7333,
+        "pantry_used": 0,
+        "to_buy": 3.7333,
+        "unit_price": 0.65,
+        "estimated_cost": 2.4267,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "salt",
+        "name": "Salt",
+        "unit": "tsp",
+        "required": 0.2917,
+        "pantry_used": 0,
+        "to_buy": 0.2917,
+        "unit_price": 0.01,
+        "estimated_cost": 0.0029,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "salt_g",
+        "name": "盐 / Salt",
+        "unit": "g",
+        "required": 13.5,
+        "pantry_used": 0,
+        "to_buy": 13.5,
+        "unit_price": 0.001,
+        "estimated_cost": 0.0135,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "sirloin_raw",
+        "name": "Lean sirloin steak, raw",
+        "unit": "lb",
+        "required": 3.5,
+        "pantry_used": 0,
+        "to_buy": 3.5,
+        "unit_price": 8,
+        "estimated_cost": 28.0,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "sugar_g",
+        "name": "白砂糖 / Granulated sugar",
+        "unit": "g",
+        "required": 15.0,
+        "pantry_used": 0,
+        "to_buy": 15.0,
+        "unit_price": 0.002,
+        "estimated_cost": 0.03,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "sunflower_seeds",
+        "name": "Sunflower seeds, hulled",
+        "unit": "cup",
+        "required": 0.4667,
+        "pantry_used": 0,
+        "to_buy": 0.4667,
+        "unit_price": 1.2,
+        "estimated_cost": 0.56,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "tomato_large",
+        "name": "Tomato, large",
+        "unit": "count",
+        "required": 2.3333,
+        "pantry_used": 0,
+        "to_buy": 2.3333,
+        "unit_price": 0.9,
+        "estimated_cost": 2.1,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "tomato_raw_g",
+        "name": "西红柿 / Tomato, raw edible portion",
+        "unit": "g",
+        "required": 150.0,
+        "pantry_used": 0,
+        "to_buy": 150.0,
+        "unit_price": 0.003,
+        "estimated_cost": 0.45,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "vanilla",
+        "name": "Vanilla extract",
+        "unit": "tsp",
+        "required": 0.9333,
+        "pantry_used": 0,
+        "to_buy": 0.9333,
+        "unit_price": 0.2,
+        "estimated_cost": 0.1867,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "name": "Vegetable oil",
+        "unit": "tsp",
+        "required": 19.6,
+        "pantry_used": 0,
+        "to_buy": 19.6,
+        "unit_price": 0.035,
+        "estimated_cost": 0.686,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "vinegar",
+        "name": "Vinegar",
+        "unit": "tsp",
+        "required": 2.3333,
+        "pantry_used": 0,
+        "to_buy": 2.3333,
+        "unit_price": 0.015,
+        "estimated_cost": 0.035,
+        "price_basis": "classroom scenario, not observed market price"
+      },
+      {
+        "ingredient_id": "water_ml",
+        "name": "Water (tap)",
+        "unit": "ml",
+        "required": 225.0,
+        "pantry_used": 0,
+        "to_buy": 225.0,
+        "unit_price": 0,
+        "estimated_cost": 0.0,
+        "price_basis": "classroom scenario, not observed market price"
+      }
+    ],
+    "unique_recipes": 4,
+    "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.; Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+    "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+  },
+  "alias_exclusion_rejected": true,
+  "note": "Hand-selected integration fixture, not generated by AI. No user plan approved or overwritten."
+}

@@ -1,0 +1,91 @@
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from .agent import run_agent, interpret
+from .core import load_catalog, assess, validate_catalog
+from .model import LocalModel, ModelError
+from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal
+from .store import Store, Conflict
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def create_app(catalog=None, db_path=None, model=None):
+    catalog = load_catalog() if catalog is None else catalog
+    validate_catalog(catalog)
+    store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
+    model = model or LocalModel()
+    app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
+
+    @app.exception_handler(ModelError)
+    async def model_error(request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=503, content={'detail': str(exc)})
+
+    @app.exception_handler(ValueError)
+    async def value_error(request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=409 if isinstance(exc, Conflict) else 422, content={'detail': str(exc)})
+
+    @app.exception_handler(KeyError)
+    async def missing(request, exc):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=404, content={'detail': 'Proposal not found'})
+
+    @app.get('/health')
+    def health():
+        return {'status': 'ok', 'recipes': len(catalog['recipes']), 'version': '0.1.0'}
+
+    @app.get('/api/model-status')
+    def model_status():
+        return {'ready': model.ready(), 'model': model.name, 'manual_mode_available': True}
+
+    @app.get('/api/catalog')
+    def get_catalog():
+        return catalog
+
+    @app.post('/api/assess')
+    def check(payload: PlanInput):
+        return assess(payload.profile, payload.meals, catalog)
+
+    @app.post('/api/interpret')
+    def interpret_input(payload: InterpretationInput):
+        return {'suggested_fields': interpret(payload.text, model), 'requires_confirmation': True}
+
+    @app.post('/api/proposals/manual')
+    def manual(payload: PlanInput):
+        result = assess(payload.profile, payload.meals, catalog)
+        return store.create({**payload.model_dump(), 'assessment': result, 'mode': 'manual',
+            'model': None, 'trace': [], 'status': 'ready_for_review' if result['passed'] else 'needs_changes'})
+
+    @app.post('/api/proposals')
+    def propose(payload: AgentInput):
+        return store.create(run_agent(payload.profile, catalog, model, mode=payload.mode))
+
+    @app.get('/api/proposals/{key}')
+    def get_proposal(key: str):
+        return store.get(key)
+
+    @app.post('/api/proposals/{key}/approve')
+    def approve(key: str, payload: Approval):
+        proposal = store.get(key)
+        # Recheck against current data, rather than trusting a stored old success flag.
+        result = assess(Profile(**proposal['profile']), [Meal(**m) for m in proposal['meals']], catalog)
+        if not result['passed']:
+            raise HTTPException(422, 'This proposal has unmet requirements. Edit and recheck before saving.')
+        return store.approve(key)
+
+    @app.get('/api/plans/latest')
+    def latest():
+        return store.latest()
+
+    @app.get('/')
+    def index():
+        return FileResponse(ROOT / 'static' / 'index.html')
+
+    app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
+    return app

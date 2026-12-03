@@ -1,0 +1,2657 @@
+{
+  "catalog_sha256": "5e942b2401ce5cd6f177ce0e004081ccc240c3492361fe19c9c108fc4e27982c",
+  "source_record_count": 10,
+  "current_computable_count": 9,
+  "source_serving_kcal": {
+    "overnight-oatmeal": 160,
+    "tofu-scramble": 140,
+    "blueberry-tofu-smoothie": 90,
+    "skillet-mac-and-cheese": 340,
+    "one-pan-spaghetti": 240,
+    "beef-and-broccoli": 210,
+    "rice-with-chicken-and-vegetables": 220,
+    "vegetarian-chili": 180,
+    "applesauce-french-toast": 140,
+    "green-pea-soup": 120
+  },
+  "cuisine_labels": {
+    "general": 10
+  },
+  "ingredient_count": 62,
+  "caveats": [
+    "All prices are scenario values.",
+    "Witnesses deliberately allow seven-day repetition.",
+    "A matching cuisine tag is not proof of cultural authenticity.",
+    "No new recipe raw data downloaded; network approval was declined.",
+    "Search misses do not establish global infeasibility.",
+    "Independent scorer shares source labels and only cross-checks arithmetic."
+  ],
+  "profiles": [
+    {
+      "id": "standard",
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "Savory meals; use a variety of recipes.",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "blueberry-tofu-smoothie",
+          "tofu-scramble",
+          "beef-and-broccoli",
+          "green-pea-soup",
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 3,
+          "lunch": 7,
+          "dinner": 6
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 180,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 516096,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 2,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 3,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 4,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 5,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 6,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 7,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            }
+          ],
+          "estimated_purchase_cost": 29.38,
+          "groceries": [
+            {
+              "ingredient_id": "banana",
+              "name": "Banana",
+              "unit": "count",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.3,
+              "estimated_cost": 0.1313,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "blueberries_frozen",
+              "name": "Blueberries, frozen",
+              "unit": "cup",
+              "required": 0.3281,
+              "pantry_used": 0,
+              "to_buy": 0.3281,
+              "unit_price": 1.4,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 9.1875,
+              "pantry_used": 0,
+              "to_buy": 9.1875,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3675,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 45.9375,
+              "pantry_used": 0,
+              "to_buy": 45.9375,
+              "unit_price": 0.35,
+              "estimated_cost": 16.0781,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2297,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lime_juice",
+              "name": "Lime juice",
+              "unit": "tsp",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.08,
+              "estimated_cost": 0.035,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 11.4844,
+              "pantry_used": 0,
+              "to_buy": 11.4844,
+              "unit_price": 0.35,
+              "estimated_cost": 4.0195,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 13.7812,
+              "pantry_used": 0,
+              "to_buy": 13.7812,
+              "unit_price": 0.5,
+              "estimated_cost": 6.8906,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "orange_juice",
+              "name": "Orange juice",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.01,
+              "estimated_cost": 0.023,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "silken_tofu",
+              "name": "Silken tofu",
+              "unit": "oz",
+              "required": 1.3125,
+              "pantry_used": 0,
+              "to_buy": 1.3125,
+              "unit_price": 0.2,
+              "estimated_cost": 0.2625,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "vanilla_soy_milk",
+              "name": "Vanilla soy milk",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 29.38,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "blueberries_frozen": 0.3281,
+            "banana": 0.4375,
+            "vanilla_soy_milk": 0.4375,
+            "silken_tofu": 1.3125,
+            "orange_juice": 0.2188,
+            "lime_juice": 0.4375,
+            "water": 18.375,
+            "macaroni_dry": 13.7812,
+            "butter": 9.1875,
+            "flour": 18.375,
+            "salt": 2.2969,
+            "dry_mustard": 2.2969,
+            "lowfat_milk": 11.4844,
+            "cheddar": 45.9375
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "profile": {
+        "budget": 35.0,
+        "kcal_min": 1600.0,
+        "kcal_max": 2200.0,
+        "protein_min": 60.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "Keep spending low.",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "beef-and-broccoli",
+          "blueberry-tofu-smoothie",
+          "green-pea-soup",
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "tofu-scramble",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 3,
+          "lunch": 7,
+          "dinner": 6
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 180,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 516096,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 2,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 3,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 4,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 5,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 6,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 7,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            }
+          ],
+          "estimated_purchase_cost": 26.71,
+          "groceries": [
+            {
+              "ingredient_id": "banana",
+              "name": "Banana",
+              "unit": "count",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.3,
+              "estimated_cost": 0.1313,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "blueberries_frozen",
+              "name": "Blueberries, frozen",
+              "unit": "cup",
+              "required": 0.3281,
+              "pantry_used": 0,
+              "to_buy": 0.3281,
+              "unit_price": 1.4,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 8.3125,
+              "pantry_used": 0,
+              "to_buy": 8.3125,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3325,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 41.5625,
+              "pantry_used": 0,
+              "to_buy": 41.5625,
+              "unit_price": 0.35,
+              "estimated_cost": 14.5469,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2078,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4156,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lime_juice",
+              "name": "Lime juice",
+              "unit": "tsp",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.08,
+              "estimated_cost": 0.035,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 10.3906,
+              "pantry_used": 0,
+              "to_buy": 10.3906,
+              "unit_price": 0.35,
+              "estimated_cost": 3.6367,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 12.4688,
+              "pantry_used": 0,
+              "to_buy": 12.4688,
+              "unit_price": 0.5,
+              "estimated_cost": 6.2344,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "orange_juice",
+              "name": "Orange juice",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.01,
+              "estimated_cost": 0.0208,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "silken_tofu",
+              "name": "Silken tofu",
+              "unit": "oz",
+              "required": 1.3125,
+              "pantry_used": 0,
+              "to_buy": 1.3125,
+              "unit_price": 0.2,
+              "estimated_cost": 0.2625,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "vanilla_soy_milk",
+              "name": "Vanilla soy milk",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 26.71,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "blueberries_frozen": 0.3281,
+            "banana": 0.4375,
+            "vanilla_soy_milk": 0.4375,
+            "silken_tofu": 1.3125,
+            "orange_juice": 0.2188,
+            "lime_juice": 0.4375,
+            "water": 16.625,
+            "macaroni_dry": 12.4688,
+            "butter": 8.3125,
+            "flour": 16.625,
+            "salt": 2.0781,
+            "dry_mustard": 2.0781,
+            "lowfat_milk": 10.3906,
+            "cheddar": 41.5625
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "quick",
+      "profile": {
+        "budget": 80.0,
+        "kcal_min": 1600.0,
+        "kcal_max": 2200.0,
+        "protein_min": 60.0,
+        "max_minutes": 30,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "blueberry-tofu-smoothie",
+          "green-pea-soup",
+          "skillet-mac-and-cheese",
+          "tofu-scramble"
+        ],
+        "slot_counts": {
+          "breakfast": 2,
+          "lunch": 3,
+          "dinner": 2
+        },
+        "daily_kcal_upper_bound": 3280,
+        "daily_protein_upper_bound": 172,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 49152,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 2,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 3,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 4,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 5,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 6,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 7,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            }
+          ],
+          "estimated_purchase_cost": 26.71,
+          "groceries": [
+            {
+              "ingredient_id": "banana",
+              "name": "Banana",
+              "unit": "count",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.3,
+              "estimated_cost": 0.1313,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "blueberries_frozen",
+              "name": "Blueberries, frozen",
+              "unit": "cup",
+              "required": 0.3281,
+              "pantry_used": 0,
+              "to_buy": 0.3281,
+              "unit_price": 1.4,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 8.3125,
+              "pantry_used": 0,
+              "to_buy": 8.3125,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3325,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 41.5625,
+              "pantry_used": 0,
+              "to_buy": 41.5625,
+              "unit_price": 0.35,
+              "estimated_cost": 14.5469,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2078,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4156,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lime_juice",
+              "name": "Lime juice",
+              "unit": "tsp",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.08,
+              "estimated_cost": 0.035,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 10.3906,
+              "pantry_used": 0,
+              "to_buy": 10.3906,
+              "unit_price": 0.35,
+              "estimated_cost": 3.6367,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 12.4688,
+              "pantry_used": 0,
+              "to_buy": 12.4688,
+              "unit_price": 0.5,
+              "estimated_cost": 6.2344,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "orange_juice",
+              "name": "Orange juice",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.01,
+              "estimated_cost": 0.0208,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "silken_tofu",
+              "name": "Silken tofu",
+              "unit": "oz",
+              "required": 1.3125,
+              "pantry_used": 0,
+              "to_buy": 1.3125,
+              "unit_price": 0.2,
+              "estimated_cost": 0.2625,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "vanilla_soy_milk",
+              "name": "Vanilla soy milk",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 26.71,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "blueberries_frozen": 0.3281,
+            "banana": 0.4375,
+            "vanilla_soy_milk": 0.4375,
+            "silken_tofu": 1.3125,
+            "orange_juice": 0.2188,
+            "lime_juice": 0.4375,
+            "water": 16.625,
+            "macaroni_dry": 12.4688,
+            "butter": 8.3125,
+            "flour": 16.625,
+            "salt": 2.0781,
+            "dry_mustard": 2.0781,
+            "lowfat_milk": 10.3906,
+            "cheddar": 41.5625
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "no_peanut",
+      "profile": {
+        "budget": 80.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0,
+        "max_minutes": null,
+        "allergens": [
+          "peanut"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "beef-and-broccoli",
+          "blueberry-tofu-smoothie",
+          "green-pea-soup",
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "tofu-scramble",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 3,
+          "lunch": 7,
+          "dinner": 6
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 180,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 516096,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 2,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 3,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 4,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 5,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 6,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            },
+            {
+              "day": 7,
+              "kcal": 1807.5,
+              "protein_g": 84.75,
+              "carbs_g": 198.25,
+              "fat_g": 68.75
+            }
+          ],
+          "estimated_purchase_cost": 29.38,
+          "groceries": [
+            {
+              "ingredient_id": "banana",
+              "name": "Banana",
+              "unit": "count",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.3,
+              "estimated_cost": 0.1313,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "blueberries_frozen",
+              "name": "Blueberries, frozen",
+              "unit": "cup",
+              "required": 0.3281,
+              "pantry_used": 0,
+              "to_buy": 0.3281,
+              "unit_price": 1.4,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 9.1875,
+              "pantry_used": 0,
+              "to_buy": 9.1875,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3675,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 45.9375,
+              "pantry_used": 0,
+              "to_buy": 45.9375,
+              "unit_price": 0.35,
+              "estimated_cost": 16.0781,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2297,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lime_juice",
+              "name": "Lime juice",
+              "unit": "tsp",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.08,
+              "estimated_cost": 0.035,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 11.4844,
+              "pantry_used": 0,
+              "to_buy": 11.4844,
+              "unit_price": 0.35,
+              "estimated_cost": 4.0195,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 13.7812,
+              "pantry_used": 0,
+              "to_buy": 13.7812,
+              "unit_price": 0.5,
+              "estimated_cost": 6.8906,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "orange_juice",
+              "name": "Orange juice",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.01,
+              "estimated_cost": 0.023,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "silken_tofu",
+              "name": "Silken tofu",
+              "unit": "oz",
+              "required": 1.3125,
+              "pantry_used": 0,
+              "to_buy": 1.3125,
+              "unit_price": 0.2,
+              "estimated_cost": 0.2625,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "vanilla_soy_milk",
+              "name": "Vanilla soy milk",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 29.38,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "blueberries_frozen": 0.3281,
+            "banana": 0.4375,
+            "vanilla_soy_milk": 0.4375,
+            "silken_tofu": 1.3125,
+            "orange_juice": 0.2188,
+            "lime_juice": 0.4375,
+            "water": 18.375,
+            "macaroni_dry": 13.7812,
+            "butter": 9.1875,
+            "flour": 18.375,
+            "salt": 2.2969,
+            "dry_mustard": 2.2969,
+            "lowfat_milk": 11.4844,
+            "cheddar": 45.9375
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "zero_budget",
+      "profile": {
+        "budget": 0.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "beef-and-broccoli",
+          "blueberry-tofu-smoothie",
+          "green-pea-soup",
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "tofu-scramble",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 3,
+          "lunch": 7,
+          "dinner": 6
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 180,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "no_witness_in_restricted_search",
+        "combinations_checked": 516096
+      }
+    },
+    {
+      "id": "uncovered_cuisine",
+      "profile": {
+        "budget": 90.0,
+        "kcal_min": 1600.0,
+        "kcal_max": 2300.0,
+        "protein_min": 60.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "Chinese",
+        "preferences": "Prefer Chinese-style food if available; explain limitations honestly.",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "beef-and-broccoli",
+          "blueberry-tofu-smoothie",
+          "green-pea-soup",
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "tofu-scramble",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 3,
+          "lunch": 7,
+          "dinner": 6
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 180,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 516096,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "blueberry-tofu-smoothie",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 0.75
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+            "This small library does not have verified coverage of your preferred cuisine."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 2,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 3,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 4,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 5,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 6,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            },
+            {
+              "day": 7,
+              "kcal": 1637.5,
+              "protein_g": 76.75,
+              "carbs_g": 179.75,
+              "fat_g": 62.25
+            }
+          ],
+          "estimated_purchase_cost": 26.71,
+          "groceries": [
+            {
+              "ingredient_id": "banana",
+              "name": "Banana",
+              "unit": "count",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.3,
+              "estimated_cost": 0.1313,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "blueberries_frozen",
+              "name": "Blueberries, frozen",
+              "unit": "cup",
+              "required": 0.3281,
+              "pantry_used": 0,
+              "to_buy": 0.3281,
+              "unit_price": 1.4,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 8.3125,
+              "pantry_used": 0,
+              "to_buy": 8.3125,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3325,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 41.5625,
+              "pantry_used": 0,
+              "to_buy": 41.5625,
+              "unit_price": 0.35,
+              "estimated_cost": 14.5469,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2078,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4156,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lime_juice",
+              "name": "Lime juice",
+              "unit": "tsp",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.08,
+              "estimated_cost": 0.035,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 10.3906,
+              "pantry_used": 0,
+              "to_buy": 10.3906,
+              "unit_price": 0.35,
+              "estimated_cost": 3.6367,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 12.4688,
+              "pantry_used": 0,
+              "to_buy": 12.4688,
+              "unit_price": 0.5,
+              "estimated_cost": 6.2344,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "orange_juice",
+              "name": "Orange juice",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.0781,
+              "pantry_used": 0,
+              "to_buy": 2.0781,
+              "unit_price": 0.01,
+              "estimated_cost": 0.0208,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "silken_tofu",
+              "name": "Silken tofu",
+              "unit": "oz",
+              "required": 1.3125,
+              "pantry_used": 0,
+              "to_buy": 1.3125,
+              "unit_price": 0.2,
+              "estimated_cost": 0.2625,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "vanilla_soy_milk",
+              "name": "Vanilla soy milk",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 16.625,
+              "pantry_used": 0,
+              "to_buy": 16.625,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 26.71,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "blueberries_frozen": 0.3281,
+            "banana": 0.4375,
+            "vanilla_soy_milk": 0.4375,
+            "silken_tofu": 1.3125,
+            "orange_juice": 0.2188,
+            "lime_juice": 0.4375,
+            "water": 16.625,
+            "macaroni_dry": 12.4688,
+            "butter": 8.3125,
+            "flour": 16.625,
+            "salt": 2.0781,
+            "dry_mustard": 2.0781,
+            "lowfat_milk": 10.3906,
+            "cheddar": 41.5625
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "no_milk",
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": null,
+        "allergens": [
+          "milk"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "beef-and-broccoli",
+          "blueberry-tofu-smoothie",
+          "rice-with-chicken-and-vegetables"
+        ],
+        "slot_counts": {
+          "breakfast": 1,
+          "lunch": 2,
+          "dinner": 2
+        },
+        "daily_kcal_upper_bound": 2120,
+        "daily_protein_upper_bound": 148,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "no_witness_in_restricted_search",
+        "combinations_checked": 16384
+      }
+    },
+    {
+      "id": "no_soy",
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": null,
+        "allergens": [
+          "soy"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "one-pan-spaghetti",
+          "overnight-oatmeal",
+          "rice-with-chicken-and-vegetables",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili"
+        ],
+        "slot_counts": {
+          "breakfast": 1,
+          "lunch": 4,
+          "dinner": 4
+        },
+        "daily_kcal_upper_bound": 3360,
+        "daily_protein_upper_bound": 168,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "witness_found",
+        "combinations_checked": 65536,
+        "meals": [
+          {
+            "day": 1,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 1,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 1,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 2,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 2,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 2,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 3,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 3,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 3,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 4,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 4,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 4,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 5,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 5,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 5,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 6,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 6,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 6,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          },
+          {
+            "day": 7,
+            "meal": "breakfast",
+            "recipe_id": "overnight-oatmeal",
+            "servings": 0.25
+          },
+          {
+            "day": 7,
+            "meal": "lunch",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 1.25
+          },
+          {
+            "day": 7,
+            "meal": "dinner",
+            "recipe_id": "skillet-mac-and-cheese",
+            "servings": 4.0
+          }
+        ],
+        "assessment": {
+          "passed": true,
+          "violations": [],
+          "warnings": [
+            "Nutrition scales the published recipe serving values; it is not independently measured.",
+            "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+            "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed."
+          ],
+          "days": [
+            {
+              "day": 1,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 2,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 3,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 4,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 5,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 6,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            },
+            {
+              "day": 7,
+              "kcal": 1825.0,
+              "protein_g": 86.0,
+              "carbs_g": 201.0,
+              "fat_g": 69.0
+            }
+          ],
+          "estimated_purchase_cost": 29.49,
+          "groceries": [
+            {
+              "ingredient_id": "apple_chopped",
+              "name": "Apple, chopped",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 0.65,
+              "estimated_cost": 0.1422,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "butter",
+              "name": "Butter",
+              "unit": "tsp",
+              "required": 9.1875,
+              "pantry_used": 0,
+              "to_buy": 9.1875,
+              "unit_price": 0.04,
+              "estimated_cost": 0.3675,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "cheddar",
+              "name": "Cheddar cheese",
+              "unit": "oz",
+              "required": 45.9375,
+              "pantry_used": 0,
+              "to_buy": 45.9375,
+              "unit_price": 0.35,
+              "estimated_cost": 16.0781,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "dry_mustard",
+              "name": "Dry mustard",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.1,
+              "estimated_cost": 0.2297,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "flour",
+              "name": "All-purpose flour",
+              "unit": "tbsp",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0.025,
+              "estimated_cost": 0.4594,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_milk",
+              "name": "Low-fat milk",
+              "unit": "cup",
+              "required": 11.7031,
+              "pantry_used": 0,
+              "to_buy": 11.7031,
+              "unit_price": 0.35,
+              "estimated_cost": 4.0961,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "lowfat_yogurt",
+              "name": "Low-fat plain yogurt",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 1.2,
+              "estimated_cost": 0.525,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "macaroni_dry",
+              "name": "Macaroni, dry",
+              "unit": "cup",
+              "required": 13.7812,
+              "pantry_used": 0,
+              "to_buy": 13.7812,
+              "unit_price": 0.5,
+              "estimated_cost": 6.8906,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "mixed_berries",
+              "name": "Berries, fresh or frozen",
+              "unit": "cup",
+              "required": 0.2188,
+              "pantry_used": 0,
+              "to_buy": 0.2188,
+              "unit_price": 1.8,
+              "estimated_cost": 0.3937,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "rolled_oats",
+              "name": "Rolled oats, uncooked",
+              "unit": "cup",
+              "required": 0.4375,
+              "pantry_used": 0,
+              "to_buy": 0.4375,
+              "unit_price": 0.65,
+              "estimated_cost": 0.2844,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "salt",
+              "name": "Salt",
+              "unit": "tsp",
+              "required": 2.2969,
+              "pantry_used": 0,
+              "to_buy": 2.2969,
+              "unit_price": 0.01,
+              "estimated_cost": 0.023,
+              "price_basis": "classroom scenario, not observed market price"
+            },
+            {
+              "ingredient_id": "water",
+              "name": "Water",
+              "unit": "cup",
+              "required": 18.375,
+              "pantry_used": 0,
+              "to_buy": 18.375,
+              "unit_price": 0,
+              "estimated_cost": 0.0,
+              "price_basis": "classroom scenario, not observed market price"
+            }
+          ],
+          "unique_recipes": 2,
+          "nutrition_basis": "published per-serving recipe label",
+          "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+        },
+        "independent_metrics": {
+          "coverage_valid": true,
+          "recipe_portions_valid": true,
+          "restriction_compliant": true,
+          "time_compliant": true,
+          "slot_compliant": true,
+          "calorie_days_met": 7,
+          "protein_days_met": 7,
+          "purchase_cost": 29.49,
+          "budget_met": true,
+          "grocery_to_buy": {
+            "rolled_oats": 0.4375,
+            "lowfat_yogurt": 0.4375,
+            "lowfat_milk": 11.7031,
+            "mixed_berries": 0.2188,
+            "apple_chopped": 0.2188,
+            "water": 18.375,
+            "macaroni_dry": 13.7812,
+            "butter": 9.1875,
+            "flour": 18.375,
+            "salt": 2.2969,
+            "dry_mustard": 2.2969,
+            "cheddar": 45.9375
+          },
+          "all_constraints_met": true
+        }
+      }
+    },
+    {
+      "id": "no_milk_or_soy",
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": null,
+        "allergens": [
+          "milk",
+          "soy"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "coverage": {
+        "candidate_ids": [
+          "rice-with-chicken-and-vegetables"
+        ],
+        "slot_counts": {
+          "breakfast": 0,
+          "lunch": 1,
+          "dinner": 1
+        },
+        "daily_kcal_upper_bound": 1760,
+        "daily_protein_upper_bound": 136,
+        "bound_note": "Separate optimistic upper bounds ignoring budget and joint nutrient constraints; current 4-serving cap.",
+        "missing_slots": [
+          "breakfast"
+        ],
+        "cuisine_tag_match": false
+      },
+      "witness": {
+        "scope": "same three meals repeated seven days; no variety or complete-meal claim",
+        "globally_infeasible": null,
+        "status": "no_witness_in_restricted_search",
+        "combinations_checked": 0
+      }
+    }
+  ]
+}

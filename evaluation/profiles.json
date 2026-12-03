@@ -1,0 +1,8 @@
+[
+  {"id":"standard", "profile":{"budget":75,"kcal_min":1800,"kcal_max":2400,"protein_min":80,"preferences":"Savory meals; use a variety of recipes."}},
+  {"id":"budget", "profile":{"budget":35,"kcal_min":1600,"kcal_max":2200,"protein_min":60,"preferences":"Keep spending low."}},
+  {"id":"quick", "profile":{"budget":80,"kcal_min":1600,"kcal_max":2200,"protein_min":60,"max_minutes":30}},
+  {"id":"no_peanut", "profile":{"budget":80,"kcal_min":1800,"kcal_max":2400,"protein_min":80,"allergens":["peanut"]}},
+  {"id":"zero_budget", "profile":{"budget":0,"kcal_min":1800,"kcal_max":2400,"protein_min":80}},
+  {"id":"uncovered_cuisine", "profile":{"budget":90,"kcal_min":1600,"kcal_max":2300,"protein_min":60,"cuisine_preference":"Chinese","preferences":"Prefer Chinese-style food if available; explain limitations honestly."}}
+]

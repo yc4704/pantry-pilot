@@ -1,0 +1,28 @@
+{
+  "http_verified": true,
+  "health": {
+    "status": "ok",
+    "recipes": 34,
+    "version": "0.1.0"
+  },
+  "model_status": {
+    "ready": true,
+    "model": "qwen2.5-1.5b-instruct",
+    "manual_mode_available": true
+  },
+  "real_model_extraction": {
+    "suggested_fields": {
+      "budget": 60.0,
+      "protein_min": null,
+      "max_minutes": 30,
+      "allergens": [
+        "peanut"
+      ],
+      "cuisine_preference": "",
+      "preferences": ""
+    },
+    "requires_confirmation": true
+  },
+  "empty_plan_rejected": true,
+  "docker": "app and CPU llama.cpp model, compose --profile ai"
+}

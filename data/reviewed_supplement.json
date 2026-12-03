@@ -1,0 +1,4013 @@
+{
+  "ingredients": {
+    "strawberry_sliced": {
+      "name": "Strawberries, sliced",
+      "unit": "cup",
+      "price_per_unit": 1.4,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "granola_lowfat": {
+      "name": "Low-fat granola; check package allergens",
+      "unit": "cup",
+      "price_per_unit": 1.0,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "wheat",
+        "tree_nut",
+        "soy"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "blueberries_fresh": {
+      "name": "Blueberries, fresh",
+      "unit": "cup",
+      "price_per_unit": 1.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "celery_chopped": {
+      "name": "Celery, chopped",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "tomato_diced": {
+      "name": "Tomato, raw diced",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "peas_frozen": {
+      "name": "Peas, frozen",
+      "unit": "cup",
+      "price_per_unit": 0.55,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "carrot_small": {
+      "name": "Carrot, small",
+      "unit": "count",
+      "price_per_unit": 0.2,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "rice_dry_cup": {
+      "name": "White rice, uncooked",
+      "unit": "cup",
+      "price_per_unit": 0.55,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "sirloin_raw": {
+      "name": "Lean sirloin steak, raw",
+      "unit": "lb",
+      "price_per_unit": 8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "garlic_clove": {
+      "name": "Garlic clove",
+      "unit": "count",
+      "price_per_unit": 0.07,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "vinegar": {
+      "name": "Vinegar",
+      "unit": "tsp",
+      "price_per_unit": 0.015,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "onion_large": {
+      "name": "Onion, large",
+      "unit": "count",
+      "price_per_unit": 0.9,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "tomato_large": {
+      "name": "Tomato, large",
+      "unit": "count",
+      "price_per_unit": 0.9,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "potato_boiled_diced": {
+      "name": "Potatoes, already boiled and diced",
+      "unit": "cup",
+      "price_per_unit": 0.5,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "wholewheat_spaghetti": {
+      "name": "Whole-wheat spaghetti, dry",
+      "unit": "oz",
+      "price_per_unit": 0.16,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "wheat"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "olive_oil": {
+      "name": "Olive oil",
+      "unit": "tbsp",
+      "price_per_unit": 0.18,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "basil_fresh": {
+      "name": "Fresh basil leaves",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "mozzarella_partskim": {
+      "name": "Part-skim mozzarella",
+      "unit": "oz",
+      "price_per_unit": 0.3,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "black_olive": {
+      "name": "Black olive, pitted",
+      "unit": "count",
+      "price_per_unit": 0.04,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "wheat_flour": {
+      "name": "Whole-wheat flour",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "wheat"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "quick_oats": {
+      "name": "Quick-cooking oats, dry",
+      "unit": "cup",
+      "price_per_unit": 0.65,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "baking_powder": {
+      "name": "Baking powder",
+      "unit": "tsp",
+      "price_per_unit": 0.04,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "pecans": {
+      "name": "Unsalted pecans, chopped",
+      "unit": "cup",
+      "price_per_unit": 3,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "tree_nut"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "skim_milk": {
+      "name": "Fat-free skim milk",
+      "unit": "cup",
+      "price_per_unit": 0.35,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "blackberries": {
+      "name": "Blackberries, fresh",
+      "unit": "cup",
+      "price_per_unit": 2,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "powdered_sugar": {
+      "name": "Powdered sugar",
+      "unit": "tsp",
+      "price_per_unit": 0.02,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "pineapple_juice": {
+      "name": "Pineapple juice",
+      "unit": "cup",
+      "price_per_unit": 0.5,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "spinach_fresh": {
+      "name": "Spinach, fresh leaves",
+      "unit": "cup",
+      "price_per_unit": 0.3,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "parsnip_raw": {
+      "name": "Parsnips, raw",
+      "unit": "lb",
+      "price_per_unit": 2,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "potato_raw": {
+      "name": "Potatoes, raw",
+      "unit": "lb",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "salmon_raw": {
+      "name": "Salmon, raw fillet",
+      "unit": "oz",
+      "price_per_unit": 0.6,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "fish"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/oven-baked-salmon/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "salsa": {
+      "name": "Tomato salsa, no added cheese",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/salsa-chicken/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "chicken_broth": {
+      "name": "Reduced-sodium chicken broth; check package",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "soy",
+        "wheat"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "steel_oats": {
+      "name": "Steel-cut oats, uncooked",
+      "unit": "cup",
+      "price_per_unit": 0.6,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "cheddar_reduced_shredded": {
+      "name": "Reduced-fat cheddar, shredded",
+      "unit": "cup",
+      "price_per_unit": 1.2,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "green_onion_diced": {
+      "name": "Green onion, diced",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "soy_sauce": {
+      "name": "Soy sauce",
+      "unit": "tbsp",
+      "price_per_unit": 0.08,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "soy",
+        "wheat"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "rice_vinegar": {
+      "name": "Rice vinegar",
+      "unit": "tbsp",
+      "price_per_unit": 0.06,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "chicken_cooked_diced": {
+      "name": "Chicken breast, already cooked and diced",
+      "unit": "cup",
+      "price_per_unit": 1.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "sesame_seeds": {
+      "name": "Sesame seeds",
+      "unit": "tbsp",
+      "price_per_unit": 0.15,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "sesame"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "honey": {
+      "name": "Honey",
+      "unit": "tbsp",
+      "price_per_unit": 0.12,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "powdered_milk": {
+      "name": "Powdered milk",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "sunflower_seeds": {
+      "name": "Sunflower seeds, hulled",
+      "unit": "cup",
+      "price_per_unit": 1.2,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "raisins": {
+      "name": "Raisins",
+      "unit": "cup",
+      "price_per_unit": 1,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "zucchini_medium": {
+      "name": "Zucchini, medium",
+      "unit": "count",
+      "price_per_unit": 0.7,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "pasta_sauce_cup": {
+      "name": "Tomato pasta sauce; check package",
+      "unit": "cup",
+      "price_per_unit": 0.75,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk",
+        "soy"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "mozzarella_shredded": {
+      "name": "Mozzarella, shredded",
+      "unit": "cup",
+      "price_per_unit": 1.3,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "parmesan_tbsp": {
+      "name": "Parmesan, grated (volume)",
+      "unit": "tbsp",
+      "price_per_unit": 0.12,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "mayonnaise": {
+      "name": "Regular mayonnaise; check package",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "egg",
+        "soy"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "buttermilk_lowfat": {
+      "name": "Low-fat buttermilk",
+      "unit": "cup",
+      "price_per_unit": 0.4,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "parsley_dry": {
+      "name": "Dried parsley",
+      "unit": "tsp",
+      "price_per_unit": 0.06,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "cauliflower_raw_g": {
+      "name": "花菜 / Cauliflower, raw edible florets",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "tomato_raw_g": {
+      "name": "西红柿 / Tomato, raw edible portion",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "sugar_g": {
+      "name": "白砂糖 / Granulated sugar",
+      "unit": "g",
+      "price_per_unit": 0.002,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "canola_ml": {
+      "name": "菜籽油 / Canola oil",
+      "unit": "ml",
+      "price_per_unit": 0.006,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "salt_g": {
+      "name": "盐 / Salt",
+      "unit": "g",
+      "price_per_unit": 0.001,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "water_ml": {
+      "name": "Water (tap)",
+      "unit": "ml",
+      "price_per_unit": 0,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "rice_cooked_g": {
+      "name": "熟米饭 / White rice, already cooked",
+      "unit": "g",
+      "price_per_unit": 0.002,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "egg_hardboiled": {
+      "name": "水煮蛋 / Large hard-boiled egg, peeled",
+      "unit": "count",
+      "price_per_unit": 0.25,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "egg"
+      ],
+      "source_url": "",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "pasta_dry_g": {
+      "name": "意面 / Pasta, dry enriched",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "wheat"
+      ],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "beef_85_raw_g": {
+      "name": "牛肉末 / Ground beef, 85% lean, raw",
+      "unit": "g",
+      "price_per_unit": 0.01,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "onion_raw_g": {
+      "name": "洋葱 / Onion, raw",
+      "unit": "g",
+      "price_per_unit": 0.002,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "marinara_g": {
+      "name": "Marinara pasta sauce (generic estimate; check label)",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk",
+        "soy"
+      ],
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "paprika": {
+      "name": "Paprika",
+      "unit": "tsp",
+      "price_per_unit": 0.08,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    },
+    "ice_crushed": {
+      "name": "Ice, crushed",
+      "unit": "cup",
+      "price_per_unit": 0,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+      "identity_review": "explicit food identity and source state; packaged allergens require label check"
+    }
+  },
+  "recipes": [
+    {
+      "id": "medlineplus:any-berry-sauce",
+      "title": "Any Berry Sauce",
+      "source_url": "https://medlineplus.gov/recipes/any-berry-sauce/",
+      "source_sha256": "0148e6aa9ab522f1f1897c1dd3adf8b3d3fa9ba30e3ae1d41c4139d547572f58",
+      "source_record_id": "medlineplus:any-berry-sauce",
+      "source_servings": 9.0,
+      "minutes": 20.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "water",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cornstarch",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 16,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "mixed_berries",
+          "quantity": 4,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Mixed berries selected. Sauce only; not a meal.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/4 cup (77g)",
+      "nutrition_per_serving": {
+        "kcal": 60.0,
+        "protein_g": 0.0,
+        "carbs_g": 16.0,
+        "fat_g": 0.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "In a medium saucepan, mix together sugar, cornstarch, water, and 2 cups of berries. Mash berries if desired.",
+        "Heat over medium heat, stirring frequently, until sauce starts to thicken.",
+        "Remove from heat and stir in remaining berries. Mash if desired.",
+        "Serve over pancakes, waffles, oatmeal, or yogurt.",
+        "Refrigerate leftovers within 2 hours, for up to a week."
+      ]
+    },
+    {
+      "id": "medlineplus:berry-blast-off",
+      "title": "Berry Blast Off",
+      "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+      "source_sha256": "c1040a08fd4d9fc7a6798df64a9fa56ae2e57d9105d1274dcec17879e2423c99",
+      "source_record_id": "medlineplus:berry-blast-off",
+      "source_servings": 4.0,
+      "minutes": 5.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "strawberry_sliced",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "granola_lowfat",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "blueberries_fresh",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "lowfat_yogurt",
+          "quantity": 1,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "soy",
+        "tree_nut",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Blueberries selected from fruit alternatives. Granola package allergens must be checked.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 cup (158g)",
+      "nutrition_per_serving": {
+        "kcal": 160.0,
+        "protein_g": 6.0,
+        "carbs_g": 31.0,
+        "fat_g": 2.5
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Divide the strawberries among 4 glasses.",
+        "Sprinkle 1/4 cup granola over the strawberries in each glass.",
+        "Divide blueberries and place on top of granola.",
+        "Spoon 1/4 cup yogurt on top of the blueberries.",
+        "Enjoy right away.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:quick-beef-casserole",
+      "title": "Quick Beef Casserole",
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "source_sha256": "bb536977ffcf9e71476987df7741b120b635c8f7d9eb673a6991375564aface0",
+      "source_record_id": "medlineplus:quick-beef-casserole",
+      "source_servings": 8.0,
+      "minutes": 55.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "ground_beef",
+          "quantity": 0.5,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "onion_chopped",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "celery_chopped",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "bell_pepper_chopped",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "tomato_diced",
+          "quantity": 3.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "paprika",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "peas_frozen",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "carrot_small",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "rice_dry_cup",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "water",
+          "quantity": 1.5,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Raw rice preserved; do not substitute cooked rice in shopping calculations.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 and 1/2 cups",
+      "nutrition_per_serving": {
+        "kcal": 201.0,
+        "protein_g": 9.0,
+        "carbs_g": 31.0,
+        "fat_g": 5.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "In a sauté pan, brown the ground beef.",
+        "Drain off the extra fat by tilting the sauté pan over a disposable cup in the sink to collect the fat. Use the lid to shield the meat from falling out. After the fat has turned solid, discard the cup in the trash.",
+        "Add the rest of the ingredients to the sauté pan, and mix well.",
+        "Cover sauté pan with lid, and cook over medium heat until boiling.",
+        "Reduce to low heat and simmer for 35 minutes. Serve hot."
+      ]
+    },
+    {
+      "id": "medlineplus:stir-fried-beef-and-potatoes",
+      "title": "Stir-Fried Beef and Potatoes",
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "source_sha256": "4dc732d7e7ccbe5dae94be3d02890205e7a059d721e0b7b35a33be7c40ab3f61",
+      "source_record_id": "medlineplus:stir-fried-beef-and-potatoes",
+      "source_servings": 6.0,
+      "minutes": 70.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "sirloin_raw",
+          "quantity": 1.5,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "vinegar",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.125,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_large",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "tomato_large",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "potato_boiled_diced",
+          "quantity": 3,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Potatoes are already boiled in source. Pantry and shopping amounts use prepared-state potatoes.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 and 1/4 cup",
+      "nutrition_per_serving": {
+        "kcal": 274.0,
+        "protein_g": 24.0,
+        "carbs_g": 33.0,
+        "fat_g": 5.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Trim fat from steak and cut it into small, thin pieces.",
+        "In a large skillet, heat oil and sauté garlic until garlic is golden.",
+        "Add steak, vinegar, salt, and pepper. Cook for 6 minutes, stirring beef until brown.",
+        "Add onion and tomato. Cook until onion is transparent.",
+        "Serve with boiled potatoes."
+      ]
+    },
+    {
+      "id": "medlineplus:pasta-caprese",
+      "title": "Pasta Caprese",
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "source_sha256": "74c602a3d852f2f47cdf474f61e7fbee0067ceffb86a34a35e4b5000b6c14935",
+      "source_record_id": "medlineplus:pasta-caprese",
+      "source_servings": 4.0,
+      "minutes": 21.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "wholewheat_spaghetti",
+          "quantity": 8,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "olive_oil",
+          "quantity": 1,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "tomato_large",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "basil_fresh",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "mozzarella_partskim",
+          "quantity": 3,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "black_olive",
+          "quantity": 8,
+          "unit": "count"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Olives are eight individual olives, not eight ounces. Cooking water is discarded; reserve water as directed.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "2 and 1/4 cup pasta",
+      "nutrition_per_serving": {
+        "kcal": 342.0,
+        "protein_g": 13.0,
+        "carbs_g": 52.0,
+        "fat_g": 10.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "In a 4-quart saucepan, bring 3 quarts of water to a boil over high heat.",
+        "Add spaghetti, and cook according to package directions for the shortest recommended time, about 6 minutes. (Whole-wheat pasta tends to fall apart if overcooked.)",
+        "Reserve 1 cup of the cooking water and set aside. Drain spaghetti.",
+        "Add the spaghetti back into the pasta pot. Toss with olive oil and just enough reserved water to coat well.",
+        "Add the tomatoes, basil, mozzarella, and olives. Toss gently until well mixed.",
+        "Divide pasta evenly among four dinner plates (about 2 and 1/4 cups each). Serve immediately."
+      ]
+    },
+    {
+      "id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+      "title": "Oatmeal Pecan Waffles (or Pancakes)",
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "source_sha256": "aef7159ae9bd75f11ec4dec1f437d43d81c495cad5f4caec953ef8bb88f69153",
+      "source_record_id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+      "source_servings": 4.0,
+      "minutes": 40.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "wheat_flour",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "quick_oats",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "baking_powder",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "pecans",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "skim_milk",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "strawberry_sliced",
+          "quantity": 2,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "blackberries",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "blueberries_fresh",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "powdered_sugar",
+          "quantity": 1,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "milk",
+        "tree_nut",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Waffle method and fresh berries selected. Source count is 4 servings, not 4 whole batches.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "3 small (2-inch) or 1 large (6-inch) waffle (depending on waffle iron size) or pancakes",
+      "nutrition_per_serving": {
+        "kcal": 340.0,
+        "protein_g": 14.0,
+        "carbs_g": 50.0,
+        "fat_g": 11.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Preheat waffle iron.",
+        "Combine flour, oats, baking powder, sugar, and pecans in a large bowl.",
+        "Combine egg yolks, milk, and vegetable oil in a separate bowl, and mix well.",
+        "Add liquid mixture to the dry ingredients, and stir together. Do not overmix; mixture should be a bit lumpy.",
+        "Whip egg whites to medium peaks. Gently fold egg whites into batter (for pancakes, see note below).",
+        "Pour batter into preheated waffle iron, and cook until the waffle iron light signals it's done or steam stops coming out of the iron. (A waffle is perfect when it is crisp and well-browned on the outside with a moist, light, airy and fluffy inside.) (Or make pancakes.)",
+        "Add fresh fruit and a light dusting of powdered sugar to each waffle, and serve."
+      ]
+    },
+    {
+      "id": "medlineplus:green-pineapple-power-smoothie",
+      "title": "Green Pineapple Power Smoothie",
+      "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+      "source_sha256": "08f3b35b37c906744d2875e1780dfc4dbb1750151d40b6dd89e09ad5cfe8a9f3",
+      "source_record_id": "medlineplus:green-pineapple-power-smoothie",
+      "source_servings": 4.0,
+      "minutes": 10.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "orange_juice",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "pineapple_juice",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "lowfat_yogurt",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "banana",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "spinach_fresh",
+          "quantity": 2,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "ice_crushed",
+          "quantity": 2,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Plain low-fat yogurt selected; beverage component, not a standalone meal.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 cup (166g)",
+      "nutrition_per_serving": {
+        "kcal": 90.0,
+        "protein_g": 3.0,
+        "carbs_g": 20.0,
+        "fat_g": 0.5
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Combine all ingredients in a blender.",
+        "Puree until completely smooth.",
+        "Serve immediately.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:mashed-parsnips-and-potatoes",
+      "title": "Mashed Parsnips and Potatoes",
+      "source_url": "https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/",
+      "source_sha256": "8d88ecac11d0db6fff61fb0c0c0939cab81745d23dc390b1be3481cee2a6c3fa",
+      "source_record_id": "medlineplus:mashed-parsnips-and-potatoes",
+      "source_servings": 6.0,
+      "minutes": 40.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "parsnip_raw",
+          "quantity": 0.5,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "potato_raw",
+          "quantity": 1,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "lowfat_yogurt",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "butter",
+          "quantity": 3,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Yogurt and butter variants selected. Side dish; drained cooking water is a process aid.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/2 cup (131g)",
+      "nutrition_per_serving": {
+        "kcal": 110.0,
+        "protein_g": 3.0,
+        "carbs_g": 21.0,
+        "fat_g": 2.5
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water. Gather ingredients and cooking tools.",
+        "Scrub parsnips and potatoes with a clean vegetable brush under running water and peel if needed.",
+        "Cut the vegetables into pieces. Aim for similar sizes.",
+        "In a medium saucepan, cover the vegetables pieces with cold water. Bring the water to a boil and simmer until vegetables are soft, 15 to 20 minutes.",
+        "Drain the vegetables and mash. Stir in yogurt or milk, salt, pepper, garlic powder and margarine or butter. Serve hot.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:oven-baked-salmon",
+      "title": "Oven Baked Salmon",
+      "source_url": "https://medlineplus.gov/recipes/oven-baked-salmon/",
+      "source_sha256": "cf5a555aa96c5a0ae27f35665f048bb5ad26a38ed9d487a35d3a4ac716039924",
+      "source_record_id": "medlineplus:oven-baked-salmon",
+      "source_servings": 4.0,
+      "minutes": 20.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salmon_raw",
+          "quantity": 16,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "fish"
+      ],
+      "quantities_complete": true,
+      "data_notes": "16 oz selected explicitly from source 12–16 oz range. Label is approximate for source alternatives. Protein component.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 portion (116g)",
+      "nutrition_per_serving": {
+        "kcal": 160.0,
+        "protein_g": 23.0,
+        "carbs_g": 0.0,
+        "fat_g": 7.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Preheat the oven to 450 °F.",
+        "Place the salmon, skin side down, on a foil-lined baking pan. Drizzle the flesh with oil and sprinkle on the salt and pepper.",
+        "Bake the salmon for 10 to 15 minutes, depending on the thickness and size of the fish pieces.",
+        "The salmon has cooked long enough when it is opaque on the outside and flakes when tested with a fork. If you have a food thermometer, check in the middle of a piece for a temperature of 145 °F.",
+        "Remove the pan from the oven and serve the salmon skin side down.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:salsa-chicken",
+      "title": "Salsa Chicken",
+      "source_url": "https://medlineplus.gov/recipes/salsa-chicken/",
+      "source_sha256": "455b6588639744d12a8a20e0def6590618c04b9612bedcc8cda619d3fadb49d3",
+      "source_record_id": "medlineplus:salsa-chicken",
+      "source_servings": 12.0,
+      "minutes": 245,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 2,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "salsa",
+          "quantity": 2,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Breast and red salsa selected. Source permits dark/light meat; label remains approximate. Slow cooker HIGH 4-hour branch selected.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/2 cup (109g)",
+      "nutrition_per_serving": {
+        "kcal": 110.0,
+        "protein_g": 16.0,
+        "carbs_g": 3.0,
+        "fat_g": 3.5
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Place chicken in the slow cooker. Pour salsa over chicken and stir until pieces are coated.",
+        "Place lid on slow cooker. Cook on HIGH for 4 hours or on LOW for 6 to 8 hours. When ready, the chicken will fall apart easily.",
+        "Shred the chicken with 2 forks while in the slow cooker. Stir until mixed well.",
+        "Serve right away, refrigerate for up to 4 days or freeze for up to 6 months."
+      ]
+    },
+    {
+      "id": "medlineplus:savory-oatmeal",
+      "title": "Savory Oatmeal",
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "source_sha256": "f532ea59e7b8396acc114e8c492af895334a467d80248bb2e9926aac96b735f4",
+      "source_record_id": "medlineplus:savory-oatmeal",
+      "source_servings": 5.0,
+      "minutes": 45.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "lowfat_milk",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "chicken_broth",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "steel_oats",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cheddar_reduced_shredded",
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "green_onion_diced",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "tomato_diced",
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Low-fat milk branch selected. Broth package allergens must be checked.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/2 cup (142g)",
+      "nutrition_per_serving": {
+        "kcal": 110.0,
+        "protein_g": 5.0,
+        "carbs_g": 14.0,
+        "fat_g": 3.5
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Combine milk and broth in a medium saucepan over high heat. Heat until mixture starts to boil.",
+        "Stir in oats and reduce heat to a simmer. Cook for 25 to 30 minutes, stirring occasionally, until liquid is absorbed. Oats should be tender and cooked through.",
+        "Stir in cheese and green onion. Top with tomatoes.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+      "title": "Sesame Noodles with Broccoli and Chicken",
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "source_sha256": "4c16a10eef00095ccdd99564e751d61623f6ea8624417eaa5aba31b94f009384",
+      "source_record_id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+      "source_servings": 8.0,
+      "minutes": 40.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "wholewheat_spaghetti",
+          "quantity": 8,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 6,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "soy_sauce",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "rice_vinegar",
+          "quantity": 2,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 12,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "broccoli_chopped",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "chicken_cooked_diced",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "sesame_seeds",
+          "quantity": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "allergens": [
+        "sesame",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Fresh garlic and broccoli selected; chicken is already cooked, not raw weight.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1 cup (120g)",
+      "nutrition_per_serving": {
+        "kcal": 240.0,
+        "protein_g": 13.0,
+        "carbs_g": 27.0,
+        "fat_g": 9.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Cook pasta according to package directions. Set aside.",
+        "While pasta is cooking, toast sesame seeds in a 1 quart saucepan over medium heat. Stir constantly and cook until light brown.",
+        "Mix together sugar, soy sauce, and vinegar in small bowl. Set aside.",
+        "Heat oil in large skillet over medium heat (300 °F in an electric skillet). Add garlic and broccoli, and cook on medium until soft.",
+        "Add chicken and cook until heated through.",
+        "Add drained pasta and soy sauce mixture and mix well. Sprinkle sesame seeds on top.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:skillet-granola",
+      "title": "Skillet Granola",
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "source_sha256": "b0bd2c7de0b7206a6ba99a65b12fad83895c7136671f849d019008b3986b5850",
+      "source_record_id": "medlineplus:skillet-granola",
+      "source_servings": 15.0,
+      "minutes": 20.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 16,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "powdered_milk",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vanilla",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "rolled_oats",
+          "quantity": 4,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "sunflower_seeds",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "raisins",
+          "quantity": 1,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Honey selected; source footnote excludes honey for infants. Adult student target. Dry cereal breakfast; source serving is 1/3 cup (52g).",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/3 cup (52g)",
+      "nutrition_per_serving": {
+        "kcal": 220.0,
+        "protein_g": 5.0,
+        "carbs_g": 32.0,
+        "fat_g": 9.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Warm oil and honey in a skillet for one minute over medium heat (300 °F in an electric skillet). Add powdered milk and vanilla.",
+        "Stir in oats and sunflower seeds, and mix until coated with oil and honey mixture. Heat over medium heat. Stir until oatmeal is slightly brown.",
+        "Take off heat. Stir in raisins.",
+        "Cool mixture. Store in an airtight container (jar or plastic bag)."
+      ]
+    },
+    {
+      "id": "medlineplus:tofu-banana-pudding",
+      "title": "Tofu Banana Pudding",
+      "source_url": "https://medlineplus.gov/recipes/tofu-banana-pudding/",
+      "source_sha256": "ddc42a1e237bd77c91aa20b35bc887a5903a0378d5e9011e73ab4a4873afb773",
+      "source_record_id": "medlineplus:tofu-banana-pudding",
+      "source_servings": 7.0,
+      "minutes": 15.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "silken_tofu",
+          "quantity": 16,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "banana",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 6,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "vanilla",
+          "quantity": 1,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "soy"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Silken tofu retained; 2 bananas blended plus 1 sliced equals 3 total. Dessert component.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/2 cup (120g)",
+      "nutrition_per_serving": {
+        "kcal": 100.0,
+        "protein_g": 4.0,
+        "carbs_g": 17.0,
+        "fat_g": 2.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Combine tofu, 2 mashed bananas, sugar and vanilla. Blend until smooth.",
+        "Pour into a serving bowl or dishes.",
+        "Cover and refrigerate until chilled. Top with sliced banana just before serving.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:zucchini-pizza-boats",
+      "title": "Zucchini Pizza Boats",
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "source_sha256": "4ca48b32a53cfd8eacf2a060910480b2fd331585c09cc1ef873f99a52d44981d",
+      "source_record_id": "medlineplus:zucchini-pizza-boats",
+      "source_servings": 6.0,
+      "minutes": 40.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "zucchini_medium",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "pasta_sauce_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "mozzarella_shredded",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "parmesan_tbsp",
+          "quantity": 2,
+          "unit": "tbsp"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "soy"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Two medium zucchini selected, not three small. Side dish; sauce label allergens need checking.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "1/2 small zucchini (92g)",
+      "nutrition_per_serving": {
+        "kcal": 60.0,
+        "protein_g": 4.0,
+        "carbs_g": 4.0,
+        "fat_g": 3.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Heat oven to 350 °F.",
+        "Cut each zucchini in half lengthwise. Use a spoon to gently scrape out soft, seedy center of zucchini.",
+        "Place zucchini halves in a small baking dish. Spoon pasta sauce into zucchini halves. Top with mozzarella and parmesan cheeses.",
+        "Bake for 25 to 30 minutes or until zucchini can be pierced with a fork and cheese is bubbly and brown. Serve warm.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "medlineplus:ranch-dressing",
+      "title": "Ranch Dressing",
+      "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+      "source_sha256": "474caeb5d596bb88c111cba4f7ce744f8a11563f78e3d3a8647b92403a68b37c",
+      "source_record_id": "medlineplus:ranch-dressing",
+      "source_servings": 6.0,
+      "minutes": 5.0,
+      "cuisine": "general",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "mayonnaise",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "buttermilk_lowfat",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "parsley_dry",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_powder",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "milk",
+        "soy"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Regular mayonnaise selected. Each salt and pepper is 1/4 tsp (not a shared 1/4 tsp). Condiment only.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "source_serving_size": "2 Tablespoons (31g)",
+      "nutrition_per_serving": {
+        "kcal": 70.0,
+        "protein_g": 1.0,
+        "carbs_g": 2.0,
+        "fat_g": 7.0
+      },
+      "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.",
+      "instructions": [
+        "Wash hands with soap and water.",
+        "Combine all ingredients in a small bowl and stir until smooth. Cover and chill until ready to serve.",
+        "Refrigerate leftovers within 2 hours."
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/清炒花菜",
+      "title": "清炒花菜的做法",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "source_sha256": "6aaba881967c8fda670a70bcf54bf2047d60c597eb671b27670385f8d4b03a8a",
+      "source_record_id": "howtocook:dishes/vegetable_dish/清炒花菜",
+      "source_servings": 2,
+      "minutes": null,
+      "cuisine": "Chinese 中式 家常",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "water_ml",
+          "quantity": 50,
+          "unit": "ml"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Source 2-person side dish. Choose 300g edible florets, 3 cloves from 2–3 range and canola as cooking oil. Blanching water is discarded. USDA raw-ingredient sum assumes all cooking oil consumed; nutrient losses not modeled.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "nutrition_per_serving": {
+        "kcal": 105.296,
+        "protein_g": 3.166,
+        "carbs_g": 8.943,
+        "fat_g": 7.353
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "fdc_id": 169986,
+          "grams_per_unit": 1,
+          "quantity": 300
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "fdc_id": 169230,
+          "grams_per_unit": 3.0,
+          "quantity": 3
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "fdc_id": 172336,
+          "grams_per_unit": 0.9214321186252217,
+          "quantity": 15
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient-sum estimate per person; edible weights and selected variant; not a laboratory recipe measurement. Oil ml->g from USDA 218g/US cup; cloves 3g. No cooking retention factor.",
+      "instructions": [
+        "Use the fixed ingredient variant listed above. / 请使用本页已固定的食材种类和用量。",
+        "1. 将 花菜 洗净，用刀或手掰成小朵，粗茎部分可以切片，备用。",
+        "2. 将 大蒜 去皮，切成蒜片，备用。",
+        "3. 锅中加入 1000 ml 饮用水，大火烧开。",
+        "4. 放入 花菜 朵，煮 **2-3 分钟**，至花菜颜色变浅，口感稍微软化。",
+        "5. 将 煮好的 花菜 捞出，沥干水分，备用。",
+        "6. 热锅，加入 15 ml 食用油，大火烧热。",
+        "7. 放入 蒜片，快速煸炒出香味。",
+        "8. 放入 焯好水的 花菜 朵，转中大火，快速翻炒约 **2 分钟**，使花菜均匀受热。",
+        "9. 加入 3 g 盐，继续翻炒均匀。",
+        "10. 沿锅边淋入 50 ml 饮用水，盖上锅盖，焖 **1 分钟**，帮助花菜完全熟透入味。",
+        "11. 开盖，快速翻炒均匀，即可出锅。"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+      "title": "糖拌西红柿的做法",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+      "source_sha256": "0a17cd82ca74f182fdd543842535beac063179b47bfdf55135f76b8a1101f822",
+      "source_record_id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+      "source_servings": 2,
+      "minutes": null,
+      "cuisine": "Chinese 中式 家常",
+      "meal_types": [],
+      "ingredients": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "sugar_g",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "allergens": [],
+      "quantities_complete": true,
+      "data_notes": "Source states two 100g tomatoes, 2 people. Uses 200g edible tomato as approximate source weight; peeling loss is not measured. Dessert side, not a whole meal.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "nutrition_per_serving": {
+        "kcal": 56.7,
+        "protein_g": 0.88,
+        "carbs_g": 13.888,
+        "fat_g": 0.2
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "fdc_id": 170457,
+          "grams_per_unit": 1,
+          "quantity": 200
+        },
+        {
+          "ingredient_id": "sugar_g",
+          "fdc_id": 169655,
+          "grams_per_unit": 1,
+          "quantity": 20
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient-sum estimate per person; edible weights and selected variant; not a laboratory recipe measurement. Oil ml->g from USDA 218g/US cup; cloves 3g. No cooking retention factor.",
+      "instructions": [
+        "Use the fixed ingredient variant listed above. / 请使用本页已固定的食材种类和用量。",
+        "1. 用刀将西红柿皮米字型划开",
+        "2. 用筷子插入西红柿的菊花，在燃气上转动烤 10 秒（或用开水冲 30 秒），直到西红柿皮卷边",
+        "3. 把西红柿的衣服脱光",
+        "4. 再西红柿大卸八块（沿纹路切可以更多的留汁水），去掉头部根蒂部，备用",
+        "5. 全部切好后，将西红柿在盘子中均匀码一层",
+        "6. 撒上白糖，重复上面一步直到全部西红柿放完",
+        "7. 放入冰箱冷藏 10 分钟",
+        "8. 一盘糖拌西红柿就好了，营养美味，酸甜爽口，夏日解暑又解腻"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+      "title": "意式肉酱面的做法",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "source_sha256": "02329109acd923c6466382e8e3b34c5ca3cd7b6befa3f45d15e25ef3fbecae6e",
+      "source_record_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+      "source_servings": 2,
+      "minutes": null,
+      "cuisine": "Italian 意式",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "pasta_dry_g",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "beef_85_raw_g",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "onion_raw_g",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "marinara_g",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 10,
+          "unit": "ml"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "quantities_complete": true,
+      "data_notes": "Explicit app variant: source unspecified mince is fixed to 85% lean beef; oil is 10ml from source 10–15ml range; generic USDA marinara is an estimate, not a verified brand label. Italian cuisine despite Chinese-language source. Source 2-person batch retained.",
+      "review_status": "reviewed_source_estimate",
+      "price_status": "scenario_only",
+      "nutrition_per_serving": {
+        "kcal": 565.627,
+        "protein_g": 22.082,
+        "carbs_g": 85.353,
+        "fat_g": 14.456
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "pasta_dry_g",
+          "fdc_id": 169736,
+          "grams_per_unit": 1,
+          "quantity": 180
+        },
+        {
+          "ingredient_id": "beef_85_raw_g",
+          "fdc_id": 171796,
+          "grams_per_unit": 1,
+          "quantity": 80
+        },
+        {
+          "ingredient_id": "onion_raw_g",
+          "fdc_id": 170000,
+          "grams_per_unit": 1,
+          "quantity": 150
+        },
+        {
+          "ingredient_id": "marinara_g",
+          "fdc_id": 171192,
+          "grams_per_unit": 1,
+          "quantity": 300
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "fdc_id": 172336,
+          "grams_per_unit": 0.9214321186252217,
+          "quantity": 10
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient-sum estimate per person; edible weights and selected variant; not a laboratory recipe measurement. Oil ml->g from USDA 218g/US cup; cloves 3g. No cooking retention factor.",
+      "instructions": [
+        "Use the fixed ingredient variant listed above. / 请使用本页已固定的食材种类和用量。",
+        "1. 锅中加水，烧开后放入意面（等待 6 - 12 分钟）",
+        "2. 在烧水的时候可以进行下面这些步骤，但请注意煮面的时间",
+        "3. 洋葱切成小丁",
+        "4. 空锅中倒油，中火下入洋葱碎",
+        "5. 时刻搅拌，注意不要让洋葱烧糊，直到洋葱变成半透明状",
+        "6. 下入肉沫，继续搅拌（搅散），直到肉末变成棕色",
+        "7. 加入意大利面酱，稍微搅拌一下即可",
+        "8. 把煮好的意大利面沥干水分并倒入肉酱中搅拌均匀即可（或者直接把做好的肉酱倒在意面上也行）"
+      ]
+    },
+    {
+      "id": "cn-cauliflower-rice-egg",
+      "title": "清炒花菜饭＋水煮蛋 / Cauliflower, rice & eggs",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "source_sha256": "6aaba881967c8fda670a70bcf54bf2047d60c597eb671b27670385f8d4b03a8a",
+      "source_record_id": "howtocook:dishes/vegetable_dish/清炒花菜",
+      "source_servings": 1,
+      "servings_basis": "One app-authored meal combination; source component yields unchanged.",
+      "minutes": null,
+      "cuisine": "Chinese 中式 家常",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "quantity": 150.0,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 1.5,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 1.5,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 7.5,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "water_ml",
+          "quantity": 25.0,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "quantity": 2,
+          "unit": "count"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 585.296,
+        "protein_g": 22.471,
+        "carbs_g": 80.488,
+        "fat_g": 18.663
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "grams_per_unit": 1,
+          "quantity": 250
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "fdc_id": 173424,
+          "grams_per_unit": 50.0,
+          "quantity": 2
+        }
+      ],
+      "nutrition_basis": "Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "allergens": [
+        "egg"
+      ],
+      "quantities_complete": true,
+      "components": [
+        {
+          "recipe_id": "howtocook:dishes/vegetable_dish/清炒花菜",
+          "servings": 1
+        }
+      ],
+      "data_notes": "App-authored combination. Rice/eggs are already cooked pantry or purchased foods; preparation time is unknown. Source 2-person side dish. Choose 300g edible florets, 3 cloves from 2–3 range and canola as cooking oil. Blanching water is discarded. USDA raw-ingredient sum assumes all cooking oil consumed; nutrient losses not modeled.",
+      "instructions": [
+        "以下食材表为一份组合餐：花菜配菜为原配方的一半；米饭与水煮蛋按本页用量另配。",
+        "花菜洗净切小朵，蒜切片。花菜用另备的沸水焯2–3分钟，捞出沥干；焯水不计入可食用量。",
+        "热锅加入本页列出的菜籽油，炒香蒜片，加入花菜翻炒约2分钟。",
+        "加入本页列出的盐和饮用水，盖锅焖约1分钟，开盖翻匀。",
+        "配本页列出的已煮熟米饭与已熟去壳水煮蛋。不要再次套用原网页的整批油盐数量。"
+      ],
+      "review_status": "reviewed_combination_estimate",
+      "price_status": "scenario_only"
+    },
+    {
+      "id": "cn-tomato-rice-egg",
+      "title": "糖拌西红柿配米饭和水煮蛋 / Tomato side, rice & eggs",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+      "source_sha256": "0a17cd82ca74f182fdd543842535beac063179b47bfdf55135f76b8a1101f822",
+      "source_record_id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+      "source_servings": 1,
+      "servings_basis": "One app-authored meal combination; source component yields unchanged.",
+      "minutes": null,
+      "cuisine": "Chinese 中式 家常",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 100.0,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "sugar_g",
+          "quantity": 10.0,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "quantity": 2,
+          "unit": "count"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 536.7,
+        "protein_g": 20.185,
+        "carbs_g": 85.433,
+        "fat_g": 11.51
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "grams_per_unit": 1,
+          "quantity": 250
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "fdc_id": 173424,
+          "grams_per_unit": 50.0,
+          "quantity": 2
+        }
+      ],
+      "nutrition_basis": "Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "allergens": [
+        "egg"
+      ],
+      "quantities_complete": true,
+      "components": [
+        {
+          "recipe_id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+          "servings": 1
+        }
+      ],
+      "data_notes": "App-authored combination. Rice/eggs are already cooked pantry or purchased foods; preparation time is unknown. Source states two 100g tomatoes, 2 people. Uses 200g edible tomato as approximate source weight; peeling loss is not measured. Dessert side, not a whole meal.",
+      "instructions": [
+        "本页是一人组合餐，西红柿配菜用原方的一半；按本页食材表取量。",
+        "西红柿洗净，用开水烫约30秒后去皮去蒂切块，分层撒入本页列出的糖，冷藏约10分钟。",
+        "西红柿作为冷配菜，与本页列出的已熟米饭、已熟去壳水煮蛋分别装盘。"
+      ],
+      "review_status": "reviewed_combination_estimate",
+      "price_status": "scenario_only"
+    },
+    {
+      "id": "salmon-potato-plate",
+      "title": "Salmon with mashed parsnips and potatoes",
+      "source_url": "https://medlineplus.gov/recipes/oven-baked-salmon/",
+      "source_sha256": "cf5a555aa96c5a0ae27f35665f048bb5ad26a38ed9d487a35d3a4ac716039924",
+      "source_record_id": "medlineplus:oven-baked-salmon",
+      "source_servings": 1,
+      "servings_basis": "One app-authored meal combination; source component yields unchanged.",
+      "minutes": null,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 0.75,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salmon_raw",
+          "quantity": 4.0,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.22916666666666666,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.14583333333333331,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "parsnip_raw",
+          "quantity": 0.16666666666666666,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "potato_raw",
+          "quantity": 0.3333333333333333,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "lowfat_yogurt",
+          "quantity": 0.16666666666666666,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "quantity": 0.16666666666666666,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "butter",
+          "quantity": 1.0,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 150,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 575.0,
+        "protein_g": 33.035,
+        "carbs_g": 84.255,
+        "fat_g": 12.42
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "grams_per_unit": 1,
+          "quantity": 150
+        }
+      ],
+      "nutrition_basis": "Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "allergens": [
+        "fish",
+        "milk"
+      ],
+      "quantities_complete": true,
+      "components": [
+        {
+          "recipe_id": "medlineplus:oven-baked-salmon",
+          "servings": 1
+        },
+        {
+          "recipe_id": "medlineplus:mashed-parsnips-and-potatoes",
+          "servings": 2
+        }
+      ],
+      "data_notes": "App-authored combination. Rice/eggs are already cooked pantry or purchased foods; preparation time is unknown. 16 oz selected explicitly from source 12–16 oz range. Label is approximate for source alternatives. Protein component. Yogurt and butter variants selected. Side dish; drained cooking water is a process aid.",
+      "instructions": [
+        "Use this ingredient list for one combined meal: one source salmon serving, two source mashed-vegetable servings, plus prepared rice.",
+        "Heat oven to 450°F. Put salmon skin-side down on foil. Use the listed vegetable oil and allocate one quarter of each 1/4-tsp source salt/pepper amount to salmon; the remaining listed salt/pepper belongs to the mash.",
+        "Bake salmon 10–15 minutes depending on thickness, until the center reaches the source-specified 145°F.",
+        "Wash, peel if needed and cut parsnips and potatoes. Cover with separate cooking water, simmer 15–20 minutes until soft, then drain and mash.",
+        "Mix mash with listed yogurt, garlic powder, butter and remaining salt/pepper. Serve with the listed already-cooked rice."
+      ],
+      "review_status": "reviewed_combination_estimate",
+      "price_status": "scenario_only"
+    },
+    {
+      "id": "salsa-chicken-rice",
+      "title": "Salsa chicken rice plate",
+      "source_url": "https://medlineplus.gov/recipes/salsa-chicken/",
+      "source_sha256": "455b6588639744d12a8a20e0def6590618c04b9612bedcc8cda619d3fadb49d3",
+      "source_record_id": "medlineplus:salsa-chicken",
+      "source_servings": 1,
+      "servings_basis": "One app-authored meal combination; source component yields unchanged.",
+      "minutes": null,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 0.3333333333333333,
+          "unit": "lb"
+        },
+        {
+          "ingredient_id": "salsa",
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 545.0,
+        "protein_g": 38.725,
+        "carbs_g": 76.425,
+        "fat_g": 7.7
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "grams_per_unit": 1,
+          "quantity": 250
+        }
+      ],
+      "nutrition_basis": "Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "allergens": [],
+      "quantities_complete": true,
+      "components": [
+        {
+          "recipe_id": "medlineplus:salsa-chicken",
+          "servings": 2
+        }
+      ],
+      "data_notes": "App-authored combination. Rice/eggs are already cooked pantry or purchased foods; preparation time is unknown. Breast and red salsa selected. Source permits dark/light meat; label remains approximate. Slow cooker HIGH 4-hour branch selected.",
+      "instructions": [
+        "This one-meal list contains two source servings of salsa chicken, plus prepared rice. Use the listed chicken and salsa quantities, not the original 12-serving batch.",
+        "Follow the source HIGH slow-cooker branch (4 hours). Use an appropriately sized appliance and check its minimum fill requirements; for a large cooker, cook the original batch and allocate two servings to this meal.",
+        "Shred cooked chicken with forks and mix with salsa. Serve with the listed already-cooked rice. Full preparation time is unknown because rice preparation and appliance size vary."
+      ],
+      "review_status": "reviewed_combination_estimate",
+      "price_status": "scenario_only"
+    },
+    {
+      "id": "zucchini-rice-egg",
+      "title": "Zucchini pizza boats, rice & eggs",
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "source_sha256": "4ca48b32a53cfd8eacf2a060910480b2fd331585c09cc1ef873f99a52d44981d",
+      "source_record_id": "medlineplus:zucchini-pizza-boats",
+      "source_servings": 1,
+      "servings_basis": "One app-authored meal combination; source component yields unchanged.",
+      "minutes": null,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "ingredients": [
+        {
+          "ingredient_id": "zucchini_medium",
+          "quantity": 0.6666666666666666,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "pasta_sauce_cup",
+          "quantity": 0.16666666666666666,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "mozzarella_shredded",
+          "quantity": 0.16666666666666666,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "parmesan_tbsp",
+          "quantity": 0.6666666666666666,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "quantity": 2,
+          "unit": "count"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 600.0,
+        "protein_g": 27.305,
+        "carbs_g": 79.545,
+        "fat_g": 17.31
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "fdc_id": 168878,
+          "grams_per_unit": 1,
+          "quantity": 250
+        },
+        {
+          "ingredient_id": "egg_hardboiled",
+          "fdc_id": 173424,
+          "grams_per_unit": 50.0,
+          "quantity": 2
+        }
+      ],
+      "nutrition_basis": "Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.",
+      "allergens": [
+        "egg",
+        "milk",
+        "soy"
+      ],
+      "quantities_complete": true,
+      "components": [
+        {
+          "recipe_id": "medlineplus:zucchini-pizza-boats",
+          "servings": 2
+        }
+      ],
+      "data_notes": "App-authored combination. Rice/eggs are already cooked pantry or purchased foods; preparation time is unknown. Two medium zucchini selected, not three small. Side dish; sauce label allergens need checking.",
+      "instructions": [
+        "Use the listed quantities: two source zucchini servings plus prepared rice and hard-boiled eggs.",
+        "Heat oven to 350°F. Halve zucchini lengthwise and scrape out the soft seedy center.",
+        "Spoon the listed pasta sauce into the zucchini and top with the listed mozzarella and parmesan. Bake 25–30 minutes until tender and cheese is bubbly.",
+        "Serve with the listed already-cooked rice and peeled hard-boiled eggs."
+      ],
+      "review_status": "reviewed_combination_estimate",
+      "price_status": "scenario_only"
+    }
+  ],
+  "reviewed_sources": [
+    {
+      "id": "medlineplus:crunchy-chicken-nuggets",
+      "title": "Crunchy Chicken Nuggets",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/crunchy-chicken-nuggets/",
+      "source_sha256": "a61deac5d3ac155f5a5fa3716b23d3056fc494697436d623cee36ae1623c8650",
+      "decision": "blocked",
+      "review_notes": "Cooking spray appears only in directions, unquantified; cereal type and sauce formulation also unspecified.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 5.0,
+      "raw_ingredients": [
+        "1 pound boneless, skinless chicken breasts, cut into 1-inch cubes",
+        "1/2 cup barbeque sauce",
+        "3 cups cereal flakes"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:quick-beef-casserole",
+      "title": "Quick Beef Casserole",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+      "source_sha256": "bb536977ffcf9e71476987df7741b120b635c8f7d9eb673a6991375564aface0",
+      "decision": "planning",
+      "review_notes": "Raw rice preserved; do not substitute cooked rice in shopping calculations.",
+      "production_ids": [
+        "medlineplus:quick-beef-casserole"
+      ],
+      "planning_ids": [
+        "medlineplus:quick-beef-casserole"
+      ],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "1/2 lb lean ground beef",
+        "1 cup of onion, chopped",
+        "1 cup of celery, rinsed and chopped",
+        "1 cup of green bell pepper, rinsed, seeded, and cubed",
+        "3 and 1/2 cups of tomatoes, rinsed and diced",
+        "1/4 teaspoon of salt",
+        "1/2 teaspoon of ground black pepper",
+        "1/4 teaspoon of paprika",
+        "1 cup of frozen peas",
+        "2 small carrots, rinsed, peeled, and diced",
+        "1 cup of uncooked rice",
+        "1 and 1/2 cups of water"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:stir-fried-beef-and-potatoes",
+      "title": "Stir-Fried Beef and Potatoes",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+      "source_sha256": "4dc732d7e7ccbe5dae94be3d02890205e7a059d721e0b7b35a33be7c40ab3f61",
+      "decision": "planning",
+      "review_notes": "Potatoes are already boiled in source. Pantry and shopping amounts use prepared-state potatoes.",
+      "production_ids": [
+        "medlineplus:stir-fried-beef-and-potatoes"
+      ],
+      "planning_ids": [
+        "medlineplus:stir-fried-beef-and-potatoes"
+      ],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1 and 1/2 lb lean sirloin steak",
+        "2 tsp vegetable oil",
+        "1 clove garlic, minced",
+        "1 tsp vinegar",
+        "1/8 tsp salt",
+        "1/8 tsp ground black pepper",
+        "2 large onions, sliced",
+        "1 large tomato, sliced",
+        "3 cups boiled potatoes, diced"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:any-berry-sauce",
+      "title": "Any Berry Sauce",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/any-berry-sauce/",
+      "source_sha256": "0148e6aa9ab522f1f1897c1dd3adf8b3d3fa9ba30e3ae1d41c4139d547572f58",
+      "decision": "component_only",
+      "review_notes": "Mixed berries selected. Sauce only; not a meal.",
+      "production_ids": [
+        "medlineplus:any-berry-sauce"
+      ],
+      "planning_ids": [],
+      "verified_source_servings": 9.0,
+      "raw_ingredients": [
+        "1/4 cup cold water",
+        "1 Tablespoon cornstarch",
+        "1/3 cup sugar",
+        "4 cups berries, fresh or frozen (blackberries, raspberries, blueberries, sliced strawberries, or a mixture)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:berry-blast-off",
+      "title": "Berry Blast Off",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+      "source_sha256": "c1040a08fd4d9fc7a6798df64a9fa56ae2e57d9105d1274dcec17879e2423c99",
+      "decision": "planning",
+      "review_notes": "Blueberries selected from fruit alternatives. Granola package allergens must be checked.",
+      "production_ids": [
+        "medlineplus:berry-blast-off"
+      ],
+      "planning_ids": [
+        "medlineplus:berry-blast-off"
+      ],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "1 cup sliced strawberries",
+        "1 cup low-fat granola",
+        "1 cup blueberries or other fruit",
+        "1 cup low-fat plain yogurt"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:crispy-parmesan-baked-fish",
+      "title": "Crispy Parmesan Baked Fish",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/crispy-parmesan-baked-fish/",
+      "source_sha256": "6aafbd42e409181c461a681030719f7cec6932f06b28135058072a5cd69f341f",
+      "decision": "blocked",
+      "review_notes": "Unquantified cooking spray plus discarded milk and breading; retained fraction unknown.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "3/4 cup plain bread crumbs",
+        "1/4 cup grated parmesan cheese",
+        "1/4 teaspoon ground thyme",
+        "1/4 teaspoon onion powder",
+        "1/8 teaspoon paprika",
+        "3/4 cup nonfat or 1% milk",
+        "2 pounds fish fillets (try any white fish)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:green-pineapple-power-smoothie",
+      "title": "Green Pineapple Power Smoothie",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+      "source_sha256": "08f3b35b37c906744d2875e1780dfc4dbb1750151d40b6dd89e09ad5cfe8a9f3",
+      "decision": "component_only",
+      "review_notes": "Plain low-fat yogurt selected; beverage component, not a standalone meal.",
+      "production_ids": [
+        "medlineplus:green-pineapple-power-smoothie"
+      ],
+      "planning_ids": [],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "1 cup orange juice",
+        "1/2 cup pineapple juice",
+        "1/2 cup low-fat plain or vanilla yogurt",
+        "1 banana, peeled and sliced",
+        "2 cups fresh spinach leaves",
+        "2 cups crushed ice"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:green-salad-with-peas",
+      "title": "Green Salad with Peas",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/green-salad-with-peas/",
+      "source_sha256": "a626c6525d50e6ed5436b1a74294c323a05a599a93e630187ed167fbaba965bb",
+      "decision": "blocked",
+      "review_notes": "Generic salad dressing has no specified formulation/allergen identity; requires an actual label selection.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1 cup peas, fresh, frozen or canned",
+        "6 cups salad greens, torn in bite size pieces",
+        "1/2 cup chopped cucumber",
+        "1/2 cup low-fat salad dressing",
+        "1/2 cup low-fat feta cheese"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:no-yeast-pizza-crust",
+      "title": "No-Yeast Pizza Crust",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/no-yeast-pizza-crust/",
+      "source_sha256": "0fc0e6ef0780174da2eb69bcffbe5e334a3e07b1af230b8e46e421a98a59a95b",
+      "decision": "blocked",
+      "review_notes": "Crust is not a complete pizza; dusting flour, sauce and toppings lack quantities.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1 1/3 cups all-purpose flour, try half whole wheat",
+        "1 teaspoon baking powder",
+        "1/2 teaspoon salt",
+        "1/2 cup nonfat or 1% milk",
+        "2 Tablespoons oil"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:pasta-caprese",
+      "title": "Pasta Caprese",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+      "source_sha256": "74c602a3d852f2f47cdf474f61e7fbee0067ceffb86a34a35e4b5000b6c14935",
+      "decision": "planning",
+      "review_notes": "Olives are eight individual olives, not eight ounces. Cooking water is discarded; reserve water as directed.",
+      "production_ids": [
+        "medlineplus:pasta-caprese"
+      ],
+      "planning_ids": [
+        "medlineplus:pasta-caprese"
+      ],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "8 oz whole-wheat thin spaghetti",
+        "1 Tbsp olive oil",
+        "4 large tomatoes, rinsed, cored, and cubed",
+        "1/4 cup fresh basil leaves, rinsed, dried, and cut into 1/8-inch wide slivers",
+        "3 oz part-skim mozzarella cheese (chunk package), cubed",
+        "8 pitted black olives, cut into long slivers"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:peanut-butter-cereal-bars",
+      "title": "Peanut Butter Cereal Bars",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/peanut-butter-cereal-bars/",
+      "source_sha256": "7a4601f0b32b3f66de9e8aff9ee4a1799626eb74a01280345ddcd05ec197c27e",
+      "decision": "blocked",
+      "review_notes": "Oil/spray for pan unquantified; do not treat it as included in peanut butter.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 16.0,
+      "raw_ingredients": [
+        "1/2 cup honey",
+        "1 cup peanut butter",
+        "2 cups rice cereal",
+        "2 cups quick oats",
+        "1 cup raisins, or other dried fruit"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:ranch-dressing",
+      "title": "Ranch Dressing",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+      "source_sha256": "474caeb5d596bb88c111cba4f7ce744f8a11563f78e3d3a8647b92403a68b37c",
+      "decision": "component_only",
+      "review_notes": "Regular mayonnaise selected. Each salt and pepper is 1/4 tsp (not a shared 1/4 tsp). Condiment only.",
+      "production_ids": [
+        "medlineplus:ranch-dressing"
+      ],
+      "planning_ids": [],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1/4 cup mayonnaise (regular or light)",
+        "1/2 cup low-fat buttermilk",
+        "1 teaspoon dried parsley",
+        "1 teaspoon garlic powder",
+        "1/2 teaspoon onion powder",
+        "1/4 teaspoon each salt and pepper"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:salsa-chicken",
+      "title": "Salsa Chicken",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/salsa-chicken/",
+      "source_sha256": "455b6588639744d12a8a20e0def6590618c04b9612bedcc8cda619d3fadb49d3",
+      "decision": "planning",
+      "review_notes": "Breast and red salsa selected. Source permits dark/light meat; label remains approximate. Slow cooker HIGH 4-hour branch selected.",
+      "production_ids": [
+        "medlineplus:salsa-chicken",
+        "salsa-chicken-rice"
+      ],
+      "planning_ids": [
+        "salsa-chicken-rice"
+      ],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "2 pounds boneless, skinless chicken (try a mix of dark and light pieces)",
+        "2 cups salsa (any type, red or green)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:savory-oatmeal",
+      "title": "Savory Oatmeal",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+      "source_sha256": "f532ea59e7b8396acc114e8c492af895334a467d80248bb2e9926aac96b735f4",
+      "decision": "planning",
+      "review_notes": "Low-fat milk branch selected. Broth package allergens must be checked.",
+      "production_ids": [
+        "medlineplus:savory-oatmeal"
+      ],
+      "planning_ids": [
+        "medlineplus:savory-oatmeal"
+      ],
+      "verified_source_servings": 5.0,
+      "raw_ingredients": [
+        "1/2 cup nonfat or 1% milk",
+        "1 1/2 cups reduced-sodium chicken broth",
+        "1/2 cup steel cut oats",
+        "1/3 cup reduced-fat cheddar cheese, shredded",
+        "1/4 cup green onion, diced",
+        "1/2 cup tomatoes, diced"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:sweet-potato-and-orange-muffins",
+      "title": "Sweet Potato and Orange Muffins",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/sweet-potato-and-orange-muffins/",
+      "source_sha256": "4bb41a5eb19ad3aeb5834c0fa8beabd8ca4a6d9c9eb651a6146be0106e705a93",
+      "decision": "blocked",
+      "review_notes": "Muffin-tin grease is required in directions without quantity.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "2/3 cup all-purpose flour",
+        "2/3 cup whole-wheat flour",
+        "1 1/2 teaspoons baking powder",
+        "1 1/4 teaspoons baking soda",
+        "3/4 teaspoon cinnamon",
+        "1/4 teaspoon nutmeg",
+        "3/4 cup mashed sweet potatoes (cooked from fresh or canned and drained)",
+        "1/3 cup packed brown sugar",
+        "1 egg",
+        "2/3 cup orange juice",
+        "1/4 cup grated carrot",
+        "3/4 teaspoon vanilla"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:banana-oatmeal-bread",
+      "title": "Banana Oatmeal Bread",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/banana-oatmeal-bread/",
+      "source_sha256": "03c9481b1672b1edd2faa40d78a18cb0fcaa5bb68e2a8145c6d6aa855603a674",
+      "decision": "blocked",
+      "review_notes": "Pan greasing in directions has no quantity; omitted from ingredient list.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "1 cups oats (quick cooking or old fashioned rolled)",
+        "1/4 cup nonfat or low-fat milk",
+        "2 eggs",
+        "1/3 cup vegetable oil",
+        "1/2 cup sugar",
+        "1 cup mashed ripe banana",
+        "1 1/2 cups whole-wheat flour",
+        "2 teaspoons baking powder",
+        "1 teaspoon baking soda",
+        "1/4 teaspoon salt"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:bell-pepper-nachos",
+      "title": "Bell Pepper Nachos",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/bell-pepper-nachos/",
+      "source_sha256": "3447b6d097eaafe9c8072f70d1cc430d13d12ef62606b490a489fa032afcc6cf",
+      "decision": "blocked",
+      "review_notes": "Cooked meat/beans/tofu alternatives have substantially different macros; source label variant unspecified.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "4 bell peppers",
+        "1 cup salsa",
+        "2 teaspoons seasoning (try a mixture-chili powder, garlic powder, ground cumin, pepper)",
+        "2 cups cooked meat (chopped or shredded), beans or tofu",
+        "1 cup reduced fat shredded cheese"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:corn-pancakes",
+      "title": "Corn Pancakes",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/corn-pancakes/",
+      "source_sha256": "e09cacfa9879726e8a7c591a28c80b7fe29b74cf285b81085f83a784be71db38",
+      "decision": "blocked",
+      "review_notes": "Directions require greasing griddle without an oil amount.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1/2 cup cornmeal",
+        "1/2 cup all-purpose flour",
+        "1 Tablespoon baking powder",
+        "1/2 teaspoon salt",
+        "2 large eggs",
+        "1/2 cup nonfat or 1% milk",
+        "2 cups cooked corn (canned and drained, frozen, or fresh cooked)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:favorite-pancakes-without-eggs",
+      "title": "Favorite Pancakes without Eggs",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/favorite-pancakes-without-eggs/",
+      "source_sha256": "cd248fd0d79ac94e6411de97e3a67725e2facf09fda229069bc482877b2c0110",
+      "decision": "blocked",
+      "review_notes": "Separate griddle oil/spray has no quantity; batter oil is not the same allocation.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "1 1/4 cups all-purpose flour",
+        "1 Tablespoon baking powder",
+        "1 Tablespoon sugar",
+        "1/4 teaspoon salt",
+        "1 cup nonfat or 1% milk",
+        "2 Tablespoons vegetable oil",
+        "2 Tablespoons water",
+        "1 teaspoon vanilla (optional)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:fish-salad",
+      "title": "Fish Salad",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/fish-salad/",
+      "source_sha256": "c29f54dd14cdaff159d7aebd808bd7109e14251262c4012ef178c1f02b988e4e",
+      "decision": "blocked",
+      "review_notes": "Multiple fish/vegetable/dressing variants and cooking methods; label variant unresolved, frying oil unspecified.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "2 pounds fish fillets (cod, tilapia, snapper or others)",
+        "1/4 teaspoon each salt and pepper",
+        "2 cups shredded cabbage or lettuce",
+        "2 cups chopped vegetables (try tomatoes, cucumber, carrots, corn, green onions, celery, avocado)",
+        "1/2 cup low-fat ranch dressing",
+        "1/2 cup salsa"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:jack-o-lanterns-pumpkin-pancakes",
+      "title": "Jack-O-Lanterns (Pumpkin Pancakes)",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/jack-o-lanterns-pumpkin-pancakes/",
+      "source_sha256": "d6413875d11cc097d920eb4038f14c560792550961b697ec5f44eda2ab639197",
+      "decision": "blocked",
+      "review_notes": "Unquantified griddle fat separate from batter oil; optional raisins affect source label basis.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "1 egg",
+        "1/2 cup canned pumpkin",
+        "1 3/4 cups 1% or nonfat milk",
+        "2 Tablespoons vegetable oil",
+        "2 cups flour",
+        "2 Tablespoons brown sugar",
+        "1 Tablespoon baking powder",
+        "1 teaspoon pumpkin pie spice",
+        "1 teaspoon salt",
+        "5 Tablespoons raisins (optional, to make faces)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:mashed-parsnips-and-potatoes",
+      "title": "Mashed Parsnips and Potatoes",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/",
+      "source_sha256": "8d88ecac11d0db6fff61fb0c0c0939cab81745d23dc390b1be3481cee2a6c3fa",
+      "decision": "planning",
+      "review_notes": "Yogurt and butter variants selected. Side dish; drained cooking water is a process aid.",
+      "production_ids": [
+        "medlineplus:mashed-parsnips-and-potatoes",
+        "salmon-potato-plate"
+      ],
+      "planning_ids": [
+        "salmon-potato-plate"
+      ],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "1/2 pound parsnips",
+        "1 pound potatoes",
+        "1/2 cup low-fat plain yogurt or milk",
+        "1/2 teaspoon salt",
+        "1/4 teaspoon pepper",
+        "1/2 teaspoon garlic powder",
+        "1 Tablespoon margarine or butter"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:oven-baked-salmon",
+      "title": "Oven Baked Salmon",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/oven-baked-salmon/",
+      "source_sha256": "cf5a555aa96c5a0ae27f35665f048bb5ad26a38ed9d487a35d3a4ac716039924",
+      "decision": "planning",
+      "review_notes": "16 oz selected explicitly from source 12–16 oz range. Label is approximate for source alternatives. Protein component.",
+      "production_ids": [
+        "medlineplus:oven-baked-salmon",
+        "salmon-potato-plate"
+      ],
+      "planning_ids": [
+        "salmon-potato-plate"
+      ],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "1 Tablespoon vegetable oil",
+        "12 to 16 ounces fresh or thawed salmon, cut into 3 or 4 pieces of similar size",
+        "1/4 teaspoon salt",
+        "1/4 teaspoon pepper"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:pumpkin-breakfast-cookies",
+      "title": "Pumpkin Breakfast Cookies",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/pumpkin-breakfast-cookies/",
+      "source_sha256": "6fedef8f02dc56d6429f100ab8ccb386f7b5dd79a181fa9ec787681a5bf02f25",
+      "decision": "blocked",
+      "review_notes": "Greased baking sheet has no grease amount; nut type and allergen identity unresolved.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 24.0,
+      "raw_ingredients": [
+        "1 3/4 cups cooked, pureed pumpkin (15 ounce can)",
+        "1 cup packed brown sugar",
+        "2 eggs",
+        "1/2 cup vegetable oil",
+        "1 1/2 cups flour",
+        "1 1/4 cups whole-wheat flour",
+        "1 Tablespoon baking powder",
+        "2 teaspoons cinnamon",
+        "1 teaspoon nutmeg",
+        "1/2 teaspoon salt",
+        "1/4 teaspoon ground ginger",
+        "1 cup raisins",
+        "1 cup chopped nuts (any type)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:raspberry-oatmeal-bars",
+      "title": "Raspberry Oatmeal Bars",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/raspberry-oatmeal-bars/",
+      "source_sha256": "0288f642d9386f9b78b08ebf28123f6e910a4183f2514461e487157125f27fb7",
+      "decision": "blocked",
+      "review_notes": "Pan greasing quantity missing. Repeated flour/sugar/orange juice entries are separate crust/filling amounts, not duplicates.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "1/2 cup all-purpose flour",
+        "1/4 cup packed brown sugar",
+        "1 cup quick-cooking oats",
+        "3 tablespoons butter or margarine",
+        "2 tablespoons unsweetened applesauce",
+        "1 tablespoon orange juice",
+        "1 tablespoon all-purpose flour",
+        "1 tablespoon packed brown sugar",
+        "1 1/2 teaspoons orange juice",
+        "2 cups raspberries (fresh or frozen)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:rice-bowl-southwestern-style",
+      "title": "Rice Bowl Southwestern Style",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/rice-bowl-southwestern-style/",
+      "source_sha256": "3d1a34d782e80cfcc0abc8c05deeaeb9e5e4216140ab7e22fcbc834e25e462a1",
+      "decision": "blocked",
+      "review_notes": "Meat/beans/tofu and salsa/cheese/sour-cream branches materially alter nutrients; source label branch unspecified.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2.0,
+      "raw_ingredients": [
+        "1 teaspoon vegetable oil",
+        "1 cup chopped vegetables (try a mixture - bell peppers, onion, corn, tomato, zucchini)",
+        "1 cup cooked meat (chopped or shredded), beans or tofu",
+        "1 cup cooked brown rice",
+        "2 Tablespoons salsa, shredded cheese or low-fat sour cream"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:skillet-granola",
+      "title": "Skillet Granola",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+      "source_sha256": "b0bd2c7de0b7206a6ba99a65b12fad83895c7136671f849d019008b3986b5850",
+      "decision": "planning",
+      "review_notes": "Honey selected; source footnote excludes honey for infants. Adult student target. Dry cereal breakfast; source serving is 1/3 cup (52g).",
+      "production_ids": [
+        "medlineplus:skillet-granola"
+      ],
+      "planning_ids": [
+        "medlineplus:skillet-granola"
+      ],
+      "verified_source_servings": 15.0,
+      "raw_ingredients": [
+        "1/3 cup vegetable oil",
+        "3 Tablespoons honey* or brown sugar",
+        "1/4 cup powdered milk",
+        "1 teaspoon vanilla",
+        "4 cups old fashioned rolled oats",
+        "1/2 cup sunflower seeds",
+        "1 cup raisins"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:spaghetti-squash",
+      "title": "Spaghetti Squash",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/spaghetti-squash/",
+      "source_sha256": "7e5f232daf63e90d34a34e94da1b29ae89d51c1efb4a3b49877cd2a472c38316",
+      "decision": "blocked",
+      "review_notes": "Whole squash size and toppings unspecified; nested method steps duplicated by import. Not a standalone meal.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "1 whole spaghetti squash, rinsed under running water",
+        "Topping ingredients as you choose"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:whole-wheat-blueberry-muffins",
+      "title": "Whole-Wheat Blueberry Muffins",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/whole-wheat-blueberry-muffins/",
+      "source_sha256": "2b5fc370cdf9eb5e6d687c182f049b4b986619d23b447d8830ba90a2dbad204d",
+      "decision": "blocked",
+      "review_notes": "Additional muffin-cup oil/spray is not quantified; cannot assume batter oil covers it.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "1 1/2 cups whole-wheat flour",
+        "1/2 cup sugar",
+        "1/2 teaspoon salt",
+        "2 teaspoons baking powder",
+        "1 egg, slightly beaten",
+        "1/3 cup oil",
+        "1/3 cup nonfat or 1% milk",
+        "1/2 cup unsweetened applesauce",
+        "2 cups blueberries (fresh or frozen)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:zucchini-pizza-boats",
+      "title": "Zucchini Pizza Boats",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+      "source_sha256": "4ca48b32a53cfd8eacf2a060910480b2fd331585c09cc1ef873f99a52d44981d",
+      "decision": "planning",
+      "review_notes": "Two medium zucchini selected, not three small. Side dish; sauce label allergens need checking.",
+      "production_ids": [
+        "medlineplus:zucchini-pizza-boats",
+        "zucchini-rice-egg"
+      ],
+      "planning_ids": [
+        "zucchini-rice-egg"
+      ],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "2 medium or 3 small zucchini",
+        "1/2 cup tomato based pasta sauce",
+        "1/2 cup shredded mozzarella cheese",
+        "2 Tablespoons parmesan cheese"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:baked-tilapia-with-tomatoes",
+      "title": "Baked Tilapia with Tomatoes",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/baked-tilapia-with-tomatoes/",
+      "source_sha256": "d3340316b4ef7917d5cd68b9c7d2bf319b6b0355889a8000fcc48b88ec184ef2",
+      "decision": "blocked",
+      "review_notes": "Cooking spray and garnish quantities absent; fillet weights unspecified. Do not infer spray as zero.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "Nonstick vegetable oil spray",
+        "4 tilapia fillets",
+        "4 medium tomatoes, peeled and chopped",
+        "2 tablespoons olive oil",
+        "1 and 1/2 teaspoons thyme",
+        "1/4 cup pitted black olives, diced",
+        "1/4 teaspoon red pepper flakes",
+        "2 cloves garlic, minced",
+        "1/2 cup red onion, diced",
+        "1 tablespoon lime juice",
+        "Parsley and lemon wedges for garnish"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:baked-tofu",
+      "title": "Baked Tofu",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/baked-tofu/",
+      "source_sha256": "2b6ee85f2f48fe98d3bd7bc5b5d729248c103d48655c49980062b30822558bcb",
+      "decision": "blocked",
+      "review_notes": "Two alternative marinades flattened by importer; nutrition label does not identify marinade or absorbed/discarded amount.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 6.0,
+      "raw_ingredients": [
+        "16 ounces firm or extra firm tofu (fresh or frozen and thawed)",
+        "2 Tablespoons low-sodium soy sauce",
+        "2 Tablespoons vinegar (cider, rice or balsamic)",
+        "1 Tablespoon honey or brown sugar",
+        "1 Tablespoon vegetable oil (try sesame oil)",
+        "1/3 cup low-sodium soy sauce",
+        "1/3 cup lime juice",
+        "3 Tablespoons vegetable oil (try sesame oil)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:classic-macaroni-and-cheese",
+      "title": "Classic Macaroni and Cheese",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/classic-macaroni-and-cheese/",
+      "source_sha256": "3f0e48ad62f36ab66de930a867b2d92e510bd6f4623c857fb059a793ed526b69",
+      "decision": "blocked",
+      "review_notes": "Spray used both in casserole dish and saute pan without amounts; cheese equivalence is 4 oz, not extra cheese.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "2 cups macaroni",
+        "1/2 cup onion, chopped",
+        "1/2 cup fat-free evaporated milk",
+        "1 medium egg, lightly beaten",
+        "1/4 tsp ground black pepper",
+        "1 and 1/4 cups (4 oz) low-fat sharp cheddar cheese, finely shredded",
+        "Cooking spray"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:fruity-french-toast-casserole",
+      "title": "Fruity French Toast Casserole",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/fruity-french-toast-casserole/",
+      "source_sha256": "eebf934913fac7e23be18ab042a1b8b07eee26942767ed70582e37b828af6273",
+      "decision": "blocked",
+      "review_notes": "Unquantified dish oil/spray; label time also omits 30-minute absorption wait. Two sugar entries belong to different stages.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "8 cups bread cubes; try whole-grain bread",
+        "2 cups fruit, sliced or chopped- fresh, frozen or canned",
+        "4 eggs, slightly beaten",
+        "1 cup milk",
+        "2 teaspoons vanilla",
+        "1/4 cup sugar",
+        "1/4 cup margarine or butter, softened",
+        "1/4 cup sugar",
+        "1/2 cup flour (all-purpose or whole wheat)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+      "title": "Oatmeal Pecan Waffles (or Pancakes)",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+      "source_sha256": "aef7159ae9bd75f11ec4dec1f437d43d81c495cad5f4caec953ef8bb88f69153",
+      "decision": "planning",
+      "review_notes": "Waffle method and fresh berries selected. Source count is 4 servings, not 4 whole batches.",
+      "production_ids": [
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes"
+      ],
+      "planning_ids": [
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes"
+      ],
+      "verified_source_servings": 4.0,
+      "raw_ingredients": [
+        "1 cup whole-wheat flour",
+        "1/2 cup quick-cooking oats",
+        "2 tsp baking powder",
+        "1 tsp sugar",
+        "1/4 cup unsalted pecans, chopped",
+        "2 large eggs, separated (for pancakes, see note)",
+        "1 and 1/2 cup fat-free (skim) milk",
+        "1 Tbsp vegetable oil",
+        "2 cups fresh strawberries, rinsed, stems removed, and cut in half (or substitute frozen strawberries, thawed)",
+        "1 cup fresh blackberries, rinsed (or substitute frozen blackberries, thawed)",
+        "1 cup fresh blueberries, rinsed (or substitute frozen blueberries, thawed)",
+        "1 tsp powdered sugar"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:overnight-oats-for-one",
+      "title": "Overnight Oats for One",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/overnight-oats-for-one/",
+      "source_sha256": "30f106d44019a5b278a5eb1d889a11d7c6d53fa144eea4d85dbd9aeb713742a9",
+      "decision": "blocked",
+      "review_notes": "Dash of spice unquantified and fruit/yogurt types unspecified; cannot claim exact full ingredient cost.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1.0,
+      "raw_ingredients": [
+        "1/3 cup old fashioned rolled oats",
+        "1/3 cup yogurt",
+        "1/3 cup milk",
+        "2 Tablespoons dry milk",
+        "dash of cinnamon or other spice",
+        "1/2 cup bite-sized cut fruit (fresh, canned or frozen)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:pupusas-revueltas",
+      "title": "Pupusas Revueltas",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/pupusas-revueltas/",
+      "source_sha256": "d4761870d9d3a24e1fbba514fa82b6874e8037d53cac06fb63f914e12ff28df4",
+      "decision": "blocked",
+      "review_notes": "Ingredients contain both pupusas and curtido; displayed directions omit curtido preparation, label coverage needs original contributor confirmation.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 12.0,
+      "raw_ingredients": [
+        "1 lb ground chicken breast",
+        "1 Tbsp vegetable oil",
+        "1/2 small onion, finely diced",
+        "1 clove garlic, minced",
+        "1 medium green pepper, seeded and minced",
+        "1 small tomato, finely chopped",
+        "1/2 tsp salt",
+        "5 cups instant corn flour (masa harina)",
+        "6 cups water",
+        "1/2 lb low-fat mozzarella cheese, grated",
+        "1 medium head cabbage, chopped",
+        "2 small carrots, grated",
+        "1 small onion, sliced",
+        "1/2 tsp dried red pepper flakes (optional)",
+        "1/2 tsp oregano",
+        "1 tsp olive oil",
+        "1 tsp salt",
+        "1 tsp brown sugar",
+        "1/4 cup vinegar",
+        "1/2 cup water"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+      "title": "Sesame Noodles with Broccoli and Chicken",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+      "source_sha256": "4c16a10eef00095ccdd99564e751d61623f6ea8624417eaa5aba31b94f009384",
+      "decision": "planning",
+      "review_notes": "Fresh garlic and broccoli selected; chicken is already cooked, not raw weight.",
+      "production_ids": [
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken"
+      ],
+      "planning_ids": [
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken"
+      ],
+      "verified_source_servings": 8.0,
+      "raw_ingredients": [
+        "8 ounces whole-wheat spaghetti noodles",
+        "2 Tablespoons sugar",
+        "3 Tablespoons soy sauce",
+        "2 Tablespoons rice vinegar",
+        "1/4 cup vegetable oil",
+        "3 cloves minced garlic or 3/4 teaspoon garlic powder",
+        "1 1/2 cups fresh or frozen broccoli",
+        "1 1/2 cups cooked, diced chicken breast",
+        "1 Tablespoon sesame seeds"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:skillet-braised-chicken",
+      "title": "Skillet Braised Chicken",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/skillet-braised-chicken/",
+      "source_sha256": "ac0ec80227fdb9ee684cf39a675b433ed71dbbb130d147450c497a3680eeb7c1",
+      "decision": "blocked",
+      "review_notes": "One breast lacks weight and seasoning is unquantified; total 25 minutes verified, ingredient arithmetic incomplete.",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2.0,
+      "raw_ingredients": [
+        "1 chicken breast",
+        "1 Tablespoon oil",
+        "seasoning (such as salt, pepper, seasoning salt, onion powder or garlic powder)"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "medlineplus:tofu-banana-pudding",
+      "title": "Tofu Banana Pudding",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/tofu-banana-pudding/",
+      "source_sha256": "ddc42a1e237bd77c91aa20b35bc887a5903a0378d5e9011e73ab4a4873afb773",
+      "decision": "component_only",
+      "review_notes": "Silken tofu retained; 2 bananas blended plus 1 sliced equals 3 total. Dessert component.",
+      "production_ids": [
+        "medlineplus:tofu-banana-pudding"
+      ],
+      "planning_ids": [],
+      "verified_source_servings": 7.0,
+      "raw_ingredients": [
+        "16 ounces silken tofu*",
+        "3 ripe bananas (mash 2, slice 1)",
+        "2 Tablespoons sugar",
+        "1 teaspoon vanilla"
+      ],
+      "source_energy_estimate_not_used": null
+    },
+    {
+      "id": "howtocook:dishes/breakfast/微波炉荷包蛋",
+      "title": "微波炉荷包蛋的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%8D%B7%E5%8C%85%E8%9B%8B.md",
+      "source_sha256": "afc063198f44fa4d358c18a8177634b1b4da30f791910c82386acee1678a543b",
+      "decision": "blocked",
+      "review_notes": "份数1、鸡蛋2个、水35ml、芝麻油3ml、盐0.8g已核对；仅凭80秒和扎破蛋黄不能验证所有设备的熟透程度，暂不发布该微波操作为可执行方案。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "鸡蛋 2 个",
+        "饮用水 35ml",
+        "芝麻油 3ml",
+        "盐 0.8g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 169.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/水煮牛肉/水煮牛肉",
+      "title": "水煮牛肉的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E6%B0%B4%E7%85%AE%E7%89%9B%E8%82%89/%E6%B0%B4%E7%85%AE%E7%89%9B%E8%82%89.md",
+      "source_sha256": "829ef95e88845f21bb832a1171b268d1121df5dbf74bd8c68a7db28a3e932eeb",
+      "decision": "blocked",
+      "review_notes": "份数2；配料表遗漏炒豆瓣油和最后泼油，两处都没有用量；不能把油量记为0。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "牛肉 300g",
+        "豆芽 100g",
+        "鸡蛋 1 个",
+        "香菜 5 根",
+        "豆瓣酱 10g",
+        "料酒 10ml",
+        "淀粉 15g",
+        "干辣椒粉 5g",
+        "姜 20g",
+        "蒜 3 瓣",
+        "红辣椒 1 根",
+        "蚝油 8g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 431.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/蚂蚁上树",
+      "title": "蚂蚁上树的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E8%9A%82%E8%9A%81%E4%B8%8A%E6%A0%91.md",
+      "source_sha256": "547feef7fc58df68756bac4e753ef9519e6f23426b734a90252f3f5cb4184e7e",
+      "decision": "blocked",
+      "review_notes": "份数2；80g粉丝明确干重，150g肉末、10ml油已核对；猪肉脂肪、豆瓣酱品牌营养和ml酱油换重未核实。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "红薯粉丝 80g（干重）",
+        "猪肉末 150g",
+        "郫县豆瓣酱 15g",
+        "生抽 10ml",
+        "老抽 5ml",
+        "食用油 10ml",
+        "蒜末 10g",
+        "姜末 5g",
+        "清水 300ml（用于煮粉丝）"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 791.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/炒凉粉/炒凉粉",
+      "title": "炒凉粉的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89/%E7%82%92%E5%87%89%E7%B2%89.md",
+      "source_sha256": "1a94aca8ff16ff2deed087de0cfcc47f51915a70e59b31fa5a238b446eee7ad9",
+      "decision": "blocked",
+      "review_notes": "份数1；500g凉粉本身的淀粉水配比未知，十三香/豆瓣酱品牌标签缺失；不能套用干淀粉营养。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "凉粉 500g",
+        "玉米油 10ml",
+        "蒜末 10g",
+        "香葱 15g",
+        "豆瓣酱 15g",
+        "生抽 20ml",
+        "老抽 10ml",
+        "食盐 5g",
+        "十三香 5g",
+        "中粗辣椒面 15g",
+        "矿泉水 20ml"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 567.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/韭菜盒子",
+      "title": "韭菜盒子的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%9F%AD%E8%8F%9C%E7%9B%92%E5%AD%90.md",
+      "source_sha256": "1bffe395c2a9f311da7a72247eb42141a1ad1e830398247e29a104af33031da0",
+      "decision": "blocked",
+      "review_notes": "份数2；表列香油10ml但步骤煎制用食用油未定量，和面水未定量，不能将两种油默认为相同。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "韭菜 500g",
+        "虾仁 100g",
+        "鸡蛋 3 枚",
+        "香油 10ml",
+        "盐 5g",
+        "面粉 250g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 794.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/凉粉/凉粉",
+      "title": "凉粉的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E5%87%89%E7%B2%89/%E5%87%89%E7%B2%89.md",
+      "source_sha256": "a178b27f6d5c91627a45d7a5fed0a50589d021a542c146dcc86bdf4a84ddafdf",
+      "decision": "blocked",
+      "review_notes": "份数1；步骤补水700g；白糖表中3ml而步骤5g冲突，刷油和泼油均未定量。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "豌豆淀粉  100g",
+        "大蒜   3 瓣",
+        "小米辣  3 颗",
+        "辣椒粉  10g",
+        "酱油   10ml",
+        "醋   10ml",
+        "白糖  3ml",
+        "鸡精  3g",
+        "盐  3g",
+        "花生碎  5g",
+        "香菜  5g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 539.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/炸酱面",
+      "title": "炸酱面的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E7%82%B8%E9%85%B1%E9%9D%A2.md",
+      "source_sha256": "dc8249046f936141ba2e95c0a6d206825692c42c5eedb2f443245c174375ed99",
+      "decision": "blocked",
+      "review_notes": "份数1；干挂面150g与鲜面250g为互斥分支；肉种/脂肪、菜码35g的构成及双酱品牌待定。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "肉丁/肉末 150g",
+        "如果 *面条* 选择了*挂面*：150g  ",
+        "葱 15g",
+        "菜码 总量 35g",
+        "食用油 10g",
+        "豆瓣酱 20g",
+        "甜面酱 20g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1272.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/姜葱捞鸡/姜葱捞鸡",
+      "title": "姜葱捞鸡的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1.md",
+      "source_sha256": "cf54de8a4ba26efcd84a9c549758cec1ded911a0193ea553e87042475021dcf0",
+      "decision": "blocked",
+      "review_notes": "份数2；油35ml包含腌制5ml与葱姜油30ml；鸡腿400g含骨与否、盐焗粉配方、葱根重仍不明确。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "鸡腿 4 个， 约 400g",
+        "盐焗鸡粉 5g",
+        "姜 50g",
+        "葱 1 根",
+        "盐 5g",
+        "糖 5g",
+        "油 35ml"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 549.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/粉蒸肉",
+      "title": "粉蒸肉的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E7%B2%89%E8%92%B8%E8%82%89.md",
+      "source_sha256": "085c428d4ed1d501053088e249953fd278f8652b7a7fc55253515efc71968c63",
+      "decision": "blocked",
+      "review_notes": "份数3；步骤酱油/料酒/姜蒜/糖/米粉/土豆数量约为配料表2倍，但肉仍250g；原文存在比例冲突。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 3,
+      "raw_ingredients": [
+        "五花肉 250g",
+        "蒸肉米粉 50g",
+        "生抽 7.5ml",
+        "老抽 5ml",
+        "料酒 7.5ml",
+        "郫县豆瓣酱 5g（可选）",
+        "姜末 5g",
+        "蒜末 5g",
+        "白砂糖 2.5g",
+        "土豆或南瓜 150g",
+        "蒸锅用水 1000ml"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1606.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/皮蛋豆腐",
+      "title": "皮蛋豆腐的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%9A%AE%E8%9B%8B%E8%B1%86%E8%85%90.md",
+      "source_sha256": "efafaaf488fb839634e9146ec98298c86a33e0507a0838cedf4aa17c115e5127",
+      "decision": "blocked",
+      "review_notes": "份数1；豆腐1盒缺净重，皮蛋每个可食重和辣椒油品牌未知；花生/葱/香菜是可选分支。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "皮蛋 2 个",
+        "内酯豆腐 1 盒",
+        "生抽 15 ml",
+        "白砂糖 2.5g",
+        "醋 15 ml",
+        "香油 15 ml",
+        "辣椒油 10 ml",
+        "花生碎 10 g",
+        "葱花 15 g",
+        "香菜 1 株"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 566.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/咖喱肥牛/咖喱肥牛",
+      "title": "咖喱肥牛的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B.md",
+      "source_sha256": "2caf8f28aab2078702e3e6a6620fff325524dd77a03ff2bb998948e9b17beb73",
+      "decision": "blocked",
+      "review_notes": "份数2已核对；步骤补充油10–15ml，咖喱块品牌营养和肥牛部位脂肪比例未知，无法核实宏量营养。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "香叶 1 片",
+        "纯牛奶 50ml",
+        "洋葱 100g",
+        "胡萝卜 150g",
+        "土豆 200g （挺饱腹的，酌情添加）",
+        "肥牛卷 300g （喜欢吃肉就多来点）",
+        "咖喱块 2 块 （大约 100g）"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1821.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉",
+      "title": "湖南家常红烧肉的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89.md",
+      "source_sha256": "b42f460c021f503494281c4c164bd95e803c4e7fa4db455b5b554d3ca91aeb39",
+      "decision": "blocked",
+      "review_notes": "份数2；步骤另加干小米椒未列量，冰糖6颗无重量，香料去留与实际摄入不明。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "五花肉：500g",
+        "食用油：10g",
+        "香叶 5 片",
+        "姜 3 片",
+        "桂皮 1 小块",
+        "冰糖 6 颗",
+        "料酒 20 克",
+        "生抽 5 克",
+        "老抽 2 克",
+        "盐 2 克",
+        "八角 3 颗"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1348.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/可乐炒饭",
+      "title": "可乐炒饭的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E5%8F%AF%E4%B9%90%E7%82%92%E9%A5%AD.md",
+      "source_sha256": "87d892fa9eaed3e9ec7e02b3b74127d924886ce493ef6286eec777a5ed5b1165",
+      "decision": "blocked",
+      "review_notes": "份数1；步骤2个煎蛋+1个焖蛋=3个一致；火腿20–100g范围过宽，多种品牌酱料与可乐变体营养未知。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "米饭 200 g",
+        "可乐 160 ml",
+        "鸡蛋 3 个",
+        "火腿肠 20-100 g",
+        "油 25 ml",
+        "生抽 15 ml",
+        "老抽 7.5 ml（如果使用无糖可乐，追加 5 ml，如果不使用豆瓣酱，追加 5 ml）",
+        "豆瓣酱 7.5 ml",
+        "蚝油 5 ml",
+        "葱花 5 g",
+        "胡椒粉 1 g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 913.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+      "title": "意式肉酱面的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+      "source_sha256": "02329109acd923c6466382e8e3b34c5ca3cd7b6befa3f45d15e25ef3fbecae6e",
+      "decision": "planning",
+      "review_notes": "Explicit app variant: source unspecified mince is fixed to 85% lean beef; oil is 10ml from source 10–15ml range; generic USDA marinara is an estimate, not a verified brand label. Italian cuisine despite Chinese-language source. Source 2-person batch retained.",
+      "production_ids": [
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+      ],
+      "planning_ids": [
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+      ],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "意大利面 180 克（可以根据食量上下浮动）",
+        "肉沫 80 克（可以根据食量上下浮动）",
+        "洋葱大半个 （大约 150 克，通常是肉的两倍重）",
+        "意大利面酱 300 克（可以看情况上下浮动）",
+        "食用油 10-15ml"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1199.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/老干妈拌面",
+      "title": "老干妈拌面的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%80%81%E5%B9%B2%E5%A6%88%E6%8B%8C%E9%9D%A2.md",
+      "source_sha256": "ecef27ed60d0291d10119c27608e030f214c0cf7f2ada25b0dad5138833521b7",
+      "decision": "blocked",
+      "review_notes": "份数1已展开：面120g、老干妈15ml、酱油5ml；老干妈品种/密度和面条干湿状态未确认。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "水 1 升",
+        "面量 120 克 * 份数",
+        "老干妈 15ml * 份数",
+        "酱油 5ml * 份数"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 502.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/staple/蒸卤面",
+      "title": "蒸卤面的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%92%B8%E5%8D%A4%E9%9D%A2.md",
+      "source_sha256": "1c4beaea2b4b130ceed9aeb7add645267f080a2b26f5cb137ae8f93bb177ce3a",
+      "decision": "blocked",
+      "review_notes": "份数2；步骤额外炒油和料酒都未给量；芹菜2根、葱10cm无可食重量，鲜面状态需核对。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "芹菜 两根中等大小的芹菜",
+        "五花肉 350g",
+        "面条 500g",
+        "大葱 10cm",
+        "大蒜 5 瓣",
+        "姜片 20g",
+        "青椒 2 个",
+        "干红椒 3 个",
+        "花椒 20 粒",
+        "盐 10g",
+        "五香粉 5g",
+        "生抽 15ml",
+        "老抽 10ml"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 1563.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/清炒花菜",
+      "title": "清炒花菜的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+      "source_sha256": "6aaba881967c8fda670a70bcf54bf2047d60c597eb671b27670385f8d4b03a8a",
+      "decision": "planning",
+      "review_notes": "Source 2-person side dish. Choose 300g edible florets, 3 cloves from 2–3 range and canola as cooking oil. Blanching water is discarded. USDA raw-ingredient sum assumes all cooking oil consumed; nutrient losses not modeled.",
+      "production_ids": [
+        "howtocook:dishes/vegetable_dish/清炒花菜",
+        "cn-cauliflower-rice-egg"
+      ],
+      "planning_ids": [
+        "cn-cauliflower-rice-egg"
+      ],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "花菜 约 300 g （约 1/2 中等大小的花菜）",
+        "大蒜 2-3 瓣",
+        "盐 3 g",
+        "食用油 15 ml",
+        "饮用水 50 ml （用于炒制过程）"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 211.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+      "title": "糖拌西红柿的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+      "source_sha256": "0a17cd82ca74f182fdd543842535beac063179b47bfdf55135f76b8a1101f822",
+      "decision": "planning",
+      "review_notes": "Source states two 100g tomatoes, 2 people. Uses 200g edible tomato as approximate source weight; peeling loss is not measured. Dessert side, not a whole meal.",
+      "production_ids": [
+        "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+        "cn-tomato-rice-egg"
+      ],
+      "planning_ids": [
+        "cn-tomato-rice-egg"
+      ],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "西红柿 2 个（每个西红柿约 100g，共 200g）",
+        "白砂糖 20g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 104.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/蒜蓉西兰花",
+      "title": "蒜蓉西兰花的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md",
+      "source_sha256": "59a8c2a875182a8a59dd253e58a7c26c66fb03448891bb025ec0189e4baab940",
+      "decision": "blocked",
+      "review_notes": "份数2；从步骤补齐食用油10ml、水30ml和焯水1000ml；蒜选3或4瓣可明确，仍缺蚝油品牌营养及ml换重。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 2,
+      "raw_ingredients": [
+        "西兰花 约 200 g （约 1/2 中等大小的西兰花）",
+        "大蒜 3-4 瓣",
+        "生抽 10 ml",
+        "蚝油 5 ml",
+        "白糖 2 g"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 187.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿",
+      "title": "奥尔良风味烤鸡腿的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%A5%A5%E5%B0%94%E8%89%AF%E9%A3%8E%E5%91%B3%E7%83%A4%E9%B8%A1%E8%85%BF/%E5%A5%A5%E5%B0%94%E8%89%AF%E9%A3%8E%E5%91%B3%E7%83%A4%E9%B8%A1%E8%85%BF.md",
+      "source_sha256": "5e20d6ead751af2c279280c62908db3c2e4f4b0f61888088464400479dd5d1ea",
+      "decision": "blocked",
+      "review_notes": "份数1；步骤额外盐5g，带骨鸡腿400g不等于可食肉重；腌料/蘸油吸收和豉油用量未知。",
+      "production_ids": [],
+      "planning_ids": [],
+      "verified_source_servings": 1,
+      "raw_ingredients": [
+        "手枪腿鸡腿 2 只（每个手枪腿大约重 200g，共约 400g）",
+        "新奥尔良烤翅调料 15 - 20 g",
+        "水 ≥30 mL"
+      ],
+      "source_energy_estimate_not_used": {
+        "kcal": 955.0,
+        "basis": "unspecified",
+        "verified": false
+      }
+    }
+  ],
+  "food_identity_groups": [
+    [
+      "ground_beef",
+      "beef_85_raw_g",
+      "sirloin_raw"
+    ],
+    [
+      "sugar",
+      "sugar_g",
+      "powdered_sugar",
+      "brown_sugar"
+    ],
+    [
+      "salt",
+      "salt_g"
+    ],
+    [
+      "garlic_clove",
+      "garlic_powder"
+    ],
+    [
+      "onion_chopped",
+      "onion_medium",
+      "onion_large",
+      "onion_raw_g",
+      "onion_powder"
+    ],
+    [
+      "egg",
+      "egg_hardboiled"
+    ],
+    [
+      "rolled_oats",
+      "quick_oats",
+      "steel_oats"
+    ],
+    [
+      "lowfat_milk",
+      "skim_milk",
+      "powdered_milk"
+    ],
+    [
+      "blueberries_frozen",
+      "blueberries_fresh"
+    ],
+    [
+      "potato_raw",
+      "potato_boiled_diced"
+    ],
+    [
+      "parmesan",
+      "parmesan_tbsp"
+    ],
+    [
+      "tomato_raw_g",
+      "tomato_diced",
+      "tomato_large",
+      "tomatoes_diced_canned",
+      "tomatoes_stewed_canned",
+      "tomato_sauce"
+    ],
+    [
+      "spaghetti_dry",
+      "pasta_dry_g",
+      "wholewheat_spaghetti",
+      "macaroni_dry"
+    ],
+    [
+      "chicken_breast_raw",
+      "chicken_cooked_diced"
+    ],
+    [
+      "soy_sauce",
+      "soy_sauce_low_sodium"
+    ],
+    [
+      "mozzarella_partskim",
+      "mozzarella_shredded"
+    ],
+    [
+      "cheddar",
+      "cheddar_reduced_shredded"
+    ],
+    [
+      "water",
+      "water_ml",
+      "ice_crushed"
+    ],
+    [
+      "flour",
+      "wheat_flour"
+    ]
+  ],
+  "catalog_revision": "review-60-v1",
+  "price_basis": "classroom scenario, not observed market price"
+}

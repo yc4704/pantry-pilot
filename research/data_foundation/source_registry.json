@@ -1,0 +1,58 @@
+{
+  "checked_on": "2026-12-02",
+  "new_raw_download_status": "Completed after user renewed authorization: see data_import/download_manifest.json and docs/菜谱扩库结果.md. Prior denied-download audit remains historical.",
+  "sources": [
+    {
+      "id": "foodcom_existing",
+      "url": "https://www.kaggle.com/datasets/irkaal/foodcom-recipes-and-reviews",
+      "evidence": "Existing local full-file audit reread; raw file not re-audited this phase.",
+      "record_count_from_prior_audit": 522517,
+      "strength": "Large discovery corpus; local copy already exists.",
+      "blocker": "Missing dedicated units; 407536 ingredient/quantity arrays differ in length. Equal-length rows are not certified pairs.",
+      "decision": "Keep as discovery source, not direct purchasing/nutrition computation input. Reuse terms not reverified this phase."
+    },
+    {
+      "id": "medlineplus",
+      "url": "https://medlineplus.gov/recipes/",
+      "terms_url": "https://medlineplus.gov/about/using/usingcontent/",
+      "evidence": "Official index and content-use page read; current ten local source-grounded records inspected. New corpus not downloaded.",
+      "strength": "Existing records retain amounts, source yield and serving-label nutrition; source index has meal and dish categories.",
+      "reuse": "NLM explicitly lists Healthy recipes among public-domain content and requests acknowledgement. Retain contributor credits; do not generalize to other site sections or external assets.",
+      "blocker": "Corpus-wide completeness, duplicate rate and cuisine coverage not measured; some recipes contain unquantified oil or alternatives.",
+      "decision": "First candidate for computable-core expansion; ingest bounded sample after download access, then measure actual acceptance rate."
+    },
+    {
+      "id": "howtocook",
+      "url": "https://github.com/Anduin2017/HowToCook",
+      "evidence": "Repository landing page read; lists Chinese cooking content and Unlicense. Individual recipe files and full license file not downloaded.",
+      "strength": "Relevant Chinese-language cooking candidate, repository versioning available.",
+      "reuse": "Repository advertises Unlicense; pin a commit and retain actual license before redistribution. Individual external content requires checking.",
+      "blocker": "Quantity, unit, yield and nutrition completeness unknown until recipe-level audit; no assumption that it supplies usable nutrition.",
+      "decision": "Chinese candidate track, not yet computationally eligible. Missing nutrient/yield information cannot be fabricated by LLM."
+    },
+    {
+      "id": "recipenlg",
+      "url": "https://huggingface.co/datasets/mbien/recipe_nlg/blob/main/README.md",
+      "evidence": "Dataset card field schema and displayed sample read; original dataset website inaccessible through web tool; full data not downloaded.",
+      "strength": "Sample preserves original ingredient lines with quantities and units; substantial retrieval corpus.",
+      "blocker": "Schema contains no dedicated servings/nutrition fields; dataset terms limit use to non-commercial research/education and do not clear underlying sources.",
+      "decision": "Not first choice for this budget/nutrition MVP; scale does not resolve required-field gaps."
+    },
+    {
+      "id": "fooddata_central",
+      "url": "https://fdc.nal.usda.gov/data-documentation/",
+      "download_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "evidence": "Official food-type documentation and downloadable formats inspected; no new FDC files downloaded.",
+      "strength": "Food nutrient records and portion data, rather than a cooking-recipe collection.",
+      "blocker": "Requires ingredient/state/edible-portion mapping. Does not by itself supply retail prices or complete recipes.",
+      "decision": "Supplement selected missing nutrient mappings; do not equate a successful string match with validated nutrition."
+    }
+  ],
+  "import_followup": {
+    "raw_recipe_documents": 613,
+    "retrievable_recipe_candidates": 612,
+    "template_quarantined": 1,
+    "database": "data/recipe_library.sqlite",
+    "production_planner_catalog_changed": false
+  }
+}

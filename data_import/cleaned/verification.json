@@ -1,0 +1,26 @@
+{
+  "source_files_sha256_verified": 635,
+  "records": 613,
+  "retrievable_recipes": 612,
+  "templates_quarantined": 1,
+  "sqlite_integrity": "ok",
+  "sqlite_jsonl_payloads_equal": true,
+  "prior_curated_yield_and_macro_labels_matched": [
+    "overnight-oatmeal",
+    "tofu-scramble",
+    "blueberry-tofu-smoothie",
+    "skillet-mac-and-cheese",
+    "one-pan-spaghetti",
+    "beef-and-broccoli",
+    "rice-with-chicken-and-vegetables",
+    "vegetarian-chili",
+    "applesauce-french-toast",
+    "green-pea-soup"
+  ],
+  "nutrition_verification_scope": "Parsing and prior transcription consistency only, not scientific nutrition truth.",
+  "raw_import_requires_explicit_review_overlay": true,
+  "explicitly_reviewed_sources": 60,
+  "production_recipe_records": 34,
+  "selectable_meal_options": 23,
+  "review_overlay_source_hashes_verified": true
+}

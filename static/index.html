@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PantryPilot · Weekly meal planner</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><a class="brand" href="/">PantryPilot<span>Make the week work.</span></a><div><span id="model-status" class="pill">Checking local assistant…</span><a href="/docs" target="_blank">API docs</a></div></header>
+<div class="workspace">
+<aside>
+<h1>Your week, planned.</h1><p class="intro">Start with what you have. Build a menu you can check, change and shop for.</p>
+<form id="profile-form">
+<h2>Weekly budget</h2><label for="budget">Ingredient spending limit ($)</label><input id="budget" type="number" min="0" step="0.01" value="75" required>
+<h2>Daily targets</h2><div class="pair"><label>Min kcal<input id="kcal_min" type="number" min="500" max="5000" value="1800" required></label><label>Max kcal<input id="kcal_max" type="number" min="500" max="6000" value="2400" required></label></div>
+<label>Minimum protein (g)<input id="protein_min" type="number" min="0" max="300" value="80" required></label>
+<label>Maximum recipe time (minutes)<input id="max_minutes" type="number" min="1" max="480" placeholder="No limit"></label>
+<label>Cuisine preference<input id="cuisine_preference" placeholder="Optional; library coverage is limited" maxlength="100"></label>
+<details><summary>Exclude allergens</summary><div id="allergens" class="checks"></div><p class="small">Checks listed ingredients only. Check package labels for brands and cross-contact.</p></details>
+<h2>Assistant</h2><label for="preferences">Tell us what would make this week easier</label><textarea id="preferences" rows="4" maxlength="1200" placeholder="Use my rice first. I prefer savory breakfasts."></textarea><button id="interpret" type="button" class="text-button">Read my request into the form</button>
+<p class="small">Review extracted fields before applying. The confirmed form controls the checks; free text is a preference.</p>
+<button id="generate" type="submit" class="primary">Plan with AI</button>
+<button id="starter" type="button">Fill an editable starter</button><p class="small">The starter uses a simple rotation, no AI. It may need portion changes to meet your targets.</p>
+</form>
+</aside>
+<main>
+<nav aria-label="Workspace views"><button class="tab active" data-tab="plan">Weekly menu</button><button class="tab" data-tab="pantry">Pantry & prices</button><button class="tab" data-tab="recipes">Recipe library</button></nav>
+<div id="notice" role="status" aria-live="polite">Choose your targets, then build a menu.</div>
+<section id="plan-view">
+<div class="section-heading"><div><h2>Seven days, one clear plan</h2><p id="plan-state">No saved plan yet</p></div><button id="load-saved">Load saved plan</button></div>
+<div class="metrics"><div><span>Estimated to buy</span><strong id="cost">—</strong><small id="budget-caption">Scenario prices · ingredient amounts</small></div><div><span>Daily calories</span><strong id="calories">—</strong><small>Range across the week</small></div><div><span>Daily protein</span><strong id="protein">—</strong><small>Range across the week</small></div></div>
+<div class="table-scroll"><table class="menu"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody id="menu-body"></tbody></table></div>
+<div class="actions"><button id="check" class="primary">Check this menu</button><button id="approve" disabled>Confirm & save plan</button><button id="export">Export plan JSON</button></div>
+<div id="checks" class="check-results"><p>Check the menu to see nutrition, budget and ingredient restrictions.</p></div>
+<details id="trace-panel"><summary>How the assistant revised this plan</summary><div id="trace"></div></details>
+<div class="section-heading"><div><h2>What you need to buy</h2><p>Weekly demand minus your confirmed pantry quantities.</p></div><button id="csv">Export grocery CSV</button></div>
+<div class="table-scroll"><table><thead><tr><th>Ingredient</th><th>Required</th><th>From pantry</th><th>To buy</th><th>Est. cost</th></tr></thead><tbody id="groceries"><tr><td colspan="5">Your shopping list appears after a menu check.</td></tr></tbody></table></div>
+<p class="small disclosure">Nutrition uses source labels or documented USDA ingredient estimates. Default prices are classroom scenarios, not current shop prices. Costs exclude package sizes, tax and delivery. Planning does not consume pantry stock. Ingredient exclusions cover related food forms; pantry quantities stay specific to each listed preparation and unit.</p>
+</section>
+<section id="pantry-view" hidden><h2>What is already in your kitchen?</h2><p>Enter usable quantities in the listed units. Keep dry, cooked and canned ingredients separate.</p><p class="callout">Every default price below is a classroom scenario. Replace it with your own quote to test your budget. These are ingredient-unit costs, not package totals.</p><div class="table-scroll"><table><thead><tr><th>Ingredient</th><th>Unit</th><th>In pantry</th><th>Price per unit ($)</th><th>Exclude</th></tr></thead><tbody id="pantry-body"></tbody></table></div></section>
+<section id="recipes-view" hidden><h2>Reviewed recipes & meal combinations</h2><p id="catalog-counts"></p><p>Menu portions multiply one published serving or one explicitly defined meal combination. Nutrition is an estimate; prices are classroom scenarios unless edited.</p><div id="recipe-list"></div><h2>60-source review log</h2><p>Every reviewed source is listed here. A blocked recipe is excluded from planning; a component can only enter through a listed meal combination.</p><div id="source-review-list"></div></section>
+</main>
+</div>
+<dialog id="interpret-dialog"><h2>Review your request</h2><p>These are proposed form changes. Check them before applying.</p><pre id="interpret-result"></pre><div class="actions"><button id="apply-interpret" class="primary">Apply to form</button><button id="cancel-interpret">Cancel</button></div></dialog>
+<footer>PantryPilot · Course MVP · Local, single-user workspace</footer><script src="/static/app.js" defer></script>
+</body></html>

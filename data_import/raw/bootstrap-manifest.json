@@ -1,0 +1,42 @@
+[
+  {
+    "file": "medline-index.html",
+    "url": "https://medlineplus.gov/recipes/",
+    "final_url": "https://medlineplus.gov/recipes/",
+    "bytes": 27933,
+    "sha256": "dfd2980bc56021abc06b36db24a37a92f3ce2ee88fadc5bf125b7189951b6bf9",
+    "fetched_at": "2026-12-03T02:37:19.249460+00:00"
+  },
+  {
+    "file": "medline-example.html",
+    "url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "final_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "bytes": 26949,
+    "sha256": "4175e933d5b88e00e5bf600bc5ce3e501f4b69f8ef5450a2b1121585062eafe7",
+    "fetched_at": "2026-12-03T02:37:19.479814+00:00"
+  },
+  {
+    "file": "medline-terms.html",
+    "url": "https://medlineplus.gov/about/using/usingcontent/",
+    "final_url": "https://medlineplus.gov/about/using/usingcontent/",
+    "bytes": 25926,
+    "sha256": "3496fbb031022739c15b4b144bc7914d6468a662c67bcb8e67c5f46317f20e73",
+    "fetched_at": "2026-12-03T02:37:19.714483+00:00"
+  },
+  {
+    "file": "howtocook-tree.json",
+    "url": "https://api.github.com/repos/Anduin2017/HowToCook/git/trees/master?recursive=1",
+    "final_url": "https://api.github.com/repos/Anduin2017/HowToCook/git/trees/master?recursive=1",
+    "bytes": 245244,
+    "sha256": "4aa2746614319af20930128e9314e8de880893109af57689c544462916d9a271",
+    "fetched_at": "2026-12-03T02:37:20.243240+00:00"
+  },
+  {
+    "file": "howtocook-license.txt",
+    "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/LICENSE",
+    "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/master/LICENSE",
+    "bytes": 1211,
+    "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+    "fetched_at": "2026-12-03T02:37:20.334359+00:00"
+  }
+]

@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "medlineplus:crunchy-chicken-nuggets",
+    "title": "Crunchy Chicken Nuggets",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "low-fat",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/crunchy-chicken-nuggets/",
+    "raw_file": "medline/recipes/crunchy-chicken-nuggets.html"
+  },
+  {
+    "id": "medlineplus:quick-beef-casserole",
+    "title": "Quick Beef Casserole",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/quick-beef-casserole/",
+    "raw_file": "medline/recipes/quick-beef-casserole.html"
+  },
+  {
+    "id": "medlineplus:stir-fried-beef-and-potatoes",
+    "title": "Stir-Fried Beef and Potatoes",
+    "source": "medlineplus",
+    "categories": [
+      "dairy-free",
+      "dinner",
+      "gluten-sensitive"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/stir-fried-beef-and-potatoes/",
+    "raw_file": "medline/recipes/stir-fried-beef-and-potatoes.html"
+  },
+  {
+    "id": "medlineplus:any-berry-sauce",
+    "title": "Any Berry Sauce",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "dairy-free",
+      "desserts",
+      "dips-salsas-and-sauces",
+      "gluten-sensitive",
+      "low-fat",
+      "low-sodium",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/any-berry-sauce/",
+    "raw_file": "medline/recipes/any-berry-sauce.html"
+  },
+  {
+    "id": "medlineplus:berry-blast-off",
+    "title": "Berry Blast Off",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "low-fat",
+      "low-sodium",
+      "snacks"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/berry-blast-off/",
+    "raw_file": "medline/recipes/berry-blast-off.html"
+  },
+  {
+    "id": "medlineplus:crispy-parmesan-baked-fish",
+    "title": "Crispy Parmesan Baked Fish",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "low-fat"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/crispy-parmesan-baked-fish/",
+    "raw_file": "medline/recipes/crispy-parmesan-baked-fish.html"
+  },
+  {
+    "id": "medlineplus:green-pineapple-power-smoothie",
+    "title": "Green Pineapple Power Smoothie",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "drinks",
+      "gluten-sensitive",
+      "low-fat",
+      "low-sodium"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/green-pineapple-power-smoothie/",
+    "raw_file": "medline/recipes/green-pineapple-power-smoothie.html"
+  },
+  {
+    "id": "medlineplus:green-salad-with-peas",
+    "title": "Green Salad with Peas",
+    "source": "medlineplus",
+    "categories": [
+      "low-fat",
+      "lunch",
+      "salads",
+      "side-dishes",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/green-salad-with-peas/",
+    "raw_file": "medline/recipes/green-salad-with-peas.html"
+  },
+  {
+    "id": "medlineplus:no-yeast-pizza-crust",
+    "title": "No-Yeast Pizza Crust",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "lunch",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/no-yeast-pizza-crust/",
+    "raw_file": "medline/recipes/no-yeast-pizza-crust.html"
+  },
+  {
+    "id": "medlineplus:pasta-caprese",
+    "title": "Pasta Caprese",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/pasta-caprese/",
+    "raw_file": "medline/recipes/pasta-caprese.html"
+  },
+  {
+    "id": "medlineplus:peanut-butter-cereal-bars",
+    "title": "Peanut Butter Cereal Bars",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "dairy-free",
+      "snacks"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/peanut-butter-cereal-bars/",
+    "raw_file": "medline/recipes/peanut-butter-cereal-bars.html"
+  },
+  {
+    "id": "medlineplus:ranch-dressing",
+    "title": "Ranch Dressing",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "dips-salsas-and-sauces",
+      "low-fat",
+      "low-sodium",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/ranch-dressing/",
+    "raw_file": "medline/recipes/ranch-dressing.html"
+  },
+  {
+    "id": "medlineplus:salsa-chicken",
+    "title": "Salsa Chicken",
+    "source": "medlineplus",
+    "categories": [
+      "dairy-free",
+      "dinner",
+      "low-fat",
+      "low-sodium",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/salsa-chicken/",
+    "raw_file": "medline/recipes/salsa-chicken.html"
+  },
+  {
+    "id": "medlineplus:savory-oatmeal",
+    "title": "Savory Oatmeal",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/savory-oatmeal/",
+    "raw_file": "medline/recipes/savory-oatmeal.html"
+  },
+  {
+    "id": "medlineplus:sweet-potato-and-orange-muffins",
+    "title": "Sweet Potato and Orange Muffins",
+    "source": "medlineplus",
+    "categories": [
+      "breads",
+      "breakfast",
+      "dairy-free",
+      "desserts",
+      "snacks",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/sweet-potato-and-orange-muffins/",
+    "raw_file": "medline/recipes/sweet-potato-and-orange-muffins.html"
+  },
+  {
+    "id": "medlineplus:banana-oatmeal-bread",
+    "title": "Banana Oatmeal Bread",
+    "source": "medlineplus",
+    "categories": [
+      "breads",
+      "breakfast",
+      "low-fat",
+      "low-sodium"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/banana-oatmeal-bread/",
+    "raw_file": "medline/recipes/banana-oatmeal-bread.html"
+  },
+  {
+    "id": "medlineplus:bell-pepper-nachos",
+    "title": "Bell Pepper Nachos",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "low-fat",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/bell-pepper-nachos/",
+    "raw_file": "medline/recipes/bell-pepper-nachos.html"
+  },
+  {
+    "id": "medlineplus:corn-pancakes",
+    "title": "Corn Pancakes",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "low-fat",
+      "side-dishes",
+      "snacks",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/corn-pancakes/",
+    "raw_file": "medline/recipes/corn-pancakes.html"
+  },
+  {
+    "id": "medlineplus:favorite-pancakes-without-eggs",
+    "title": "Favorite Pancakes without Eggs",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "low-fat",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "optional",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/favorite-pancakes-without-eggs/",
+    "raw_file": "medline/recipes/favorite-pancakes-without-eggs.html"
+  },
+  {
+    "id": "medlineplus:fish-salad",
+    "title": "Fish Salad",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "lunch",
+      "salads"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/fish-salad/",
+    "raw_file": "medline/recipes/fish-salad.html"
+  },
+  {
+    "id": "medlineplus:jack-o-lanterns-pumpkin-pancakes",
+    "title": "Jack-O-Lanterns (Pumpkin Pancakes)",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "optional",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/jack-o-lanterns-pumpkin-pancakes/",
+    "raw_file": "medline/recipes/jack-o-lanterns-pumpkin-pancakes.html"
+  },
+  {
+    "id": "medlineplus:mashed-parsnips-and-potatoes",
+    "title": "Mashed Parsnips and Potatoes",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "low-fat",
+      "side-dishes",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/mashed-parsnips-and-potatoes/",
+    "raw_file": "medline/recipes/mashed-parsnips-and-potatoes.html"
+  },
+  {
+    "id": "medlineplus:oven-baked-salmon",
+    "title": "Oven Baked Salmon",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "quantity_range"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/oven-baked-salmon/",
+    "raw_file": "medline/recipes/oven-baked-salmon.html"
+  },
+  {
+    "id": "medlineplus:pumpkin-breakfast-cookies",
+    "title": "Pumpkin Breakfast Cookies",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "desserts"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "parenthetical_measure_review",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/pumpkin-breakfast-cookies/",
+    "raw_file": "medline/recipes/pumpkin-breakfast-cookies.html"
+  },
+  {
+    "id": "medlineplus:raspberry-oatmeal-bars",
+    "title": "Raspberry Oatmeal Bars",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "desserts",
+      "low-fat",
+      "low-sodium"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/raspberry-oatmeal-bars/",
+    "raw_file": "medline/recipes/raspberry-oatmeal-bars.html"
+  },
+  {
+    "id": "medlineplus:rice-bowl-southwestern-style",
+    "title": "Rice Bowl Southwestern Style",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/rice-bowl-southwestern-style/",
+    "raw_file": "medline/recipes/rice-bowl-southwestern-style.html"
+  },
+  {
+    "id": "medlineplus:skillet-granola",
+    "title": "Skillet Granola",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "low-sodium"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "footnote_review",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/skillet-granola/",
+    "raw_file": "medline/recipes/skillet-granola.html"
+  },
+  {
+    "id": "medlineplus:spaghetti-squash",
+    "title": "Spaghetti Squash",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "low-fat",
+      "low-sodium",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "quantity_unresolved",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/spaghetti-squash/",
+    "raw_file": "medline/recipes/spaghetti-squash.html"
+  },
+  {
+    "id": "medlineplus:whole-wheat-blueberry-muffins",
+    "title": "Whole-Wheat Blueberry Muffins",
+    "source": "medlineplus",
+    "categories": [
+      "breads",
+      "breakfast"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/whole-wheat-blueberry-muffins/",
+    "raw_file": "medline/recipes/whole-wheat-blueberry-muffins.html"
+  },
+  {
+    "id": "medlineplus:zucchini-pizza-boats",
+    "title": "Zucchini Pizza Boats",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "low-fat",
+      "low-sodium",
+      "lunch",
+      "side-dishes"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/zucchini-pizza-boats/",
+    "raw_file": "medline/recipes/zucchini-pizza-boats.html"
+  },
+  {
+    "id": "medlineplus:baked-tilapia-with-tomatoes",
+    "title": "Baked Tilapia with Tomatoes",
+    "source": "medlineplus",
+    "categories": [
+      "dairy-free",
+      "dinner",
+      "gluten-sensitive"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "quantity_unresolved",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/baked-tilapia-with-tomatoes/",
+    "raw_file": "medline/recipes/baked-tilapia-with-tomatoes.html"
+  },
+  {
+    "id": "medlineplus:baked-tofu",
+    "title": "Baked Tofu",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "low-fat",
+      "lunch",
+      "side-dishes",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/baked-tofu/",
+    "raw_file": "medline/recipes/baked-tofu.html"
+  },
+  {
+    "id": "medlineplus:classic-macaroni-and-cheese",
+    "title": "Classic Macaroni and Cheese",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "lunch",
+      "side-dishes",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "instruction_fat_amount_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/classic-macaroni-and-cheese/",
+    "raw_file": "medline/recipes/classic-macaroni-and-cheese.html"
+  },
+  {
+    "id": "medlineplus:fruity-french-toast-casserole",
+    "title": "Fruity French Toast Casserole",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "vegetarian"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/fruity-french-toast-casserole/",
+    "raw_file": "medline/recipes/fruity-french-toast-casserole.html"
+  },
+  {
+    "id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+    "title": "Oatmeal Pecan Waffles (or Pancakes)",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/oatmeal-pecan-waffles-or-pancakes/",
+    "raw_file": "medline/recipes/oatmeal-pecan-waffles-or-pancakes.html"
+  },
+  {
+    "id": "medlineplus:overnight-oats-for-one",
+    "title": "Overnight Oats for One",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "low-fat",
+      "low-sodium"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "quantity_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/overnight-oats-for-one/",
+    "raw_file": "medline/recipes/overnight-oats-for-one.html"
+  },
+  {
+    "id": "medlineplus:pupusas-revueltas",
+    "title": "Pupusas Revueltas",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "optional",
+      "price_missing",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/pupusas-revueltas/",
+    "raw_file": "medline/recipes/pupusas-revueltas.html"
+  },
+  {
+    "id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+    "title": "Sesame Noodles with Broccoli and Chicken",
+    "source": "medlineplus",
+    "categories": [
+      "dairy-free",
+      "dinner"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "price_missing"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/sesame-noodles-with-broccoli-and-chicken/",
+    "raw_file": "medline/recipes/sesame-noodles-with-broccoli-and-chicken.html"
+  },
+  {
+    "id": "medlineplus:skillet-braised-chicken",
+    "title": "Skillet Braised Chicken",
+    "source": "medlineplus",
+    "categories": [
+      "dinner",
+      "gluten-sensitive",
+      "lunch"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "meal_role_review_pending",
+      "price_missing",
+      "quantity_unresolved",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/skillet-braised-chicken/",
+    "raw_file": "medline/recipes/skillet-braised-chicken.html"
+  },
+  {
+    "id": "medlineplus:tofu-banana-pudding",
+    "title": "Tofu Banana Pudding",
+    "source": "medlineplus",
+    "categories": [
+      "breakfast",
+      "desserts",
+      "low-fat",
+      "snacks"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "footnote_review",
+      "meal_role_review_pending",
+      "parenthetical_measure_review",
+      "price_missing",
+      "unit_unresolved"
+    ],
+    "source_url": "https://medlineplus.gov/recipes/tofu-banana-pudding/",
+    "raw_file": "medline/recipes/tofu-banana-pudding.html"
+  },
+  {
+    "id": "howtocook:dishes/breakfast/微波炉荷包蛋",
+    "title": "微波炉荷包蛋的做法",
+    "source": "howtocook",
+    "categories": [
+      "breakfast"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%8D%B7%E5%8C%85%E8%9B%8B.md",
+    "raw_file": "howtocook/dishes/breakfast/微波炉荷包蛋.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/水煮牛肉/水煮牛肉",
+    "title": "水煮牛肉的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E6%B0%B4%E7%85%AE%E7%89%9B%E8%82%89/%E6%B0%B4%E7%85%AE%E7%89%9B%E8%82%89.md",
+    "raw_file": "howtocook/dishes/meat_dish/水煮牛肉/水煮牛肉.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/蚂蚁上树",
+    "title": "蚂蚁上树的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E8%9A%82%E8%9A%81%E4%B8%8A%E6%A0%91.md",
+    "raw_file": "howtocook/dishes/meat_dish/蚂蚁上树.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/炒凉粉/炒凉粉",
+    "title": "炒凉粉的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E7%82%92%E5%87%89%E7%B2%89/%E7%82%92%E5%87%89%E7%B2%89.md",
+    "raw_file": "howtocook/dishes/staple/炒凉粉/炒凉粉.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/韭菜盒子",
+    "title": "韭菜盒子的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%9F%AD%E8%8F%9C%E7%9B%92%E5%AD%90.md",
+    "raw_file": "howtocook/dishes/staple/韭菜盒子.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/凉粉/凉粉",
+    "title": "凉粉的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "unit_unresolved",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E5%87%89%E7%B2%89/%E5%87%89%E7%B2%89.md",
+    "raw_file": "howtocook/dishes/staple/凉粉/凉粉.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/炸酱面",
+    "title": "炸酱面的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "formula_or_per_person",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E7%82%B8%E9%85%B1%E9%9D%A2.md",
+    "raw_file": "howtocook/dishes/staple/炸酱面.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/姜葱捞鸡/姜葱捞鸡",
+    "title": "姜葱捞鸡的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1/%E5%A7%9C%E8%91%B1%E6%8D%9E%E9%B8%A1.md",
+    "raw_file": "howtocook/dishes/meat_dish/姜葱捞鸡/姜葱捞鸡.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/粉蒸肉",
+    "title": "粉蒸肉的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "alternative",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "optional",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E7%B2%89%E8%92%B8%E8%82%89.md",
+    "raw_file": "howtocook/dishes/meat_dish/粉蒸肉.md"
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/皮蛋豆腐",
+    "title": "皮蛋豆腐的做法",
+    "source": "howtocook",
+    "categories": [
+      "vegetable_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "unit_unresolved",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%9A%AE%E8%9B%8B%E8%B1%86%E8%85%90.md",
+    "raw_file": "howtocook/dishes/vegetable_dish/皮蛋豆腐.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/咖喱肥牛/咖喱肥牛",
+    "title": "咖喱肥牛的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B/%E5%92%96%E5%96%B1%E8%82%A5%E7%89%9B.md",
+    "raw_file": "howtocook/dishes/meat_dish/咖喱肥牛/咖喱肥牛.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉",
+    "title": "湖南家常红烧肉的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "unit_unresolved",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89.md",
+    "raw_file": "howtocook/dishes/meat_dish/湖南家常红烧肉/湖南家常红烧肉.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/可乐炒饭",
+    "title": "可乐炒饭的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_range",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E5%8F%AF%E4%B9%90%E7%82%92%E9%A5%AD.md",
+    "raw_file": "howtocook/dishes/staple/可乐炒饭.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+    "title": "意式肉酱面的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_range",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2/%E6%84%8F%E5%BC%8F%E8%82%89%E9%85%B1%E9%9D%A2.md",
+    "raw_file": "howtocook/dishes/staple/意式肉酱面/意式肉酱面.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/老干妈拌面",
+    "title": "老干妈拌面的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "formula_or_per_person",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%80%81%E5%B9%B2%E5%A6%88%E6%8B%8C%E9%9D%A2.md",
+    "raw_file": "howtocook/dishes/staple/老干妈拌面.md"
+  },
+  {
+    "id": "howtocook:dishes/staple/蒸卤面",
+    "title": "蒸卤面的做法",
+    "source": "howtocook",
+    "categories": [
+      "staple"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "price_missing",
+      "quantity_unresolved",
+      "servings_require_review",
+      "unit_unresolved",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%92%B8%E5%8D%A4%E9%9D%A2.md",
+    "raw_file": "howtocook/dishes/staple/蒸卤面.md"
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/清炒花菜",
+    "title": "清炒花菜的做法",
+    "source": "howtocook",
+    "categories": [
+      "vegetable_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_range",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E6%B8%85%E7%82%92%E8%8A%B1%E8%8F%9C.md",
+    "raw_file": "howtocook/dishes/vegetable_dish/清炒花菜.md"
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿",
+    "title": "糖拌西红柿的做法",
+    "source": "howtocook",
+    "categories": [
+      "vegetable_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md",
+    "raw_file": "howtocook/dishes/vegetable_dish/糖拌西红柿/糖拌西红柿.md"
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/蒜蓉西兰花",
+    "title": "蒜蓉西兰花的做法",
+    "source": "howtocook",
+    "categories": [
+      "vegetable_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_range",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md",
+    "raw_file": "howtocook/dishes/vegetable_dish/蒜蓉西兰花.md"
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿",
+    "title": "奥尔良风味烤鸡腿的做法",
+    "source": "howtocook",
+    "categories": [
+      "meat_dish"
+    ],
+    "status": "review_priority_only_not_approved",
+    "issues": [
+      "allergen_review_pending",
+      "approximate_or_unquantified",
+      "food_identity_mapping_pending",
+      "ingredient_tool_separation_review",
+      "meal_role_review_pending",
+      "multiple_amounts_review",
+      "nutrition_basis_unconfirmed",
+      "parenthetical_measure_review",
+      "price_missing",
+      "quantity_range",
+      "servings_require_review",
+      "variant_and_instruction_review"
+    ],
+    "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%A5%A5%E5%B0%94%E8%89%AF%E9%A3%8E%E5%91%B3%E7%83%A4%E9%B8%A1%E8%85%BF/%E5%A5%A5%E5%B0%94%E8%89%AF%E9%A3%8E%E5%91%B3%E7%83%A4%E9%B8%A1%E8%85%BF.md",
+    "raw_file": "howtocook/dishes/meat_dish/奥尔良风味烤鸡腿/奥尔良风味烤鸡腿.md"
+  }
+]

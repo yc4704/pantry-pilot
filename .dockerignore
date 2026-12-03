@@ -1,0 +1,9 @@
+.venv
+.runtime
+models
+state
+artifacts
+.git
+__pycache__
+.pytest_cache
+data/sources

@@ -1,0 +1,457 @@
+{
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "release": "SR Legacy April 2018",
+  "foods": [
+    {
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "fdc_id": 168878,
+      "per_100g": {
+        "protein_g": 2.69,
+        "fat_g": 0.28,
+        "carbs_g": 28.17,
+        "kcal": 130.0
+      },
+      "portions": [
+        {
+          "id": "83928",
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "158"
+        }
+      ]
+    },
+    {
+      "description": "Garlic, raw",
+      "fdc_id": 169230,
+      "per_100g": {
+        "carbs_g": 33.06,
+        "kcal": 149.0,
+        "protein_g": 6.36,
+        "fat_g": 0.5
+      },
+      "portions": [
+        {
+          "id": "84478",
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "136"
+        },
+        {
+          "id": "84479",
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "2.8"
+        },
+        {
+          "id": "84480",
+          "amount": "1",
+          "modifier": "clove",
+          "gram_weight": "3"
+        },
+        {
+          "id": "84481",
+          "amount": "3",
+          "modifier": "cloves",
+          "gram_weight": "9"
+        }
+      ]
+    },
+    {
+      "description": "Sugars, granulated",
+      "fdc_id": 169655,
+      "per_100g": {
+        "protein_g": 0.0,
+        "fat_g": 0.0,
+        "kcal": 387.0,
+        "carbs_g": 99.98
+      },
+      "portions": [
+        {
+          "id": "85286",
+          "amount": "1",
+          "modifier": "serving packet",
+          "gram_weight": "2.8"
+        },
+        {
+          "id": "85287",
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "4.2"
+        },
+        {
+          "id": "85288",
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "200"
+        },
+        {
+          "id": "85289",
+          "amount": "1",
+          "modifier": "serving 1 cube",
+          "gram_weight": "2.3"
+        }
+      ]
+    },
+    {
+      "description": "Pasta, dry, enriched",
+      "fdc_id": 169736,
+      "per_100g": {
+        "carbs_g": 74.67,
+        "kcal": 371.0,
+        "fat_g": 1.51,
+        "protein_g": 13.04
+      },
+      "portions": [
+        {
+          "id": "85412",
+          "amount": "1",
+          "modifier": "cup spaghetti",
+          "gram_weight": "91"
+        },
+        {
+          "id": "85413",
+          "amount": "2",
+          "modifier": "oz",
+          "gram_weight": "57"
+        },
+        {
+          "id": "85414",
+          "amount": "1",
+          "modifier": "cup elbows",
+          "gram_weight": "122"
+        },
+        {
+          "id": "85415",
+          "amount": "1",
+          "modifier": "cup penne",
+          "gram_weight": "95"
+        },
+        {
+          "id": "85416",
+          "amount": "1",
+          "modifier": "cup farfalle",
+          "gram_weight": "81"
+        },
+        {
+          "id": "85417",
+          "amount": "1",
+          "modifier": "cup rotini",
+          "gram_weight": "96"
+        },
+        {
+          "id": "85418",
+          "amount": "1",
+          "modifier": "cup shells",
+          "gram_weight": "64"
+        },
+        {
+          "id": "85419",
+          "amount": "1",
+          "modifier": "cup lasagna",
+          "gram_weight": "90"
+        }
+      ]
+    },
+    {
+      "description": "Cauliflower, raw",
+      "fdc_id": 169986,
+      "per_100g": {
+        "carbs_g": 4.97,
+        "kcal": 25.0,
+        "protein_g": 1.92,
+        "fat_g": 0.28
+      },
+      "portions": [
+        {
+          "id": "85818",
+          "amount": "1",
+          "modifier": "cup chopped (1/2\" pieces)",
+          "gram_weight": "107"
+        },
+        {
+          "id": "85819",
+          "amount": "1",
+          "modifier": "floweret",
+          "gram_weight": "13"
+        },
+        {
+          "id": "85820",
+          "amount": "1",
+          "modifier": "head large (6-7\" dia.)",
+          "gram_weight": "840"
+        },
+        {
+          "id": "85821",
+          "amount": "1",
+          "modifier": "head medium (5-6\" dia.)",
+          "gram_weight": "588"
+        },
+        {
+          "id": "85822",
+          "amount": "1",
+          "modifier": "head small (4\" dia.)",
+          "gram_weight": "265"
+        }
+      ]
+    },
+    {
+      "description": "Onions, raw",
+      "fdc_id": 170000,
+      "per_100g": {
+        "fat_g": 0.1,
+        "carbs_g": 9.34,
+        "kcal": 40.0,
+        "protein_g": 1.1
+      },
+      "portions": [
+        {
+          "id": "85855",
+          "amount": "1",
+          "modifier": "cup, chopped",
+          "gram_weight": "160"
+        },
+        {
+          "id": "85856",
+          "amount": "1",
+          "modifier": "cup, sliced",
+          "gram_weight": "115"
+        },
+        {
+          "id": "85857",
+          "amount": "1",
+          "modifier": "tbsp chopped",
+          "gram_weight": "10"
+        },
+        {
+          "id": "85858",
+          "amount": "1",
+          "modifier": "large",
+          "gram_weight": "150"
+        },
+        {
+          "id": "85859",
+          "amount": "1",
+          "modifier": "slice, large (1/4\" thick)",
+          "gram_weight": "38"
+        },
+        {
+          "id": "85860",
+          "amount": "1",
+          "modifier": "medium (2-1/2\" dia)",
+          "gram_weight": "110"
+        },
+        {
+          "id": "85861",
+          "amount": "1",
+          "modifier": "slice, medium (1/8\" thick)",
+          "gram_weight": "14"
+        },
+        {
+          "id": "85862",
+          "amount": "1",
+          "modifier": "small",
+          "gram_weight": "70"
+        },
+        {
+          "id": "85863",
+          "amount": "1",
+          "modifier": "slice, thin",
+          "gram_weight": "9"
+        },
+        {
+          "id": "85864",
+          "amount": "10",
+          "modifier": "rings",
+          "gram_weight": "60"
+        }
+      ]
+    },
+    {
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "fdc_id": 170457,
+      "per_100g": {
+        "carbs_g": 3.89,
+        "kcal": 18.0,
+        "fat_g": 0.2,
+        "protein_g": 0.88
+      },
+      "portions": [
+        {
+          "id": "86681",
+          "amount": "1",
+          "modifier": "cup cherry tomatoes",
+          "gram_weight": "149"
+        },
+        {
+          "id": "86682",
+          "amount": "1",
+          "modifier": "cup, chopped or sliced",
+          "gram_weight": "180"
+        },
+        {
+          "id": "86683",
+          "amount": "1",
+          "modifier": "Italian tomato",
+          "gram_weight": "62"
+        },
+        {
+          "id": "86684",
+          "amount": "1",
+          "modifier": "cherry",
+          "gram_weight": "17"
+        },
+        {
+          "id": "86685",
+          "amount": "1",
+          "modifier": "large whole (3\" dia)",
+          "gram_weight": "182"
+        },
+        {
+          "id": "86686",
+          "amount": "1",
+          "modifier": "medium whole (2-3/5\" dia)",
+          "gram_weight": "123"
+        },
+        {
+          "id": "86687",
+          "amount": "1",
+          "modifier": "slice, medium (1/4\" thick)",
+          "gram_weight": "20"
+        },
+        {
+          "id": "86688",
+          "amount": "1",
+          "modifier": "plum tomato",
+          "gram_weight": "62"
+        },
+        {
+          "id": "86689",
+          "amount": "1",
+          "modifier": "small whole (2-2/5\" dia)",
+          "gram_weight": "91"
+        },
+        {
+          "id": "86690",
+          "amount": "1",
+          "modifier": "slice, thick/large (1/2\" thick)",
+          "gram_weight": "27"
+        },
+        {
+          "id": "86691",
+          "amount": "1",
+          "modifier": "wedge (1/4 of medium tomato)",
+          "gram_weight": "31"
+        },
+        {
+          "id": "86692",
+          "amount": "1",
+          "modifier": "slice, thin/small",
+          "gram_weight": "15"
+        },
+        {
+          "id": "86693",
+          "amount": "1",
+          "modifier": "NLEA serving",
+          "gram_weight": "148"
+        }
+      ]
+    },
+    {
+      "description": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+      "fdc_id": 171192,
+      "per_100g": {
+        "fat_g": 1.61,
+        "carbs_g": 7.43,
+        "kcal": 50.0,
+        "protein_g": 1.39
+      },
+      "portions": [
+        {
+          "id": "88141",
+          "amount": "1",
+          "modifier": "serving 1/2 cup",
+          "gram_weight": "132"
+        }
+      ]
+    },
+    {
+      "description": "Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)",
+      "fdc_id": 171796,
+      "per_100g": {
+        "fat_g": 15.0,
+        "protein_g": 18.59,
+        "carbs_g": 0.0,
+        "kcal": 215.0
+      },
+      "portions": [
+        {
+          "id": "89381",
+          "amount": "4",
+          "modifier": "oz",
+          "gram_weight": "113"
+        }
+      ]
+    },
+    {
+      "description": "Oil, canola",
+      "fdc_id": 172336,
+      "per_100g": {
+        "fat_g": 100.0,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "kcal": 884.0
+      },
+      "portions": [
+        {
+          "id": "90374",
+          "amount": "1",
+          "modifier": "tbsp",
+          "gram_weight": "14"
+        },
+        {
+          "id": "90375",
+          "amount": "1",
+          "modifier": "cup",
+          "gram_weight": "218"
+        },
+        {
+          "id": "90376",
+          "amount": "1",
+          "modifier": "tsp",
+          "gram_weight": "4.5"
+        }
+      ]
+    },
+    {
+      "description": "Egg, whole, cooked, hard-boiled",
+      "fdc_id": 173424,
+      "per_100g": {
+        "kcal": 155.0,
+        "protein_g": 12.58,
+        "fat_g": 10.61,
+        "carbs_g": 1.12
+      },
+      "portions": [
+        {
+          "id": "92498",
+          "amount": "1",
+          "modifier": "cup, chopped",
+          "gram_weight": "136"
+        },
+        {
+          "id": "92499",
+          "amount": "1",
+          "modifier": "tbsp",
+          "gram_weight": "8.5"
+        },
+        {
+          "id": "92500",
+          "amount": "1",
+          "modifier": "large",
+          "gram_weight": "50"
+        }
+      ]
+    }
+  ]
+}

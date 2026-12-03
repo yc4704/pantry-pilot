@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.sqlite binary
+*.zip binary
+data_import/raw/** linguist-vendored
+tests/fixtures/** linguist-vendored
+data/** linguist-generated
+data_import/cleaned/** linguist-generated
+artifacts/*.json linguist-generated

@@ -1,0 +1,10 @@
+﻿profile,breakfast_options,lunch_options,dinner_options,kcal_upper_bound,protein_upper_bound,witness_status,scenario_cost
+standard,3,7,6,3360,180,witness_found,29.38
+budget,3,7,6,3360,180,witness_found,26.71
+quick,2,3,2,3280,172,witness_found,26.71
+no_peanut,3,7,6,3360,180,witness_found,29.38
+zero_budget,3,7,6,3360,180,no_witness_in_restricted_search,
+uncovered_cuisine,3,7,6,3360,180,witness_found,26.71
+no_milk,1,2,2,2120,148,no_witness_in_restricted_search,
+no_soy,1,4,4,3360,168,witness_found,29.49
+no_milk_or_soy,0,1,1,1760,136,no_witness_in_restricted_search,

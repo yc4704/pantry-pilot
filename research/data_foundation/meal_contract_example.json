@@ -1,0 +1,20 @@
+{
+  "schema_version": "proposed-0.2",
+  "status": "design_example_not_runtime_schema_or_source_record",
+  "recipe": {
+    "id": "placeholder_recipe",
+    "revision": 1,
+    "provenance": {"url": null, "raw_file": null, "sha256": null, "retrieved_at": null, "reuse_basis": null},
+    "raw_ingredient_lines": [],
+    "ingredient_lines": [],
+    "yield": {"raw_text": null, "quantity": null, "unit": null, "servings_count": null},
+    "nutrition": {"basis": null, "kcal": null, "protein_g": null, "source": null, "variant_id": null, "status": "unknown"},
+    "time": {"active_minutes": null, "cook_minutes": null, "passive_minutes": null, "total_elapsed_minutes": null},
+    "annotations": {"slots": [], "role": "unknown", "cuisine": "unknown", "reviewer": null, "evidence": null},
+    "portion_policy": {"min_source_servings": null, "max_source_servings": null, "step": null, "review_status": "pending"},
+    "restrictions": {"review_status": "unknown", "labels": []},
+    "quality": {"ingestion_state": "discovered", "quantity_ready": false, "nutrition_ready": false, "price_ready": false, "meal_reviewed": false}
+  },
+  "meal_instance": {"day": 1, "slot": "dinner", "template_id": null, "components": [], "locked": false, "revision": 1},
+  "price_quote": {"food_id": null, "currency": "USD", "region": null, "store": null, "observed_at": null, "source": null, "package_quantity": null, "unit": null, "package_price": null, "kind": "unknown"}
+}

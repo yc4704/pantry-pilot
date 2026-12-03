@@ -1,0 +1,761 @@
+[
+  {
+    "id": "overnight-oatmeal",
+    "title": "Overnight Oatmeal",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "source_servings": 4,
+    "minutes": 375,
+    "cuisine": "general",
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "rolled_oats",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "lowfat_yogurt",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "lowfat_milk",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "mixed_berries",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "apple_chopped",
+        "quantity": 0.5,
+        "unit": "cup"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 160,
+      "protein_g": 8,
+      "carbs_g": 27,
+      "fat_g": 3
+    },
+    "instructions": [
+      "Combine the oats with yogurt and milk. Add the fruit before chilling or before eating.",
+      "Cover and chill for 6–12 hours. Keep leftovers refrigerated."
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "data_notes": "Total time includes at least 6 hours chilling. Source offers nonfat or 1% milk; low-fat milk selected. The source's stated yield is retained despite the listed volume seeming smaller.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "tofu-scramble",
+    "title": "Tofu Scramble",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "source_servings": 5,
+    "minutes": 20,
+    "cuisine": "general",
+    "meal_types": [
+      "breakfast",
+      "lunch"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "extra_firm_tofu",
+        "quantity": 14,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "onion_chopped",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "bell_pepper_chopped",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "frozen_spinach",
+        "quantity": 10,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cheddar",
+        "quantity": 1,
+        "unit": "oz"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 140,
+      "protein_g": 11,
+      "carbs_g": 10,
+      "fat_g": 7
+    },
+    "instructions": [
+      "Press and crumble tofu.",
+      "Soften onion and pepper in oil for about 5–7 minutes, then stir in spinach and seasonings.",
+      "Add tofu and heat thoroughly, then scatter cheese on top. Refrigerate leftovers promptly."
+    ],
+    "allergens": [
+      "soy",
+      "milk"
+    ],
+    "data_notes": "Garlic powder selected from the source alternative. Cheese is included; this recipe is not dairy-free or vegan.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "blueberry-tofu-smoothie",
+    "title": "Blueberry Tofu Smoothie",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "source_servings": 4,
+    "minutes": 5,
+    "cuisine": "general",
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "blueberries_frozen",
+        "quantity": 0.75,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "banana",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "vanilla_soy_milk",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "silken_tofu",
+        "quantity": 3,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "orange_juice",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "lime_juice",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 90,
+      "protein_g": 3,
+      "carbs_g": 16,
+      "fat_g": 2
+    },
+    "instructions": [
+      "Blend the listed ingredients until smooth and serve immediately.",
+      "Keep unused portions refrigerated."
+    ],
+    "allergens": [
+      "soy"
+    ],
+    "data_notes": "A source serving is small. Source-reported 4 servings retained. Soy milk is required for this catalog version; almond substitution is not represented.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "skillet-mac-and-cheese",
+    "title": "Skillet Mac and Cheese",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "source_servings": 4,
+    "minutes": 30,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "water",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "macaroni_dry",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "butter",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "flour",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "dry_mustard",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "lowfat_milk",
+        "quantity": 1.25,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cheddar",
+        "quantity": 5,
+        "unit": "oz"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 340,
+      "protein_g": 16,
+      "carbs_g": 37,
+      "fat_g": 13
+    },
+    "instructions": [
+      "Boil water in a skillet, add pasta and butter, and simmer covered for five minutes.",
+      "Mix flour, salt and mustard with a little milk, then add the rest of the milk.",
+      "Uncover the pasta and reduce excess water. Stir in the milk mixture and cheese; heat and stir until thickened."
+    ],
+    "allergens": [
+      "wheat",
+      "milk"
+    ],
+    "data_notes": "Butter and dry mustard selected from source alternatives. Source explicitly equates cheddar to 5 ounces; no generic cup-to-gram conversion.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "one-pan-spaghetti",
+    "title": "One-Pan Spaghetti",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "source_servings": 10,
+    "minutes": 40,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "ground_beef",
+        "quantity": 0.5,
+        "unit": "lb"
+      },
+      {
+        "ingredient_id": "onion_medium",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "water",
+        "quantity": 3.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "tomato_sauce",
+        "quantity": 15,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "oregano",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "rosemary",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "spaghetti_dry",
+        "quantity": 12,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "parmesan",
+        "quantity": 4,
+        "unit": "oz"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 240,
+      "protein_g": 13,
+      "carbs_g": 30,
+      "fat_g": 7
+    },
+    "instructions": [
+      "Brown beef with chopped onion; drain the released fat.",
+      "Add water, tomato sauce and seasonings and bring to a boil.",
+      "Stir in spaghetti, cover and simmer 10–15 minutes, stirring frequently. Add parmesan when the pasta is tender."
+    ],
+    "allergens": [
+      "wheat",
+      "milk"
+    ],
+    "data_notes": "Garlic powder selected. Source explicitly gives 12 oz spaghetti and 4 oz parmesan. Recipe is divided into ten source portions.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "beef-and-broccoli",
+    "title": "Beef and Broccoli",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "source_servings": 7,
+    "minutes": 45,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "ground_beef",
+        "quantity": 0.75,
+        "unit": "lb"
+      },
+      {
+        "ingredient_id": "ground_ginger",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 0.75,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "brown_sugar",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "soy_sauce_low_sodium",
+        "quantity": 0.25,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cornstarch",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sesame_oil",
+        "quantity": 1,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "red_pepper_flakes",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "water",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "broccoli_chopped",
+        "quantity": 4,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "bulgur_cooked",
+        "quantity": 3,
+        "unit": "cup"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 210,
+      "protein_g": 13,
+      "carbs_g": 23,
+      "fat_g": 7
+    },
+    "instructions": [
+      "Brown beef with ginger and garlic in a skillet.",
+      "Combine the sauce ingredients, add to beef and cook for five minutes.",
+      "Add broccoli and cook until tender. Serve with the measured cooked bulgur."
+    ],
+    "allergens": [
+      "soy",
+      "wheat",
+      "sesame"
+    ],
+    "data_notes": "Bulgur is already cooked; inventory and simulated price use cooked-cup units. The source does not specify ground-beef fat percentage here; the catalog uses the lean 15% fat identity as a disclosed approximation.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "rice-with-chicken-and-vegetables",
+    "title": "Rice with Chicken and Vegetables",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "source_servings": 7,
+    "minutes": 65,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 3,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "onion_chopped",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "chicken_breast_raw",
+        "quantity": 1,
+        "unit": "lb"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 0.75,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "jalapeno_minced",
+        "quantity": 2,
+        "unit": "tbsp"
+      },
+      {
+        "ingredient_id": "bell_pepper_chopped",
+        "quantity": 1.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "tomatoes_diced_canned",
+        "quantity": 28,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "corn",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "chili_powder",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "salt",
+        "quantity": 0.25,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "brown_rice_cooked",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cilantro_chopped",
+        "quantity": 0.3333333333333333,
+        "unit": "cup"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 220,
+      "protein_g": 17,
+      "carbs_g": 29,
+      "fat_g": 4.5
+    },
+    "instructions": [
+      "Soften onion in oil, then add chicken pieces and cook through.",
+      "Add garlic, peppers, tomatoes, corn and spices; simmer until the vegetables are cooked.",
+      "Mix in cooked rice and finish with cilantro."
+    ],
+    "allergens": [],
+    "data_notes": "Upper bound of total time (55–65 min), garlic powder and corn variants. Optional cheese excluded. Cooked rice must be available; no raw rice conversion. Source equates tomatoes to a 28-ounce can.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "vegetarian-chili",
+    "title": "Vegetarian Chili",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "source_servings": 8,
+    "minutes": 45,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "vegetable_oil",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "onion_medium",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "green_bell_pepper",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "mushrooms_sliced",
+        "quantity": 2,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "corn",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "pinto_beans_can",
+        "quantity": 1,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "tomato_sauce",
+        "quantity": 8,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "tomatoes_stewed_canned",
+        "quantity": 14.5,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "bulgur_dry",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "water",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "oregano",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cumin",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "chili_powder",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "cheddar",
+        "quantity": 3,
+        "unit": "oz"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 180,
+      "protein_g": 9,
+      "carbs_g": 24,
+      "fat_g": 6
+    },
+    "instructions": [
+      "Drain and rinse beans. Soften garlic, onion, pepper and mushrooms in oil.",
+      "Add everything except cheese and simmer covered until bulgur softens, about 10–15 minutes.",
+      "Top with cheddar."
+    ],
+    "allergens": [
+      "wheat",
+      "milk"
+    ],
+    "data_notes": "Bean count means 15.5-ounce can before draining, not drained weight. Grated cheddar 3/4 cup normalized to 3 oz from explicit 1 1/4 cup=5 oz equivalence for same ingredient in skillet-mac-and-cheese. Includes dairy.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "applesauce-french-toast",
+    "quantities_complete": false,
+    "title": "Applesauce French Toast",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "source_servings": 6,
+    "minutes": 15,
+    "cuisine": "general",
+    "meal_types": [
+      "breakfast"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "egg",
+        "quantity": 2,
+        "unit": "count"
+      },
+      {
+        "ingredient_id": "lowfat_milk",
+        "quantity": 0.5,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "cinnamon",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "sugar",
+        "quantity": 2,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "vanilla",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "applesauce_unsweetened",
+        "quantity": 0.25,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "whole_wheat_bread_slice",
+        "quantity": 6,
+        "unit": "count"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 140,
+      "protein_g": 8,
+      "carbs_g": 24,
+      "fat_g": 3.5
+    },
+    "instructions": [
+      "Whisk eggs, milk, cinnamon, sugar, vanilla and applesauce.",
+      "Briefly soak bread slices. Cook on a lightly greased pan over medium heat until browned on both sides.",
+      "Serve hot; refrigerate leftovers promptly."
+    ],
+    "allergens": [
+      "egg",
+      "milk",
+      "wheat"
+    ],
+    "data_notes": "Source uses unquantified pan grease, excluded from costing without guessing quantity. Source nutrition retained; one serving means one toast slice.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  },
+  {
+    "id": "green-pea-soup",
+    "title": "Green Pea Soup",
+    "source_url": "https://medlineplus.gov/recipes/green-pea-soup/",
+    "source_servings": 4,
+    "minutes": 20,
+    "cuisine": "general",
+    "meal_types": [
+      "lunch",
+      "dinner"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "canned_peas_undrained",
+        "quantity": 30,
+        "unit": "oz"
+      },
+      {
+        "ingredient_id": "lowfat_milk",
+        "quantity": 1,
+        "unit": "cup"
+      },
+      {
+        "ingredient_id": "vegetable_bouillon",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "onion_powder",
+        "quantity": 3,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "garlic_powder",
+        "quantity": 0.5,
+        "unit": "tsp"
+      },
+      {
+        "ingredient_id": "black_pepper",
+        "quantity": 0.25,
+        "unit": "tsp"
+      }
+    ],
+    "nutrition_per_serving": {
+      "kcal": 120,
+      "protein_g": 9,
+      "carbs_g": 22,
+      "fat_g": 0.5
+    },
+    "instructions": [
+      "Warm peas with canning liquid; mash to desired texture.",
+      "Stir in milk, bouillon and seasonings; simmer fifteen minutes.",
+      "Serve warm and refrigerate leftovers promptly."
+    ],
+    "allergens": [
+      "milk",
+      "soy",
+      "wheat"
+    ],
+    "data_notes": "Vegetable bouillon and optional pepper included. Bouillon conservatively flagged soy/wheat pending package verification. Undrained 2x15-ounce cans become 30 oz; onion powder 1 tbsp becomes 3 tsp.",
+    "nutrition_basis": "Source-reported per-serving label; not independently recomputed; approximate for source alternatives."
+  }
+]

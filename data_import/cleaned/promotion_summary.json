@@ -1,0 +1,11 @@
+{
+  "reviewed": 60,
+  "new_source_recipes": 19,
+  "new_meal_combinations": 5,
+  "new_selectable_meals": 14,
+  "source_decisions": {
+    "planning": 15,
+    "component_only": 4,
+    "blocked": 41
+  }
+}

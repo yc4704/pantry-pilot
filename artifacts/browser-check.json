@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "checks": [
+    "new English and Chinese recipes rendered in saved menu",
+    "all 60 review decisions visible",
+    "23 selectable meal options",
+    "21 editable slots",
+    "invalid portion invalidates approval",
+    "negative pantry rejected before request",
+    "manual check and save without LLM",
+    "mobile no page overflow",
+    "no JS errors"
+  ],
+  "fixture": "Manual source-grounded test fixture; not an AI-generated plan",
+  "profile": {
+    "budget": 500,
+    "kcal_min": 2108,
+    "kcal_max": 2209,
+    "protein_min": 101
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "rolled_oats": {
+    "name": "Rolled oats, uncooked",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "allergens": []
+  },
+  "lowfat_yogurt": {
+    "name": "Low-fat plain yogurt",
+    "unit": "cup",
+    "price_per_unit": 1.2,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "allergens": [
+      "milk"
+    ]
+  },
+  "lowfat_milk": {
+    "name": "Low-fat milk",
+    "unit": "cup",
+    "price_per_unit": 0.35,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "allergens": [
+      "milk"
+    ]
+  },
+  "mixed_berries": {
+    "name": "Berries, fresh or frozen",
+    "unit": "cup",
+    "price_per_unit": 1.8,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "allergens": []
+  },
+  "apple_chopped": {
+    "name": "Apple, chopped",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/overnight-oatmeal/",
+    "allergens": []
+  },
+  "extra_firm_tofu": {
+    "name": "Extra firm tofu",
+    "unit": "oz",
+    "price_per_unit": 0.19,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": [
+      "soy"
+    ]
+  },
+  "onion_chopped": {
+    "name": "Onion, chopped",
+    "unit": "cup",
+    "price_per_unit": 0.5,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "bell_pepper_chopped": {
+    "name": "Bell pepper, chopped",
+    "unit": "cup",
+    "price_per_unit": 0.9,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "vegetable_oil": {
+    "name": "Vegetable oil",
+    "unit": "tsp",
+    "price_per_unit": 0.035,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "frozen_spinach": {
+    "name": "Frozen chopped spinach, thawed and drained",
+    "unit": "oz",
+    "price_per_unit": 0.14,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "garlic_powder": {
+    "name": "Garlic powder",
+    "unit": "tsp",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "salt": {
+    "name": "Salt",
+    "unit": "tsp",
+    "price_per_unit": 0.01,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "black_pepper": {
+    "name": "Ground black pepper",
+    "unit": "tsp",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": []
+  },
+  "cheddar": {
+    "name": "Cheddar cheese",
+    "unit": "oz",
+    "price_per_unit": 0.35,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+    "allergens": [
+      "milk"
+    ]
+  },
+  "blueberries_frozen": {
+    "name": "Blueberries, frozen",
+    "unit": "cup",
+    "price_per_unit": 1.4,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": []
+  },
+  "banana": {
+    "name": "Banana",
+    "unit": "count",
+    "price_per_unit": 0.3,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": []
+  },
+  "vanilla_soy_milk": {
+    "name": "Vanilla soy milk",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": [
+      "soy"
+    ]
+  },
+  "silken_tofu": {
+    "name": "Silken tofu",
+    "unit": "oz",
+    "price_per_unit": 0.2,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": [
+      "soy"
+    ]
+  },
+  "orange_juice": {
+    "name": "Orange juice",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": []
+  },
+  "lime_juice": {
+    "name": "Lime juice",
+    "unit": "tsp",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/blueberry-tofu-smoothie/",
+    "allergens": []
+  },
+  "water": {
+    "name": "Water",
+    "unit": "cup",
+    "price_per_unit": 0,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "allergens": []
+  },
+  "macaroni_dry": {
+    "name": "Macaroni, dry",
+    "unit": "cup",
+    "price_per_unit": 0.5,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "butter": {
+    "name": "Butter",
+    "unit": "tsp",
+    "price_per_unit": 0.04,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "allergens": [
+      "milk"
+    ]
+  },
+  "flour": {
+    "name": "All-purpose flour",
+    "unit": "tbsp",
+    "price_per_unit": 0.025,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "dry_mustard": {
+    "name": "Dry mustard",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/skillet-mac-and-cheese/",
+    "allergens": []
+  },
+  "ground_beef": {
+    "name": "Lean ground beef (15% fat)",
+    "unit": "lb",
+    "price_per_unit": 5,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "onion_medium": {
+    "name": "Medium onion",
+    "unit": "count",
+    "price_per_unit": 0.6,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "tomato_sauce": {
+    "name": "Canned tomato sauce",
+    "unit": "oz",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "oregano": {
+    "name": "Dried oregano",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "sugar": {
+    "name": "Sugar",
+    "unit": "tsp",
+    "price_per_unit": 0.015,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "rosemary": {
+    "name": "Dried rosemary",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": []
+  },
+  "spaghetti_dry": {
+    "name": "Spaghetti, dry",
+    "unit": "oz",
+    "price_per_unit": 0.12,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "parmesan": {
+    "name": "Grated parmesan",
+    "unit": "oz",
+    "price_per_unit": 0.6,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/one-pan-spaghetti/",
+    "allergens": [
+      "milk"
+    ]
+  },
+  "ground_ginger": {
+    "name": "Ground ginger",
+    "unit": "tsp",
+    "price_per_unit": 0.12,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": []
+  },
+  "brown_sugar": {
+    "name": "Brown sugar, packed",
+    "unit": "tbsp",
+    "price_per_unit": 0.04,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": []
+  },
+  "soy_sauce_low_sodium": {
+    "name": "Low-sodium soy sauce",
+    "unit": "cup",
+    "price_per_unit": 0.8,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": [
+      "soy",
+      "wheat"
+    ]
+  },
+  "cornstarch": {
+    "name": "Cornstarch",
+    "unit": "tsp",
+    "price_per_unit": 0.025,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": []
+  },
+  "sesame_oil": {
+    "name": "Sesame oil",
+    "unit": "tbsp",
+    "price_per_unit": 0.25,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": [
+      "sesame"
+    ]
+  },
+  "red_pepper_flakes": {
+    "name": "Red pepper flakes",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": []
+  },
+  "broccoli_chopped": {
+    "name": "Broccoli, chopped",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": []
+  },
+  "bulgur_cooked": {
+    "name": "Bulgur, already cooked",
+    "unit": "cup",
+    "price_per_unit": 0.45,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "chicken_breast_raw": {
+    "name": "Boneless skinless chicken breast, raw",
+    "unit": "lb",
+    "price_per_unit": 3.5,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "jalapeno_minced": {
+    "name": "Jalapeno, minced",
+    "unit": "tbsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "tomatoes_diced_canned": {
+    "name": "Canned diced tomatoes with juice",
+    "unit": "oz",
+    "price_per_unit": 0.07,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "corn": {
+    "name": "Corn kernels, cooked or thawed",
+    "unit": "cup",
+    "price_per_unit": 0.6,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "cumin": {
+    "name": "Ground cumin",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "chili_powder": {
+    "name": "Chili powder",
+    "unit": "tsp",
+    "price_per_unit": 0.1,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "brown_rice_cooked": {
+    "name": "Brown rice, already cooked",
+    "unit": "cup",
+    "price_per_unit": 0.35,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "cilantro_chopped": {
+    "name": "Fresh cilantro, chopped",
+    "unit": "cup",
+    "price_per_unit": 0.5,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/rice-with-chicken-and-vegetables/",
+    "allergens": []
+  },
+  "green_bell_pepper": {
+    "name": "Green bell pepper",
+    "unit": "count",
+    "price_per_unit": 0.7,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "allergens": []
+  },
+  "mushrooms_sliced": {
+    "name": "Mushrooms, sliced",
+    "unit": "cup",
+    "price_per_unit": 0.8,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "allergens": []
+  },
+  "pinto_beans_can": {
+    "name": "Pinto beans, one 15.5-ounce can before draining",
+    "unit": "count",
+    "price_per_unit": 0.9,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "allergens": []
+  },
+  "tomatoes_stewed_canned": {
+    "name": "Canned stewed tomatoes with juice",
+    "unit": "oz",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "allergens": []
+  },
+  "bulgur_dry": {
+    "name": "Bulgur, uncooked",
+    "unit": "cup",
+    "price_per_unit": 0.9,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/vegetarian-chili/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "egg": {
+    "name": "Egg",
+    "unit": "count",
+    "price_per_unit": 0.25,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "allergens": [
+      "egg"
+    ]
+  },
+  "cinnamon": {
+    "name": "Ground cinnamon",
+    "unit": "tsp",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "allergens": []
+  },
+  "vanilla": {
+    "name": "Vanilla extract",
+    "unit": "tsp",
+    "price_per_unit": 0.2,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "allergens": []
+  },
+  "applesauce_unsweetened": {
+    "name": "Unsweetened applesauce",
+    "unit": "cup",
+    "price_per_unit": 0.65,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "allergens": []
+  },
+  "whole_wheat_bread_slice": {
+    "name": "Whole-wheat bread slice",
+    "unit": "count",
+    "price_per_unit": 0.2,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/applesauce-french-toast/",
+    "allergens": [
+      "wheat"
+    ]
+  },
+  "canned_peas_undrained": {
+    "name": "Canned peas, including liquid",
+    "unit": "oz",
+    "price_per_unit": 0.065,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/green-pea-soup/",
+    "allergens": []
+  },
+  "vegetable_bouillon": {
+    "name": "Vegetable bouillon (check package allergens)",
+    "unit": "tsp",
+    "price_per_unit": 0.12,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/green-pea-soup/",
+    "allergens": [
+      "soy",
+      "wheat"
+    ]
+  },
+  "onion_powder": {
+    "name": "Onion powder",
+    "unit": "tsp",
+    "price_per_unit": 0.08,
+    "price_basis": "classroom scenario, not observed market price",
+    "source_url": "https://medlineplus.gov/recipes/green-pea-soup/",
+    "allergens": []
+  }
+}
