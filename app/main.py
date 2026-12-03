@@ -109,7 +109,12 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.get('/api/plans/latest')
     def latest():
-        return store.latest()
+        saved = store.latest()
+        if saved is not None:
+            # Return a fresh view; never rewrite the historical approved payload.
+            saved['assessment'] = assess(Profile(**saved['profile']), [Meal(**m) for m in saved['meals']], catalog)
+            saved['status'] = 'ready_for_review' if saved['assessment']['passed'] else 'needs_changes'
+        return saved
 
     @app.get('/')
     def index():

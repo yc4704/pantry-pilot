@@ -60,3 +60,47 @@ def score(profile, meals, catalog):
             'budget_met': budget_ok, 'grocery_to_buy': quantities,
             'all_constraints_met': all([coverage_ok, valid, restrictions_ok, time_ok, slots_ok,
                                          calorie_days == 7, protein_days == 7, budget_ok])}
+
+
+def practical_score(profile, meals, catalog):
+    """Independent check of declared product rules; shares policy data, not production helpers."""
+    policy = catalog['meal_quality_policy']; rules = policy['recipes']
+    lookup = {r['id']: r for r in catalog['recipes']}
+    counts, breakfasts, mains, families = Counter(), Counter(), Counter(), Counter()
+    same_day = defaultdict(list); slots = {}
+    outside, unsuitable, energy_errors = 0, 0, 0
+    max_rice, max_eggs = 0., 0.
+    for m in meals:
+        rid = m['recipe_id']; r = lookup.get(rid); q = m['servings']; rule = rules.get(rid)
+        counts[rid] += 1
+        fam = (rule or {}).get('family', rid)
+        same_day[m['day']].append(fam); slots[m['day'], m['meal']] = fam
+        if m['meal'] == 'breakfast': breakfasts[rid] += 1
+        else: mains[rid] += 1; families[fam] += 1
+        if not r or not rule:
+            unsuitable += 1; continue
+        outside += not rule['min'] - 1e-6 <= q <= rule['max'] + 1e-6
+        unsuitable += not rule.get('standalone', True)
+        low, high = (.15, .4) if m['meal'] == 'breakfast' else (.25, .5)
+        kcal = q * r['nutrition_per_serving']['kcal']
+        energy_errors += not profile['kcal_min'] * low - 1e-6 <= kcal <= profile['kcal_max'] * high + 1e-6
+        for row in r['ingredients']:
+            amount = q * row['quantity'] / r['source_servings']
+            if row['ingredient_id'] == 'rice_cooked_g': max_rice = max(max_rice, amount)
+            if row['ingredient_id'] == 'egg_hardboiled': max_eggs = max(max_eggs, amount)
+    repeat_errors = sum(n > max(policy['breakfast_repeat_limit'], policy['main_repeat_limit']) or breakfasts[rid] > policy['breakfast_repeat_limit'] or mains[rid] > policy['main_repeat_limit'] for rid, n in counts.items())
+    family_errors = sum(n > policy['main_repeat_limit'] for n in families.values())
+    same_day_errors = sum(len(f) != len(set(f)) for f in same_day.values())
+    consecutive_errors = 0; limit = policy['consecutive_slot_limit']
+    for s in ('breakfast', 'lunch', 'dinner'):
+        for end in range(limit + 1, 8):
+            window = [slots.get((d, s)) for d in range(end - limit, end + 1)]
+            consecutive_errors += None not in window and len(set(window)) == 1
+    coverage = Counter((m['day'], m['meal']) for m in meals)
+    complete = set(coverage) == {(d, s) for d in range(1, 8) for s in ('breakfast', 'lunch', 'dinner')} and all(n == 1 for n in coverage.values())
+    return {'unique_recipes': len(counts), 'max_recipe_occurrences': max(counts.values(), default=0),
+        'portion_violations': outside, 'standalone_violations': unsuitable, 'meal_energy_violations': energy_errors,
+        'repeat_violations': repeat_errors, 'family_repeat_violations': family_errors,
+        'same_day_repeats': same_day_errors, 'consecutive_repeat_violations': consecutive_errors,
+        'max_cooked_rice_g_per_meal': round(max_rice, 2), 'max_hardboiled_eggs_per_meal': round(max_eggs, 2),
+        'practical_checks_met': complete and not any((outside, unsuitable, energy_errors, repeat_errors, family_errors, same_day_errors, consecutive_errors))}

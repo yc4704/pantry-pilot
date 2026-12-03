@@ -6,15 +6,14 @@ not a globally optimal weekly diet solver. The full weekly verifier is authorita
 from itertools import product
 
 from .core import SLOTS, assess
-
-GRID = tuple(i / 4 for i in range(1, 17))
-
+from .quality import portion_options, portion_rule, meal_energy_ok
 
 def repair_portions(profile, meals, catalog):
     event = {'tool': 'portion_grid_search', 'changed_meals': 0,
-             'scope': 'Same recipes; quarter-serving grid 0.25–4. Daily cost heuristic; full week rechecked.'}
+             'scope': 'Same recipes; reviewed quarter-serving ranges where available. Practical portions before cost; full week rechecked.'}
     before = assess(profile, meals, catalog)
-    structural = {'coverage', 'unknown_recipe', 'allergen', 'excluded_ingredient', 'cooking_time', 'meal_type', 'missing_quantity', 'missing_price'}
+    structural = {'coverage', 'unknown_recipe', 'allergen', 'excluded_ingredient', 'cooking_time', 'meal_type', 'missing_quantity', 'missing_price',
+                  'standalone_meal', 'portion_policy_missing', 'recipe_repetition', 'family_repetition', 'same_day_repeat', 'consecutive_repeat'}
     if before['passed'] or any(v['code'] in structural for v in before['violations']):
         event['skipped'] = 'Already passes or has non-portion errors'
         return meals, event
@@ -35,7 +34,8 @@ def repair_portions(profile, meals, catalog):
                     ingredient_vectors.setdefault(row['ingredient_id'], [0., 0., 0.])[position] += row['quantity'] / recipe['source_servings']
             prices = {i: profile.prices.get(i, catalog['ingredients'][i]['price_per_unit']) for i in ingredient_vectors}
             best, best_score = None, None
-            for portions in product(GRID, repeat=3):
+            grids = [tuple(p for p in portion_options(r, catalog) if 'meal_quality_policy' not in catalog or meal_energy_ok(profile, r, p, slot)) for r, slot in zip(selected, SLOTS)]
+            for portions in product(*grids):
                 calories = sum(k * p for k, p in zip(kcal, portions))
                 if not profile.kcal_min - 1e-6 <= calories <= profile.kcal_max + 1e-6:
                     continue
@@ -44,7 +44,8 @@ def repair_portions(profile, meals, catalog):
                 cost = sum(max(0, sum(v * p for v, p in zip(vector, portions)) - stock_share.get(i, 0)) * (prices[i] or 0)
                            for i, vector in ingredient_vectors.items())
                 distance = sum(abs(m.servings - p) for m, p in zip(original, portions))
-                candidate_score = (round(cost, 8), distance)
+                practical_distance = sum(abs(p - (portion_rule(r, catalog) or {}).get('preferred', m.servings)) for r, m, p in zip(selected, original, portions))
+                candidate_score = (cost > profile.budget / 7, practical_distance, round(cost, 8), distance)
                 if best_score is None or candidate_score < best_score:
                     best, best_score = portions, candidate_score
             cache[key] = best

@@ -1,5 +1,17 @@
 # Verification record
 
+## Practical meal portions and repetition — 2026-12-03
+
+- Final fresh regression: **100 Python tests passed**, one upstream Starlette/AnyIO deprecation warning; **3 Node tests passed** and JavaScript syntax passed. Coverage includes realistic portion limits, recipe-family repetition, bounded repair, manual edits, independent metrics and rechecking historical saved plans without rewriting them. The rebuilt container returned HTTP 200 for health, the webpage and its 34-record catalog, including policy `meal-prep-v1`.
+- New app-authored policy: four occurrences per recipe/week, at most two consecutive days in the same slot, no same-day recipe/family duplication, reviewed source-portion ranges and per-meal energy distribution. Four former options remain references, leaving **19 standalone choices / 34 records**. Source ingredient quantities and nutritional labels were not changed.
+- Actual GLM comparison: `artifacts/practical-meals-20261203T220729Z.json` preserves every first-run outcome, including initial HTTP 503. Retrying only that case produced `artifacts/practical-meals-20261203T221411Z.json`: HTTP 200, `ready_for_review`, **9 unique recipes**, maximum **4** occurrences, **7/7 days** meeting calorie/protein targets, scenario cost **$59.86**, 47.75 seconds. The historical paired draft had two recipes, one repeated 14 times, and a meal with 687.5 g cooked rice and 5.5 hard-boiled eggs. The new draft's maxima are 250 g and 2 eggs. These ingredient numbers describe these meals, not universal dietary limits.
+- The unchanged 30-minute modification case returns `needs_changes`: the current filtered catalog and bounded search did not produce a compliant week. An explicitly separate control retaining the other modified requirements but removing the time limit passes: 9 recipes, max 4 occurrences, 7/7 calorie/protein days and $59.57 scenario cost in 10.55 seconds. The control is not a successful result for the original 30-minute request.
+- Zero budget and empty pantry remain `needs_changes`. Oversized manual edits fail verification and approval returns HTTP 422. Existing saved-plan state was unchanged in both live runs. Recipe/portion repairs are deterministic tool contributions recorded separately from GLM output.
+- Browser inspection verified source-portion labels, reference-only recipe labels, expanded ingredient quantities and disabled approval for a failing manual draft; no captured console errors. The final app container was rebuilt after code simplification.
+- **Limits:** synthetic development cases, not held-out effectiveness or taste testing. A constrained search failure is not proof of infeasibility. Short-cooking-time coverage needs expansion; hosted rate limits persist. Rules are product defaults, not medical validation. All costs remain proportional classroom scenario estimates.
+
+Chinese explanation: [餐单实用性优化与验证](docs/餐单实用性优化与验证.md). Reproduce all real API cases with `python scripts/check_practical_meals.py`, or retry one using `--case initial`.
+
 ## GLM text migration and local Qwen removal — 2026-12-03
 
 - Default text provider: **GLM-4.7-Flash through BigModel**. Photo recognition remains **GLM-4.6V-Flash**, using the same server-side standard API key. No local model is required for normal startup.

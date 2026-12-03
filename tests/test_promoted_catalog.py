@@ -33,7 +33,9 @@ def test_chinese_meal_is_calculated_and_enters_real_grocery_totals():
              for d in range(1, 8) for s in ('breakfast', 'lunch', 'dinner')]
     p = Profile(budget=500, kcal_min=500, kcal_max=6000, protein_min=0)
     result = assess(p, meals, catalog)
-    assert result['passed'], result['violations']
+    # This deliberately repeated arithmetic fixture is no longer a practical week.
+    assert not result['passed']
+    assert {v['code'] for v in result['violations']} <= {'recipe_repetition', 'family_repetition', 'same_day_repeat', 'consecutive_repeat'}
     cauliflower = next(g for g in result['groceries'] if g['ingredient_id'] == 'cauliflower_raw_g')
     assert cauliflower['required'] == pytest.approx(2100)
     assert 'classroom scenario' in cauliflower['price_basis']

@@ -27,6 +27,9 @@ def load_catalog(directory=DATA_DIR):
             for key in group:
                 catalog['ingredients'][key]['food_identity'] = group[0]
     validate_catalog(catalog)
+    quality_file = Path(directory) / 'meal_quality.json'
+    if quality_file.exists():
+        catalog['meal_quality_policy'] = json.loads(quality_file.read_text(encoding='utf-8'))
     return catalog
 
 
@@ -174,7 +177,12 @@ def assess(profile: Profile, meals: list[Meal], catalog):
         available = {r.get('cuisine', 'general').lower() for r in catalog['recipes']}
         if not any(profile.cuisine_preference.lower() in cuisine for cuisine in available):
             warnings.append('This small library does not have verified coverage of your preferred cuisine.')
-    return {'passed': not errors, 'violations': errors, 'warnings': warnings,
+    from .quality import quality_assessment
+    quality = quality_assessment(profile, meals, catalog)
+    if quality is not None:
+        errors.extend(quality['violations'])
+        warnings.append('Meal-prep defaults limit repetition, source portions and energy distribution. These are product rules, not clinical dietary limits; taste and practicality still need your review.')
+    return {'passed': not errors, 'violations': errors, 'warnings': warnings, 'meal_quality': quality,
             'days': [{k: round(v, 3) if isinstance(v, float) else v for k, v in d.items()} for d in days],
             'estimated_purchase_cost': round(total, 2) if priced else None,
             'groceries': groceries,

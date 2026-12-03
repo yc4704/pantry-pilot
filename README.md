@@ -8,7 +8,7 @@ A locally hosted meal-planning web app with GLM cloud API assistance. Users conf
 
 **Current evidence:** See `VERIFICATION.md` for the latest real GLM text/vision smoke checks and regression results. Two isolated-object photos have been tested; real kitchen-photo accuracy remains unmeasured. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
 
-**Production catalog:** 23 selectable meal options (previously 9), within 34 production records including components/reference recipes. All 40 English + 20 Chinese-language prioritized sources were reviewed: 19 source recipes accepted, 5 explicit meal combinations built; 15 source recipes participate in planning directly or through combinations, 4 remain component-only, 41 have specific unresolved blockers. The full 612-record import remains a source archive, not the production catalog. Read `docs/60条菜谱复核与接入结果.md` and `data_import/cleaned/reviewed_60.csv`.
+**Production catalog:** 19 standalone planning options within 34 production records. The practical-meal review keeps four former choices (a smoothie, granola, pea soup and a sweet tomato rice/egg plate) as references rather than standalone meals. The earlier source review accepted 19 of 60 prioritized source recipes and built 5 explicit combinations; 41 sources still have documented blockers. The full 612-record import remains a source archive. See [current meal-quality review](docs/餐单实用性优化与验证.md) and the historical source review in `docs/60条菜谱复核与接入结果.md`.
 
 ## Start with GLM API (default)
 
@@ -47,7 +47,8 @@ To reproduce a local-model comparison deliberately: run `python scripts/download
 - GLM can extract proposed preference fields; the user reviews them before applying. Free text and cuisine are soft preferences; the confirmed form controls hard checks.
 - Source-linked recipe library, original quantities/units/yield, and published per-serving nutrition.
 - 21 editable meal slots, adjustable serving multipliers, seven daily nutrition totals, aggregated ingredient demand, pantry subtraction once per week, estimated amount-to-buy costs.
-- One initial model proposal plus at most two model revisions. A numerical tool searches quarter-serving multipliers (0.25–4) for the chosen recipes before asking the LLM to revise further. Every model attempt and tool action is retained. An infeasible plan is marked with unmet constraints; constraints never change themselves.
+- Meal-prep defaults allow a recipe up to four times weekly, no more than two consecutive days in the same slot, and different meal families within each day. Reviewed portion ranges and per-meal energy distribution prevent tiny meals and oversized portions from passing on daily totals alone. Expand a meal to see actual ingredient amounts; source portions are not a count of people.
+- One initial model proposal plus at most two model revisions. Tools first adjust portions within reviewed quarter-serving ranges, then search bounded recipe/portion combinations if needed. Every model attempt and tool action is retained. Failure reports unmet constraints; it does not prove that no feasible plan exists or relax the user's targets.
 - Explicit approval and SQLite persistence. Editing invalidates approval. A failed or stale proposal cannot overwrite a confirmed plan. Planning does not consume pantry stock.
 - Export plan JSON and grocery CSV.
 
@@ -55,7 +56,7 @@ To reproduce a local-model comparison deliberately: run `python scripts/download
 
 Read `data/DATA_CARD.md`. The previously downloaded Food.com parquet is kept separately under `../data/foodcom`; it is **not** used for production arithmetic because ingredient units are missing and ingredient arrays are often misaligned.
 
-The production catalog combines the original ten records with `data/reviewed_supplement.json`: 34 records, including 23 selectable meal options. French toast and component-only records are not standalone planning choices. MedlinePlus nutrition uses published per-serving labels; three Chinese-language source variants and rice/egg additions use documented USDA ingredient estimates. `data/DATA_CARD.md` describes the original ten-record base; `docs/60条菜谱复核与接入结果.md` describes the extension. Evaluation checks arithmetic against these data, not biochemical accuracy.
+The production catalog combines the original ten records with `data/reviewed_supplement.json`: 34 records, now 19 standalone planning options after applying `data/meal_quality.json`. That file contains authored product defaults, not clinical limits or altered source nutrition. French toast and component/reference-only records cannot pass standalone meal checks. MedlinePlus nutrition uses published per-serving labels; three Chinese-language source variants and rice/egg additions use documented USDA ingredient estimates. `data/DATA_CARD.md` describes the original ten-record base; `docs/60条菜谱复核与接入结果.md` describes the extension. Evaluation checks arithmetic against these data, not biochemical accuracy.
 
 Default ingredient prices are explicitly **classroom scenario assumptions**, not observed retail prices. Users can enter price quotes in canonical units. Budget means proportional ingredient amounts needed after pantry subtraction. It does not estimate package checkout totals, delivery, tax or promotions. Dry/cooked/canned states and different canonical units are kept separate. No universal cup-to-gram conversion is used.
 
@@ -67,13 +68,13 @@ Allergen tags are manual screening for the listed recipe ingredients, not a guar
 Structured form / reviewed extracted preferences
   -> filtered recipe retrieval (lexical preference ranking for this small library)
   -> GLM-4.7-Flash chooses recipe IDs and serving multipliers
-  -> Python verifies recipe coverage, nutrition, restrictions, time and net cost
-  -> numerical portion search within the same recipes; full weekly recheck
+  -> Python verifies coverage, nutrition, restrictions, time, net cost and meal quality
+  -> reviewed portion search, then bounded recipe/portion repair; full weekly recheck
   -> bounded model revision using structured feedback
   -> human review -> SQLite approved plan
 ```
 
-`app/core.py` contains model-free calculation tools. `app/portions.py` searches a bounded portion grid separately per day; it is a heuristic, not a globally optimal weekly diet solver. It allocates a seventh of pantry stock per day for ranking, then the authoritative verifier deducts actual pantry demand over the full week. `app/agent.py` is an explicit bounded Python state machine. **This implementation does not use LangGraph or FAISS**; do not claim those in the final report. These frameworks are optional future changes, not prerequisites to demonstrating the agent loop.
+`app/core.py` contains model-free calculation tools; `app/quality.py` verifies practical defaults. `app/portions.py` searches portions per day, allocating a seventh of pantry stock per day for ranking. `app/practical.py` searches recipe and portion combinations with a bounded weekly beam, cumulative inventory demand and repetition limits. These are heuristics, not globally optimal solvers. The authoritative verifier deducts inventory once over the full week. `app/agent.py` is an explicit bounded Python state machine. **This implementation does not use LangGraph or FAISS**; do not claim those in the final report.
 
 `app/model.py` defaults to the BigModel chat-completions API, with a JSON-schema instruction, temperature 0 and thinking disabled. This is prompt-based schema guidance, not guaranteed constrained decoding; all outputs are parsed and validated in Python. The explicit `MODEL_PROVIDER=local` option retains the llama.cpp adapter with seed 5560. Errors remain visible; failed revisions preserve the prior draft and error trace. There is no hidden model substitute.
 
