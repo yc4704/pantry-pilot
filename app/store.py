@@ -88,6 +88,11 @@ class Store:
                        (key, version+1, json.dumps(state, allow_nan=False)))
             return {**state, 'conversation_id': key, 'version': version+1, 'proposal': proposal}
 
+    @staticmethod
+    def _put_settings(db, version, profile):
+        db.execute('INSERT INTO settings VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload',
+                   (version, json.dumps(profile, allow_nan=False)))
+
     def write_settings(self, version, update):
         with closing(self.connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
@@ -95,8 +100,7 @@ class Store:
             if version != current['version']:
                 raise Conflict('Settings changed. Reload profile and pantry before saving.')
             profile = update(current['profile'])
-            db.execute('INSERT INTO settings VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload',
-                       (version + 1, json.dumps(profile, allow_nan=False)))
+            self._put_settings(db, version + 1, profile)
             db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
             return {'version': version + 1, 'source': 'saved', 'profile': profile}
 
@@ -194,8 +198,12 @@ class Store:
                     'checkin': self._checkin(db, day),
                     'draft_id': draft['id'] if draft else None, 'undated': undated}
 
-    def write_log(self, day, week_start, meal, version, make_record):
-        """Check plan version and save its consumption snapshot in one transaction."""
+    def write_log(self, day, week_start, meal, version, make_record, adjust_pantry=None):
+        """Check plan version, save its consumption snapshot and adjust the pantry in one transaction.
+
+        `adjust_pantry(pantry, previous, record)` returns `(new_pantry, pantry_used)`; the settings
+        version is bumped so pantry and profile editors must refetch before saving.
+        """
         with closing(self.connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
             plan = self._week_plan(db, week_start)
@@ -206,6 +214,10 @@ class Store:
             row = db.execute('SELECT payload FROM meal_logs WHERE date=? AND meal=?', (day, meal)).fetchone()
             previous = json.loads(row['payload']) if row else None
             record = make_record(plan, previous)
+            if adjust_pantry is not None:
+                settings = self._settings(db)
+                pantry, record['pantry_used'] = adjust_pantry(settings['profile']['pantry'], previous, record)
+                self._put_settings(db, settings['version'] + 1, {**settings['profile'], 'pantry': pantry})
             db.execute('INSERT INTO meal_logs VALUES (?,?,?) ON CONFLICT(date,meal) DO UPDATE SET payload=excluded.payload',
                        (day, meal, json.dumps(record, allow_nan=False)))
             db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
@@ -217,9 +229,17 @@ class Store:
             plan = self._week_plan(db, week_start)
             if plan is None or plan['version'] != version:
                 raise Conflict('No matching approved plan. Refresh Today before undoing a record.')
+            row = db.execute('SELECT payload FROM meal_logs WHERE date=? AND meal=?', (day, meal)).fetchone()
+            restored = (json.loads(row['payload']).get('pantry_used') or []) if row else []
+            result = {'deleted': True, 'date': day, 'meal': meal, 'pantry_restored': restored}
+            if restored:
+                from .daily import restore_pantry
+                settings = self._settings(db)
+                self._put_settings(db, settings['version'] + 1,
+                                   {**settings['profile'], 'pantry': restore_pantry(settings['profile']['pantry'], restored)})
             db.execute('DELETE FROM meal_logs WHERE date=? AND meal=?', (day, meal))
             db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
-        return {'deleted': True, 'date': day, 'meal': meal}
+        return result
 
     def write_checkin(self, day, week_start, version, build):
         """Store an observation and its bounded adjustment against one locked snapshot."""

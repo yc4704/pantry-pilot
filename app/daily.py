@@ -1,4 +1,10 @@
-"""Daily views and consumption snapshots; no LLM and no inventory mutation."""
+"""Daily views and consumption snapshots; no LLM.
+
+Logging a meal deducts what it used from the saved settings pantry in the same transaction, and the
+log keeps `pantry_used` so that changing the portion or undoing the log restores exactly that amount.
+Spices (catalog unit `tsp`) are tracked as have/don't have and are never deducted. Pantry items that
+reach 0 are removed; restoring re-adds them.
+"""
 import uuid
 
 from . import calendar
@@ -18,6 +24,53 @@ def context(value=None, timezone=None, writing=False):
 
 def nutrition(recipe, servings):
     return {key: round(recipe['nutrition_per_serving'][key] * servings, 4) for key in NUTRIENTS}
+
+
+def pantry_need(record, catalog):
+    """Amount of each non-spice ingredient a logged portion uses, in catalog units."""
+    recipe = next((r for r in catalog['recipes'] if r['id'] == record['recipe_id']), None)
+    if recipe is None:
+        return []
+    need = {}
+    for row in recipe['ingredients']:
+        unit = catalog['ingredients'][row['ingredient_id']]['unit']
+        if unit == 'tsp':
+            continue
+        amount = row['quantity'] * record['planned_servings'] / recipe['source_servings'] * record['portion']
+        need[row['ingredient_id']] = (need.get(row['ingredient_id'], (0, unit))[0] + amount, unit)
+    return [{'ingredient_id': key, 'amount': amount, 'unit': unit} for key, (amount, unit) in need.items()]
+
+
+def restore_pantry(pantry, used):
+    """Give back exactly what a log took, re-adding items that were removed at 0."""
+    items = [dict(item) for item in pantry]
+    index = {item['ingredient_id']: item for item in items}
+    for row in used or []:
+        item = index.get(row['ingredient_id'])
+        if item is None:
+            item = {'ingredient_id': row['ingredient_id'], 'quantity': 0, 'unit': row['unit']}
+            items.append(item)
+            index[row['ingredient_id']] = item
+        item['quantity'] = round(item['quantity'] + row['amount'], 4)
+    return items
+
+
+def deduct_pantry(pantry, need):
+    """Take min(have, need) of each ingredient; return the new pantry and what was taken."""
+    items = [dict(item) for item in pantry]
+    index = {item['ingredient_id']: item for item in items}
+    used = []
+    for row in need:
+        item = index.get(row['ingredient_id'])
+        if item is None or item['unit'] != row['unit'] or item['quantity'] <= 0:
+            continue
+        taken = round(min(item['quantity'], row['amount']), 4)
+        if taken <= 0:
+            continue
+        item['quantity'] = round(item['quantity'] - taken, 4)
+        used.append({'ingredient_id': row['ingredient_id'], 'amount': taken, 'unit': row['unit']})
+    emptied = {row['ingredient_id'] for row in used if index[row['ingredient_id']]['quantity'] <= 0}
+    return [item for item in items if item['ingredient_id'] not in emptied], used
 
 
 def put_log(store, catalog, payload):
@@ -42,7 +95,12 @@ def put_log(store, catalog, payload):
         record['eaten'] = {key: round(record['planned'][key] * payload.portion, 4) for key in NUTRIENTS}
         return record
 
-    return store.write_log(payload.date, start.isoformat(), payload.meal, payload.plan_version, make_record)
+    def adjust_pantry(pantry, previous, record):
+        restored = restore_pantry(pantry, previous.get('pantry_used') if previous else None)
+        return deduct_pantry(restored, pantry_need(record, catalog))
+
+    return store.write_log(payload.date, start.isoformat(), payload.meal, payload.plan_version,
+                           make_record, adjust_pantry)
 
 
 def today_view(store, catalog, date=None, timezone=None):
