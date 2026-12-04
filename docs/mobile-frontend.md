@@ -1,0 +1,73 @@
+# Mobile frontend (v0)
+
+Branch `feature/mobile-frontend`, built on `feature/mobile-today-backend`. Plain HTML/CSS/JS served by the
+existing FastAPI app, so there is no build step. The old desktop page at `/` is unchanged.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python scripts/seed_mobile_demo.py      # optional: saves a checked plan for this week, no GLM key needed
+uvicorn app.main:create_app --factory --port 8000
+# open http://localhost:8000/mobile   (Chrome DevTools → device toolbar → iPhone for the phone view)
+```
+
+With Docker, rebuild the image and open `http://localhost:8000/mobile`. To seed inside the container, run
+`docker compose exec app python scripts/seed_mobile_demo.py`.
+
+The seed script runs the normal API path: it saves a profile, then calls `/api/proposals` and approve. A
+deterministic starter menu stands in for the model, and the real repair tools and checks decide whether the
+plan passes. The demo targets (training 1700–2300 kcal / 90 g, rest 1500–2000 kcal / 75 g) are sized to what
+the current 48-recipe catalog can satisfy. Higher targets currently fail; see "Known limits" below.
+
+## Files
+
+| File | Role |
+|---|---|
+| `static/mobile/index.html` | App shell |
+| `static/mobile/api.js` | **Every** backend call. Sends `timezone` on each request; normalises errors to `ApiError` (409 conflict, 422 invalid, 503 model down) |
+| `static/mobile/app.js` | Hash router and pages: `#/today`, `#/meal/<slot>`, `#/week`, `#/shop`, `#/me`, `#/avo` |
+| `static/mobile/avo.js` | Avo SVG states: training, rest, happy, worried, cooking, plus an avatar crop |
+| `static/mobile/style.css` | Design tokens from the v0 design canvas |
+| `scripts/seed_mobile_demo.py` | Demo data without an LLM |
+| `app/main.py` | Adds a `GET /mobile` route; no other backend change |
+
+## Page → endpoint map
+
+| Page / action | Endpoint |
+|---|---|
+| Today | `GET /api/today` |
+| Log button (full portion, with Undo) | `PUT /api/meal-logs` and `DELETE /api/meal-logs` |
+| Meal detail: log a portion | `PUT /api/meal-logs` with portion 1, 0.75, 0.5 or 0.25 |
+| Check-in in Avo's bubble | `POST /api/checkins`; a `day_adjust` proposal opens a confirm sheet |
+| Swap this meal | `POST /api/proposals/replace-meal`, then confirm sheet |
+| Change servings | `GET /api/plans/week`, then `POST /api/proposals/manual` with one meal resized, then confirm sheet |
+| Confirm on any sheet | `POST /api/proposals/{id}/approve` |
+| Week | `GET /api/plans/week`; a draft loads `GET /api/proposals/{id}` |
+| Plan this week | `GET /api/profile`, then `POST /api/proposals` (needs GLM) |
+| Shop | `assessment.groceries` from `GET /api/plans/week` |
+| Me | `GET /api/profile`, then `PUT /api/profile` (full replace, versioned) |
+| Ask Avo | `POST /api/chat` and `GET /api/chat/{id}` (needs GLM); proposal cards use approve |
+
+## Rules the UI follows
+
+- Every number comes from the backend; the UI only rounds it. The single exception is the "Adds about N kcal"
+  hint on the portion picker, which is a display estimate; the saved log uses the backend's snapshot.
+- Nothing changes the saved menu without a confirm sheet. A sheet whose proposal fails its checks shows why, and
+  offers only "Keep my menu".
+- The calorie card compares eaten and `projected` against the target range. Carbs and fat show eaten vs planned,
+  because no targets exist for them.
+- On 409 the UI tells the user something changed and refreshes. It never retries an old proposal.
+- On 503 (model unavailable), chat and plan generation explain it and point to non-LLM paths (Swap, the seed script).
+
+## Known limits (to discuss)
+
+1. **The catalog cannot reach lifter-level targets.** With 48 recipes and conservative portion caps, the
+   theoretical maximum is about 2,070 kcal per day. Targets of 1800–2400 kcal / 90 g already fail, and switching
+   a rest day to a training day usually returns "Needs changes". The UI shows this honestly. The fix is
+   data-side: more high-protein recipes and wider reviewed portion ranges.
+2. **9 recipes have Chinese titles and steps.** Bilingual titles ("中文 / English") show their English half. Pure
+   Chinese ones need English fields in the data.
+3. **Chat and weekly generation need GLM.** Rerun `scripts/check_backend_workflows.py --live-glm` before the demo.
+4. Pantry editing and the fridge photo stay on the desktop page (`/`) for v0.
+5. The changing-servings sheet shows the day's planned total, not eaten plus remaining.

@@ -188,6 +188,11 @@ def create_app(catalog=None, db_path=None, model=None):
     def index():
         return FileResponse(ROOT / 'static' / 'index.html')
 
+    @app.get('/mobile')
+    def mobile():
+        # Mobile app shell; its assets load from /static/mobile/.
+        return FileResponse(ROOT / 'static' / 'mobile' / 'index.html')
+
     @app.get('/api/today')
     def today(date: str | None = None, timezone: str | None = None):
         return today_view(store, catalog, date, timezone)

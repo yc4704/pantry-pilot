@@ -1,0 +1,90 @@
+// Every backend call the mobile app makes lives in this file.
+// Pages never call fetch() directly, so swapping endpoints or adding auth later
+// only touches this module. All numbers shown in the UI come from these responses.
+
+export const TIMEZONE = (() => {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York'; }
+  catch { return 'America/New_York'; }
+})();
+
+export class ApiError extends Error {
+  constructor(status, message, detail) {
+    super(message);
+    this.status = status;
+    this.detail = detail;
+  }
+  get conflict() { return this.status === 409; }
+  get invalid() { return this.status === 422; }
+  get modelDown() { return this.status === 503; }
+}
+
+// FastAPI returns detail as a string, or as an array of validation errors.
+function readDetail(detail, status) {
+  if (typeof detail === 'string') return detail;
+  if (Array.isArray(detail)) {
+    return detail.map(d => (d.msg || '').replace(/^Value error, /, '')).filter(Boolean).join(' ');
+  }
+  return `Request failed (${status}).`;
+}
+
+async function request(method, path, { query, body } = {}) {
+  let url = path;
+  if (query) {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries(query)) if (v !== undefined && v !== null) params.set(k, v);
+    url += `?${params}`;
+  }
+  let response;
+  try {
+    response = await fetch(url, {
+      method,
+      headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, 'Cannot reach the PantryPilot server. Is it running?');
+  }
+  let data = null;
+  try { data = await response.json(); } catch { /* empty body */ }
+  if (!response.ok) {
+    throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+  }
+  return data;
+}
+
+const tz = { timezone: TIMEZONE };
+
+export const api = {
+  // Reference data
+  catalog: () => request('GET', '/api/catalog'),
+  modelStatus: () => request('GET', '/api/model-status'),
+
+  // Today
+  today: (date) => request('GET', '/api/today', { query: { date, ...tz } }),
+  logMeal: ({ date, meal, portion, plan_version }) =>
+    request('PUT', '/api/meal-logs', { body: { date, meal, portion, plan_version, ...tz } }),
+  undoMeal: ({ date, meal, plan_version }) =>
+    request('DELETE', '/api/meal-logs', { query: { date, meal, plan_version, ...tz } }),
+  checkin: ({ date, plan_version, result, intensity = null, soreness = null, energy = null }) =>
+    request('POST', '/api/checkins', { body: { date, plan_version, result, intensity, soreness, energy, ...tz } }),
+
+  // Week plans
+  week: (week_start) => request('GET', '/api/plans/week', { query: { week_start, ...tz } }),
+  generatePlan: ({ profile, week_start }) =>
+    request('POST', '/api/proposals', { body: { profile, week_start, ...tz } }),
+  manualPlan: ({ profile, meals, week_start, day_types }) =>
+    request('POST', '/api/proposals/manual', { body: { profile, meals, week_start, day_types, ...tz } }),
+  replaceMeal: ({ date, meal, plan_version, recipe_id }) =>
+    request('POST', '/api/proposals/replace-meal', { body: { date, meal, plan_version, recipe_id, ...tz } }),
+  proposal: (id) => request('GET', `/api/proposals/${encodeURIComponent(id)}`),
+  approve: (id) => request('POST', `/api/proposals/${encodeURIComponent(id)}/approve`, { body: { confirm: true } }),
+
+  // Me
+  profile: () => request('GET', '/api/profile'),
+  saveProfile: ({ version, profile }) => request('PUT', '/api/profile', { body: { version, profile } }),
+
+  // Ask Avo
+  chat: ({ text, version, conversation_id, date }) =>
+    request('POST', '/api/chat', { body: { text, version, conversation_id, date, ...tz } }),
+  chatHistory: (id) => request('GET', `/api/chat/${encodeURIComponent(id)}`),
+};
