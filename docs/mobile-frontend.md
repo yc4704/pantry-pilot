@@ -20,7 +20,10 @@ docker compose exec app python scripts/seed_mobile_demo.py   # add --force to re
 # open http://localhost:8000/mobile
 ```
 
-The seed script runs the normal API path: it saves a profile, then calls `/api/proposals` and approve. A
+The seed script runs the normal API path: it saves a profile, then calls `/api/proposals` and approve. If the
+pantry is empty it also stocks a deterministic demo kitchen: today's breakfast ingredients in full, the rest of the
+week's ingredients rotating full / half / none, and every other spice. That makes Kitchen show full, low and empty
+baskets, and logging breakfast visibly shrinks some of them. A
 deterministic starter menu stands in for the model, and the real repair tools and checks decide whether the
 plan passes. The demo targets (training 1700–2300 kcal / 90 g, rest 1500–2000 kcal / 75 g) are sized to what
 the current 48-recipe catalog can satisfy. Higher targets currently fail; see "Known limits" below.
@@ -31,27 +34,39 @@ the current 48-recipe catalog can satisfy. Higher targets currently fail; see "K
 |---|---|
 | `static/mobile/index.html` | App shell |
 | `static/mobile/api.js` | **Every** backend call. Sends `timezone` on each request; normalises errors to `ApiError` (409 conflict, 422 invalid, 503 model down) |
-| `static/mobile/app.js` | Hash router and pages: `#/today`, `#/meal/<slot>`, `#/week`, `#/shop`, `#/me`, `#/avo` |
+| `static/mobile/app.js` | Hash router and pages: `#/today`, `#/meal/<slot>`, `#/week`, `#/kitchen`, `#/kitchen/buy`, `#/me`, `#/avo` (`#/shop` redirects to `#/kitchen/buy`) |
+| `static/mobile/food.js` | Pure helpers: the one emoji / kitchen-zone / store-section map, amount formatting, recipe-step parsing, pantry merge. Tested by `tests/mobile_food.test.cjs` |
 | `static/mobile/avo.js` | Avo SVG states: training, rest, happy, worried, cooking, plus an avatar crop |
 | `static/mobile/style.css` | Design tokens from the v0 design canvas |
 | `scripts/seed_mobile_demo.py` | Demo data without an LLM |
-| `app/main.py` | Adds a `GET /mobile` route; no other backend change |
+| `app/main.py` | Adds `GET /mobile`; the backend endpoints below are documented in the next-sprint handoff |
+
+## Navigation
+
+Bottom nav: Today · Week · **camera button** · Kitchen · Me. The camera button opens a sheet with *Scan with camera*
+and *Add manually*. A floating Avo avatar (bottom-right, above the nav) opens Ask Avo on every page except Ask Avo
+itself and while a sheet is open.
 
 ## Page → endpoint map
 
 | Page / action | Endpoint |
 |---|---|
 | Today | `GET /api/today` |
-| Log button (full portion, with Undo) | `PUT /api/meal-logs` and `DELETE /api/meal-logs` |
-| Meal detail: log a portion | `PUT /api/meal-logs` with portion 1, 0.75, 0.5 or 0.25 |
+| Log button (full portion, with Undo) | `PUT /api/meal-logs` and `DELETE /api/meal-logs`; the toast says how many items came off the shelf |
+| Meal detail: `✓ Log meal` popover (4 portion chips log immediately; Remove log) | `PUT` / `DELETE /api/meal-logs` |
+| Meal detail: `× N servings ▾` popover, then Check | `GET /api/plans/week`, then `POST /api/proposals/manual` with one meal resized, then confirm sheet |
+| Meal detail: `🔄 Swap` sheet (3 verified options) | `POST /api/proposals/replace-options`; Confirm & save calls `POST /api/proposals/replace-meal` with `recipe_id`, then approve |
+| Meal detail: "What you'll need" shelf | `GET /api/pantry` (✓ when the pantry covers this meal's amount; spices are have / don't have) |
+| Swap sheet: "None of these?" | Opens `#/avo` with a "Changing: Fri dinner · title" chip; chat sends `date` and names the meal |
 | Check-in in Avo's bubble | `POST /api/checkins`; a `day_adjust` proposal opens a confirm sheet |
-| Swap this meal | `POST /api/proposals/replace-meal`, then confirm sheet |
-| Change servings | `GET /api/plans/week`, then `POST /api/proposals/manual` with one meal resized, then confirm sheet |
 | Confirm on any sheet | `POST /api/proposals/{id}/approve` |
 | Week | `GET /api/plans/week`; a draft loads `GET /api/proposals/{id}` |
 | Plan this week | `GET /api/profile`, then `POST /api/proposals` (needs GLM) |
-| Shop | `assessment.groceries` from `GET /api/plans/week` |
-| Me | `GET /api/profile`, then `PUT /api/profile` (full replace, versioned) |
+| Kitchen · Shelves | `GET /api/groceries` (remaining unlogged meals from today, against the current pantry), `GET /api/pantry`, `GET /api/today` (last log's `pantry_used` banner, Undo = `DELETE /api/meal-logs`) |
+| Kitchen · To buy | `GET /api/groceries`; ticking a row and "Put on shelf" refetches `GET /api/pantry`, then `PUT /api/pantry` with the amount added; Undo subtracts it the same way |
+| Scan with camera | Photo is downscaled to JPEG on the phone, `POST /api/pantry/recognize` (needs GLM), then a scan card in Ask Avo; Save refetches the pantry and `PUT /api/pantry` with amounts merged in |
+| Add manually | `GET /api/catalog` ingredients (search), `GET /api/pantry`, then `PUT /api/pantry` |
+| Me | `GET /api/profile`, then `PUT /api/profile`; Save refetches first and applies the edits onto the latest settings, so a meal log's pantry change is never overwritten |
 | Ask Avo | `POST /api/chat` and `GET /api/chat/{id}` (needs GLM); proposal cards use approve |
 
 ## Rules the UI follows
@@ -63,6 +78,11 @@ the current 48-recipe catalog can satisfy. Higher targets currently fail; see "K
 - The calorie card compares eaten and `projected` against the target range. Carbs and fat show eaten vs planned,
   because no targets exist for them.
 - On 409 the UI tells the user something changed and refreshes. It never retries an old proposal.
+- Every meal log changes the pantry and the settings version, so pantry writes always refetch `GET /api/pantry` and
+  apply the change (add, subtract, merge) to the latest items. One automatic retry covers a log landing in between.
+- Recipe amounts are `quantity × planned servings ÷ source_servings`; pounds under 1 show as ounces.
+- Kitchen counts only unlogged meals from today onward. Spices (catalog unit `tsp`) are have / don't have and are
+  never deducted.
 - On 503 (model unavailable), chat and plan generation explain it and point to non-LLM paths (Swap, the seed script).
 
 ## Known limits (retested 2026-12-04 on backend d672e6f)
@@ -79,5 +99,17 @@ the current 48-recipe catalog can satisfy. Higher targets currently fail; see "K
 4. **3 recipes still have Chinese-only titles and steps** (清炒花菜, 糖拌西红柿, 意式肉酱面). Bilingual titles show
    their English half.
 5. **Chat and weekly generation need GLM.** Rerun `scripts/check_backend_workflows.py --live-glm` before the demo.
-6. Pantry editing and the fridge photo stay on the desktop page (`/`) for v0.
-7. The changing-servings sheet shows the day's planned total, not eaten plus remaining.
+6. **Scan cards and photos are client-side only.** They live in the Ask Avo page state and are lost on reload; the
+   text conversation is restored. Chat cannot edit scan results: while a scan card is unsaved, typed corrections get
+   "change it in the card". Recognition returns no amounts, so every matched row starts empty and blocks Save until
+   the user enters one; items without a catalog match are greyed out and never saved.
+7. **"Bought" in To buy lasts for the session.** The pantry change is saved; the Bought group and its Undo are
+   client-side and clear on reload.
+8. **Swap-sheet shelf badges are estimates on the client**: "🧺 N/M on shelf" / "🛒 Buy N · $X" compare the option's
+   main ingredients with the current pantry at catalog or quoted prices. The option's kcal, protein, servings and
+   minutes come from the backend.
+9. **The meal page's "N items are on your To buy list" is a link, not an add.** The To buy list already includes
+   every unlogged meal from today on, so there is nothing to add.
+10. The desktop page (`/`) shows "Cannot read properties of undefined (reading 'map')" with the seeded plan. This
+   predates the Kitchen work (same API responses before and after) and is not addressed here.
+11. The changing-servings sheet shows the day's planned total, not eaten plus remaining.
