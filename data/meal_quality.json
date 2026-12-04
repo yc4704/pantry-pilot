@@ -1,5 +1,5 @@
 {
-  "version": "meal-prep-v1",
+  "version": "meal-prep-v2-breakfast-families",
   "basis": "App-authored meal-prep defaults, reviewed against listed per-serving ingredients. Not clinical limits or independently validated serving recommendations. Source servings and nutrition are unchanged.",
   "breakfast_repeat_limit": 4,
   "main_repeat_limit": 4,

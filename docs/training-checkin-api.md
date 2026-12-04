@@ -1,5 +1,7 @@
 # 训练打卡与当日调整接口
 
+2026-12-04 更新：份量调整失败时联合搜索当天未打卡的多个餐位，使用完整的合格菜谱池，不再仅尝试六个候选和单道替换。总组合上限仍为 12,000。已打卡餐、其他日期、原目标与用户确认流程不变。成功换菜的 `search.strategy` 保持 `catalog_replacement`，另附 `joint_remaining_meals: true`。见 [原高目标回归结果](search-and-fitness-verification.md)。
+
 后续更新：已增加份量调整失败后的库内换菜补救、独立档案/库存、按周查询和 Ask Avo。最新边界见 [backend-workflows-api.md](backend-workflows-api.md)。下文原版“不换菜”和“过去营养偏差阻止确认”等描述已被该说明取代；首次验证结果保留作历史记录。
 
 分支：`feature/mobile-today-backend`。这是第一批日期/进食记录接口的增量扩展，沿用 FastAPI、SQLite、现有菜谱库。不新增外部数据，不调用 GLM 调整饮食，不自动推断医学/营养目标，不包含新前端页面。

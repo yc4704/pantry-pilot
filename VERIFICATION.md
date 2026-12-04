@@ -1,5 +1,14 @@
 # Verification record
 
+## Search recovery and complete-meal expansion — 2026-12-04
+
+- Final regression: **180 Python tests passed** (one upstream Starlette/AnyIO deprecation warning), **7 Node tests passed**. Git whitespace checks passed. New API tests run against a temporary DB, not the running app. Independent final review found a breakfast parent/variant family-count bypass; its complete-week regression failed before the fix and passes after consistent search/validator/evaluator changes.
+- Kept all four screenshot targets unchanged. Budget $75, empty pantry, no exclusions: four targets × unrestricted/30-minute filter × shortlist/full catalog = **16/16 deterministic planning scenarios passed**, with independent arithmetic and practical-policy checks. Highest target remains 2300–2900 kcal / >=110g protein: actual seven-day range 2326.6–2548.8 kcal, minimum protein 113.8g, scenario purchase cost $58.50. [Report and evidence](docs/search-and-fitness-verification.md).
+- The original catalog's 1800–2400/90g missed solutions are now recovered using bounded diversity backtracking. Deterministic repair expands beyond the 18-item model shortlist when needed, preserving hard filters and final approval checks. Failure remains a bounded-search result, not a proof of infeasibility.
+- Added eight app-authored complete plates (three breakfasts/five mains), plus seven weighed ingredient identities from archived USDA SR Legacy. **56 production records / 41 standalone options / 167 ingredients**. Original portions and nutrient labels are preserved; additions, authored time allowances and cooked-food prerequisites are explicit. Promotion rebuild is byte-identical.
+- Rest-to-training adjustment tests cover 1500–2000/75g to 2300–2900/110g with no meals logged and with breakfast already eaten. Joint replacement respects protected slots/days and the 12,000-combination limit. API integration uses a temporary DB and explicit model test double, including proposal approval and oversized-plate rejection.
+- These are tool/data regression results, **not new live GLM reliability evidence**. No production container, saved plan, main branch or teammate frontend was replaced. Earlier reports below retain their historical counts and runtime observations.
+
 ## Internal candidate batch 2 — 2026-12-03
 
 - Reviewed 23 existing candidate source files with matching SHA256. Eight meal options admitted; 15 blocked with explicit evidence gaps. Production: **48 records, 33 standalone options, 160 ingredient records**. Review history has 89 events for 87 distinct sources, not 89 new recipes. See [batch report](docs/内部菜谱第二批清理结果.md) and `data_import/cleaned/internal_batch2_review.csv`.

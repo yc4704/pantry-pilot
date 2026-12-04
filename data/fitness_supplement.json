@@ -1,0 +1,1143 @@
+{
+  "catalog_revision": "fitness-complete-meals-2026-12-04",
+  "ingredients": {
+    "fitness_greek_yogurt_g": {
+      "name": "Plain nonfat Greek yogurt, weighed",
+      "unit": "g",
+      "price_per_unit": 0.005,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "food_identity": "lowfat_yogurt",
+      "fdc_id": 170894
+    },
+    "fitness_wholewheat_bread_g": {
+      "name": "Whole-wheat bread, commercially prepared, weighed",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "wheat"
+      ],
+      "food_identity": "whole_wheat_bread_slice",
+      "fdc_id": 172688
+    },
+    "fitness_milk_2pct_g": {
+      "name": "Milk, 2% fat with vitamins A and D, weighed",
+      "unit": "g",
+      "price_per_unit": 0.0012,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "milk"
+      ],
+      "food_identity": "lowfat_milk",
+      "fdc_id": 171267
+    },
+    "fitness_black_beans_g": {
+      "name": "Black beans, already boiled without salt, drained edible portion",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "food_identity": "black_beans_drained_cup",
+      "fdc_id": 173735
+    },
+    "fitness_banana_g": {
+      "name": "Banana, peeled edible portion, weighed",
+      "unit": "g",
+      "price_per_unit": 0.002,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "food_identity": "banana",
+      "fdc_id": 173944
+    },
+    "fitness_almonds_g": {
+      "name": "Almonds, plain, weighed; no unlisted oil or toppings",
+      "unit": "g",
+      "price_per_unit": 0.012,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "tree_nut"
+      ],
+      "food_identity": "fitness_almonds_g",
+      "fdc_id": 170567
+    },
+    "fitness_chicken_roasted_g": {
+      "name": "Chicken breast meat, already roasted, skinless edible portion",
+      "unit": "g",
+      "price_per_unit": 0.012,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "food_identity": "chicken_breast_raw",
+      "fdc_id": 171477
+    }
+  },
+  "recipes": [
+    {
+      "id": "fitness:tofu-breakfast",
+      "title": "Tofu scramble with whole-wheat toast and milk",
+      "source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "tofu-scramble",
+      "base_source_portions": 2,
+      "source_sha256": "39f1da22d123fc9135c1de221e34d1b14445fee3b0f71f73270a86365e041cca",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 25,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "time_basis": "Parent time 20 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Toast the weighed bread without extra butter or oil and serve with the weighed milk.",
+      "ingredients": [
+        {
+          "ingredient_id": "extra_firm_tofu",
+          "quantity": 5.6,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "onion_chopped",
+          "quantity": 0.4,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "bell_pepper_chopped",
+          "quantity": 0.4,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 0.4,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "frozen_spinach",
+          "quantity": 4.0,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "garlic_powder",
+          "quantity": 0.4,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 0.4,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "fitness_wholewheat_bread_g",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "quantity": 244,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 654.0,
+        "protein_g": 42.502,
+        "carbs_g": 74.422,
+        "fat_g": 22.3312
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_wholewheat_bread_g",
+          "grams": 100,
+          "fdc_id": 172688,
+          "description": "Bread, whole-wheat, commercially prepared"
+        },
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "grams": 244,
+          "fdc_id": 171267,
+          "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Prepare the tofu scramble using the scaled quantities above: soften the vegetables in the listed oil, add crumbled tofu and seasonings, then finish with the cheese.",
+        "Toast the weighed bread without extra butter or oil and serve with the weighed milk."
+      ],
+      "components": [
+        {
+          "recipe_id": "tofu-scramble",
+          "source_servings": 2
+        },
+        {
+          "ingredient_id": "fitness_wholewheat_bread_g",
+          "grams": 100,
+          "fdc_id": 172688,
+          "description": "Bread, whole-wheat, commercially prepared"
+        },
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "grams": 244,
+          "fdc_id": 171267,
+          "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:burrito-breakfast",
+      "title": "Breakfast burritos with milk and banana",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-burritos/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:breakfast-burritos",
+      "base_source_portions": 3,
+      "source_sha256": "1017742aa219c9dbb8413c7b74e27a3457644a82fd4838b61d0f9bf4c8a829fe",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 30.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "time_basis": "Parent time 25.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Serve with the weighed 2% milk and peeled banana; do not add unlisted sauces or oil.",
+      "ingredients": [
+        {
+          "ingredient_id": "egg",
+          "quantity": 1.5,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "skim_milk",
+          "quantity": 0.09375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 0.375,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "flour_tortilla_10in",
+          "quantity": 1.5,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "refried_beans_fatfree_cup",
+          "quantity": 0.375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 0.75,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "tomato_medium_count",
+          "quantity": 0.375,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "quantity": 244,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_banana_g",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 841.0,
+        "protein_g": 36.142,
+        "carbs_g": 103.552,
+        "fat_g": 29.1612
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "grams": 244,
+          "fdc_id": 171267,
+          "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+        },
+        {
+          "ingredient_id": "fitness_banana_g",
+          "grams": 100,
+          "fdc_id": 173944,
+          "description": "Bananas, raw"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "egg",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Cook the measured eggs and skim milk in the listed oil. Warm the beans and tortillas, then assemble with the eggs, cheese and tomato. One complete plate includes 1.5 whole burritos.",
+        "Serve with the weighed 2% milk and peeled banana; do not add unlisted sauces or oil."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "source_servings": 3
+        },
+        {
+          "ingredient_id": "fitness_milk_2pct_g",
+          "grams": 244,
+          "fdc_id": 171267,
+          "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D"
+        },
+        {
+          "ingredient_id": "fitness_banana_g",
+          "grams": 100,
+          "fdc_id": 173944,
+          "description": "Bananas, raw"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:banana-protein-bowl",
+      "title": "Banana split bowl with Greek yogurt and almonds",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:breakfast-banana-split",
+      "base_source_portions": 2,
+      "source_sha256": "ffa4b25c99806fd5f8b3acea8ed063e3a1c0e02274e0bf692f1d1a8f0ce4e1d0",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 10.0,
+      "cuisine": "general",
+      "meal_types": [
+        "breakfast"
+      ],
+      "time_basis": "Parent time 5.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Add the weighed plain Greek yogurt and almonds. Both kinds of yogurt are included in the ingredient and nutrient totals.",
+      "ingredients": [
+        {
+          "ingredient_id": "banana_small",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "granola_lowfat",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vanilla_yogurt_lowfat",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 0.16666666666666666,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "pineapple_drained_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "fitness_greek_yogurt_g",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "quantity": 30,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 751.7,
+        "protein_g": 38.725,
+        "carbs_g": 101.665,
+        "fat_g": 24.759
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_greek_yogurt_g",
+          "grams": 200,
+          "fdc_id": 170894,
+          "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 30,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "milk",
+        "soy",
+        "tree_nut",
+        "wheat"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Split the small banana and top with the measured vanilla yogurt, granola, honey and drained pineapple. This uses one complete original banana split.",
+        "Add the weighed plain Greek yogurt and almonds. Both kinds of yogurt are included in the ingredient and nutrient totals."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:breakfast-banana-split",
+          "source_servings": 2
+        },
+        {
+          "ingredient_id": "fitness_greek_yogurt_g",
+          "grams": 200,
+          "fdc_id": 170894,
+          "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 30,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:tuna-bean-casserole",
+      "title": "Tuna pasta casserole with black beans",
+      "source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:stovetop-tuna-casserole",
+      "base_source_portions": 3,
+      "source_sha256": "a26931368c3db3328489a71469c2c9e6fc7eb340669988c6538728ccdb595875",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 30.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "time_basis": "Parent time 25.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Heat the weighed already-cooked black beans and serve alongside. Bean cooking from dry is not included.",
+      "ingredients": [
+        {
+          "ingredient_id": "egg_noodles_dry_oz",
+          "quantity": 3.4285714285714284,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "peas_frozen",
+          "quantity": 0.8571428571428571,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "tuna_water_5oz_can",
+          "quantity": 0.42857142857142855,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "cream_chicken_10_5oz_can",
+          "quantity": 0.42857142857142855,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "skim_milk",
+          "quantity": 0.14285714285714285,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "prepared_mustard_tbsp",
+          "quantity": 0.42857142857142855,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "chicken_bouillon_tsp",
+          "quantity": 0.42857142857142855,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_powder",
+          "quantity": 0.21428571428571427,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.05357142857142857,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 150,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 858.0,
+        "protein_g": 46.29,
+        "carbs_g": 134.565,
+        "fat_g": 14.31
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "grams": 150,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "egg",
+        "fish",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Cook the measured noodles in water and drain. Combine with the measured peas, drained tuna, soup, skim milk, mustard, bouillon and seasonings; heat through.",
+        "Heat the weighed already-cooked black beans and serve alongside. Bean cooking from dry is not included."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "source_servings": 3
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "grams": 150,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:tuna-bean-melt",
+      "title": "Tuna veggie melts with black beans",
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:tuna-veggie-melt",
+      "base_source_portions": 2,
+      "source_sha256": "4aa17cc0e566b7b81df1e4542a40bbf509f168b3661ea026f6a763c781218375",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 25.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "time_basis": "Parent time 20.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Heat the weighed already-cooked black beans and serve alongside. Bean cooking from dry is not included.",
+      "ingredients": [
+        {
+          "ingredient_id": "tuna_water_5oz_can",
+          "quantity": 0.6666666666666666,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "celery_chopped",
+          "quantity": 0.16666666666666666,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "scallion_count",
+          "quantity": 0.6666666666666666,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "carrot_grated_cup",
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "mayonnaise",
+          "quantity": 0.041666666666666664,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.16666666666666666,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "wholewheat_english_muffin",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 1.3333333333333333,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 150,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 798.0,
+        "protein_g": 53.29,
+        "carbs_g": 95.565,
+        "fat_g": 24.81
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "grams": 150,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "egg",
+        "fish",
+        "milk",
+        "soy",
+        "wheat"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Mix the drained tuna with the measured vegetables, mayonnaise and pepper. Spread on the split English muffins, top with cheese and broil until the cheese melts, watching closely. One complete plate includes two whole muffins.",
+        "Heat the weighed already-cooked black beans and serve alongside. Bean cooking from dry is not included."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "source_servings": 2
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "grams": 150,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:stuffed-potato-chicken",
+      "title": "Stuffed potato with chicken and almonds",
+      "source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:southwestern-stuffed-potatoes",
+      "base_source_portions": 2,
+      "source_sha256": "b6a6758c9a5af2367bb6883527dbcb46f9ce7bcb2e48e37213d187083bcf6215",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 20.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "time_basis": "Parent time 15.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Reheat the weighed already-roasted chicken and serve alongside with the plain almonds. Cooking raw chicken is not included.",
+      "ingredients": [
+        {
+          "ingredient_id": "potato_medium_count",
+          "quantity": 1.0,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "black_beans_drained_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "salsa",
+          "quantity": 0.375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "corn",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 1.0,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "quantity": 30,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 818.7,
+        "protein_g": 57.365,
+        "carbs_g": 86.465,
+        "fat_g": 28.549
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 30,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "milk",
+        "tree_nut"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Microwave the measured potato until tender. Heat the measured beans, salsa and corn, spoon into the split potato and finish with the cheese. One complete plate includes one whole stuffed potato.",
+        "Reheat the weighed already-roasted chicken and serve alongside with the plain almonds. Cooking raw chicken is not included."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:southwestern-stuffed-potatoes",
+          "source_servings": 2
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 30,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:turkey-chicken-bowl",
+      "title": "Turkey rice stir-fry with chicken and almonds",
+      "source_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "medlineplus:vegetables-and-turkey-stir-fry",
+      "base_source_portions": 3,
+      "source_sha256": "a14ec8bef81d9b9186002fb51aca29131e476ed86e36922a998e9fd3ac887f4c",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 25.0,
+      "cuisine": "general",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "time_basis": "Parent time 20.0 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Reheat the weighed already-roasted chicken and add to the bowl; serve almonds alongside. Cooking raw rice, turkey or chicken is not included.",
+      "ingredients": [
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 1.125,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "broccoli_chopped",
+          "quantity": 0.375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "carrot_diced_cup",
+          "quantity": 0.375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 0.375,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "ginger_thin_slice",
+          "quantity": 0.75,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.1875,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "turkey_cooked_diced_cup",
+          "quantity": 0.375,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 0.1875,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "brown_rice_cooked",
+          "quantity": 1.125,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "quantity": 25,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 849.75,
+        "protein_g": 63.3075,
+        "carbs_g": 77.3875,
+        "fat_g": 31.0525
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 25,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "tree_nut"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Stir-fry the measured vegetables, garlic, ginger and salt in the listed oil. Add cooked turkey and sugar, heat through, and serve over the measured already-cooked brown rice.",
+        "Reheat the weighed already-roasted chicken and add to the bowl; serve almonds alongside. Cooking raw rice, turkey or chicken is not included."
+      ],
+      "components": [
+        {
+          "recipe_id": "medlineplus:vegetables-and-turkey-stir-fry",
+          "source_servings": 3
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "fitness_almonds_g",
+          "grams": 25,
+          "fdc_id": 170567,
+          "description": "Nuts, almonds"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    },
+    {
+      "id": "fitness:tomato-egg-chicken-rice",
+      "title": "Tomato egg rice with chicken",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_servings": 1,
+      "authorship": "app-authored complete meal",
+      "base_recipe_id": "cn-howtocook-tomato-egg-rice",
+      "base_source_portions": 1,
+      "source_sha256": "ad33018b8bcbde6beec5f78931cf01f3df41c5cf5666cca92cb9f42abaf0ebab",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "minutes": 25,
+      "cuisine": "Chinese 中式 家常",
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "time_basis": "Parent time 20 min plus authored 5 min assembly estimate; not kitchen tested. Inherits all cooked-food prerequisites. Reheat the weighed already-roasted chicken and serve alongside. The rice total already includes the extra 100 g; do not add it twice. Cooking raw rice or chicken is not included.",
+      "ingredients": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 180.0,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 2.0,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 8.0,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 1.5,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 300.0,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 794.637,
+        "protein_g": 53.234,
+        "carbs_g": 92.232,
+        "fat_g": 21.547
+      },
+      "addition_evidence": [
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "grams": 100,
+          "fdc_id": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked"
+        }
+      ],
+      "nutrition_basis": "Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.",
+      "quantities_complete": true,
+      "allergens": [
+        "egg"
+      ],
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Cook the measured tomato and beaten eggs with the listed oil and seasonings, following the linked parent recipe. Serve over all the weighed already-cooked rice listed above.",
+        "Reheat the weighed already-roasted chicken and serve alongside. The rice total already includes the extra 100 g; do not add it twice. Cooking raw rice or chicken is not included."
+      ],
+      "components": [
+        {
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "source_servings": 1
+        },
+        {
+          "ingredient_id": "fitness_chicken_roasted_g",
+          "grams": 100,
+          "fdc_id": 171477,
+          "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "grams": 100,
+          "fdc_id": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked"
+        }
+      ],
+      "data_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks."
+    }
+  ],
+  "meal_quality_rules": {
+    "fitness:tofu-breakfast": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "tofu-scramble",
+      "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:burrito-breakfast": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:breakfast-burritos",
+      "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:banana-protein-bowl": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:breakfast-banana-split",
+      "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:tuna-bean-casserole": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:stovetop-tuna-casserole",
+      "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:tuna-bean-melt": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:tuna-veggie-melt",
+      "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:stuffed-potato-chicken": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:southwestern-stuffed-potatoes",
+      "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:turkey-chicken-bowl": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "medlineplus:vegetables-and-turkey-stir-fry",
+      "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    },
+    "fitness:tomato-egg-chicken-rice": {
+      "min": 0.75,
+      "max": 1.0,
+      "preferred": 1.0,
+      "family": "rice-egg-plate",
+      "note": "One complete plate uses 1 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+    }
+  },
+  "reviewed_sources": [
+    {
+      "id": "fitness:tofu-breakfast",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:tofu-breakfast"
+      ],
+      "parent_recipe_id": "tofu-scramble",
+      "parent_source_url": "https://medlineplus.gov/recipes/tofu-scramble/",
+      "parent_sha256": "39f1da22d123fc9135c1de221e34d1b14445fee3b0f71f73270a86365e041cca",
+      "source_sha256": "39f1da22d123fc9135c1de221e34d1b14445fee3b0f71f73270a86365e041cca",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:burrito-breakfast",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:burrito-breakfast"
+      ],
+      "parent_recipe_id": "medlineplus:breakfast-burritos",
+      "parent_source_url": "https://medlineplus.gov/recipes/breakfast-burritos/",
+      "parent_sha256": "1017742aa219c9dbb8413c7b74e27a3457644a82fd4838b61d0f9bf4c8a829fe",
+      "source_sha256": "1017742aa219c9dbb8413c7b74e27a3457644a82fd4838b61d0f9bf4c8a829fe",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:banana-protein-bowl",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:banana-protein-bowl"
+      ],
+      "parent_recipe_id": "medlineplus:breakfast-banana-split",
+      "parent_source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "parent_sha256": "ffa4b25c99806fd5f8b3acea8ed063e3a1c0e02274e0bf692f1d1a8f0ce4e1d0",
+      "source_sha256": "ffa4b25c99806fd5f8b3acea8ed063e3a1c0e02274e0bf692f1d1a8f0ce4e1d0",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:tuna-bean-casserole",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:tuna-bean-casserole"
+      ],
+      "parent_recipe_id": "medlineplus:stovetop-tuna-casserole",
+      "parent_source_url": "https://medlineplus.gov/recipes/stovetop-tuna-casserole/",
+      "parent_sha256": "a26931368c3db3328489a71469c2c9e6fc7eb340669988c6538728ccdb595875",
+      "source_sha256": "a26931368c3db3328489a71469c2c9e6fc7eb340669988c6538728ccdb595875",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:tuna-bean-melt",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:tuna-bean-melt"
+      ],
+      "parent_recipe_id": "medlineplus:tuna-veggie-melt",
+      "parent_source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/",
+      "parent_sha256": "4aa17cc0e566b7b81df1e4542a40bbf509f168b3661ea026f6a763c781218375",
+      "source_sha256": "4aa17cc0e566b7b81df1e4542a40bbf509f168b3661ea026f6a763c781218375",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:stuffed-potato-chicken",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:stuffed-potato-chicken"
+      ],
+      "parent_recipe_id": "medlineplus:southwestern-stuffed-potatoes",
+      "parent_source_url": "https://medlineplus.gov/recipes/southwestern-stuffed-potatoes/",
+      "parent_sha256": "b6a6758c9a5af2367bb6883527dbcb46f9ce7bcb2e48e37213d187083bcf6215",
+      "source_sha256": "b6a6758c9a5af2367bb6883527dbcb46f9ce7bcb2e48e37213d187083bcf6215",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:turkey-chicken-bowl",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:turkey-chicken-bowl"
+      ],
+      "parent_recipe_id": "medlineplus:vegetables-and-turkey-stir-fry",
+      "parent_source_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "parent_sha256": "a14ec8bef81d9b9186002fb51aca29131e476ed86e36922a998e9fd3ac887f4c",
+      "source_sha256": "a14ec8bef81d9b9186002fb51aca29131e476ed86e36922a998e9fd3ac887f4c",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    },
+    {
+      "id": "fitness:tomato-egg-chicken-rice",
+      "decision": "admitted_app_authored_combination",
+      "production_ids": [
+        "fitness:tomato-egg-chicken-rice"
+      ],
+      "parent_recipe_id": "cn-howtocook-tomato-egg-rice",
+      "parent_source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "parent_sha256": "ad33018b8bcbde6beec5f78931cf01f3df41c5cf5666cca92cb9f42abaf0ebab",
+      "source_sha256": "ad33018b8bcbde6beec5f78931cf01f3df41c5cf5666cca92cb9f42abaf0ebab",
+      "source_hash_basis": "canonical JSON of production parent recipe; not a hash of the remote web page",
+      "review_notes": "App-authored complete plate. Parent portion cap is unchanged. Additions and preparation prerequisites are explicit; costs are scenario estimates. Brand labels and cross-contact require user checks.",
+      "usda_reference": "data/usda_fitness_reference.json"
+    }
+  ],
+  "review_notes": "Eight authored combinations, not eight new original source recipes. No target, repeat limit or parent portion maximum was relaxed."
+}

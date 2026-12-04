@@ -1,0 +1,146 @@
+{
+  "profile": {
+    "budget": 75.0,
+    "kcal_min": 1700.0,
+    "kcal_max": 2300.0,
+    "protein_min": 90.0,
+    "max_minutes": null,
+    "allergens": [],
+    "excluded_ingredients": [],
+    "cuisine_preference": "",
+    "preferences": "",
+    "pantry": [],
+    "prices": {},
+    "training_days": [],
+    "training_targets": null,
+    "rest_targets": null
+  },
+  "meals": [
+    {
+      "day": 1,
+      "meal": "breakfast",
+      "recipe_id": "medlineplus:breakfast-burritos",
+      "servings": 3
+    },
+    {
+      "day": 1,
+      "meal": "lunch",
+      "recipe_id": "fitness:stuffed-potato-chicken",
+      "servings": 1.0
+    },
+    {
+      "day": 1,
+      "meal": "dinner",
+      "recipe_id": "beef-and-broccoli",
+      "servings": 2.5
+    },
+    {
+      "day": 2,
+      "meal": "breakfast",
+      "recipe_id": "medlineplus:breakfast-burritos",
+      "servings": 3
+    },
+    {
+      "day": 2,
+      "meal": "lunch",
+      "recipe_id": "fitness:tomato-egg-chicken-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 2,
+      "meal": "dinner",
+      "recipe_id": "fitness:tuna-bean-melt",
+      "servings": 1.0
+    },
+    {
+      "day": 3,
+      "meal": "breakfast",
+      "recipe_id": "fitness:banana-protein-bowl",
+      "servings": 0.75
+    },
+    {
+      "day": 3,
+      "meal": "lunch",
+      "recipe_id": "cn-chicken-broccoli-quick-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 3,
+      "meal": "dinner",
+      "recipe_id": "cn-zucchini-egg-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 4,
+      "meal": "breakfast",
+      "recipe_id": "fitness:burrito-breakfast",
+      "servings": 0.75
+    },
+    {
+      "day": 4,
+      "meal": "lunch",
+      "recipe_id": "cn-tomato-egg-quick-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 4,
+      "meal": "dinner",
+      "recipe_id": "fitness:turkey-chicken-bowl",
+      "servings": 1.0
+    },
+    {
+      "day": 5,
+      "meal": "breakfast",
+      "recipe_id": "fitness:burrito-breakfast",
+      "servings": 0.75
+    },
+    {
+      "day": 5,
+      "meal": "lunch",
+      "recipe_id": "cn-cauliflower-rice-egg",
+      "servings": 1.0
+    },
+    {
+      "day": 5,
+      "meal": "dinner",
+      "recipe_id": "fitness:tuna-bean-casserole",
+      "servings": 1.0
+    },
+    {
+      "day": 6,
+      "meal": "breakfast",
+      "recipe_id": "fitness:banana-protein-bowl",
+      "servings": 0.75
+    },
+    {
+      "day": 6,
+      "meal": "lunch",
+      "recipe_id": "cn-chicken-broccoli-quick-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 6,
+      "meal": "dinner",
+      "recipe_id": "howtocook:dishes/staple/\u610f\u5f0f\u8089\u9171\u9762/\u610f\u5f0f\u8089\u9171\u9762",
+      "servings": 1.0
+    },
+    {
+      "day": 7,
+      "meal": "breakfast",
+      "recipe_id": "fitness:burrito-breakfast",
+      "servings": 0.75
+    },
+    {
+      "day": 7,
+      "meal": "lunch",
+      "recipe_id": "fitness:turkey-chicken-bowl",
+      "servings": 1.0
+    },
+    {
+      "day": 7,
+      "meal": "dinner",
+      "recipe_id": "howtocook:dishes/staple/\u610f\u5f0f\u8089\u9171\u9762/\u610f\u5f0f\u8089\u9171\u9762",
+      "servings": 1.0
+    }
+  ]
+}

@@ -48,7 +48,7 @@ profile 沿用原 Profile，包含目标、时间、偏好、限制、prices、p
 
 本次修改不删除旧进食快照。过去日期的热量/蛋白质偏差作为 `assessment.historical_deviations` 展示，不再阻止今天合理的调整；当前/未来营养及其他限制仍检查。它不是“过去吃得达标”的声明。Today 仍展示当天实际差距。
 
-训练打卡先尝试原菜谱调份量；失败后尝试替换一个未吃餐次的菜谱，并同时调整当天未吃餐次份量。每个可改餐次最多选 6 道候选菜，整个搜索最多 12,000 个份量组合。`search.strategy`=portions/catalog_replacement/bounded_catalog_search；最后一个表示未找到可通过方案。菜谱来自已核实库，过程不调用 GLM，不编造营养。
+训练打卡先尝试原菜谱调份量；失败后联合搜索当天未打卡餐次的菜谱与份量，候选来自完整的合格库，整个搜索仍最多 12,000 个组合。已记录餐食和其他日期不变。`search.strategy`=portions/catalog_replacement/bounded_catalog_search；最后一个表示未找到可通过方案，联合换餐另附 `joint_remaining_meals: true`。菜谱来自已核实库，过程不调用 GLM，不编造营养。见 [高目标验证](search-and-fitness-verification.md)。
 
 历史价格仍为情景价或用户报价。采购计算不因为进食记录只吃了一半而假设退回食材。照片不用于猜测重量。
 

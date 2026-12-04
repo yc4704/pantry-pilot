@@ -10,7 +10,7 @@ A locally hosted meal-planning web app with GLM cloud API assistance. Users conf
 
 **Current evidence:** See `VERIFICATION.md` for the latest real GLM text/vision smoke checks and regression results. Two isolated-object photos have been tested; real kitchen-photo accuracy remains unmeasured. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
 
-**Production catalog:** 33 standalone planning options within 48 production records, with 160 ingredient records. The latest internal batch reviews 23 existing sources: eight meal options are admitted and 15 remain blocked with explicit reasons. These are loaded into planning, ingredient arithmetic and the UI. There are 89 review events covering 87 distinct sources; historical decisions remain visible. The 612-candidate archive is separate and must not be added to production counts. See [internal batch results and limitations](docs/内部菜谱第二批清理结果.md). Chinese rice combinations require already-cooked rice; five-minute assembly allowances are authored estimates, not kitchen measurements. Tomato-egg variants share a repeat-limit family rather than counting as independent variety.
+**Production catalog:** 41 standalone planning options within 56 production records, with 167 ingredient records. The latest addition contains three breakfasts and five main-meal combinations made from reviewed parent recipes and weighed USDA additions. These are app-authored complete meals, not eight newly published source recipes. They are loaded into planning and grocery arithmetic. Earlier source review retained 89 review events covering 87 distinct sources; the eight new composition records are documented separately. The 612-candidate archive is separate and must not be added to production counts. See [search fixes, meal data and unchanged-target results](docs/search-and-fitness-verification.md). Cooked-food prerequisites are explicit, assembly times are estimates and prices remain classroom scenarios.
 
 ## Start with GLM API (default)
 
@@ -19,6 +19,7 @@ Both text and photo features use your **standard BigModel API key**. Text planni
 ```sh
 git clone https://github.com/yc4704/pantry-pilot.git
 cd pantry-pilot
+git switch feature/mobile-today-backend
 ```
 
 Copy `.env.example` to `.env` **only if `.env` does not already exist**, set `ZHIPU_API_KEY`, then:
@@ -58,7 +59,7 @@ To reproduce a local-model comparison deliberately: run `python scripts/download
 
 Read `data/DATA_CARD.md`. The previously downloaded Food.com parquet is kept separately under `../data/foodcom`; it is **not** used for production arithmetic because ingredient units are missing and ingredient arrays are often misaligned.
 
-The production catalog combines the original ten records with `data/reviewed_supplement.json`, `data/quick_supplement.json` and `data/internal_batch2.json`: 48 records, 33 standalone choices after applying reviewed portion policies. Those policies are authored product defaults, not clinical limits. French toast and component/reference-only records cannot pass standalone meal checks. MedlinePlus nutrition uses published per-serving labels; selected Chinese variants and rice/egg additions use documented USDA estimates. Recipe notes retain assumptions and cooked-food dependencies. Unresolved chilling/total-time requirements fail any time-limit filter. Evaluation checks arithmetic against these data, not biochemical accuracy.
+The production catalog combines the original ten records with `data/reviewed_supplement.json`, `data/quick_supplement.json`, `data/internal_batch2.json` and `data/fitness_supplement.json`: 56 records, 41 standalone choices after applying reviewed portion policies. Those policies are authored product defaults, not clinical limits. French toast and component/reference-only records cannot pass standalone meal checks. MedlinePlus nutrition uses published per-serving labels; selected Chinese variants and weighed additions use documented USDA estimates. The latest reproducible builder is `python -m data_import.promote_fitness_meals`; its small reference extract is committed, so teammates do not need the large USDA archive. Recipe notes retain assumptions and cooked-food dependencies. Unresolved chilling/total-time requirements fail any time-limit filter. Evaluation checks arithmetic against these data, not biochemical accuracy.
 
 Default ingredient prices are explicitly **classroom scenario assumptions**, not observed retail prices. Users can enter price quotes in canonical units. Budget means proportional ingredient amounts needed after pantry subtraction. It does not estimate package checkout totals, delivery, tax or promotions. Dry/cooked/canned states and different canonical units are kept separate. No universal cup-to-gram conversion is used.
 

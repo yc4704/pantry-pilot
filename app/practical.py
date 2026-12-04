@@ -6,7 +6,7 @@ It never changes user targets, nutrition labels, or the source recipe quantities
 from collections import Counter
 from itertools import product
 
-from .core import SLOTS, assess, restriction_errors
+from .core import SLOTS, assess, restriction_errors, retrieve
 from .quality import family, meal_energy_ok, portion_options, portion_rule
 from .schemas import Meal
 
@@ -60,7 +60,76 @@ def _day_options(profile, catalog, candidates):
     return days, eligible
 
 
+def _backtrack(profile, catalog, by_day, stock, prices, node_limit=5000, scan_limit=500000):
+    """Recover discarded beam paths with diverse, low-cost choices and explicit work limits."""
+    policy = catalog['meal_quality_policy']
+    nodes, scans, visited = 0, 0, set()
+    def visit(chosen, counts, families, demand):
+        nonlocal nodes, scans
+        nodes += 1
+        if nodes > node_limit or scans >= scan_limit:
+            return None
+        if len(chosen) == 7:
+            result = [Meal(day=d, meal=slot, recipe_id=o['id'], servings=o['portion'])
+                      for d, row in enumerate(chosen, 1) for slot, o in zip(SLOTS, row['choices'])]
+            return result if assess(profile, result, catalog)['passed'] else None
+        tail = tuple(tuple(o['family'] for o in row['choices']) for row in chosen[-policy['consecutive_slot_limit']:])
+        signature = (tuple(sorted(counts.items())), tuple(sorted(families.items())), tuple(sorted(demand.items())), tail)
+        if signature in visited:
+            return None
+        visited.add(signature)
+        ranked = []
+        for row in by_day[len(chosen)+1]:
+            scans += 1
+            if scans >= scan_limit:
+                return None
+            opts = row['choices']
+            if any(counts[o['id']] >= (policy['breakfast_repeat_limit'] if i == 0 else policy['main_repeat_limit']) for i,o in enumerate(opts)):
+                continue
+            if any(families[(i == 0, o['family'])] >= policy['breakfast_repeat_limit' if i == 0 else 'main_repeat_limit'] for i, o in enumerate(opts)):
+                continue
+            if len(tail) >= policy['consecutive_slot_limit'] and any(all(previous[i] == o['family'] for previous in tail) for i,o in enumerate(opts)):
+                continue
+            needs = demand.copy()
+            for key, amount in row['needs'].items():
+                needs[key] = needs.get(key, 0) + amount
+            cost = 0.
+            for key, amount in needs.items():
+                buy = max(0, amount-stock.get(key, 0))
+                if prices[key] is None and buy > 0:
+                    cost = float('inf'); break
+                cost += buy*(prices[key] or 0)
+            if cost <= profile.budget + 1e-6:
+                ranked.append((sum(counts[o['id']] for o in opts), cost, row['quality'], row, needs))
+        ranked.sort(key=lambda item: item[:3])
+        for _, _, _, row, needs in ranked:
+            result = visit(chosen+[row], counts+Counter(o['id'] for o in row['choices']),
+                           families+Counter((i == 0, o['family']) for i, o in enumerate(row['choices'])), needs)
+            if result is not None:
+                return result
+            if nodes >= node_limit or scans >= scan_limit:
+                break
+        return None
+    result = visit([], Counter(), Counter(), {})
+    return result, {'strategy': 'diversity_backtracking', 'nodes': nodes, 'scans': scans,
+                    'node_limit': node_limit, 'scan_limit': scan_limit, 'found': result is not None,
+                    'limit_reached': nodes >= node_limit or scans >= scan_limit}
+
+
 def repair_week(profile, meals, catalog, candidates):
+    result, event = _repair_pool(profile, meals, catalog, candidates)
+    if assess(profile, result, catalog)['passed'] or 'meal_quality_policy' not in catalog:
+        return result, event
+    complete = [r for r in retrieve(profile, catalog) if portion_options(r, catalog)]
+    if {r['id'] for r in complete} <= {r['id'] for r in candidates}:
+        return result, event
+    expanded, final = _repair_pool(profile, meals, catalog, complete)
+    final['candidate_expansion'] = {'from': len(candidates), 'to': len(complete),
+                                    'first_reason': event['reason'], 'first_recovery': event.get('recovery')}
+    return expanded, final
+
+
+def _repair_pool(profile, meals, catalog, candidates):
     event = {'tool': 'practical_week_search', 'changed_recipes': 0, 'changed_meals': 0,
              'scope': 'Bounded recipe and quarter-portion search; confirmed targets unchanged.',
              'beam_width': 32, 'branches_per_state': 8}
@@ -86,7 +155,18 @@ def repair_week(profile, meals, catalog, candidates):
             event['reason'] = f'No complete day meets the confirmed targets and reviewed meal limits for day {day}.'
             return meals, event
     original = {(m.day, m.meal): m for m in meals}
-    # score, cost, recipe counts, main family counts, cumulative ingredients, day choices
+    def recover(reason):
+        result, recovery = _backtrack(profile, catalog, by_day, stock, prices)
+        event['beam_failure'] = reason
+        event['recovery'] = recovery
+        if result is None:
+            event['reason'] = reason + ' Bounded recovery did not find a verified week; this is not proof of infeasibility.'
+            return meals, event
+        event['changed_recipes'] = sum(original.get((m.day,m.meal)) is None or original[(m.day,m.meal)].recipe_id != m.recipe_id for m in result)
+        event['changed_meals'] = sum(original.get((m.day,m.meal)) != m for m in result)
+        event['reason'] = 'Recovered a fully verified week through bounded diversity backtracking; targets unchanged.'
+        return result, event
+    # score, cost, recipe counts, breakfast/main family counts, ingredients, days
     beam = [(0., 0., Counter(), Counter(), {}, [])]
     for day in range(1, 8):
         expanded = []
@@ -96,7 +176,7 @@ def repair_week(profile, meals, catalog, candidates):
                 choices = row['choices']
                 if any(counts[o['id']] >= (policy['breakfast_repeat_limit'] if i == 0 else policy['main_repeat_limit']) for i, o in enumerate(choices)):
                     continue
-                if any(fam_counts[o['family']] >= policy['main_repeat_limit'] for o in choices[1:]):
+                if any(fam_counts[(i == 0, o['family'])] >= policy['breakfast_repeat_limit' if i == 0 else 'main_repeat_limit'] for i, o in enumerate(choices)):
                     continue
                 if len(chosen_days) >= policy['consecutive_slot_limit'] and any(
                     all(old['choices'][i]['family'] == o['family'] for old in chosen_days[-policy['consecutive_slot_limit']:])
@@ -122,19 +202,19 @@ def repair_week(profile, meals, catalog, candidates):
                     continue
                 new_counts, new_fams = counts.copy(), fam_counts.copy()
                 new_counts.update(o['id'] for o in row['choices'])
-                new_fams.update(o['family'] for o in row['choices'][1:])
+                new_fams.update((i == 0, o['family']) for i, o in enumerate(row['choices']))
                 expanded.append((rank, cost, new_counts, new_fams, new_demand, chosen_days + [row]))
                 taken += 1
                 if taken >= event['branches_per_state']:
                     break
         if not expanded:
-            event['reason'] = f'Bounded search exhausted at day {day}; it did not find a week satisfying budget, variety and portion rules. Targets were not relaxed.'
-            return meals, event
+            return recover(f'Beam search exhausted at day {day}.')
         expanded.sort(key=lambda item: (item[0], item[1]))
         # Avoid filling the beam with different permutations of identical weekly stock/count states.
         unique, beam = set(), []
         for state in expanded:
-            signature = (tuple(sorted(state[2].items())), tuple(sorted((k, round(v, 6)) for k, v in state[4].items())),
+            signature = (tuple(sorted(state[2].items())), tuple(sorted(state[3].items())),
+                         tuple(sorted((k, round(v, 6)) for k, v in state[4].items())),
                          tuple(tuple(o['family'] for o in r['choices']) for r in state[5][-policy['consecutive_slot_limit']:]))
             if signature in unique:
                 continue
@@ -149,5 +229,4 @@ def repair_week(profile, meals, catalog, candidates):
             event['changed_meals'] = sum(original.get((m.day, m.meal)) != m for m in result)
             event['reason'] = 'Found and fully verified a practical week; user approval still required.'
             return result, event
-    event['reason'] = 'Final verification failed; original draft preserved.'
-    return meals, event
+    return recover('Beam candidates failed final verification.')

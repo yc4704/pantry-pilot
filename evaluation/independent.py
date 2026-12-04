@@ -72,7 +72,7 @@ def practical_score(profile, meals, catalog, day_types=None):
     """Independent check of declared product rules; shares policy data, not production helpers."""
     policy = catalog['meal_quality_policy']; rules = policy['recipes']
     lookup = {r['id']: r for r in catalog['recipes']}
-    counts, breakfasts, mains, families = Counter(), Counter(), Counter(), Counter()
+    counts, breakfasts, mains, families, breakfast_families = Counter(), Counter(), Counter(), Counter(), Counter()
     same_day = defaultdict(list); slots = {}
     outside, unsuitable, energy_errors = 0, 0, 0
     max_rice, max_eggs = 0., 0.
@@ -81,7 +81,9 @@ def practical_score(profile, meals, catalog, day_types=None):
         counts[rid] += 1
         fam = (rule or {}).get('family', rid)
         same_day[m['day']].append(fam); slots[m['day'], m['meal']] = fam
-        if m['meal'] == 'breakfast': breakfasts[rid] += 1
+        if m['meal'] == 'breakfast':
+            breakfasts[rid] += 1
+            breakfast_families[fam] += 1
         else: mains[rid] += 1; families[fam] += 1
         if not r or not rule:
             unsuitable += 1; continue
@@ -97,6 +99,7 @@ def practical_score(profile, meals, catalog, day_types=None):
             if row['ingredient_id'] == 'egg_hardboiled': max_eggs = max(max_eggs, amount)
     repeat_errors = sum(n > max(policy['breakfast_repeat_limit'], policy['main_repeat_limit']) or breakfasts[rid] > policy['breakfast_repeat_limit'] or mains[rid] > policy['main_repeat_limit'] for rid, n in counts.items())
     family_errors = sum(n > policy['main_repeat_limit'] for n in families.values())
+    family_errors += sum(n > policy['breakfast_repeat_limit'] for n in breakfast_families.values())
     same_day_errors = sum(len(f) != len(set(f)) for f in same_day.values())
     consecutive_errors = 0; limit = policy['consecutive_slot_limit']
     for s in ('breakfast', 'lunch', 'dinner'):
