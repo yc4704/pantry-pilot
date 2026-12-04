@@ -5,6 +5,7 @@ const slots = ['breakfast', 'lunch', 'dinner'];
 const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 let catalog, recipes, meals = [], proposal = null, assessment = null, busy = false, suggested = null;
 let planCalendar = {};
+let trainingSettings = {};
 
 async function api(url, body) {
   const response = await fetch(url, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -47,9 +48,10 @@ function profile() {
   return {budget:Number($('budget').value),kcal_min:Number($('kcal_min').value),kcal_max:Number($('kcal_max').value),
     protein_min:Number($('protein_min').value),max_minutes:$('max_minutes').value?Number($('max_minutes').value):null,
     allergens:[...document.querySelectorAll('#allergens input:checked')].map(i=>i.value),excluded_ingredients:excluded,
-    cuisine_preference:$('cuisine_preference').value,preferences:$('preferences').value,pantry,prices};
+    cuisine_preference:$('cuisine_preference').value,preferences:$('preferences').value,pantry,prices,...trainingSettings};
 }
 function applyProfile(p) {
+  trainingSettings=Object.fromEntries(['training_days','training_targets','rest_targets'].filter(k=>p[k]!==undefined).map(k=>[k,p[k]]));
   if (typeof clearPhotoReview === 'function') clearPhotoReview();
   for(const id of ['budget','kcal_min','kcal_max','protein_min','max_minutes','cuisine_preference','preferences']) $(id).value=p[id]??'';
   document.querySelectorAll('#allergens input').forEach(i=>i.checked=(p.allergens||[]).includes(i.value));
@@ -97,7 +99,7 @@ function showAssessment(result) {
   $('groceries').innerHTML=result.groceries.map(g=>`<tr><td>${esc(g.name)}<span class="meal-note">${esc(g.price_basis)}</span></td><td>${g.required} ${esc(g.unit)}</td><td>${g.pantry_used}</td><td><strong>${g.to_buy} ${esc(g.unit)}</strong></td><td>${money(g.estimated_cost)}</td></tr>`).join('');
 }
 function showProposal(p) {
-  planCalendar=p.week_start?{week_start:p.week_start,timezone:p.timezone}:{};
+  planCalendar=p.week_start?{week_start:p.week_start,timezone:p.timezone,day_types:p.day_types||{}}:{};
   proposal=p;meals=p.meals;drawMenu();showAssessment(p.assessment);
   $('approve').disabled=!p.assessment.passed;
   $('plan-state').textContent=p.version?`Saved plan · version ${p.version}`:`${p.mode==='manual'?'Manual':'AI'} draft · not saved`;

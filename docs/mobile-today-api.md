@@ -1,5 +1,7 @@
 # 手机版第一批可用接口
 
+更新：训练打卡及两套目标已补充，最新字段和流程见 [training-checkin-api.md](training-checkin-api.md)。下文保留第一批对接说明；其中 day_type/checkin 为空及训练接口尚未实现的描述已被新说明取代。
+
 实现分支：`feature/mobile-today-backend`。保留现有网页和接口。本批没有实现训练打卡、两套目标、独立档案保存、Ask Avo 聊天，也没有改动菜谱数据。
 
 ## 前端最短接法

@@ -11,14 +11,7 @@ from .quality import family, meal_energy_ok, portion_options, portion_rule
 from .schemas import Meal
 
 
-def repair_week(profile, meals, catalog, candidates):
-    event = {'tool': 'practical_week_search', 'changed_recipes': 0, 'changed_meals': 0,
-             'scope': 'Bounded recipe and quarter-portion search; confirmed targets unchanged.',
-             'beam_width': 32, 'branches_per_state': 8}
-    policy = catalog.get('meal_quality_policy')
-    if not policy or assess(profile, meals, catalog)['passed']:
-        event['reason'] = 'No practical policy or draft already passes.'
-        return meals, event
+def _day_options(profile, catalog, candidates):
     stock = {p.ingredient_id: p.quantity for p in profile.pantry}
     prices = {k: profile.prices.get(k, v.get('price_per_unit')) for k, v in catalog['ingredients'].items()}
     options = {slot: [] for slot in SLOTS}
@@ -38,10 +31,9 @@ def repair_week(profile, meals, catalog, candidates):
                     'family': family(recipe, catalog), 'kcal': recipe['nutrition_per_serving']['kcal'] * portion,
                     'protein': recipe['nutrition_per_serving']['protein_g'] * portion,
                     'deviation': abs(portion - rule['preferred'])})
-    event['eligible_recipes_by_slot'] = {s: len({o['id'] for o in opts}) for s, opts in options.items()}
+    eligible = {s: len({o['id'] for o in opts}) for s, opts in options.items()}
     if any(not opts for opts in options.values()):
-        event['reason'] = 'No reviewed standalone meal portions cover one or more slots under the confirmed filters/targets.'
-        return meals, event
+        return [], eligible
     # Preserve two portion allocations per recipe triple, rather than many near-identical days.
     triples = {}
     for choices in product(*(options[s] for s in SLOTS)):
@@ -65,10 +57,34 @@ def repair_week(profile, meals, catalog, candidates):
         group.sort(key=lambda row: (row['quality'], row['gross']))
         del group[2:]
     days = [row for group in triples.values() for row in group]
-    event['feasible_day_options'] = len(days)
-    if not days:
-        event['reason'] = 'No complete day meets nutrition, distinct meals and reviewed portion limits in the candidate set.'
+    return days, eligible
+
+
+def repair_week(profile, meals, catalog, candidates):
+    event = {'tool': 'practical_week_search', 'changed_recipes': 0, 'changed_meals': 0,
+             'scope': 'Bounded recipe and quarter-portion search; confirmed targets unchanged.',
+             'beam_width': 32, 'branches_per_state': 8}
+    policy = catalog.get('meal_quality_policy')
+    if not policy or assess(profile, meals, catalog)['passed']:
+        event['reason'] = 'No practical policy or draft already passes.'
         return meals, event
+    stock = {p.ingredient_id: p.quantity for p in profile.pantry}
+    prices = {k: profile.prices.get(k, v.get('price_per_unit')) for k, v in catalog['ingredients'].items()}
+    cache, by_day = {}, {}
+    event['daily_options'] = {}
+    for day in range(1, 8):
+        target = profile.for_day(day)
+        key = (target.kcal_min, target.kcal_max, target.protein_min)
+        if key not in cache:
+            cache[key] = _day_options(target, catalog, candidates)
+        options, eligible = cache[key]
+        by_day[day] = options
+        event['daily_options'][str(day)] = {'feasible_day_options': len(options), 'eligible_recipes_by_slot': eligible}
+        if day == 1:
+            event.update(feasible_day_options=len(options), eligible_recipes_by_slot=eligible)
+        if not options:
+            event['reason'] = f'No complete day meets the confirmed targets and reviewed meal limits for day {day}.'
+            return meals, event
     original = {(m.day, m.meal): m for m in meals}
     # score, cost, recipe counts, main family counts, cumulative ingredients, day choices
     beam = [(0., 0., Counter(), Counter(), {}, [])]
@@ -76,7 +92,7 @@ def repair_week(profile, meals, catalog, candidates):
         expanded = []
         for score, _, counts, fam_counts, demand, chosen_days in beam:
             ranked = []
-            for row in days:
+            for row in by_day[day]:
                 choices = row['choices']
                 if any(counts[o['id']] >= (policy['breakfast_repeat_limit'] if i == 0 else policy['main_repeat_limit']) for i, o in enumerate(choices)):
                     continue

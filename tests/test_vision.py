@@ -58,7 +58,8 @@ def test_photo_preserves_existing_saved_plan(tmp_path, catalog, profile, meals, 
     monkeypatch.setattr(vision.ZhipuVision, 'complete', lambda *args: {'items': []})
     client = TestClient(create_app(catalog=catalog, db_path=tmp_path / 'test.db'))
     proposal = client.post('/api/proposals/manual', json={'profile': profile, 'meals': meals}).json()
-    before = client.post('/api/proposals/' + proposal['id'] + '/approve', json={'confirm': True}).json()
+    assert client.post('/api/proposals/' + proposal['id'] + '/approve', json={'confirm': True}).status_code == 200
+    before = client.get('/api/plans/latest').json()
     assert client.post('/api/pantry/recognize', content=PNG, headers={'content-type': 'image/png'}).status_code == 200
     assert client.get('/api/plans/latest').json() == before
 

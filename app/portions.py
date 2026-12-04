@@ -22,8 +22,9 @@ def repair_portions(profile, meals, catalog):
     repaired = []
     cache = {}
     for day in range(1, 8):
+        target = profile.for_day(day)
         original = [next(m for m in meals if m.day == day and m.meal == slot) for slot in SLOTS]
-        key = tuple((m.recipe_id, m.servings) for m in original)
+        key = (tuple((m.recipe_id, m.servings) for m in original), target.kcal_min, target.kcal_max, target.protein_min)
         if key not in cache:
             selected = [recipes[m.recipe_id] for m in original]
             kcal = [r['nutrition_per_serving']['kcal'] for r in selected]
@@ -34,12 +35,12 @@ def repair_portions(profile, meals, catalog):
                     ingredient_vectors.setdefault(row['ingredient_id'], [0., 0., 0.])[position] += row['quantity'] / recipe['source_servings']
             prices = {i: profile.prices.get(i, catalog['ingredients'][i]['price_per_unit']) for i in ingredient_vectors}
             best, best_score = None, None
-            grids = [tuple(p for p in portion_options(r, catalog) if 'meal_quality_policy' not in catalog or meal_energy_ok(profile, r, p, slot)) for r, slot in zip(selected, SLOTS)]
+            grids = [tuple(p for p in portion_options(r, catalog) if 'meal_quality_policy' not in catalog or meal_energy_ok(target, r, p, slot)) for r, slot in zip(selected, SLOTS)]
             for portions in product(*grids):
                 calories = sum(k * p for k, p in zip(kcal, portions))
-                if not profile.kcal_min - 1e-6 <= calories <= profile.kcal_max + 1e-6:
+                if not target.kcal_min - 1e-6 <= calories <= target.kcal_max + 1e-6:
                     continue
-                if sum(k * p for k, p in zip(protein, portions)) < profile.protein_min - 1e-6:
+                if sum(k * p for k, p in zip(protein, portions)) < target.protein_min - 1e-6:
                     continue
                 cost = sum(max(0, sum(v * p for v, p in zip(vector, portions)) - stock_share.get(i, 0)) * (prices[i] or 0)
                            for i, vector in ingredient_vectors.items())

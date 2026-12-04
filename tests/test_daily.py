@@ -58,7 +58,7 @@ def test_today_none_draft_approved(daily, profile, meals):
     assert body['eaten']['kcal'] == 0
     assert body['meals'][0]['eaten'] is None
     assert body['targets']['kcal_display'] == 1500
-    assert body['day_type'] is None
+    assert body['day_type'] == 'rest' and body['day_type_source'] == 'profile'
 
 
 @pytest.mark.parametrize('extra', [{'week_start': '2026-12-01'}, {'week_start': '2026-02-30'},

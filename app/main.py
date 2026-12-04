@@ -8,9 +8,10 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .agent import run_agent, interpret
-from .core import load_catalog, assess, validate_catalog
+from .core import load_catalog, assess, validate_catalog, NUTRIENTS
 from .model import get_model, ModelError
-from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput
+from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
+from .checkins import post_checkin, assess_saved
 from .calendar import plan_calendar, monday
 from .daily import today_view, put_log, context as daily_context
 from .store import Store, Conflict
@@ -81,7 +82,7 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.post('/api/assess')
     def check(payload: PlanInput):
-        return assess(payload.profile, payload.meals, catalog)
+        return assess(payload.profile, payload.meals, catalog, payload.day_types)
 
     @app.post('/api/interpret')
     def interpret_input(payload: InterpretationInput):
@@ -89,7 +90,7 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.post('/api/proposals/manual')
     def manual(payload: PlanInput):
-        result = assess(payload.profile, payload.meals, catalog)
+        result = assess(payload.profile, payload.meals, catalog, payload.day_types)
         return store.create({**payload.model_dump(), **plan_calendar(payload.week_start, payload.timezone), 'assessment': result, 'mode': 'manual',
             'model': None, 'trace': [], 'status': 'ready_for_review' if result['passed'] else 'needs_changes'})
 
@@ -104,19 +105,24 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.post('/api/proposals/{key}/approve')
     def approve(key: str, payload: Approval):
-        proposal = store.get(key)
-        # Recheck against current data, rather than trusting a stored old success flag.
-        result = assess(Profile(**proposal['profile']), [Meal(**m) for m in proposal['meals']], catalog)
-        if not result['passed']:
-            raise HTTPException(422, 'This proposal has unmet requirements. Edit and recheck before saving.')
-        return store.approve(key)
+        def validate(proposal):
+            if proposal.get('kind') == 'day_adjust':
+                daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'], writing=True)
+            return assess_saved(proposal, catalog)
+        # Validate inside the same write transaction as version checks and saving.
+        return store.approve(key, validate)
 
     @app.get('/api/plans/latest')
     def latest():
-        saved = store.latest()
+        saved, week_logs = store.latest_snapshot()
         if saved is not None:
             # Return a fresh view; never rewrite the historical approved payload.
-            saved['assessment'] = assess(Profile(**saved['profile']), [Meal(**m) for m in saved['meals']], catalog)
+            saved['assessment'] = assess_saved(saved, catalog, week_logs)
+            saved['assessment_basis'] = 'Approved day targets with current logged consumption'
+            if saved.get('kind') == 'day_adjust':
+                saved['approval_snapshot'] = {'projected': saved['projected'], 'eaten': saved['eaten']}
+                saved['projected'] = saved['assessment']['projected']
+                saved['eaten'] = {k: round(sum(row['eaten'][k] for row in week_logs if row['date'] == saved['adjustment_date']), 4) for k in NUTRIENTS}
             saved['status'] = 'ready_for_review' if saved['assessment']['passed'] else 'needs_changes'
         return saved
 
@@ -127,6 +133,15 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.get('/api/today')
     def today(date: str | None = None, timezone: str | None = None):
         return today_view(store, catalog, date, timezone)
+
+    @app.post('/api/checkins')
+    def checkin(payload: CheckinInput):
+        return post_checkin(store, catalog, payload)
+
+    @app.get('/api/checkins')
+    def get_checkin(date: str | None = None, timezone: str | None = None):
+        day, _, _ = daily_context(date, timezone)
+        return store.day_snapshot(day.isoformat(), monday(day).isoformat())['checkin']
 
     @app.get('/api/meal-logs')
     def meal_logs(date: str | None = None, timezone: str | None = None):

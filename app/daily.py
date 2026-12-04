@@ -53,14 +53,22 @@ def today_view(store, catalog, date=None, timezone=None):
     result = {'date': day.isoformat(), 'timezone': zone, 'week_start': start, 'day': day.isoweekday(),
               'plan_status': 'none', 'plan_version': None, 'proposal_id': None,
               'day_type': None, 'day_type_source': None, 'targets': None, 'planned': None,
-              'eaten': None, 'meals': [], 'violations': [], 'plan_violations': [], 'checkin': None,
+              'eaten': None, 'projected': None, 'meals': [], 'violations': [], 'plan_violations': [], 'checkin': None,
               'editable': False}
     if plan is None:
         result['plan_status'] = 'draft' if snapshot['draft_id'] else ('undated' if snapshot['undated'] else 'none')
         result['proposal_id'] = snapshot['draft_id']
         return result
     profile = Profile(**plan['profile'])
-    assessment = assess(profile, [Meal(**m) for m in plan['meals']], catalog)
+    from .checkins import effective_type, projected_assessment
+    overrides = dict(plan.get('day_types', {}))
+    checkin = snapshot['checkin']
+    if checkin:
+        overrides[str(day.isoweekday())] = effective_type(profile, day.isoweekday(), checkin)
+    targets = profile.targets_for(day.isoweekday(), overrides)
+    parsed = [Meal(**m) for m in plan['meals']]
+    planned_assessment = assess(profile, parsed, catalog, overrides)
+    assessment = projected_assessment(profile, parsed, catalog, day.isoweekday(), overrides, snapshot['logs'], snapshot['week_logs'])
     recipes = {r['id']: r for r in catalog['recipes']}
     logs = {row['meal']: row for row in snapshot['logs']}
     meals = []
@@ -74,10 +82,11 @@ def today_view(store, catalog, date=None, timezone=None):
                       'planned': nutrition(recipe, meal['servings']) if recipe else None,
                       'log': recorded, 'eaten': recorded['eaten'] if recorded else None})
     result.update(plan_status='approved', plan_version=plan['version'], editable=editable,
-                  targets={'kcal_min': profile.kcal_min, 'kcal_max': profile.kcal_max,
-                           'kcal_display': (profile.kcal_min + profile.kcal_max) / 2,
-                           'protein_min': profile.protein_min},
-                  planned={key: assessment['days'][day.weekday()][key] for key in NUTRIENTS},
+                  day_type=profile.day_type(day.isoweekday(), overrides),
+                  day_type_source='checkin' if checkin else ('approved_override' if str(day.isoweekday()) in overrides else 'profile'),
+                  checkin=checkin, projected=assessment['projected'],
+                  targets={**targets.model_dump(), 'kcal_display': (targets.kcal_min + targets.kcal_max) / 2},
+                  planned={key: planned_assessment['days'][day.weekday()][key] for key in NUTRIENTS},
                   eaten={key: round(sum(row['eaten'][key] for row in logs.values()), 4) for key in NUTRIENTS},
                   meals=meals,
                   violations=[v for v in assessment['violations'] if v.get('day') == day.isoweekday()],

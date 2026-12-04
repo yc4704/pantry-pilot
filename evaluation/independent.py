@@ -6,7 +6,12 @@ from collections import Counter, defaultdict
 import math
 
 
-def score(profile, meals, catalog):
+def _daily_target(profile, day, day_types):
+    kind = (day_types or {}).get(str(day), 'training' if day in profile.get('training_days', []) else 'rest')
+    return profile.get(kind + '_targets') or profile
+
+
+def score(profile, meals, catalog, day_types=None):
     lookup = {r['id']: r for r in catalog['recipes']}
     nutrition = defaultdict(lambda: [0.0, 0.0])
     demand = defaultdict(float)
@@ -50,8 +55,9 @@ def score(profile, meals, catalog):
             prices_ok = False
         elif price is not None:
             purchase_cost += buy * price
-    calorie_days = sum(profile['kcal_min'] - 1e-6 <= nutrition[d][0] <= profile['kcal_max'] + 1e-6 for d in range(1, 8))
-    protein_days = sum(nutrition[d][1] >= profile['protein_min'] - 1e-6 for d in range(1, 8))
+    targets = {d: _daily_target(profile, d, day_types) for d in range(1, 8)}
+    calorie_days = sum(targets[d]['kcal_min'] - 1e-6 <= nutrition[d][0] <= targets[d]['kcal_max'] + 1e-6 for d in range(1, 8))
+    protein_days = sum(nutrition[d][1] >= targets[d]['protein_min'] - 1e-6 for d in range(1, 8))
     budget_ok = prices_ok and purchase_cost <= profile['budget'] + 1e-6
     return {'coverage_valid': coverage_ok, 'recipe_portions_valid': valid,
             'restriction_compliant': restrictions_ok, 'time_compliant': time_ok, 'slot_compliant': slots_ok,
@@ -62,7 +68,7 @@ def score(profile, meals, catalog):
                                          calorie_days == 7, protein_days == 7, budget_ok])}
 
 
-def practical_score(profile, meals, catalog):
+def practical_score(profile, meals, catalog, day_types=None):
     """Independent check of declared product rules; shares policy data, not production helpers."""
     policy = catalog['meal_quality_policy']; rules = policy['recipes']
     lookup = {r['id']: r for r in catalog['recipes']}
@@ -83,7 +89,8 @@ def practical_score(profile, meals, catalog):
         unsuitable += not rule.get('standalone', True)
         low, high = (.15, .4) if m['meal'] == 'breakfast' else (.25, .5)
         kcal = q * r['nutrition_per_serving']['kcal']
-        energy_errors += not profile['kcal_min'] * low - 1e-6 <= kcal <= profile['kcal_max'] * high + 1e-6
+        target = _daily_target(profile, m['day'], day_types)
+        energy_errors += not target['kcal_min'] * low - 1e-6 <= kcal <= target['kcal_max'] * high + 1e-6
         for row in r['ingredients']:
             amount = q * row['quantity'] / r['source_servings']
             if row['ingredient_id'] == 'rice_cooked_g': max_rice = max(max_rice, amount)

@@ -1,0 +1,159 @@
+{
+  "cases": [
+    {
+      "case": "partial_breakfast_no_solution",
+      "breakfast_portion": 0.5,
+      "date": "2026-12-03",
+      "catalog_records": 48,
+      "model_calls": 0,
+      "checkin_http_status": 200,
+      "approval_http_status": 422,
+      "saved_only_after_approval": true,
+      "logged_and_other_days_unchanged": true,
+      "training_targets": {
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0
+      },
+      "rest_targets": {
+        "kcal_min": 1600.0,
+        "kcal_max": 2100.0,
+        "protein_min": 70.0
+      },
+      "eaten": {
+        "kcal": 230.0,
+        "protein_g": 6.0,
+        "carbs_g": 44.0,
+        "fat_g": 4.5
+      },
+      "projected_before": {
+        "kcal": 1584.0,
+        "protein_g": 83.225,
+        "carbs_g": 228.425,
+        "fat_g": 33.4
+      },
+      "projected_after": {
+        "kcal": 1584.0,
+        "protein_g": 83.225,
+        "carbs_g": 228.425,
+        "fat_g": 33.4
+      },
+      "changes": [],
+      "estimated_purchase_cost": 41.22,
+      "violations": [
+        {
+          "code": "calories",
+          "day": 4,
+          "message": "Day 4: eaten plus remaining meals 1584 kcal outside 1600–2100."
+        }
+      ],
+      "search": {
+        "combinations": 8,
+        "reason": "No passing adjustment found with these recipes and portion limits. Targets and saved menu remain unchanged."
+      },
+      "limits": "One synthetic user case using the real catalog; scenario prices; not a clinical or taste evaluation."
+    },
+    {
+      "case": "full_breakfast_lower_rest_ceiling",
+      "breakfast_portion": 1,
+      "date": "2026-12-03",
+      "catalog_records": 48,
+      "model_calls": 0,
+      "checkin_http_status": 200,
+      "approval_http_status": 200,
+      "saved_only_after_approval": true,
+      "logged_and_other_days_unchanged": true,
+      "training_targets": {
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0
+      },
+      "rest_targets": {
+        "kcal_min": 1600.0,
+        "kcal_max": 1800.0,
+        "protein_min": 70.0
+      },
+      "eaten": {
+        "kcal": 460.0,
+        "protein_g": 12.0,
+        "carbs_g": 88.0,
+        "fat_g": 9.0
+      },
+      "projected_before": {
+        "kcal": 1814.0,
+        "protein_g": 89.225,
+        "carbs_g": 272.425,
+        "fat_g": 37.9
+      },
+      "projected_after": {
+        "kcal": 1759.0,
+        "protein_g": 86.475,
+        "carbs_g": 264.175,
+        "fat_g": 36.775
+      },
+      "changes": [
+        {
+          "meal": "dinner",
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "before": 3.0,
+          "after": 2.75
+        }
+      ],
+      "estimated_purchase_cost": 41.05,
+      "violations": [],
+      "search": {
+        "combinations": 8,
+        "reason": "Verified remaining portions; review before saving."
+      },
+      "limits": "One synthetic user case using the real catalog; scenario prices; not a clinical or taste evaluation."
+    },
+    {
+      "case": "full_breakfast_no_portion_change_needed",
+      "breakfast_portion": 1,
+      "date": "2026-12-03",
+      "catalog_records": 48,
+      "model_calls": 0,
+      "checkin_http_status": 200,
+      "approval_http_status": 200,
+      "saved_only_after_approval": true,
+      "logged_and_other_days_unchanged": true,
+      "training_targets": {
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0
+      },
+      "rest_targets": {
+        "kcal_min": 1600.0,
+        "kcal_max": 2100.0,
+        "protein_min": 70.0
+      },
+      "eaten": {
+        "kcal": 460.0,
+        "protein_g": 12.0,
+        "carbs_g": 88.0,
+        "fat_g": 9.0
+      },
+      "projected_before": {
+        "kcal": 1814.0,
+        "protein_g": 89.225,
+        "carbs_g": 272.425,
+        "fat_g": 37.9
+      },
+      "projected_after": {
+        "kcal": 1814.0,
+        "protein_g": 89.225,
+        "carbs_g": 272.425,
+        "fat_g": 37.9
+      },
+      "changes": [],
+      "estimated_purchase_cost": 41.22,
+      "violations": [],
+      "search": {
+        "combinations": 8,
+        "reason": "Verified remaining portions; review before saving."
+      },
+      "limits": "One synthetic user case using the real catalog; scenario prices; not a clinical or taste evaluation."
+    }
+  ],
+  "note": "Fixed illustrative scenarios, not a representative success-rate study. Targets were not relaxed after planning."
+}

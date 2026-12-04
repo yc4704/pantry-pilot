@@ -26,7 +26,7 @@ def meal_energy_ok(profile, recipe, servings, slot):
     return profile.kcal_min * low - 1e-6 <= kcal <= profile.kcal_max * high + 1e-6
 
 
-def quality_assessment(profile, meals, catalog):
+def quality_assessment(profile, meals, catalog, day_types=None):
     policy = catalog.get('meal_quality_policy')
     if not policy:
         return None
@@ -57,8 +57,8 @@ def quality_assessment(profile, meals, catalog):
                 add('standalone_meal', label + ' is a side/reference, not an eligible standalone meal.', day=meal.day)
             if not rule['min'] - 1e-6 <= meal.servings <= rule['max'] + 1e-6:
                 add('portion_range', f"{label}: use {rule['min']:g}–{rule['max']:g} source portions, not {meal.servings:g}.", day=meal.day)
-        if not meal_energy_ok(profile, recipe, meal.servings, meal.meal):
-            add('meal_energy', label + ' is too small or too concentrated for this meal under the confirmed daily targets.', day=meal.day)
+        if not meal_energy_ok(profile.for_day(meal.day, day_types), recipe, meal.servings, meal.meal):
+            add('meal_energy', label + ' is too small or too concentrated for this meal under the confirmed daily targets.', day=meal.day, meal=meal.meal)
         details.append({'day': meal.day, 'meal': meal.meal, 'recipe_id': recipe['id'],
             'servings': meal.servings, 'portion_rule': rule,
             'ingredients': [{'ingredient_id': row['ingredient_id'], 'name': catalog['ingredients'][row['ingredient_id']]['name'],

@@ -120,7 +120,7 @@ def retrieve(profile, catalog):
                   key=lambda r: (-score(r), r['id']))
 
 
-def assess(profile: Profile, meals: list[Meal], catalog):
+def assess(profile: Profile, meals: list[Meal], catalog, day_types=None):
     validate_profile(profile, catalog)
     recipes = {r['id']: r for r in catalog['recipes']}
     days = [{'day': d, **dict.fromkeys(NUTRIENTS, 0.0)} for d in range(1, 8)]
@@ -165,10 +165,13 @@ def assess(profile: Profile, meals: list[Meal], catalog):
                           'estimated_cost': round(cost, 4) if cost is not None else None,
                           'price_basis': 'user quote' if key in profile.prices else ingredient.get('price_basis', 'classroom scenario')})
     for day in days:
-        if day['kcal'] < profile.kcal_min - 1e-6 or day['kcal'] > profile.kcal_max + 1e-6:
-            errors.append({'code': 'calories', 'day': day['day'], 'message': f"Day {day['day']}: {day['kcal']:.0f} kcal outside {profile.kcal_min:g}–{profile.kcal_max:g}."})
-        if day['protein_g'] < profile.protein_min - 1e-6:
-            errors.append({'code': 'protein', 'day': day['day'], 'message': f"Day {day['day']}: {day['protein_g']:.1f} g protein below {profile.protein_min:g} g."})
+        target = profile.targets_for(day['day'], day_types)
+        day.update(target.model_dump(), day_type=profile.day_type(day['day'], day_types),
+                   day_type_source='override' if str(day['day']) in (day_types or {}) else 'profile')
+        if day['kcal'] < target.kcal_min - 1e-6 or day['kcal'] > target.kcal_max + 1e-6:
+            errors.append({'code': 'calories', 'day': day['day'], 'message': f"Day {day['day']}: {day['kcal']:.0f} kcal outside {target.kcal_min:g}–{target.kcal_max:g}."})
+        if day['protein_g'] < target.protein_min - 1e-6:
+            errors.append({'code': 'protein', 'day': day['day'], 'message': f"Day {day['day']}: {day['protein_g']:.1f} g protein below {target.protein_min:g} g."})
     if priced and total > profile.budget + 1e-6:
         errors.append({'code': 'budget', 'message': f'Estimated purchase cost ${total:.2f} exceeds ${profile.budget:.2f}.'})
     selected_recipes = [recipes[key] for key in sorted({m.recipe_id for m in meals}) if key in recipes]
@@ -185,7 +188,7 @@ def assess(profile: Profile, meals: list[Meal], catalog):
         if not any(profile.cuisine_preference.lower() in cuisine for cuisine in available):
             warnings.append('This small library does not have verified coverage of your preferred cuisine.')
     from .quality import quality_assessment
-    quality = quality_assessment(profile, meals, catalog)
+    quality = quality_assessment(profile, meals, catalog, day_types)
     if quality is not None:
         errors.extend(quality['violations'])
         warnings.append('Meal-prep defaults limit repetition, source portions and energy distribution. These are product rules, not clinical dietary limits; taste and practicality still need your review.')

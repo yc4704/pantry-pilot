@@ -19,6 +19,22 @@ class PantryItem(StrictModel):
     unit: Unit
 
 
+class DayTargets(StrictModel):
+    kcal_min: float = Field(ge=500, le=5000)
+    kcal_max: float = Field(ge=500, le=6000)
+    protein_min: float = Field(ge=0, le=300)
+
+    @model_validator(mode='after')
+    def ordered(self):
+        if self.kcal_min > self.kcal_max:
+            raise ValueError('Minimum calories cannot exceed maximum calories')
+        return self
+
+
+DayType = Literal['training', 'rest']
+DayOverrides = dict[Literal['1', '2', '3', '4', '5', '6', '7'], DayType]
+
+
 class Profile(StrictModel):
     budget: Amount = 75
     kcal_min: float = Field(default=1800, ge=500, le=5000)
@@ -31,11 +47,26 @@ class Profile(StrictModel):
     preferences: str = Field(default='', max_length=1200)
     pantry: list[PantryItem] = Field(default_factory=list, max_length=200)
     prices: dict[str, Amount] = Field(default_factory=dict)
+    training_days: list[Annotated[int, Field(ge=1, le=7, strict=True)]] = Field(default_factory=list, max_length=7)
+    training_targets: DayTargets | None = None
+    rest_targets: DayTargets | None = None
+
+    def day_type(self, day, overrides=None):
+        return (overrides or {}).get(str(day), 'training' if day in self.training_days else 'rest')
+
+    def targets_for(self, day, overrides=None):
+        target = self.training_targets if self.day_type(day, overrides) == 'training' else self.rest_targets
+        return target or DayTargets(kcal_min=self.kcal_min, kcal_max=self.kcal_max, protein_min=self.protein_min)
+
+    def for_day(self, day, overrides=None):
+        return self.model_copy(update=self.targets_for(day, overrides).model_dump())
 
     @model_validator(mode='after')
     def check_consistency(self):
         if self.kcal_min > self.kcal_max:
             raise ValueError('Minimum calories cannot exceed maximum calories')
+        if len(self.training_days) != len(set(self.training_days)):
+            raise ValueError('Duplicate training day')
         ids = [p.ingredient_id for p in self.pantry]
         if len(ids) != len(set(ids)):
             raise ValueError('Duplicate pantry ingredient; combine quantities first')
@@ -69,6 +100,7 @@ class CalendarInput(StrictModel):
 class PlanInput(CalendarInput):
     profile: Profile
     meals: list[Meal] = Field(max_length=21)
+    day_types: DayOverrides = Field(default_factory=dict)
 
 
 class AgentInput(CalendarInput):
@@ -110,6 +142,27 @@ class MealLogInput(StrictModel):
         if isinstance(value, bool) or not isinstance(value, (int, float)) or value not in (0.25, 0.5, 0.75, 1):
             raise ValueError('portion must be 0.25, 0.5, 0.75 or 1 of the planned meal.')
         return value
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+    @field_validator('timezone')
+    @classmethod
+    def valid_zone(cls, value):
+        return zone_name(value) if value is not None else None
+
+
+class CheckinInput(StrictModel):
+    date: str
+    result: Literal['as_planned', 'rest', 'extra']
+    plan_version: int = Field(ge=1, strict=True)
+    timezone: str | None = Field(default=None, max_length=100)
+    intensity: Literal['light', 'moderate', 'hard'] | None = None
+    soreness: Annotated[int, Field(ge=1, le=3, strict=True)] | None = None
+    energy: Annotated[int, Field(ge=1, le=3, strict=True)] | None = None
 
     @field_validator('date')
     @classmethod
