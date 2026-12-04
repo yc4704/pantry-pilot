@@ -5,6 +5,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY data ./data
 COPY static ./static
+COPY scripts ./scripts
 RUN useradd --create-home planner && mkdir /app/state && chown planner:planner /app/state
 USER planner
 ENV STATE_DB=/app/state/planner.db

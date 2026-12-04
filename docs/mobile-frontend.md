@@ -12,8 +12,13 @@ uvicorn app.main:create_app --factory --port 8000
 # open http://localhost:8000/mobile   (Chrome DevTools → device toolbar → iPhone for the phone view)
 ```
 
-With Docker, rebuild the image and open `http://localhost:8000/mobile`. To seed inside the container, run
-`docker compose exec app python scripts/seed_mobile_demo.py`.
+With Docker (run from the repo folder; stop any local uvicorn on port 8000 first):
+
+```bash
+docker compose up -d --build
+docker compose exec app python scripts/seed_mobile_demo.py   # add --force to replace this week's plan
+# open http://localhost:8000/mobile
+```
 
 The seed script runs the normal API path: it saves a profile, then calls `/api/proposals` and approve. A
 deterministic starter menu stands in for the model, and the real repair tools and checks decide whether the
