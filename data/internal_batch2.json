@@ -1,0 +1,1392 @@
+{
+  "catalog_revision": "internal-batch2-2026-12-03",
+  "ingredients": {
+    "banana_small": {
+      "name": "Banana, small, one whole",
+      "unit": "count",
+      "price_per_unit": 0.25,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/"
+    },
+    "vanilla_yogurt_lowfat": {
+      "name": "Low-fat vanilla yogurt; check package",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "allergens": [
+        "milk"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/"
+    },
+    "pineapple_drained_cup": {
+      "name": "Canned pineapple chunks, drained",
+      "unit": "cup",
+      "price_per_unit": 0.7,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/"
+    },
+    "peach_sliced_cup": {
+      "name": "Peaches, fresh sliced, edible portion",
+      "unit": "cup",
+      "price_per_unit": 0.8,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/peach-sundae/"
+    },
+    "wholegrain_elbows_cup": {
+      "name": "Whole-grain elbow pasta, dry",
+      "unit": "cup",
+      "price_per_unit": 0.55,
+      "allergens": [
+        "wheat"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/"
+    },
+    "salmon_5oz_can": {
+      "name": "Canned salmon, one 5-oz can BEFORE draining",
+      "unit": "count",
+      "price_per_unit": 1.8,
+      "allergens": [
+        "fish"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/"
+    },
+    "tomato_small_count": {
+      "name": "Tomato, small, one whole",
+      "unit": "count",
+      "price_per_unit": 0.4,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/"
+    },
+    "lemon_juice_tbsp": {
+      "name": "Lemon juice",
+      "unit": "tbsp",
+      "price_per_unit": 0.08,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/"
+    },
+    "turkey_cooked_diced_cup": {
+      "name": "Turkey breast, already cooked and diced",
+      "unit": "cup",
+      "price_per_unit": 1.8,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/"
+    },
+    "walnuts_toasted_cup": {
+      "name": "Walnuts, already toasted and chopped",
+      "unit": "cup",
+      "price_per_unit": 2.4,
+      "allergens": [
+        "tree_nut"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/"
+    },
+    "carrot_diced_cup": {
+      "name": "Carrot, diced",
+      "unit": "cup",
+      "price_per_unit": 0.45,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/"
+    },
+    "apple_red_count": {
+      "name": "Red apple, whole; core and chop for recipe",
+      "unit": "count",
+      "price_per_unit": 0.6,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/"
+    },
+    "mayonnaise_lowfat_cup": {
+      "name": "Low-fat mayonnaise; check package",
+      "unit": "cup",
+      "price_per_unit": 1,
+      "allergens": [
+        "egg",
+        "soy"
+      ],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/"
+    },
+    "ginger_thin_slice": {
+      "name": "Fresh ginger, thin slice; source has no mass",
+      "unit": "count",
+      "price_per_unit": 0.04,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/"
+    },
+    "zucchini_raw_g": {
+      "name": "西葫芦 / Zucchini, raw with skin, edible portion",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "allergens": [],
+      "price_basis": "classroom scenario, not observed market price",
+      "identity_review": "Source state and unit reviewed; product label/brand still requires checking.",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md"
+    }
+  },
+  "recipes": [
+    {
+      "id": "medlineplus:breakfast-banana-split",
+      "title": "Breakfast Banana Split",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "source_sha256": "efc98f2f82f0e564106838a6cb811ff83d72710277f7e85b6adeb45cff3ccb58",
+      "source_servings": 2.0,
+      "meal_types": [
+        "breakfast"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "banana_small",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "granola_lowfat",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vanilla_yogurt_lowfat",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 0.16666666666666666,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "pineapple_drained_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk",
+        "soy",
+        "tree_nut",
+        "wheat"
+      ],
+      "data_notes": "Choose small banana, low-fat granola, vanilla yogurt and drained pineapple chunks; include the optional 1/2 tsp honey. One source serving is HALF the assembled banana split. Source nutrition is approximate for these alternatives.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 5.0,
+      "time_basis": "Published prep + cooking total; not timed in a home kitchen.",
+      "source_serving_size": "1/2 banana split (177g)",
+      "instructions": [
+        "Split the peeled banana lengthwise between two bowls. Divide the yogurt, granola, honey and drained pineapple over the two halves. The batch makes two source portions."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 230.0,
+        "protein_g": 6.0,
+        "carbs_g": 44.0,
+        "fat_g": 4.5
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "medlineplus:peach-sundae",
+      "title": "Peach Sundae",
+      "source_url": "https://medlineplus.gov/recipes/peach-sundae/",
+      "source_sha256": "9950e52c7f2d714bf19f434d1efd07c92858736baf298b8f5e420b7757fae4a3",
+      "source_servings": 5.0,
+      "meal_types": [
+        "breakfast"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "butter",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "peach_sliced_cup",
+          "quantity": 2,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "brown_sugar",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "cinnamon",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "vanilla_yogurt_lowfat",
+          "quantity": 3,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "data_notes": "Choose butter, measured fresh sliced peaches and low-fat vanilla yogurt. Do not add optional cookie/granola toppings. Source classifies this as breakfast/dessert; it is a sweet breakfast option, not a high-protein claim.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 15.0,
+      "time_basis": "Published prep + cooking total; not timed in a home kitchen.",
+      "source_serving_size": "1 cup (207g)",
+      "instructions": [
+        "Melt the measured butter in a skillet. Stir in peaches, brown sugar and cinnamon until hot.",
+        "Divide yogurt into five source portions and top with the warm peaches."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 220.0,
+        "protein_g": 7.0,
+        "carbs_g": 41.0,
+        "fat_g": 4.0
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "medlineplus:veggie-skillet-eggs",
+      "title": "Veggie Skillet Eggs",
+      "source_url": "https://medlineplus.gov/recipes/veggie-skillet-eggs/",
+      "source_sha256": "d4ff7d8670475bbc234dfad0060d51e40d033a49fc237cb556ecf185fafdf96e",
+      "source_servings": 6.0,
+      "meal_types": [
+        "breakfast"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "egg",
+          "quantity": 6,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "black_pepper",
+          "quantity": 0.25,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "oregano",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "cheddar",
+          "quantity": 1.5,
+          "unit": "oz"
+        },
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 2,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_chopped",
+          "quantity": 0.6666666666666666,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "peas_frozen",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "broccoli_chopped",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "tomato_medium_count",
+          "quantity": 1,
+          "unit": "count"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "milk"
+      ],
+      "data_notes": "Choose large eggs, oregano, cheddar, the stated 2/3 cup onion equivalent, fresh garlic, 1 cup frozen peas and 1 cup fresh broccoli as the allowed two-cup vegetable mixture. Cheese means this is NOT dairy-free despite the source category.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": null,
+      "time_basis": "Source header says 5 min prep + 5 min cooking, but instructions require about 6 min for eggs AFTER vegetables soften. Total unresolved; excluded whenever a time limit is set.",
+      "source_serving_size": "1 wedge (139g)",
+      "instructions": [
+        "Beat eggs with pepper, oregano and cheddar. Heat measured oil; cook onion, garlic, peas and broccoli until softened.",
+        "Pour eggs over the vegetables, lifting edges to let unset egg reach the pan. Cook until set; the source gives about six minutes for this stage alone. Top with sliced tomato and cut into six wedges."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 130.0,
+        "protein_g": 8.0,
+        "carbs_g": 5.0,
+        "fat_g": 8.0
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "medlineplus:salmon-pasta-skillet",
+      "title": "Salmon Pasta Skillet",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/",
+      "source_sha256": "91b079719d67112eaf4aa2a67db07412f37bbd3ede831a5de792921a8651da1f",
+      "source_servings": 6.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "wholegrain_elbows_cup",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "butter",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "onion_chopped",
+          "quantity": 0.125,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "salmon_5oz_can",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "tomato_small_count",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "lemon_juice_tbsp",
+          "quantity": 3,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient_id": "parsley_dry",
+          "quantity": 1,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.25,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "fish",
+        "milk",
+        "wheat"
+      ],
+      "data_notes": "Choose dry whole-grain elbow pasta, butter, canned salmon and dried parsley. One can means 5 oz BEFORE draining, not 5 oz drained flesh. Butter means the selected variant contains milk despite the source dairy-free category.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 30.0,
+      "time_basis": "Published prep + cooking total; not timed in a home kitchen.",
+      "source_serving_size": "1/2 cup (157g)",
+      "instructions": [
+        "Cook pasta in water according to its package and drain. While it cooks, soften the onion in the measured butter.",
+        "Add pasta, drained salmon, chopped tomatoes, lemon juice, dried parsley and salt; heat through. The batch makes six source portions."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 150.0,
+        "protein_g": 10.0,
+        "carbs_g": 22.0,
+        "fat_g": 3.5
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "medlineplus:turkey-salad",
+      "title": "Turkey Salad",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/",
+      "source_sha256": "b25fb84fe12e4d614a48014eeabf30ffd5b17eb826535abd07493fd822fb3a58",
+      "source_servings": 8.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "turkey_cooked_diced_cup",
+          "quantity": 1.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "walnuts_toasted_cup",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "raisins",
+          "quantity": 0.5,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "celery_chopped",
+          "quantity": 0.75,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "onion_chopped",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "carrot_diced_cup",
+          "quantity": 0.25,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "apple_red_count",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "mayonnaise_lowfat_cup",
+          "quantity": 0.3333333333333333,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "vinegar",
+          "quantity": 3,
+          "unit": "tsp"
+        }
+      ],
+      "allergens": [
+        "egg",
+        "soy",
+        "tree_nut"
+      ],
+      "data_notes": "Choose already-cooked unsmoked turkey breast, already-toasted walnuts, raisins, yellow onion, one red apple and white vinegar. Omit explicitly optional parsley. This is a mixed turkey-fruit-nut bowl; no unlisted bread or dressing.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": null,
+      "time_basis": "Source header gives 10 min prep, but instructions require chilling the dressed salad without a duration. Total unknown; excluded by time limits. Turkey must already be cooked and walnuts toasted.",
+      "source_serving_size": "1/2 cup (97g)",
+      "instructions": [
+        "Combine diced cooked turkey, toasted walnuts, raisins, chopped celery, onion, carrot and cored apple.",
+        "Mix low-fat mayonnaise with vinegar, toss with the salad and refrigerate until chilled. Serve cold; eight source half-cup portions. Chilling duration is not supplied by the source."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 160.0,
+        "protein_g": 9.0,
+        "carbs_g": 14.0,
+        "fat_g": 8.0
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "medlineplus:vegetables-and-turkey-stir-fry",
+      "title": "Vegetables and Turkey Stir-Fry",
+      "source_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "source_sha256": "80076eb22e355297cd6abbd132a03ecdebfded660f0518b068786443e658aed6",
+      "source_servings": 8.0,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "general",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "vegetable_oil",
+          "quantity": 3,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "broccoli_chopped",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "carrot_diced_cup",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "garlic_clove",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "ginger_thin_slice",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "salt",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "turkey_cooked_diced_cup",
+          "quantity": 1,
+          "unit": "cup"
+        },
+        {
+          "ingredient_id": "sugar",
+          "quantity": 0.5,
+          "unit": "tsp"
+        },
+        {
+          "ingredient_id": "brown_rice_cooked",
+          "quantity": 3,
+          "unit": "cup"
+        }
+      ],
+      "allergens": [],
+      "data_notes": "Choose 1 cup fresh broccoli + 1 cup carrot from the permitted vegetables, fresh garlic, already-cooked diced turkey breast and already-cooked brown rice. Thin ginger slices remain count units; no invented gram conversion.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 20.0,
+      "time_basis": "Published 20 min requires already-cooked turkey and brown rice; does not include cooking raw poultry or raw rice.",
+      "source_serving_size": "3/4 cup (160g)",
+      "instructions": [
+        "Heat measured oil and stir-fry broccoli, carrot, garlic, minced ginger slices and salt for two to four minutes.",
+        "Lower heat, add cooked turkey and sugar, and cook until vegetables are tender and turkey is hot. Serve over the measured already-cooked brown rice; eight source portions."
+      ],
+      "nutrition_per_serving": {
+        "kcal": 180.0,
+        "protein_g": 9.0,
+        "carbs_g": 24.0,
+        "fat_g": 5.0
+      },
+      "nutrition_basis": "Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed."
+    },
+    {
+      "id": "cn-howtocook-tomato-egg-rice",
+      "title": "家常番茄炒蛋饭 / HowToCook tomato egg rice",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_sha256": "6ef54c60c7701866ba212e3e7cbc19a2d84c109e142824084d1f467dc701dc2f",
+      "source_servings": 1,
+      "meal_types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "Chinese 中式 家常",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 8,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 1.5,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 200,
+          "unit": "g"
+        }
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "data_notes": "Fix ONE source-person batch: ceil(1.5 eggs)=2 and oil=4 ml per egg=8 ml. Choose stated lower salt 1.5 g; optional sugar, scallion, vinegar, ketchup, water and meat omitted. Add 200 g already-cooked rice as an app-authored meal. Scaling means portions of this fixed batch, not rerunning the source nonlinear egg-rounding formula.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 20,
+      "time_basis": "Source introduction estimates 15 min total + authored 5 min reheating/assembly for already-cooked rice. Not kitchen-timed; raw rice cooking excluded.",
+      "source_serving_size": "One person: fixed stir-fry allocation + 200 g already-cooked rice",
+      "instructions": [
+        "本页为一人份固定配方：180 g 番茄、2 个鸡蛋、8 ml 油、1.5 g 盐，配 200 g 已熟米饭。",
+        "番茄洗净切块，鸡蛋打散并加入其中 1 g 盐。油热后炒鸡蛋至凝固，盛出；原锅炒番茄至软，再加入鸡蛋和剩余 0.5 g 盐炒匀至熟。",
+        "配热的已熟米饭；不额外添加可选糖、葱、醋、番茄酱或肉。份量调整按本固定配方成比例分食。"
+      ],
+      "nutrition_per_serving": {
+        "kcal": 499.637,
+        "protein_g": 19.524,
+        "carbs_g": 64.062,
+        "fat_g": 17.697
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 180,
+          "fdc_id": 170457,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 2,
+          "fdc_id": 171287,
+          "grams_per_unit": 50
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 8,
+          "fdc_id": 172336,
+          "grams_per_unit": 0.9083333333333333
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 1.5,
+          "fdc_id": 173468,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 200,
+          "fdc_id": 168878,
+          "grams_per_unit": 1
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient-sum estimate for selected raw edible foods, large eggs (50 g each), canola oil (218 g per 240 ml US recipe cup), and cooked rice; no cooking retention factor. Source estimated calories NOT used."
+    },
+    {
+      "id": "cn-zucchini-egg-rice",
+      "title": "西葫芦炒蛋饭 / Zucchini egg rice",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302",
+      "source_servings": 2,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "cuisine": "Chinese 中式 家常",
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "zucchini_raw_g",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 6,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 400,
+          "unit": "g"
+        }
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "data_notes": "Preserve the stated TWO-person batch. Include optional tomato; select lower oil branch: 5 ml for eggs + 5 ml for tomatoes =10 ml total. Add 200 g already-cooked rice per person. Source salt is 6 g per batch, not 6 g per person. No low-sodium claim; sodium is not a planner target.",
+      "review_status": "reviewed_internal_batch2",
+      "price_status": "scenario_only",
+      "minutes": 20,
+      "time_basis": "Source introduction estimates 15 min total + authored 5 min reheating/assembly for already-cooked rice. Not kitchen-timed; raw rice cooking excluded.",
+      "source_serving_size": "One person: fixed stir-fry allocation + 200 g already-cooked rice",
+      "instructions": [
+        "本页整批为两人份：500 g 西葫芦、100 g 番茄、3 个鸡蛋、10 ml 油和 6 g 盐，配 400 g 已熟米饭。",
+        "蔬菜洗净切块，鸡蛋打散。用 5 ml 油炒鸡蛋至凝固后盛出。",
+        "余下 5 ml 油炒软番茄，加入西葫芦和全部盐，小火焖炒 4–5 分钟，再倒回鸡蛋炒熟。每人配 200 g 已熟米饭。"
+      ],
+      "nutrition_per_serving": {
+        "kcal": 458.898,
+        "protein_g": 18.265,
+        "carbs_g": 66.6,
+        "fat_g": 13.134
+      },
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "zucchini_raw_g",
+          "quantity": 500,
+          "fdc_id": 169291,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 100,
+          "fdc_id": 170457,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "egg",
+          "quantity": 3,
+          "fdc_id": 171287,
+          "grams_per_unit": 50
+        },
+        {
+          "ingredient_id": "canola_ml",
+          "quantity": 10,
+          "fdc_id": 172336,
+          "grams_per_unit": 0.9083333333333333
+        },
+        {
+          "ingredient_id": "salt_g",
+          "quantity": 6,
+          "fdc_id": 173468,
+          "grams_per_unit": 1
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 400,
+          "fdc_id": 168878,
+          "grams_per_unit": 1
+        }
+      ],
+      "nutrition_basis": "USDA SR Legacy ingredient-sum estimate for selected raw edible foods, large eggs (50 g each), canola oil (218 g per 240 ml US recipe cup), and cooked rice; no cooking retention factor. Source estimated calories NOT used."
+    }
+  ],
+  "reviewed_sources": [
+    {
+      "id": "medlineplus:breakfast-banana-split",
+      "title": "Breakfast Banana Split",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "source_sha256": "efc98f2f82f0e564106838a6cb811ff83d72710277f7e85b6adeb45cff3ccb58",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose small banana, low-fat granola, vanilla yogurt and drained pineapple chunks; include the optional 1/2 tsp honey. One source serving is HALF the assembled banana split. Source nutrition is approximate for these alternatives. Published prep + cooking total; not timed in a home kitchen.",
+      "production_ids": [
+        "medlineplus:breakfast-banana-split"
+      ],
+      "planning_ids": [
+        "medlineplus:breakfast-banana-split"
+      ],
+      "raw_ingredients": [
+        "1 small banana",
+        "1/2 cup oat, corn, or granola cereal",
+        "1/2 cup low-fat vanilla or strawberry yogurt",
+        "1/2 teaspoon honey, optional (skip for children under the age of one)",
+        "1/2 cup canned pineapple tidbits or chunks (drained)"
+      ]
+    },
+    {
+      "id": "medlineplus:peach-sundae",
+      "title": "Peach Sundae",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/peach-sundae/",
+      "source_sha256": "9950e52c7f2d714bf19f434d1efd07c92858736baf298b8f5e420b7757fae4a3",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose butter, measured fresh sliced peaches and low-fat vanilla yogurt. Do not add optional cookie/granola toppings. Source classifies this as breakfast/dessert; it is a sweet breakfast option, not a high-protein claim. Published prep + cooking total; not timed in a home kitchen.",
+      "production_ids": [
+        "medlineplus:peach-sundae"
+      ],
+      "planning_ids": [
+        "medlineplus:peach-sundae"
+      ],
+      "raw_ingredients": [
+        "1 Tablespoon margarine or butter",
+        "2 cups chopped or sliced peaches (frozen, canned and drained, or 3 to 4 medium fresh)",
+        "3 Tablespoons packed brown sugar",
+        "1/4 teaspoon cinnamon",
+        "3 cups (24 ounces) low-fat yogurt (try peach, vanilla or raspberry)"
+      ]
+    },
+    {
+      "id": "medlineplus:veggie-skillet-eggs",
+      "title": "Veggie Skillet Eggs",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/veggie-skillet-eggs/",
+      "source_sha256": "d4ff7d8670475bbc234dfad0060d51e40d033a49fc237cb556ecf185fafdf96e",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose large eggs, oregano, cheddar, the stated 2/3 cup onion equivalent, fresh garlic, 1 cup frozen peas and 1 cup fresh broccoli as the allowed two-cup vegetable mixture. Cheese means this is NOT dairy-free despite the source category. Source header says 5 min prep + 5 min cooking, but instructions require about 6 min for eggs AFTER vegetables soften. Total unresolved; excluded whenever a time limit is set.",
+      "production_ids": [
+        "medlineplus:veggie-skillet-eggs"
+      ],
+      "planning_ids": [
+        "medlineplus:veggie-skillet-eggs"
+      ],
+      "raw_ingredients": [
+        "6 medium or large eggs",
+        "1/4 teaspoon pepper",
+        "1/2 teaspoon oregano or basil",
+        "1/3 cup shredded cheese (1 1/2 ounces)",
+        "2 teaspoons oil",
+        "1 small onion, chopped (about 2/3 cup)",
+        "1 clove garlic, chopped (or 1/8 teaspoon garlic powder)",
+        "2 cups fresh, canned or frozen mixed vegetables (green beans, zucchini, peas, corn, broccoli, mushrooms)",
+        "1 medium tomato, sliced"
+      ]
+    },
+    {
+      "id": "medlineplus:salmon-pasta-skillet",
+      "title": "Salmon Pasta Skillet",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/",
+      "source_sha256": "91b079719d67112eaf4aa2a67db07412f37bbd3ede831a5de792921a8651da1f",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose dry whole-grain elbow pasta, butter, canned salmon and dried parsley. One can means 5 oz BEFORE draining, not 5 oz drained flesh. Butter means the selected variant contains milk despite the source dairy-free category. Published prep + cooking total; not timed in a home kitchen.",
+      "production_ids": [
+        "medlineplus:salmon-pasta-skillet"
+      ],
+      "planning_ids": [
+        "medlineplus:salmon-pasta-skillet"
+      ],
+      "raw_ingredients": [
+        "1 1/2 cups whole grain pasta (try shells, elbow, or bow tie)",
+        "1 Tablespoon margarine or butter",
+        "2 Tablespoons chopped onion",
+        "1 can (5 ounces) canned salmon, drained (about 1/2 cup cooked fresh salmon)",
+        "2 small tomatoes, chopped",
+        "3 Tablespoons lemon juice",
+        "1 Tablespoon chopped parsley or 1 teaspoon dried parsley",
+        "1/4 teaspoon salt"
+      ]
+    },
+    {
+      "id": "medlineplus:turkey-salad",
+      "title": "Turkey Salad",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/turkey-salad/",
+      "source_sha256": "b25fb84fe12e4d614a48014eeabf30ffd5b17eb826535abd07493fd822fb3a58",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose already-cooked unsmoked turkey breast, already-toasted walnuts, raisins, yellow onion, one red apple and white vinegar. Omit explicitly optional parsley. This is a mixed turkey-fruit-nut bowl; no unlisted bread or dressing. Source header gives 10 min prep, but instructions require chilling the dressed salad without a duration. Total unknown; excluded by time limits. Turkey must already be cooked and walnuts toasted.",
+      "production_ids": [
+        "medlineplus:turkey-salad"
+      ],
+      "planning_ids": [
+        "medlineplus:turkey-salad"
+      ],
+      "raw_ingredients": [
+        "1 1/2 cups cooked turkey or smoked turkey, diced",
+        "1/2 cup walnuts, toasted and chopped",
+        "1/2 cup raisins or other dried fruit",
+        "3/4 cup celery, chopped (about 1.5 stalks)",
+        "1/4 cup diced red or yellow onion (1/4 medium onion)",
+        "1/4 cup diced carrot",
+        "1/4 cup parsley, chopped (optional)",
+        "1 red apple, cored and chopped (about 1 1/2 cups)",
+        "1/3 cup low-fat mayonnaise",
+        "1 Tablespoon vinegar (cider, red or white)"
+      ]
+    },
+    {
+      "id": "medlineplus:vegetables-and-turkey-stir-fry",
+      "title": "Vegetables and Turkey Stir-Fry",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "source_sha256": "80076eb22e355297cd6abbd132a03ecdebfded660f0518b068786443e658aed6",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Choose 1 cup fresh broccoli + 1 cup carrot from the permitted vegetables, fresh garlic, already-cooked diced turkey breast and already-cooked brown rice. Thin ginger slices remain count units; no invented gram conversion. Published 20 min requires already-cooked turkey and brown rice; does not include cooking raw poultry or raw rice.",
+      "production_ids": [
+        "medlineplus:vegetables-and-turkey-stir-fry"
+      ],
+      "planning_ids": [
+        "medlineplus:vegetables-and-turkey-stir-fry"
+      ],
+      "raw_ingredients": [
+        "1 Tablespoon oil",
+        "2 cups chopped vegetables, fresh, frozen or canned (try a mixture - celery, mushrooms, water chestnuts, bok choy, cabbage, zucchini, carrot or broccoli)",
+        "1 clove garlic, peeled and minced or 1/4 teaspoon garlic powder",
+        "2 thin slices ginger root, minced",
+        "1/2 teaspoon salt",
+        "1 cup cooked ground turkey or turkey breast cut into 1/2-inch cubes",
+        "1/2 teaspoon sugar",
+        "3 cups cooked brown rice or whole grain noodles"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/西红柿炒鸡蛋",
+      "title": "西红柿炒鸡蛋的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_sha256": "6ef54c60c7701866ba212e3e7cbc19a2d84c109e142824084d1f467dc701dc2f",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Fix ONE source-person batch: ceil(1.5 eggs)=2 and oil=4 ml per egg=8 ml. Choose stated lower salt 1.5 g; optional sugar, scallion, vinegar, ketchup, water and meat omitted. Add 200 g already-cooked rice as an app-authored meal. Scaling means portions of this fixed batch, not rerunning the source nonlinear egg-rounding formula. Source introduction estimates 15 min total + authored 5 min reheating/assembly for already-cooked rice. Not kitchen-timed; raw rice cooking excluded.",
+      "production_ids": [
+        "cn-howtocook-tomato-egg-rice"
+      ],
+      "planning_ids": [
+        "cn-howtocook-tomato-egg-rice"
+      ],
+      "raw_ingredients": [
+        "西红柿",
+        "鸡蛋",
+        "食用油",
+        "盐",
+        "糖（可选）",
+        "葱花（可选）"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋",
+      "title": "西葫芦炒鸡蛋的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302",
+      "decision": "accepted_internal_meal",
+      "review_notes": "Preserve the stated TWO-person batch. Include optional tomato; select lower oil branch: 5 ml for eggs + 5 ml for tomatoes =10 ml total. Add 200 g already-cooked rice per person. Source salt is 6 g per batch, not 6 g per person. No low-sodium claim; sodium is not a planner target. Source introduction estimates 15 min total + authored 5 min reheating/assembly for already-cooked rice. Not kitchen-timed; raw rice cooking excluded.",
+      "production_ids": [
+        "cn-zucchini-egg-rice"
+      ],
+      "planning_ids": [
+        "cn-zucchini-egg-rice"
+      ],
+      "raw_ingredients": [
+        "西葫芦",
+        "鸡蛋",
+        "西红柿（可选）",
+        "食用盐",
+        "食用油"
+      ]
+    },
+    {
+      "id": "medlineplus:baked-meatballs",
+      "title": "Baked Meatballs",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/baked-meatballs/",
+      "source_sha256": "e6224111a6138a008e628beb87bf56191efa9617138b08262b3cdbe5b72796d3",
+      "decision": "blocked",
+      "review_notes": "Baking-sheet grease appears only in steps and has no quantity. Do not invent oil or assume a zero-oil baking method.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1/2 cup finely grated carrot",
+        "1 egg",
+        "1/2 cup oats (old fashioned or quick-cooking)",
+        "1/4 cup skim or 1% milk",
+        "1/2 teaspoon salt",
+        "1/2 teaspoon pepper",
+        "1/2 teaspoon garlic powder",
+        "1/2 teaspoon onion powder",
+        "1/2 teaspoon oregano",
+        "1 pound lean ground meat (any type, 15% fat or less)"
+      ]
+    },
+    {
+      "id": "medlineplus:salmon-patties",
+      "title": "Salmon Patties",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/salmon-patties/",
+      "source_sha256": "559f68914f38d8221789536b26ba84b493d14c0a1d2f694945b5e5ac04d087f6",
+      "decision": "blocked",
+      "review_notes": "Unquantified skillet grease; bread type/size also unspecified. Not admitted to purchase/nutrition arithmetic.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1 can (14.75 ounces) salmon with bones, drained",
+        "1 slice of bread, torn into small pieces",
+        "1 Tablespoon mayonnaise",
+        "1 Tablespoon lemon juice",
+        "1 egg, lightly beaten",
+        "1/2 cup minced celery",
+        "1/2 cup minced or grated carrot",
+        "1/2 cup minced onion"
+      ]
+    },
+    {
+      "id": "medlineplus:favorite-pancakes-without-eggs",
+      "title": "Favorite Pancakes without Eggs",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/favorite-pancakes-without-eggs/",
+      "source_sha256": "cd248fd0d79ac94e6411de97e3a67725e2facf09fda229069bc482877b2c0110",
+      "decision": "blocked",
+      "review_notes": "Additional unquantified griddle spray/oil beyond the measured batter oil.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1 1/4 cups all-purpose flour",
+        "1 Tablespoon baking powder",
+        "1 Tablespoon sugar",
+        "1/4 teaspoon salt",
+        "1 cup nonfat or 1% milk",
+        "2 Tablespoons vegetable oil",
+        "2 Tablespoons water",
+        "1 teaspoon vanilla (optional)"
+      ]
+    },
+    {
+      "id": "medlineplus:peanut-butter-cereal-bars",
+      "title": "Peanut Butter Cereal Bars",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/peanut-butter-cereal-bars/",
+      "source_sha256": "7a4601f0b32b3f66de9e8aff9ee4a1799626eb74a01280345ddcd05ec197c27e",
+      "decision": "blocked",
+      "review_notes": "Unquantified baking-pan oil/spray and unbounded cooling time. Not a verified 20-minute ready-to-eat breakfast.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1/2 cup honey",
+        "1 cup peanut butter",
+        "2 cups rice cereal",
+        "2 cups quick oats",
+        "1 cup raisins, or other dried fruit"
+      ]
+    },
+    {
+      "id": "medlineplus:quinoa-salad",
+      "title": "Quinoa Salad",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/quinoa-salad/",
+      "source_sha256": "2ceba5741e67e2f53c208fc7344d898b600e0cca0f11195be73a1c676992a3c1",
+      "decision": "blocked",
+      "review_notes": "Instructions require refrigerating quinoa until cool; the 30-minute header does not account for a verified cooling duration. Component review still required.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1 cup dry quinoa",
+        "2 cups water or low-sodium vegetable broth",
+        "2 large carrots, diced",
+        "3 large celery stalks, diced",
+        "1 large red bell pepper, diced",
+        "3 green onions, sliced",
+        "3 Tablespoons minced parsley",
+        "1/2 cup rice vinegar",
+        "2 Tablespoons water",
+        "1 Tablespoon vegetable oil",
+        "2 cloves garlic, finely chopped or 1/2 teaspoon garlic powder"
+      ]
+    },
+    {
+      "id": "medlineplus:garlic-ginger-ramen-with-beef",
+      "title": "Garlic Ginger Ramen with Beef",
+      "language": "en",
+      "source_url": "https://medlineplus.gov/recipes/garlic-ginger-ramen-with-beef/",
+      "source_sha256": "68ecff18d88da46d2e2a001fe6331a9a74670089b8a5842cbfa72578a537ef64",
+      "decision": "blocked",
+      "review_notes": "Two ramen packages have no verified net mass/product label; frozen vegetable blend is unspecified. Package count alone cannot substantiate the reported nutrient estimate for the selected product.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "1/2 pound lean ground beef (15% fat)",
+        "2 cups water",
+        "2 packages Soy Sauce flavor instant ramen-style noodles, broken into small pieces",
+        "16 ounces frozen Asian-style vegetables, or any other frozen vegetables",
+        "2 green onions, thinly sliced",
+        "1 Tablespoon fresh ginger or 1/4 teaspoon ground ginger",
+        "2 cloves garlic, minced, or 1/2 teaspoon garlic powder"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/meat_dish/农家一碗香/农家一碗香",
+      "title": "农家一碗香的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99.md",
+      "source_sha256": "7dddee256e59a120fc0c17e0401f0e911a3ef3f27e55dbd6bcf88bf674561ef9",
+      "decision": "blocked",
+      "review_notes": "Steps require eggs and oil absent from quantified ingredient list; yield is 1–2 people. Cannot supply missing egg/oil amounts.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "猪肉（推荐五花肉）",
+        "青椒",
+        "蒜片",
+        "豆瓣酱",
+        "酱油",
+        "小米椒",
+        "白糖",
+        "姜片"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/staple/蛋炒饭",
+      "title": "蛋炒饭的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%9B%8B%E7%82%92%E9%A5%AD.md",
+      "source_sha256": "4b061d24b4e8c6a3dd3791f84de5303b3ff38ab41f8560c5226d76a3e56554e1",
+      "decision": "blocked",
+      "review_notes": "Ambiguous 1–2 person yield, ham sausage size unspecified, extra oil conditional in steps, and egg rounding formula. Do not guess a single verified version.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "冷饭",
+        "鸡蛋",
+        "火腿",
+        "黄瓜",
+        "胡萝卜",
+        "油",
+        "盐",
+        "胡椒粉",
+        "生抽",
+        "香葱",
+        "灯影牛肉丝/午餐肉/腊肠/卤肉...等熟肉（备选）"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/breakfast/微波炉蒸蛋",
+      "title": "微波炉蒸蛋的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%92%B8%E8%9B%8B.md",
+      "source_sha256": "4cccb3ab1c3fa44a047804fcd826f3020d689ad7ca3a877646d49fa5c10c8b1b",
+      "decision": "blocked",
+      "review_notes": "Sesame oil is only a few drops; scallion appears only in steps without amount. Total prep time not stated.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "鸡蛋",
+        "温水或高汤",
+        "食盐",
+        "生抽（可选）",
+        "香油",
+        "耐热碗",
+        "保鲜膜或微波炉专用盖"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/breakfast/鸡蛋三明治",
+      "title": "鸡蛋三明治的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E9%B8%A1%E8%9B%8B%E4%B8%89%E6%98%8E%E6%B2%BB.md",
+      "source_sha256": "27c400d50141e164b651848e41be79cea4f84bb12f75b99c15bd95152993d9d1",
+      "decision": "blocked",
+      "review_notes": "Bread and bacon slice masses unspecified; discarded bread crust not quantified. No verified serving nutrient calculation or total time.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "鸡蛋",
+        "吐司",
+        "培根",
+        "黄油",
+        "蛋黄酱",
+        "盐",
+        "黑胡椒"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/staple/酱拌荞麦面/酱拌荞麦面",
+      "title": "酱拌荞麦面的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2.md",
+      "source_sha256": "ee253318dee83882497b63fa08ec1c6663de135c2e69da5fd0eddd24471f4b72",
+      "decision": "blocked",
+      "review_notes": "Half-cucumber/half-carrot mass and specific chili-sauce formulation unresolved; noodles may contain wheat. Cooking time is not total prep time.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "荞麦面",
+        "黄瓜",
+        "红萝卜",
+        "老干妈"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋",
+      "title": "菠菜炒鸡蛋的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "source_sha256": "5f9053270d84462f8006f3bb69a9132d7c3d4f46497d39f6f31cb312c70e1bf7",
+      "decision": "blocked",
+      "review_notes": "Verified 350 g spinach, 2 eggs, 15 ml oil and 5 g salt per stated person; 100 ml water recovered from steps. Retained outside default meal planning pending review of the unusually high added-salt amount; no silent salt reduction.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "菠菜",
+        "鸡蛋",
+        "食用油",
+        "食用盐"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹",
+      "title": "西红柿豆腐汤羹的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9.md",
+      "source_sha256": "d4d41279075a56094a4e3ef1dcf5db1db68c04f80a9871a25fbf58af6e54c88d",
+      "decision": "blocked",
+      "review_notes": "Tomato size, tofu type, ginger slice mass and chicken seasoning formulation unspecified; extra starch-slurry water not quantified.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "西红柿",
+        "鸡蛋",
+        "豆腐",
+        "食用油",
+        "盐",
+        "淀粉",
+        "鸡精",
+        "香葱",
+        "姜",
+        "开水"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/breakfast/手抓饼",
+      "title": "手抓饼的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E6%89%8B%E6%8A%93%E9%A5%BC.md",
+      "source_sha256": "beabe3569bde8a2149a357ee7158ff3447c2fd56f0c255b6295b22be5382fb88",
+      "decision": "blocked",
+      "review_notes": "Yield 1–2 people and 100 g dough portions conflict with topping allocation; pan/egg oil not allocated. No complete nutrient identity for ham/cheese slices.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "普通面粉  ",
+        "开水  ",
+        "冷水  ",
+        "食用油  ",
+        "盐  ",
+        "鸡蛋  ",
+        "生菜  ",
+        "火腿  ",
+        "芝士片"
+      ]
+    },
+    {
+      "id": "howtocook:dishes/staple/鲣鱼海苔玉米饭/鲣鱼海苔玉米饭",
+      "title": "鲣鱼海苔玉米饭的做法",
+      "language": "zh",
+      "source_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD.md",
+      "source_sha256": "05816fe39b71fdf9aca091e4930111f170277f30fbada57f36c6956a2196f96c",
+      "decision": "blocked",
+      "review_notes": "Rice quantity entirely absent; branded bonito/seaweed seasoning unspecified. Source identifies Japanese cuisine, not Chinese.",
+      "production_ids": [],
+      "planning_ids": [],
+      "raw_ingredients": [
+        "必备：东北米（金龙鱼 30 元 5kg 的就行，推荐使用米家 IH 电饭煲煮，教程用的是米家小饭煲，**不推荐使用高压锅煮饭**）",
+        "必备：鲣鱼海苔碎（JD 和淘宝都有，可以搜索：日式拌饭料）",
+        "必备：玉米粒（淘宝搜索：玉米粒 即食）"
+      ]
+    }
+  ],
+  "meal_quality_rules": {
+    "medlineplus:breakfast-banana-split": {
+      "min": 1.5,
+      "max": 2,
+      "preferred": 2,
+      "note": "Maximum one whole banana split: 1 banana, 1/2 cup each cereal, yogurt and pineapple (two source portions, 354 g reported)."
+    },
+    "medlineplus:peach-sundae": {
+      "min": 1.5,
+      "max": 2,
+      "preferred": 1.5,
+      "note": "1.5 to 2 source cups (310.5–414 g reported); maximum 1.2 cups yogurt and 0.8 cup peaches."
+    },
+    "medlineplus:veggie-skillet-eggs": {
+      "min": 2.25,
+      "max": 3,
+      "preferred": 2.5,
+      "note": "Maximum three wedges: 3 eggs, 0.75 oz cheddar and 1 cup vegetables (417 g reported)."
+    },
+    "medlineplus:salmon-pasta-skillet": {
+      "min": 3,
+      "max": 3.5,
+      "preferred": 3,
+      "note": "3 to 3.5 half-cup source portions (471–549.5 g reported); maximum 7/8 cup dry pasta and 7/12 of a 5-oz can."
+    },
+    "medlineplus:turkey-salad": {
+      "min": 2.75,
+      "max": 3,
+      "preferred": 3,
+      "note": "Maximum 1.5 source cups (291 g reported), 9/16 cup cooked turkey and 3/16 cup walnuts."
+    },
+    "medlineplus:vegetables-and-turkey-stir-fry": {
+      "min": 2.5,
+      "max": 3,
+      "preferred": 3,
+      "note": "Maximum 2.25 source cups (480 g reported), including 1.125 cups cooked rice, 3/8 cup turkey and 3/4 cup vegetables."
+    },
+    "cn-howtocook-tomato-egg-rice": {
+      "min": 1,
+      "max": 1,
+      "preferred": 1,
+      "family": "rice-egg-plate",
+      "note": "One defined person portion; do not inflate egg/rice volume to satisfy targets. Shares rice-egg family with existing variants."
+    },
+    "cn-zucchini-egg-rice": {
+      "min": 1,
+      "max": 1,
+      "preferred": 1,
+      "family": "rice-egg-plate",
+      "note": "One defined person portion; do not inflate egg/rice volume to satisfy targets. Shares rice-egg family with existing variants."
+    }
+  },
+  "food_identity_groups": [
+    [
+      "banana",
+      "banana_small"
+    ],
+    [
+      "lowfat_yogurt",
+      "vanilla_yogurt_lowfat"
+    ],
+    [
+      "salmon_raw",
+      "salmon_5oz_can"
+    ],
+    [
+      "apple_chopped",
+      "apple_red_count"
+    ],
+    [
+      "pineapple_juice",
+      "pineapple_drained_cup"
+    ],
+    [
+      "spaghetti_dry",
+      "wholegrain_elbows_cup"
+    ],
+    [
+      "tomato_raw_g",
+      "tomato_small_count"
+    ],
+    [
+      "mayonnaise",
+      "mayonnaise_lowfat_cup"
+    ],
+    [
+      "zucchini_medium",
+      "zucchini_raw_g"
+    ],
+    [
+      "carrot_small",
+      "carrot_diced_cup"
+    ],
+    [
+      "ground_ginger",
+      "ginger_thin_slice"
+    ]
+  ]
+}

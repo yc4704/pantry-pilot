@@ -1,0 +1,2259 @@
+[
+  {
+    "id": "medlineplus:breakfast-banana-split",
+    "title": "Breakfast Banana Split",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "final_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "file": "medline/recipes/breakfast-banana-split.html",
+      "bytes": 28532,
+      "sha256": "efc98f2f82f0e564106838a6cb811ff83d72710277f7e85b6adeb45cff3ccb58",
+      "fetched_at_utc": "2026-12-03T02:38:28.478679+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 small banana",
+        "food_text": "small banana",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup oat, corn, or granola cereal",
+        "food_text": "oat, corn, or granola cereal",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 cup low-fat vanilla or strawberry yogurt",
+        "food_text": "low-fat vanilla or strawberry yogurt",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 teaspoon honey, optional (skip for children under the age of one)",
+        "food_text": "honey, optional (skip for children under the age of one)",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": [
+          "optional"
+        ]
+      },
+      {
+        "raw": "1/2 cup canned pineapple tidbits or chunks (drained)",
+        "food_text": "canned pineapple tidbits or chunks (drained)",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Peel and split banana lengthwise. Place half in two separate cereal bowls.",
+      "Over each banana, spoon yogurt, sprinkle cereal and drizzle honey, if desired.",
+      "Top with pineapple and serve immediately.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1/2 banana split (177g)",
+    "servings_count": 2.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 230.0,
+      "protein_g": 6.0,
+      "carbs_g": 44.0,
+      "fat_g": 4.5
+    },
+    "time": {
+      "prep": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "cook": {
+        "raw": "0 minutes",
+        "min_minutes": 0.0,
+        "max_minutes": 0.0
+      },
+      "total": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:peach-sundae",
+    "title": "Peach Sundae",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/peach-sundae/",
+      "final_url": "https://medlineplus.gov/recipes/peach-sundae/",
+      "file": "medline/recipes/peach-sundae.html",
+      "bytes": 28266,
+      "sha256": "9950e52c7f2d714bf19f434d1efd07c92858736baf298b8f5e420b7757fae4a3",
+      "fetched_at_utc": "2026-12-03T02:38:38.772743+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 Tablespoon margarine or butter",
+        "food_text": "margarine or butter",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "2 cups chopped or sliced peaches (frozen, canned and drained, or 3 to 4 medium fresh)",
+        "food_text": "chopped or sliced peaches (frozen, canned and drained, or 3 to 4 medium fresh)",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "3 Tablespoons packed brown sugar",
+        "food_text": "packed brown sugar",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1/4 teaspoon cinnamon",
+        "food_text": "cinnamon",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "3 cups (24 ounces) low-fat yogurt (try peach, vanilla or raspberry)",
+        "food_text": "(24 ounces) low-fat yogurt (try peach, vanilla or raspberry)",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review",
+          "parenthetical_measure_review"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "Melt margarine in a medium skillet over medium heat (300 °F in an electric skillet).",
+      "Add peaches, brown sugar and cinnamon. Stir occasionally until peaches are hot. Remove from heat.",
+      "Spoon yogurt into five individual bowls. Top with warm peaches.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1 cup (207g)",
+    "servings_count": 5.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 220.0,
+      "protein_g": 7.0,
+      "carbs_g": 41.0,
+      "fat_g": 4.0
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "total": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:veggie-skillet-eggs",
+    "title": "Veggie Skillet Eggs",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/veggie-skillet-eggs/",
+      "final_url": "https://medlineplus.gov/recipes/veggie-skillet-eggs/",
+      "file": "medline/recipes/veggie-skillet-eggs.html",
+      "bytes": 28900,
+      "sha256": "d4ff7d8670475bbc234dfad0060d51e40d033a49fc237cb556ecf185fafdf96e",
+      "fetched_at_utc": "2026-12-03T02:38:47.567524+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "6 medium or large eggs",
+        "food_text": "6 medium or large eggs",
+        "quantity_min": 6.0,
+        "quantity_max": 6.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "alternative",
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "1/4 teaspoon pepper",
+        "food_text": "pepper",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1/2 teaspoon oregano or basil",
+        "food_text": "oregano or basil",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/3 cup shredded cheese (1 1/2 ounces)",
+        "food_text": "shredded cheese (1 1/2 ounces)",
+        "quantity_min": 0.3333333333333333,
+        "quantity_max": 0.3333333333333333,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "multiple_amounts_review",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "2 teaspoons oil",
+        "food_text": "oil",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "tsp",
+        "unit_raw": "teaspoons",
+        "issues": []
+      },
+      {
+        "raw": "1 small onion, chopped (about 2/3 cup)",
+        "food_text": "small onion, chopped (about 2/3 cup)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": [
+          "approximate_or_unquantified",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "1 clove garlic, chopped (or 1/8 teaspoon garlic powder)",
+        "food_text": "garlic, chopped (or 1/8 teaspoon garlic powder)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "clove",
+        "unit_raw": "clove",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "2 cups fresh, canned or frozen mixed vegetables (green beans, zucchini, peas, corn, broccoli, mushrooms)",
+        "food_text": "fresh, canned or frozen mixed vegetables (green beans, zucchini, peas, corn, broccoli, mushrooms)",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1 medium tomato, sliced",
+        "food_text": "medium tomato, sliced",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Beat eggs with pepper, oregano or basil, and cheese in a medium bowl.",
+      "Heat oil in a medium skillet. Add onions, garlic, and other vegetables and cook on medium (300 °F in an electric skillet) until soft.",
+      "Pour egg mixture over vegetables. With knife or spatula, lift outer edges of eggs so egg mixture flows to the bottom of the pan.",
+      "Cook until eggs are set, about 6 minutes. Top with tomato slices.",
+      "Cut into 6 wedges; serve hot.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1 wedge (139g)",
+    "servings_count": 6.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 130.0,
+      "protein_g": 8.0,
+      "carbs_g": 5.0,
+      "fat_g": 8.0
+    },
+    "time": {
+      "prep": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "cook": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "total": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:salmon-pasta-skillet",
+    "title": "Salmon Pasta Skillet",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/",
+      "final_url": "https://medlineplus.gov/recipes/salmon-pasta-skillet/",
+      "file": "medline/recipes/salmon-pasta-skillet.html",
+      "bytes": 28561,
+      "sha256": "91b079719d67112eaf4aa2a67db07412f37bbd3ede831a5de792921a8651da1f",
+      "fetched_at_utc": "2026-12-03T02:38:42.111987+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 1/2 cups whole grain pasta (try shells, elbow, or bow tie)",
+        "food_text": "whole grain pasta (try shells, elbow, or bow tie)",
+        "quantity_min": 1.5,
+        "quantity_max": 1.5,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1 Tablespoon margarine or butter",
+        "food_text": "margarine or butter",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "2 Tablespoons chopped onion",
+        "food_text": "chopped onion",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1 can (5 ounces) canned salmon, drained (about 1/2 cup cooked fresh salmon)",
+        "food_text": "(5 ounces) canned salmon, drained (about 1/2 cup cooked fresh salmon)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "can",
+        "unit_raw": "can",
+        "issues": [
+          "approximate_or_unquantified",
+          "multiple_amounts_review",
+          "package_size_review",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "2 small tomatoes, chopped",
+        "food_text": "small tomatoes, chopped",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      },
+      {
+        "raw": "3 Tablespoons lemon juice",
+        "food_text": "lemon juice",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon chopped parsley or 1 teaspoon dried parsley",
+        "food_text": "chopped parsley or 1 teaspoon dried parsley",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review"
+        ]
+      },
+      {
+        "raw": "1/4 teaspoon salt",
+        "food_text": "salt",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "Cook pasta according to package directions. Drain, then set aside.",
+      "While pasta is cooking, heat margarine or butter in a medium skillet over medium heat (300 °F in an electric skillet). Add onion and cook until tender.",
+      "Add cooked pasta, salmon, tomato, lemon juice, parsley and salt. Cook until heated through.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1/2 cup (157g)",
+    "servings_count": 6.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 150.0,
+      "protein_g": 10.0,
+      "carbs_g": 22.0,
+      "fat_g": 3.5
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "20 minutes",
+        "min_minutes": 20.0,
+        "max_minutes": 20.0
+      },
+      "total": {
+        "raw": "30 minutes",
+        "min_minutes": 30.0,
+        "max_minutes": 30.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:turkey-salad",
+    "title": "Turkey Salad",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/turkey-salad/",
+      "final_url": "https://medlineplus.gov/recipes/turkey-salad/",
+      "file": "medline/recipes/turkey-salad.html",
+      "bytes": 28191,
+      "sha256": "b25fb84fe12e4d614a48014eeabf30ffd5b17eb826535abd07493fd822fb3a58",
+      "fetched_at_utc": "2026-12-03T02:38:46.387735+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 1/2 cups cooked turkey or smoked turkey, diced",
+        "food_text": "cooked turkey or smoked turkey, diced",
+        "quantity_min": 1.5,
+        "quantity_max": 1.5,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 cup walnuts, toasted and chopped",
+        "food_text": "walnuts, toasted and chopped",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup raisins or other dried fruit",
+        "food_text": "raisins or other dried fruit",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "3/4 cup celery, chopped (about 1.5 stalks)",
+        "food_text": "celery, chopped (about 1.5 stalks)",
+        "quantity_min": 0.75,
+        "quantity_max": 0.75,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "approximate_or_unquantified",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "1/4 cup diced red or yellow onion (1/4 medium onion)",
+        "food_text": "diced red or yellow onion (1/4 medium onion)",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "1/4 cup diced carrot",
+        "food_text": "diced carrot",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1/4 cup parsley, chopped (optional)",
+        "food_text": "parsley, chopped (optional)",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "optional"
+        ]
+      },
+      {
+        "raw": "1 red apple, cored and chopped (about 1 1/2 cups)",
+        "food_text": "1 red apple, cored and chopped (about 1 1/2 cups)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "approximate_or_unquantified",
+          "parenthetical_measure_review",
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "1/3 cup low-fat mayonnaise",
+        "food_text": "low-fat mayonnaise",
+        "quantity_min": 0.3333333333333333,
+        "quantity_max": 0.3333333333333333,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon vinegar (cider, red or white)",
+        "food_text": "vinegar (cider, red or white)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": [
+          "alternative"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Mix turkey, nuts, raisins, celery, onions, carrots, parsley and apple in a large bowl.",
+      "In a small bowl, combine mayonnaise and vinegar; mix well.",
+      "Toss meat mixture with dressing and chill.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1/2 cup (97g)",
+    "servings_count": 8.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 160.0,
+      "protein_g": 9.0,
+      "carbs_g": 14.0,
+      "fat_g": 8.0
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "0 minutes",
+        "min_minutes": 0.0,
+        "max_minutes": 0.0
+      },
+      "total": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:vegetables-and-turkey-stir-fry",
+    "title": "Vegetables and Turkey Stir-Fry",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "final_url": "https://medlineplus.gov/recipes/vegetables-and-turkey-stir-fry/",
+      "file": "medline/recipes/vegetables-and-turkey-stir-fry.html",
+      "bytes": 28818,
+      "sha256": "80076eb22e355297cd6abbd132a03ecdebfded660f0518b068786443e658aed6",
+      "fetched_at_utc": "2026-12-03T02:38:46.801743+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 Tablespoon oil",
+        "food_text": "oil",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "2 cups chopped vegetables, fresh, frozen or canned (try a mixture - celery, mushrooms, water chestnuts, bok choy, cabbage, zucchini, carrot or broccoli)",
+        "food_text": "chopped vegetables, fresh, frozen or canned (try a mixture - celery, mushrooms, water chestnuts, bok choy, cabbage, zucchini, carrot or broccoli)",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1 clove garlic, peeled and minced or 1/4 teaspoon garlic powder",
+        "food_text": "garlic, peeled and minced or 1/4 teaspoon garlic powder",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "clove",
+        "unit_raw": "clove",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review"
+        ]
+      },
+      {
+        "raw": "2 thin slices ginger root, minced",
+        "food_text": "2 thin slices ginger root, minced",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "1/2 teaspoon salt",
+        "food_text": "salt",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1 cup cooked ground turkey or turkey breast cut into 1/2-inch cubes",
+        "food_text": "cooked ground turkey or turkey breast cut into 1/2-inch cubes",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 teaspoon sugar",
+        "food_text": "sugar",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "3 cups cooked brown rice or whole grain noodles",
+        "food_text": "cooked brown rice or whole grain noodles",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Heat oil in a medium skillet over medium heat (300 °F in an electric skillet).",
+      "Add vegetables, garlic, ginger root and salt. Stir fry for 2 to 4 minutes.",
+      "Reduce heat to prevent scorching. Add cooked turkey and sugar. Cook until vegetables are tender and turkey is heated through, about 2 to 3 minutes.",
+      "Serve warm over rice or noodles.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "3/4 cup (160g)",
+    "servings_count": 8.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 180.0,
+      "protein_g": 9.0,
+      "carbs_g": 24.0,
+      "fat_g": 5.0
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "total": {
+        "raw": "20 minutes",
+        "min_minutes": 20.0,
+        "max_minutes": 20.0
+      }
+    }
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/西红柿炒鸡蛋",
+    "title": "西红柿炒鸡蛋的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "file": "howtocook/dishes/vegetable_dish/西红柿炒鸡蛋.md",
+      "bytes": 2232,
+      "sha256": "6ef54c60c7701866ba212e3e7cbc19a2d84c109e142824084d1f467dc701dc2f",
+      "fetched_at_utc": "2026-12-03T02:39:17.343862+00:00",
+      "git_blob_sha": "c94b0ca05505ac47e509235ed2b4c5bd4e079370",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "西红柿",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "糖（可选）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "葱花（可选）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每次制作前需要确定计划做几份。一份正好够 1 个人食用\n\n总量：\n\n* 西红柿 = 1 个（约 180g） * 份数\n* 鸡蛋 = 1.5 个 * 份数，向上取整\n* 食用油 = 4ml * 鸡蛋/个\n* 盐 = 1.5-2g * 份数\n* 糖 = 0-2g * 份数\n* 葱花 = 0-10g * 份数",
+    "directions": null,
+    "directions_text": "1. 西红柿洗净\n2. 可选：去掉西红柿的外表皮\n\n  - 开水烫表皮，然后将西红柿放入冷水，剥去外皮\n\n3. 西红柿去蒂，切成边长不超过 4cm 的小块，即为 `西红柿块`\n4. 将鸡蛋打入碗中，加入 `1g * 份数` 的盐，搅匀，即为 `鸡蛋液`\n\n  - 可以考虑向鸡蛋中加入 1ml 醋，这可以去除腥味，令鸡蛋更蓬松\n\n5. 热锅，加入食用油\n6. 油热后，倒入 `鸡蛋液`。翻炒至鸡蛋结为固体且颜色微微发黄，即为 `半熟鸡蛋`\n7. 关火。将 `半熟鸡蛋` 盛盘，重新开火\n\n  - 注意：不要洗锅\n\n8. 加入 `西红柿块`，锅铲拍打并翻炒 20 秒，或至西红柿软烂\n9. 向锅中加入 `半熟鸡蛋`，翻炒均匀\n\n  - 可以考虑加入 10ml 番茄酱和 50ml 清水，增加汤汁\n  - 可以额外加入一些其它熟肉和材料\n\n10. 加入剩余的盐、糖（可选，如果倾向于甜味版本）、葱花（可选），翻炒均匀\n11. 关火，盛盘",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋",
+    "title": "西葫芦炒鸡蛋的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%A5%BF%E8%91%AB%E8%8A%A6%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "file": "howtocook/dishes/vegetable_dish/西葫芦炒鸡蛋/西葫芦炒鸡蛋.md",
+      "bytes": 1441,
+      "sha256": "84c063778e12767e012fe968536af526e75645750b33e20df7aa9f05246c5302",
+      "fetched_at_utc": "2026-12-03T02:39:17.434641+00:00",
+      "git_blob_sha": "b2153d1964d9ef9e30035b99ebf814d7ec9d1ef2",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "西葫芦",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "西红柿（可选）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "按照 2 人的份量：\n\n- 西葫芦 500g\n- 西红柿 100g\n- 鸡蛋 3 个\n- 食用油 10-20ml\n- 食用盐 6g",
+    "directions": null,
+    "directions_text": "1. 西红柿洗净，切成小块，备用\n2. 西葫芦洗净，切成边长约为 4cm 的菱形，备用\n3. 打三个鸡蛋到碗里，打散搅匀，备用\n4. 热锅，锅内放入 5ml - 10ml 食用油\n5. 倒入鸡蛋，保持翻炒至鸡蛋成固体，用锅铲分成小块后盛到碗里，备用\n6. 锅内放入 5ml - 10ml 食用油，倒入西红柿，炒至变软\n7. 倒入西葫芦一起翻炒均匀，放入 6g 食用盐，将火调小然后**等待 4 - 5 分钟**\n8. 倒入备用的鸡蛋，中火翻炒 15 秒\n9. 关火，盛盘",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "medlineplus:baked-meatballs",
+    "title": "Baked Meatballs",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/baked-meatballs/",
+      "final_url": "https://medlineplus.gov/recipes/baked-meatballs/",
+      "file": "medline/recipes/baked-meatballs.html",
+      "bytes": 29301,
+      "sha256": "e6224111a6138a008e628beb87bf56191efa9617138b08262b3cdbe5b72796d3",
+      "fetched_at_utc": "2026-12-03T02:38:26.694553+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1/2 cup finely grated carrot",
+        "food_text": "finely grated carrot",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1 egg",
+        "food_text": "egg",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup oats (old fashioned or quick-cooking)",
+        "food_text": "oats (old fashioned or quick-cooking)",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/4 cup skim or 1% milk",
+        "food_text": "skim or 1% milk",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 teaspoon salt",
+        "food_text": "salt",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1/2 teaspoon pepper",
+        "food_text": "pepper",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1/2 teaspoon garlic powder",
+        "food_text": "garlic powder",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1/2 teaspoon onion powder",
+        "food_text": "onion powder",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1/2 teaspoon oregano",
+        "food_text": "oregano",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1 pound lean ground meat (any type, 15% fat or less)",
+        "food_text": "lean ground meat (any type, 15% fat or less)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "lb",
+        "unit_raw": "pound",
+        "issues": [
+          "alternative",
+          "parenthetical_measure_review"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "Preheat oven to 425 °F. Lightly grease a baking sheet.",
+      "In a large bowl, stir together all ingredients except ground meat.",
+      "Add the ground meat and mix in evenly.",
+      "Using your hands, shape the mixture into 21 (about 2-inch) meatballs. Arrange the meatballs on the baking sheet with space between each one. Bake in 2 batches or on 2 baking sheets if needed. Wash hands with soap and water after touching raw meat and eggs.",
+      "Bake for 12 to 15 minutes or until the meatballs are cooked through (165 °F with a food thermometer) and the outsides are browned.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "3 meatballs (78g)",
+    "servings_count": 7.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 150.0,
+      "protein_g": 15.0,
+      "carbs_g": 6.0,
+      "fat_g": 6.0
+    },
+    "time": {
+      "prep": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "cook": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "total": {
+        "raw": "30 minutes",
+        "min_minutes": 30.0,
+        "max_minutes": 30.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:salmon-patties",
+    "title": "Salmon Patties",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/salmon-patties/",
+      "final_url": "https://medlineplus.gov/recipes/salmon-patties/",
+      "file": "medline/recipes/salmon-patties.html",
+      "bytes": 28204,
+      "sha256": "559f68914f38d8221789536b26ba84b493d14c0a1d2f694945b5e5ac04d087f6",
+      "fetched_at_utc": "2026-12-03T02:38:42.128033+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 can (14.75 ounces) salmon with bones, drained",
+        "food_text": "(14.75 ounces) salmon with bones, drained",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "can",
+        "unit_raw": "can",
+        "issues": [
+          "multiple_amounts_review",
+          "package_size_review",
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "1 slice of bread, torn into small pieces",
+        "food_text": "of bread, torn into small pieces",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "slice",
+        "unit_raw": "slice",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon mayonnaise",
+        "food_text": "mayonnaise",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon lemon juice",
+        "food_text": "lemon juice",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "1 egg, lightly beaten",
+        "food_text": "egg, lightly beaten",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup minced celery",
+        "food_text": "minced celery",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup minced or grated carrot",
+        "food_text": "minced or grated carrot",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "1/2 cup minced onion",
+        "food_text": "minced onion",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "In a medium bowl break up the salmon and mash bones with a fork. Remove the salmon skin if desired.",
+      "Add the rest of the ingredients and mix well.",
+      "Lightly grease a large skillet and place it over medium heat.",
+      "Firmly press about 1/2 cup of the mixture into a 1-inch thick patty. Repeat to make 3 more patties.",
+      "Add the patties and cook until they are golden brown, about 5 to 7 minutes per side.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1 patty (138g)",
+    "servings_count": 4.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 160.0,
+      "protein_g": 22.0,
+      "carbs_g": 6.0,
+      "fat_g": 5.0
+    },
+    "time": {
+      "prep": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "cook": {
+        "raw": "10 to 15 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 15.0
+      },
+      "total": {
+        "raw": "25 to 30 minutes",
+        "min_minutes": 25.0,
+        "max_minutes": 30.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:favorite-pancakes-without-eggs",
+    "title": "Favorite Pancakes without Eggs",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/favorite-pancakes-without-eggs/",
+      "final_url": "https://medlineplus.gov/recipes/favorite-pancakes-without-eggs/",
+      "file": "medline/recipes/favorite-pancakes-without-eggs.html",
+      "bytes": 28518,
+      "sha256": "cd248fd0d79ac94e6411de97e3a67725e2facf09fda229069bc482877b2c0110",
+      "fetched_at_utc": "2026-12-03T02:38:33.182861+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 1/4 cups all-purpose flour",
+        "food_text": "all-purpose flour",
+        "quantity_min": 1.25,
+        "quantity_max": 1.25,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon baking powder",
+        "food_text": "baking powder",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon sugar",
+        "food_text": "sugar",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "1/4 teaspoon salt",
+        "food_text": "salt",
+        "quantity_min": 0.25,
+        "quantity_max": 0.25,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": []
+      },
+      {
+        "raw": "1 cup nonfat or 1% milk",
+        "food_text": "nonfat or 1% milk",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "2 Tablespoons vegetable oil",
+        "food_text": "vegetable oil",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "2 Tablespoons water",
+        "food_text": "water",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1 teaspoon vanilla (optional)",
+        "food_text": "vanilla (optional)",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tsp",
+        "unit_raw": "teaspoon",
+        "issues": [
+          "optional"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "Mix together flour, baking powder, sugar and salt in medium bowl.",
+      "Combine milk, oil and water. Add to dry ingredients.",
+      "Stir just until moistened.",
+      "Lightly spray a large skillet or griddle with non-stick cooking spray or lightly wipe with oil. Heat skillet or griddle over medium-high heat (350 °F in an electric skillet). For each pancake, pour about 1/4 cup of batter onto the hot griddle.",
+      "Pancakes are ready to turn when tops are bubbly all over, a few bubbles have burst, and the edges begin to appear dry. Use a quick flip with a broad spatula to turn pancakes. Turn only once. Bake until bottoms are brown and dry.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "2 (4-in) pancakes (134g)",
+    "servings_count": 4.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 270.0,
+      "protein_g": 8.0,
+      "carbs_g": 37.0,
+      "fat_g": 9.0
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "total": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:peanut-butter-cereal-bars",
+    "title": "Peanut Butter Cereal Bars",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/peanut-butter-cereal-bars/",
+      "final_url": "https://medlineplus.gov/recipes/peanut-butter-cereal-bars/",
+      "file": "medline/recipes/peanut-butter-cereal-bars.html",
+      "bytes": 28371,
+      "sha256": "7a4601f0b32b3f66de9e8aff9ee4a1799626eb74a01280345ddcd05ec197c27e",
+      "fetched_at_utc": "2026-12-03T02:38:38.951769+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1/2 cup honey",
+        "food_text": "honey",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "1 cup peanut butter",
+        "food_text": "peanut butter",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "2 cups rice cereal",
+        "food_text": "rice cereal",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": []
+      },
+      {
+        "raw": "2 cups quick oats",
+        "food_text": "quick oats",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": []
+      },
+      {
+        "raw": "1 cup raisins, or other dried fruit",
+        "food_text": "raisins, or other dried fruit",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": [
+          "alternative"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "In a saucepan bring honey to a boil.",
+      "Reduce heat to low and stir in peanut butter.",
+      "Add dry cereal, oats and raisins; mix well. Remove from heat.",
+      "Lightly spray or oil an 8 inch square baking pan with cooking spray. Press into prepared 8-inch pan. When cool, cut into 16 bars.",
+      "Store in an airtight container for up to a week."
+    ],
+    "directions_text": null,
+    "source_serving_size": "2 inch x 2 inch bar (51g)",
+    "servings_count": 16.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 220.0,
+      "protein_g": 6.0,
+      "carbs_g": 30.0,
+      "fat_g": 9.0
+    },
+    "time": {
+      "prep": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "cook": {
+        "raw": "5 minutes",
+        "min_minutes": 5.0,
+        "max_minutes": 5.0
+      },
+      "total": {
+        "raw": "20 minutes",
+        "min_minutes": 20.0,
+        "max_minutes": 20.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:quinoa-salad",
+    "title": "Quinoa Salad",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/quinoa-salad/",
+      "final_url": "https://medlineplus.gov/recipes/quinoa-salad/",
+      "file": "medline/recipes/quinoa-salad.html",
+      "bytes": 29099,
+      "sha256": "2ceba5741e67e2f53c208fc7344d898b600e0cca0f11195be73a1c676992a3c1",
+      "fetched_at_utc": "2026-12-03T02:38:40.546524+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1 cup dry quinoa",
+        "food_text": "dry quinoa",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "2 cups water or low-sodium vegetable broth",
+        "food_text": "water or low-sodium vegetable broth",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "2 large carrots, diced",
+        "food_text": "large carrots, diced",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "count",
+        "unit_raw": null,
+        "issues": []
+      },
+      {
+        "raw": "3 large celery stalks, diced",
+        "food_text": "3 large celery stalks, diced",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "1 large red bell pepper, diced",
+        "food_text": "1 large red bell pepper, diced",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "3 green onions, sliced",
+        "food_text": "3 green onions, sliced",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "3 Tablespoons minced parsley",
+        "food_text": "minced parsley",
+        "quantity_min": 3.0,
+        "quantity_max": 3.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1/2 cup rice vinegar",
+        "food_text": "rice vinegar",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "cup",
+        "unit_raw": "cup",
+        "issues": []
+      },
+      {
+        "raw": "2 Tablespoons water",
+        "food_text": "water",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoons",
+        "issues": []
+      },
+      {
+        "raw": "1 Tablespoon vegetable oil",
+        "food_text": "vegetable oil",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": []
+      },
+      {
+        "raw": "2 cloves garlic, finely chopped or 1/2 teaspoon garlic powder",
+        "food_text": "garlic, finely chopped or 1/2 teaspoon garlic powder",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "clove",
+        "unit_raw": "cloves",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "Wash hands with soap and water.",
+      "Rinse the quinoa in a fine-mesh wire strainer under running water for 1 minute.",
+      "Bring the water or broth and quinoa to a boil in a 2 to 3-quart saucepan. Lower the heat, cover, and simmer for 15 minutes. Refrigerate until cool.",
+      "While quinoa is cooling, combine all the vegetables in a salad bowl.",
+      "In a small bowl or jar with a tight lid, mix or shake together the dressing ingredients. Add to the vegetables.",
+      "Add quinoa and stir gently to combine.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "2/3 cup (142g)",
+    "servings_count": 9.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 110.0,
+      "protein_g": 3.0,
+      "carbs_g": 17.0,
+      "fat_g": 3.0
+    },
+    "time": {
+      "prep": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "cook": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "total": {
+        "raw": "30 minutes",
+        "min_minutes": 30.0,
+        "max_minutes": 30.0
+      }
+    }
+  },
+  {
+    "id": "medlineplus:garlic-ginger-ramen-with-beef",
+    "title": "Garlic Ginger Ramen with Beef",
+    "provenance": {
+      "url": "https://medlineplus.gov/recipes/garlic-ginger-ramen-with-beef/",
+      "final_url": "https://medlineplus.gov/recipes/garlic-ginger-ramen-with-beef/",
+      "file": "medline/recipes/garlic-ginger-ramen-with-beef.html",
+      "bytes": 28889,
+      "sha256": "68ecff18d88da46d2e2a001fe6331a9a74670089b8a5842cbfa72578a537ef64",
+      "fetched_at_utc": "2026-12-03T02:38:34.202268+00:00"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "1/2 pound lean ground beef (15% fat)",
+        "food_text": "lean ground beef (15% fat)",
+        "quantity_min": 0.5,
+        "quantity_max": 0.5,
+        "unit": "lb",
+        "unit_raw": "pound",
+        "issues": [
+          "parenthetical_measure_review"
+        ]
+      },
+      {
+        "raw": "2 cups water",
+        "food_text": "water",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "cup",
+        "unit_raw": "cups",
+        "issues": []
+      },
+      {
+        "raw": "2 packages Soy Sauce flavor instant ramen-style noodles, broken into small pieces",
+        "food_text": "Soy Sauce flavor instant ramen-style noodles, broken into small pieces",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "package",
+        "unit_raw": "packages",
+        "issues": [
+          "package_size_review"
+        ]
+      },
+      {
+        "raw": "16 ounces frozen Asian-style vegetables, or any other frozen vegetables",
+        "food_text": "frozen Asian-style vegetables, or any other frozen vegetables",
+        "quantity_min": 16.0,
+        "quantity_max": 16.0,
+        "unit": "oz",
+        "unit_raw": "ounces",
+        "issues": [
+          "alternative"
+        ]
+      },
+      {
+        "raw": "2 green onions, thinly sliced",
+        "food_text": "2 green onions, thinly sliced",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": null,
+        "unit_raw": null,
+        "issues": [
+          "unit_unresolved"
+        ]
+      },
+      {
+        "raw": "1 Tablespoon fresh ginger or 1/4 teaspoon ground ginger",
+        "food_text": "fresh ginger or 1/4 teaspoon ground ginger",
+        "quantity_min": 1.0,
+        "quantity_max": 1.0,
+        "unit": "tbsp",
+        "unit_raw": "Tablespoon",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review"
+        ]
+      },
+      {
+        "raw": "2 cloves garlic, minced, or 1/2 teaspoon garlic powder",
+        "food_text": "garlic, minced, or 1/2 teaspoon garlic powder",
+        "quantity_min": 2.0,
+        "quantity_max": 2.0,
+        "unit": "clove",
+        "unit_raw": "cloves",
+        "issues": [
+          "alternative",
+          "multiple_amounts_review"
+        ]
+      }
+    ],
+    "calculation_text": null,
+    "directions": [
+      "In a large skillet over medium-high heat (350 °F in an electric skillet), brown ground beef and cook until no longer pink. Drain fat.",
+      "Add 2 cups of water and one seasoning packet to cooked beef and mix well.",
+      "Add frozen vegetables, green onion, ginger, and garlic and bring to a boil over high heat.",
+      "Add ramen noodles, reduce heat to low, and simmer 3 to 5 minutes until vegetables are tender, stirring occasionally.",
+      "Refrigerate leftovers within 2 hours."
+    ],
+    "directions_text": null,
+    "source_serving_size": "1 cup (230g)",
+    "servings_count": 6.0,
+    "nutrition": {
+      "basis": "per_source_serving",
+      "kcal": 280.0,
+      "protein_g": 12.0,
+      "carbs_g": 31.0,
+      "fat_g": 11.0
+    },
+    "time": {
+      "prep": {
+        "raw": "10 minutes",
+        "min_minutes": 10.0,
+        "max_minutes": 10.0
+      },
+      "cook": {
+        "raw": "15 minutes",
+        "min_minutes": 15.0,
+        "max_minutes": 15.0
+      },
+      "total": {
+        "raw": "25 minutes",
+        "min_minutes": 25.0,
+        "max_minutes": 25.0
+      }
+    }
+  },
+  {
+    "id": "howtocook:dishes/meat_dish/农家一碗香/农家一碗香",
+    "title": "农家一碗香的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/meat_dish/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99.md",
+      "file": "howtocook/dishes/meat_dish/农家一碗香/农家一碗香.md",
+      "bytes": 2029,
+      "sha256": "7dddee256e59a120fc0c17e0401f0e911a3ef3f27e55dbd6bcf88bf674561ef9",
+      "fetched_at_utc": "2026-12-03T02:38:58.043169+00:00",
+      "git_blob_sha": "e55c4fa1addce52cac0a74702e192a6d9422ea3a",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "猪肉（推荐五花肉）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "青椒",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "蒜片",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "豆瓣酱",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "酱油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "小米椒",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "白糖",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "姜片",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每次制作前需要确定计划做几份。这里一份够 1~2 个人吃。\n\n+ 猪肉 250g\n+ 青椒 3 个\n+ 蒜片 2 片\n+ 豆瓣酱 10g\n+ 小米椒 1 个\n+ 白糖 5g\n+ 酱油 15ml\n+ 姜 2 片",
+    "directions": null,
+    "directions_text": "1. 备菜阶段：将猪肉切片，最好把肥瘦分开放。同时要把青椒和小米辣切成段，蒜片用刀背拍成末，姜切成丝。鸡蛋打到小碗中，用筷子打散。\n2. 备好菜，就可正式煮菜了。先将油倒入锅中，锅中开小火，油热后将蛋液倒入锅中，将鸡蛋炒散，炒至断生即可，放回小碗中备用。\n3. 将锅中继续加一点油，开小火，锅热后将之前切的肥猪肉倒入锅中逼出猪油。\n4. 肥肉出现金黄色的时候，加大火力到中火，将瘦肉一起放入锅中翻炒。\n5. 瘦肉全部炒至变色的时候加入备好的姜丝、蒜末和豆瓣酱翻炒均匀给猪肉上色。\n6. 放入青红椒、炒至断生的鸡蛋后加入酱油和白糖，继续将它们翻炒到青椒微微断生，保持青椒清脆口感。\n7. 出锅上菜！",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/staple/蛋炒饭",
+    "title": "蛋炒饭的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%9B%8B%E7%82%92%E9%A5%AD.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E8%9B%8B%E7%82%92%E9%A5%AD.md",
+      "file": "howtocook/dishes/staple/蛋炒饭.md",
+      "bytes": 2704,
+      "sha256": "4b061d24b4e8c6a3dd3791f84de5303b3ff38ab41f8560c5226d76a3e56554e1",
+      "fetched_at_utc": "2026-12-03T02:39:11.932996+00:00",
+      "git_blob_sha": "fe50d9c74b669551c0edb9f6f54f6d0fa14e421f",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "冷饭",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "火腿",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "黄瓜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "胡萝卜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "胡椒粉",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "生抽",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "香葱",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "灯影牛肉丝/午餐肉/腊肠/卤肉...等熟肉（备选）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每次制作前需要确定计划做几份。一份正好够 1-2 个人食用\n\n总量：\n\n* 冷饭（份数*500ml）\n* 鸡蛋 （份数*1.5 // 1 向下取整）\n* 火腿（份数*2 个）\n* 黄瓜（可选，份数*30g）\n* 胡萝卜（可选，份数*30g）\n* 油（份数*12ml）\n* 盐（份数\\*4g - 份数*6g）\n* 胡椒粉（份数*8g）\n* 香葱（份数*1 颗）\n* 生抽（份数*10ml）\n\n使用上述条件，计算出计划使用的原材料比例。",
+    "directions": null,
+    "directions_text": "1. 米饭提前用铲子铲成小块\n2. 火腿肠、胡萝卜、黄瓜等根据需求切片或者块状\n3. 如果家里有熟肉 准备好味道更佳\n4. 将蛋白，蛋黄分开，分别打入一个大碗里，各自搅匀。注意，不要在这一步加盐。\n5. 大火热锅，待锅里冒烟放入食用油，放入蛋白，待主体凝固后盛出备用。\n6. 如果油够，则直接放入蛋黄，如果油不够则放入食用油并等其升温到大火热锅\n7. 待主体凝固后，将火调至中小火，倒入火腿肠、熟肉，胡萝卜、黄瓜等备料、翻炒 10 秒钟（到爆香）\n8. 重新倒入蛋白，翻炒 5s 钟，迅速倒入米饭大火翻炒，为的就是每一粒饭都裹上鸡蛋。\n9. 翻炒过程中将米饭的块状捣碎、这一步过程会比较长、待米饭全部捣碎再翻炒均匀即可\n10. 调至小火、加盐、胡椒粉、生抽\n11. 进一步翻炒均匀，能看到一些米饭在锅里有“跳起来”的时候其实就已经差不多了\n12. 最后倒入香葱再翻炒 10s\n13. 关火、盛入碗中",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/breakfast/微波炉蒸蛋",
+    "title": "微波炉蒸蛋的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%92%B8%E8%9B%8B.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E5%BE%AE%E6%B3%A2%E7%82%89%E8%92%B8%E8%9B%8B.md",
+      "file": "howtocook/dishes/breakfast/微波炉蒸蛋.md",
+      "bytes": 1872,
+      "sha256": "4cccb3ab1c3fa44a047804fcd826f3020d689ad7ca3a877646d49fa5c10c8b1b",
+      "fetched_at_utc": "2026-12-03T02:38:52.226416+00:00",
+      "git_blob_sha": "d7d6e5449be7410e24461fa775d76b928fe48947",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "温水或高汤",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "生抽（可选）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "香油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "耐热碗",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "保鲜膜或微波炉专用盖",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "- 鸡蛋 2 个（约 100g 蛋液）\n- 温水或高汤 100-120ml（蛋液体积的 1.0-1.2 倍）\n- 食盐 1g\n- 生抽 2ml（可选）\n- 香油 几滴（出锅用）\n\n使用上述条件，计算出计划使用的原材料比例。",
+    "directions": null,
+    "directions_text": "1. 将鸡蛋打散，加入温水/高汤、盐、生抽，轻轻搅匀，尽量不要起泡。\n2. 将蛋液过筛倒入耐热碗中，表面若有气泡可用牙签轻戳。\n3. 覆盖保鲜膜并扎 8-10 个小孔，或使用微波炉专用盖（留缝隙）。\n4. 放入微波炉中加热：\n\n  - 700W：1 分 30 秒 → 视情况再加热 20-30 秒至表面刚凝。\n  - 600W：约 1 分 40 秒–2 分 10 秒。\n  - 800W：约 1 分 10 秒–1 分 40 秒。\n\n5. 加热完成后取出静置 1 分钟，让余温使中心完全熟化。\n6. 淋上香油，撒葱花即可食用。\n\n> 不同功率和容器会影响时间，建议第一次尝试时少量多次加热，找到适合自己设备的最佳时长。",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/breakfast/鸡蛋三明治",
+    "title": "鸡蛋三明治的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E9%B8%A1%E8%9B%8B%E4%B8%89%E6%98%8E%E6%B2%BB.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E9%B8%A1%E8%9B%8B%E4%B8%89%E6%98%8E%E6%B2%BB.md",
+      "file": "howtocook/dishes/breakfast/鸡蛋三明治.md",
+      "bytes": 1028,
+      "sha256": "27c400d50141e164b651848e41be79cea4f84bb12f75b99c15bd95152993d9d1",
+      "fetched_at_utc": "2026-12-03T02:38:53.746777+00:00",
+      "git_blob_sha": "0f425955a2593ab87584bb98751434d3bec1fd44",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "吐司",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "培根",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "黄油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "蛋黄酱",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "黑胡椒",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "- 鸡蛋 1 个\n- 吐司 2 片\n- 培根 2 片\n- 黄油 10 g\n- 蛋黄酱 20g\n- 盐 1g\n- 黑胡椒 2g",
+    "directions": null,
+    "directions_text": "1. 吐司切去四边，备用\n2. 鸡蛋煮熟，捣碎\n3. 混合鸡蛋、蛋黄酱、盐、黑胡椒\n4. 锅中加入黄油，煎熟培根\n5. 组装吐司，在两片吐司间加入制作好的鸡蛋酱及培根\n6. 四边形吐司切成三角形装盘",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/staple/酱拌荞麦面/酱拌荞麦面",
+    "title": "酱拌荞麦面的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2/%E9%85%B1%E6%8B%8C%E8%8D%9E%E9%BA%A6%E9%9D%A2.md",
+      "file": "howtocook/dishes/staple/酱拌荞麦面/酱拌荞麦面.md",
+      "bytes": 1297,
+      "sha256": "ee253318dee83882497b63fa08ec1c6663de135c2e69da5fd0eddd24471f4b72",
+      "fetched_at_utc": "2026-12-03T02:39:12.305389+00:00",
+      "git_blob_sha": "26221a137d0384889dcc9b08bbface8761d78dd6",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "荞麦面",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "黄瓜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "红萝卜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "老干妈",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每份：\n\n* 荞麦面 100 g\n* 黄瓜 0.5 根\n* 红萝卜 0.5 根\n* 老干妈 20 ml",
+    "directions": null,
+    "directions_text": "1. 荞麦面下冷水煮熟，8-10 分钟 后捞出沥干备用\n2. 黄瓜、萝卜 切成小条\n3. 将荞麦面、黄瓜、萝卜放入盘子，放上老干妈，搅拌\n\n![酱拌荞麦面-预览图-1](./1.jpeg)\n![酱拌荞麦面-预览图-2](./2.jpeg)",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋",
+    "title": "菠菜炒鸡蛋的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B/%E8%8F%A0%E8%8F%9C%E7%82%92%E9%B8%A1%E8%9B%8B.md",
+      "file": "howtocook/dishes/vegetable_dish/菠菜炒鸡蛋/菠菜炒鸡蛋.md",
+      "bytes": 1278,
+      "sha256": "5f9053270d84462f8006f3bb69a9132d7c3d4f46497d39f6f31cb312c70e1bf7",
+      "fetched_at_utc": "2026-12-03T02:39:16.750055+00:00",
+      "git_blob_sha": "5bd71d3b27ed568014bcfd054db4995dc5440d80",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "菠菜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "按照 1 人的份量：\n\n- 菠菜 350g\n- 鸡蛋 2 个\n- 食用油 15ml\n- 食用盐 5g",
+    "directions": null,
+    "directions_text": "1. 菠菜去根，洗净，放在篮子里，焯水\n2. 将鸡蛋打入碗中，搅匀\n3. 热锅，加入 10ml 油\n4. 油热后，倒入鸡蛋液，中火翻炒 15 秒，先煎成蛋饼，然后再用锅铲切成小块\n5. 关火，将鸡蛋块 盛到盘子中，不要洗锅\n6. 重新开火，倒入 5ml 油，油热后，放入菠菜，大火 翻炒 15 秒后，倒入鸡蛋块，翻炒均匀\n7. 加入 5g 盐、100ml 饮用水，大火 翻炒 10 秒\n8. 关火，盛盘",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹",
+    "title": "西红柿豆腐汤羹的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/vegetable_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E8%B1%86%E8%85%90%E6%B1%A4%E7%BE%B9.md",
+      "file": "howtocook/dishes/vegetable_dish/西红柿豆腐汤羹/西红柿豆腐汤羹.md",
+      "bytes": 1220,
+      "sha256": "d4d41279075a56094a4e3ef1dcf5db1db68c04f80a9871a25fbf58af6e54c88d",
+      "fetched_at_utc": "2026-12-03T02:39:17.422534+00:00",
+      "git_blob_sha": "102344245c7f401f5bfe09ee33e8245cbf34690c",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "西红柿",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "豆腐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用油",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "盐",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "淀粉",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡精",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "香葱",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "姜",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "开水",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每份：\n\n* 西红柿 1 个\n* 鸡蛋 1 个\n* 豆腐 100 g\n* 食用油 5 ml\n* 盐 2 g\n* 淀粉 5 g\n* 鸡精 2 g\n* 香葱 0.5 根\n* 姜 1 片\n* 开水 350 ml",
+    "directions": null,
+    "directions_text": "1. 西红柿切成小丁、鸡蛋打入碗中搅拌、豆腐切块备用\n2. 起锅烧油，放入姜片 5 S 后倒入入西红柿翻炒 30 S\n3. 锅中加入开水，汤水烧开，60 S 后到入鸡蛋液、豆腐块\n4. 汤水重新烧开后，加入水淀粉，沿一个方向搅拌 2 圈\n5. 加入鸡精、盐、香葱，30 S 后起锅\n\n![西红柿豆腐汤羹-预览图-1](./1.jpeg)",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/breakfast/手抓饼",
+    "title": "手抓饼的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E6%89%8B%E6%8A%93%E9%A5%BC.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/breakfast/%E6%89%8B%E6%8A%93%E9%A5%BC.md",
+      "file": "howtocook/dishes/breakfast/手抓饼.md",
+      "bytes": 1711,
+      "sha256": "beabe3569bde8a2149a357ee7158ff3447c2fd56f0c255b6295b22be5382fb88",
+      "fetched_at_utc": "2026-12-03T02:38:52.383428+00:00",
+      "git_blob_sha": "9a66fe5f6d060af87e3f29318538a7035d446d38",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "普通面粉  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "开水  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "冷水  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "食用油  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "盐  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "鸡蛋  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "生菜  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "火腿  ",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "芝士片",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "每次制作前需要确定计划做几份。一份正好够 1~2 人食用。\n\n总量（按每份）：\n\n- 面粉 200 克  \n- 开水 100 毫升  \n- 冷水 50 毫升  \n- 食用油 15 毫升  \n- 盐 3 克  \n- 鸡蛋 1 个  \n- 生菜 30 克  \n- 火腿 30 克  \n- 芝士片 1 片\n\n---",
+    "directions": null,
+    "directions_text": "1. 面粉放入碗中，加入开水搅拌成絮状，再加入冷水揉成光滑面团，覆盖湿布静置 20 分钟。  \n2. 面团分成每份约 100 克，搓圆，擀成薄片。  \n3. 表面均匀涂抹食用油，撒上盐，卷成蜗牛状，松弛 10 分钟。  \n4. 面团再次擀成薄饼，厚度均匀。  \n5. 热锅中倒入油，小火煎至两面金黄起泡。  \n6. 煎好的饼依次铺入煎蛋、生菜、火腿、芝士片等配料，卷起即可。\n\n---",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  },
+  {
+    "id": "howtocook:dishes/staple/鲣鱼海苔玉米饭/鲣鱼海苔玉米饭",
+    "title": "鲣鱼海苔玉米饭的做法",
+    "provenance": {
+      "url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD.md",
+      "final_url": "https://raw.githubusercontent.com/Anduin2017/HowToCook/58c1b9af7900a9489c340bca39ef94a9a62314b1/dishes/staple/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD/%E9%B2%A3%E9%B1%BC%E6%B5%B7%E8%8B%94%E7%8E%89%E7%B1%B3%E9%A5%AD.md",
+      "file": "howtocook/dishes/staple/鲣鱼海苔玉米饭/鲣鱼海苔玉米饭.md",
+      "bytes": 1217,
+      "sha256": "05816fe39b71fdf9aca091e4930111f170277f30fbada57f36c6956a2196f96c",
+      "fetched_at_utc": "2026-12-03T02:39:12.914946+00:00",
+      "git_blob_sha": "8275ffad6a3ca0d002df5948d501393f7a8062fb",
+      "commit": "58c1b9af7900a9489c340bca39ef94a9a62314b1"
+    },
+    "ingredient_lines": [
+      {
+        "raw": "必备：东北米（金龙鱼 30 元 5kg 的就行，推荐使用米家 IH 电饭煲煮，教程用的是米家小饭煲，**不推荐使用高压锅煮饭**）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "必备：鲣鱼海苔碎（JD 和淘宝都有，可以搜索：日式拌饭料）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      },
+      {
+        "raw": "必备：玉米粒（淘宝搜索：玉米粒 即食）",
+        "issues": [
+          "source_mixes_ingredients_and_tools"
+        ]
+      }
+    ],
+    "calculation_text": "- 鲣鱼海苔碎 20g\n- 玉米粒 80g/袋",
+    "directions": null,
+    "directions_text": "1. 盛好米饭，放入玉米粒拌好\n2. 放入鲣鱼海苔碎",
+    "source_serving_size": null,
+    "servings_count": null,
+    "nutrition": null,
+    "time": null
+  }
+]

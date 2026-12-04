@@ -1,0 +1,5205 @@
+{
+  "scope": "Deterministic catalog/weekly repair + real local HTTP. No fresh GLM inference; no source taste/kitchen-time validation.",
+  "counts": {
+    "recipes": 48,
+    "ingredients": 160,
+    "standalone": 33,
+    "review_events": 89,
+    "unique_reviewed_sources": 87
+  },
+  "coverage": {
+    "baseline": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [
+          "medlineplus:berry-blast-off",
+          "medlineplus:breakfast-burritos",
+          "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+          "medlineplus:savory-oatmeal",
+          "overnight-oatmeal",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "beef-and-broccoli",
+          "cn-cauliflower-rice-egg",
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice",
+          "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stir-fried-beef-and-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "one-pan-spaghetti",
+          "rice-with-chicken-and-vegetables",
+          "salmon-potato-plate",
+          "salsa-chicken-rice",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili",
+          "zucchini-rice-egg"
+        ],
+        "dinner": [
+          "beef-and-broccoli",
+          "cn-cauliflower-rice-egg",
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice",
+          "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stir-fried-beef-and-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "one-pan-spaghetti",
+          "rice-with-chicken-and-vegetables",
+          "salmon-potato-plate",
+          "salsa-chicken-rice",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili",
+          "zucchini-rice-egg"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "cn-howtocook-tomato-egg-rice",
+          "medlineplus:berry-blast-off",
+          "medlineplus:breakfast-banana-split",
+          "medlineplus:breakfast-burritos",
+          "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+          "medlineplus:peach-sundae",
+          "medlineplus:savory-oatmeal",
+          "medlineplus:veggie-skillet-eggs",
+          "overnight-oatmeal",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "beef-and-broccoli",
+          "cn-cauliflower-rice-egg",
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stir-fried-beef-and-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "medlineplus:turkey-salad",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "one-pan-spaghetti",
+          "rice-with-chicken-and-vegetables",
+          "salmon-potato-plate",
+          "salsa-chicken-rice",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili",
+          "zucchini-rice-egg"
+        ],
+        "dinner": [
+          "beef-and-broccoli",
+          "cn-cauliflower-rice-egg",
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stir-fried-beef-and-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "medlineplus:turkey-salad",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "one-pan-spaghetti",
+          "rice-with-chicken-and-vegetables",
+          "salmon-potato-plate",
+          "salsa-chicken-rice",
+          "skillet-mac-and-cheese",
+          "vegetarian-chili",
+          "zucchini-rice-egg"
+        ]
+      }
+    },
+    "30min": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": 30,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [
+          "medlineplus:berry-blast-off",
+          "medlineplus:breakfast-burritos",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "skillet-mac-and-cheese"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "cn-howtocook-tomato-egg-rice",
+          "medlineplus:berry-blast-off",
+          "medlineplus:breakfast-banana-split",
+          "medlineplus:breakfast-burritos",
+          "medlineplus:peach-sundae",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:stovetop-tuna-casserole",
+          "medlineplus:tuna-veggie-melt",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ]
+      }
+    },
+    "30min_no_milk": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": 30,
+        "allergens": [
+          "milk"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-tomato-egg-quick-rice"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "cn-howtocook-tomato-egg-rice"
+        ],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:vegetables-and-turkey-stir-fry"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:vegetables-and-turkey-stir-fry"
+        ]
+      }
+    },
+    "30min_no_soy": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": 30,
+        "allergens": [
+          "soy"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [],
+        "lunch": [
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "skillet-mac-and-cheese"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "cn-howtocook-tomato-egg-rice",
+          "medlineplus:peach-sundae"
+        ],
+        "lunch": [
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ]
+      }
+    },
+    "30min_no_egg": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": 30,
+        "allergens": [
+          "egg"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [
+          "medlineplus:berry-blast-off",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "skillet-mac-and-cheese"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "medlineplus:berry-blast-off",
+          "medlineplus:breakfast-banana-split",
+          "medlineplus:peach-sundae",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-chicken-broccoli-quick-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ],
+        "dinner": [
+          "cn-chicken-broccoli-quick-rice",
+          "medlineplus:salmon-pasta-skillet",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry",
+          "skillet-mac-and-cheese"
+        ]
+      }
+    },
+    "30min_no_wheat": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 1800,
+        "kcal_max": 2400,
+        "protein_min": 80,
+        "max_minutes": 30,
+        "allergens": [
+          "wheat"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "before": {
+        "breakfast": [
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes"
+        ],
+        "dinner": [
+          "cn-tomato-egg-quick-rice",
+          "medlineplus:southwestern-stuffed-potatoes"
+        ]
+      },
+      "after": {
+        "breakfast": [
+          "cn-howtocook-tomato-egg-rice",
+          "medlineplus:peach-sundae",
+          "tofu-scramble"
+        ],
+        "lunch": [
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry"
+        ],
+        "dinner": [
+          "cn-howtocook-tomato-egg-rice",
+          "cn-tomato-egg-quick-rice",
+          "cn-zucchini-egg-rice",
+          "medlineplus:southwestern-stuffed-potatoes",
+          "medlineplus:vegetables-and-turkey-stir-fry"
+        ]
+      }
+    }
+  },
+  "weekly": {
+    "initial": {
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "Chinese 中式",
+        "preferences": "",
+        "pantry": [],
+        "prices": {}
+      },
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "cn-cauliflower-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-banana-split",
+          "servings": 2.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.25
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "beef-and-broccoli",
+          "servings": 3.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.25
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+          "servings": 1.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "beef-and-broccoli",
+          "servings": 3.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:berry-blast-off",
+          "servings": 2.75
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.25
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+          "servings": 2.5
+        }
+      ],
+      "repair_event": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "feasible_day_options": 104,
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Nutrition uses source labels or documented USDA ingredient estimates; it is not independently measured.",
+          "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+          "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+          "USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.",
+          "Combined meals are app-authored portions, not original source recipes. Rice and eggs are already cooked; unknown total preparation time fails any time-limit filter.",
+          "Meal-prep defaults limit repetition, source portions and energy distribution. These are product rules, not clinical dietary limits; taste and practicality still need your review."
+        ],
+        "meal_quality": {
+          "passed": true,
+          "violations": [],
+          "policy_version": "meal-prep-v1",
+          "unique_recipes": 11,
+          "max_recipe_occurrences": 4,
+          "portion_violations": 0,
+          "meals": [
+            {
+              "day": 1,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.5,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.078,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.312,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.312,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.625,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.312,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "dinner",
+              "recipe_id": "cn-cauliflower-rice-egg",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "Already a full plate: 250 g cooked rice, 2 eggs and 150 g cauliflower at 1 portion."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "cauliflower_raw_g",
+                  "name": "花菜 / Cauliflower, raw edible florets",
+                  "quantity": 150.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt_g",
+                  "name": "盐 / Salt",
+                  "quantity": 1.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 7.5,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "water_ml",
+                  "name": "Water (tap)",
+                  "quantity": 25.0,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "egg_hardboiled",
+                  "name": "水煮蛋 / Large hard-boiled egg, peeled",
+                  "quantity": 2.0,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-banana-split",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 2,
+                "preferred": 2,
+                "note": "Maximum one whole banana split: 1 banana, 1/2 cup each cereal, yogurt and pineapple (two source portions, 354 g reported)."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "banana_small",
+                  "name": "Banana, small, one whole",
+                  "quantity": 1.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "granola_lowfat",
+                  "name": "Low-fat granola; check package allergens",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vanilla_yogurt_lowfat",
+                  "name": "Low-fat vanilla yogurt; check package",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "honey",
+                  "name": "Honey",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "pineapple_drained_cup",
+                  "name": "Canned pineapple chunks, drained",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "dinner",
+              "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+              "servings": 1.25,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1.25,
+                "preferred": 1,
+                "family": "beef-pasta",
+                "note": "Already a full plate; max 112.5 g dry pasta, 50 g raw beef and 187.5 g sauce."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "pasta_dry_g",
+                  "name": "意面 / Pasta, dry enriched",
+                  "quantity": 112.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "beef_85_raw_g",
+                  "name": "牛肉末 / Ground beef, 85% lean, raw",
+                  "quantity": 50.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "onion_raw_g",
+                  "name": "洋葱 / Onion, raw",
+                  "quantity": 93.75,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "marinara_g",
+                  "name": "Marinara pasta sauce (generic estimate; check label)",
+                  "quantity": 187.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 6.25,
+                  "unit": "ml"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.5,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.078,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.312,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.312,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.625,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.312,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "lunch",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "dinner",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "breakfast",
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 1,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One defined person portion; do not inflate egg/rice volume to satisfy targets. Shares rice-egg family with existing variants."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 180.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 8.0,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "salt_g",
+                  "name": "盐 / Salt",
+                  "quantity": 1.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "lunch",
+              "recipe_id": "beef-and-broccoli",
+              "servings": 3.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "Upper end is a large meal: about 5.3 oz raw beef, 1.7 cups broccoli and 1.3 cups cooked bulgur."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "ground_beef",
+                  "name": "Lean ground beef (15% fat)",
+                  "quantity": 0.321,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "ground_ginger",
+                  "name": "Ground ginger",
+                  "quantity": 0.107,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_powder",
+                  "name": "Garlic powder",
+                  "quantity": 0.321,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "brown_sugar",
+                  "name": "Brown sugar, packed",
+                  "quantity": 0.857,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce_low_sodium",
+                  "name": "Low-sodium soy sauce",
+                  "quantity": 0.107,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 0.857,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.429,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "red_pepper_flakes",
+                  "name": "Red pepper flakes",
+                  "quantity": 0.107,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.214,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "broccoli_chopped",
+                  "name": "Broccoli, chopped",
+                  "quantity": 1.714,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "bulgur_cooked",
+                  "name": "Bulgur, already cooked",
+                  "quantity": 1.286,
+                  "unit": "cup"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "dinner",
+              "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+              "servings": 1.25,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1.25,
+                "preferred": 1,
+                "family": "beef-pasta",
+                "note": "Already a full plate; max 112.5 g dry pasta, 50 g raw beef and 187.5 g sauce."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "pasta_dry_g",
+                  "name": "意面 / Pasta, dry enriched",
+                  "quantity": 112.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "beef_85_raw_g",
+                  "name": "牛肉末 / Ground beef, 85% lean, raw",
+                  "quantity": 50.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "onion_raw_g",
+                  "name": "洋葱 / Onion, raw",
+                  "quantity": 93.75,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "marinara_g",
+                  "name": "Marinara pasta sauce (generic estimate; check label)",
+                  "quantity": 187.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 6.25,
+                  "unit": "ml"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+              "servings": 1.5,
+              "portion_rule": {
+                "min": 1,
+                "max": 1.5,
+                "preferred": 1.25,
+                "note": "Source portion includes waffles/pancakes and berries; max 1.5 source portions."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "wheat_flour",
+                  "name": "Whole-wheat flour",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "quick_oats",
+                  "name": "Quick-cooking oats, dry",
+                  "quantity": 0.188,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "baking_powder",
+                  "name": "Baking powder",
+                  "quantity": 0.75,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "pecans",
+                  "name": "Unsalted pecans, chopped",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 0.75,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.562,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "strawberry_sliced",
+                  "name": "Strawberries, sliced",
+                  "quantity": 0.75,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "blackberries",
+                  "name": "Blackberries, fresh",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "blueberries_fresh",
+                  "name": "Blueberries, fresh",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "powdered_sugar",
+                  "name": "Powdered sugar",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "lunch",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "dinner",
+              "recipe_id": "beef-and-broccoli",
+              "servings": 3.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "Upper end is a large meal: about 5.3 oz raw beef, 1.7 cups broccoli and 1.3 cups cooked bulgur."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "ground_beef",
+                  "name": "Lean ground beef (15% fat)",
+                  "quantity": 0.321,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "ground_ginger",
+                  "name": "Ground ginger",
+                  "quantity": 0.107,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_powder",
+                  "name": "Garlic powder",
+                  "quantity": 0.321,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "brown_sugar",
+                  "name": "Brown sugar, packed",
+                  "quantity": 0.857,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce_low_sodium",
+                  "name": "Low-sodium soy sauce",
+                  "quantity": 0.107,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 0.857,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.429,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "red_pepper_flakes",
+                  "name": "Red pepper flakes",
+                  "quantity": 0.107,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.214,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "broccoli_chopped",
+                  "name": "Broccoli, chopped",
+                  "quantity": 1.714,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "bulgur_cooked",
+                  "name": "Bulgur, already cooked",
+                  "quantity": 1.286,
+                  "unit": "cup"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:berry-blast-off",
+              "servings": 2.75,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "Source reports 1 cup / 158 g. Maximum is a large fruit-yogurt-granola bowl, 474 g."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "strawberry_sliced",
+                  "name": "Strawberries, sliced",
+                  "quantity": 0.688,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "granola_lowfat",
+                  "name": "Low-fat granola; check package allergens",
+                  "quantity": 0.688,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "blueberries_fresh",
+                  "name": "Blueberries, fresh",
+                  "quantity": 0.688,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "lowfat_yogurt",
+                  "name": "Low-fat plain yogurt",
+                  "quantity": 0.688,
+                  "unit": "cup"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "dinner",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.5,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.078,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.312,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.312,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.625,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.312,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "lunch",
+              "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+              "servings": 1.25,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1.25,
+                "preferred": 1,
+                "family": "beef-pasta",
+                "note": "Already a full plate; max 112.5 g dry pasta, 50 g raw beef and 187.5 g sauce."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "pasta_dry_g",
+                  "name": "意面 / Pasta, dry enriched",
+                  "quantity": 112.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "beef_85_raw_g",
+                  "name": "牛肉末 / Ground beef, 85% lean, raw",
+                  "quantity": 50.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "onion_raw_g",
+                  "name": "洋葱 / Onion, raw",
+                  "quantity": 93.75,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "marinara_g",
+                  "name": "Marinara pasta sauce (generic estimate; check label)",
+                  "quantity": 187.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 6.25,
+                  "unit": "ml"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "dinner",
+              "recipe_id": "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+              "servings": 2.5,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 2.5,
+                "preferred": 2,
+                "note": "Source portion is 1 cup / 120 g; maximum 2.5 cups / 300 g."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "wholewheat_spaghetti",
+                  "name": "Whole-wheat spaghetti, dry",
+                  "quantity": 2.5,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.875,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.938,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "rice_vinegar",
+                  "name": "Rice vinegar",
+                  "quantity": 0.625,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 3.75,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 0.938,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "broccoli_chopped",
+                  "name": "Broccoli, chopped",
+                  "quantity": 0.469,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "chicken_cooked_diced",
+                  "name": "Chicken breast, already cooked and diced",
+                  "quantity": 0.469,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sesame_seeds",
+                  "name": "Sesame seeds",
+                  "quantity": 0.312,
+                  "unit": "tbsp"
+                }
+              ]
+            }
+          ]
+        },
+        "days": [
+          {
+            "day": 1,
+            "kcal": 1804.296,
+            "protein_g": 89.196,
+            "carbs_g": 223.413,
+            "fat_g": 54.063
+          },
+          {
+            "day": 2,
+            "kcal": 1861.034,
+            "protein_g": 83.828,
+            "carbs_g": 280.116,
+            "fat_g": 42.47
+          },
+          {
+            "day": 3,
+            "kcal": 1885.937,
+            "protein_g": 87.038,
+            "carbs_g": 214.952,
+            "fat_g": 68.124
+          },
+          {
+            "day": 4,
+            "kcal": 1836.671,
+            "protein_g": 86.126,
+            "carbs_g": 239.753,
+            "fat_g": 56.767
+          },
+          {
+            "day": 5,
+            "kcal": 1806.937,
+            "protein_g": 80.313,
+            "carbs_g": 216.027,
+            "fat_g": 70.224
+          },
+          {
+            "day": 6,
+            "kcal": 1800.937,
+            "protein_g": 81.038,
+            "carbs_g": 242.702,
+            "fat_g": 54.999
+          },
+          {
+            "day": 7,
+            "kcal": 1832.034,
+            "protein_g": 82.602,
+            "carbs_g": 231.691,
+            "fat_g": 60.57
+          }
+        ],
+        "estimated_purchase_cost": 48.91,
+        "groceries": [
+          {
+            "ingredient_id": "baking_powder",
+            "name": "Baking powder",
+            "unit": "tsp",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.04,
+            "estimated_cost": 0.03,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "banana_small",
+            "name": "Banana, small, one whole",
+            "unit": "count",
+            "required": 1.0,
+            "pantry_used": 0,
+            "to_buy": 1.0,
+            "unit_price": 0.25,
+            "estimated_cost": 0.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "beef_85_raw_g",
+            "name": "牛肉末 / Ground beef, 85% lean, raw",
+            "unit": "g",
+            "required": 150.0,
+            "pantry_used": 0,
+            "to_buy": 150.0,
+            "unit_price": 0.01,
+            "estimated_cost": 1.5,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "blackberries",
+            "name": "Blackberries, fresh",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 2,
+            "estimated_cost": 0.75,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "blueberries_fresh",
+            "name": "Blueberries, fresh",
+            "unit": "cup",
+            "required": 1.0625,
+            "pantry_used": 0,
+            "to_buy": 1.0625,
+            "unit_price": 1.8,
+            "estimated_cost": 1.9125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_chopped",
+            "name": "Broccoli, chopped",
+            "unit": "cup",
+            "required": 3.8973,
+            "pantry_used": 0,
+            "to_buy": 3.8973,
+            "unit_price": 0.65,
+            "estimated_cost": 2.5333,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_head",
+            "name": "西兰花 / Broccoli, one head; source does not specify mass",
+            "unit": "count",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 1.6,
+            "estimated_cost": 2.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "brown_sugar",
+            "name": "Brown sugar, packed",
+            "unit": "tbsp",
+            "required": 1.7143,
+            "pantry_used": 0,
+            "to_buy": 1.7143,
+            "unit_price": 0.04,
+            "estimated_cost": 0.0686,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "bulgur_cooked",
+            "name": "Bulgur, already cooked",
+            "unit": "cup",
+            "required": 2.5714,
+            "pantry_used": 0,
+            "to_buy": 2.5714,
+            "unit_price": 0.45,
+            "estimated_cost": 1.1571,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "canola_ml",
+            "name": "菜籽油 / Canola oil",
+            "unit": "ml",
+            "required": 34.25,
+            "pantry_used": 0,
+            "to_buy": 34.25,
+            "unit_price": 0.006,
+            "estimated_cost": 0.2055,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cauliflower_raw_g",
+            "name": "花菜 / Cauliflower, raw edible florets",
+            "unit": "g",
+            "required": 150.0,
+            "pantry_used": 0,
+            "to_buy": 150.0,
+            "unit_price": 0.004,
+            "estimated_cost": 0.6,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cheddar",
+            "name": "Cheddar cheese",
+            "unit": "oz",
+            "required": 1.875,
+            "pantry_used": 0,
+            "to_buy": 1.875,
+            "unit_price": 0.35,
+            "estimated_cost": 0.6562,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_breast_raw",
+            "name": "Boneless skinless chicken breast, raw",
+            "unit": "lb",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 3.5,
+            "estimated_cost": 5.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_broth",
+            "name": "Reduced-sodium chicken broth; check package",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.45,
+            "estimated_cost": 0.1688,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_cooked_diced",
+            "name": "Chicken breast, already cooked and diced",
+            "unit": "cup",
+            "required": 0.4688,
+            "pantry_used": 0,
+            "to_buy": 0.4688,
+            "unit_price": 1.8,
+            "estimated_cost": 0.8438,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cornstarch",
+            "name": "Cornstarch",
+            "unit": "tsp",
+            "required": 7.7143,
+            "pantry_used": 0,
+            "to_buy": 7.7143,
+            "unit_price": 0.025,
+            "estimated_cost": 0.1929,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "dry_sherry_tbsp",
+            "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+            "unit": "tbsp",
+            "required": 5.0,
+            "pantry_used": 0,
+            "to_buy": 5.0,
+            "unit_price": 0.12,
+            "estimated_cost": 0.6,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg",
+            "name": "Egg",
+            "unit": "count",
+            "required": 12.5,
+            "pantry_used": 0,
+            "to_buy": 12.5,
+            "unit_price": 0.25,
+            "estimated_cost": 3.125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg_hardboiled",
+            "name": "水煮蛋 / Large hard-boiled egg, peeled",
+            "unit": "count",
+            "required": 2.0,
+            "pantry_used": 0,
+            "to_buy": 2.0,
+            "unit_price": 0.25,
+            "estimated_cost": 0.5,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "flour_tortilla_10in",
+            "name": "Flour tortilla, 10-inch; check label",
+            "unit": "count",
+            "required": 3.75,
+            "pantry_used": 0,
+            "to_buy": 3.75,
+            "unit_price": 0.35,
+            "estimated_cost": 1.3125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "garlic_clove",
+            "name": "Garlic clove",
+            "unit": "count",
+            "required": 8.4375,
+            "pantry_used": 0,
+            "to_buy": 8.4375,
+            "unit_price": 0.07,
+            "estimated_cost": 0.5906,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "garlic_powder",
+            "name": "Garlic powder",
+            "unit": "tsp",
+            "required": 0.6429,
+            "pantry_used": 0,
+            "to_buy": 0.6429,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0514,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ginger_minced_tsp",
+            "name": "鲜姜末 / Fresh ginger, minced",
+            "unit": "tsp",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.06,
+            "estimated_cost": 0.09,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "granola_lowfat",
+            "name": "Low-fat granola; check package allergens",
+            "unit": "cup",
+            "required": 1.1875,
+            "pantry_used": 0,
+            "to_buy": 1.1875,
+            "unit_price": 1.0,
+            "estimated_cost": 1.1875,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ground_beef",
+            "name": "Lean ground beef (15% fat)",
+            "unit": "lb",
+            "required": 0.6429,
+            "pantry_used": 0,
+            "to_buy": 0.6429,
+            "unit_price": 5,
+            "estimated_cost": 3.2143,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ground_ginger",
+            "name": "Ground ginger",
+            "unit": "tsp",
+            "required": 0.2143,
+            "pantry_used": 0,
+            "to_buy": 0.2143,
+            "unit_price": 0.12,
+            "estimated_cost": 0.0257,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "honey",
+            "name": "Honey",
+            "unit": "tbsp",
+            "required": 0.1667,
+            "pantry_used": 0,
+            "to_buy": 0.1667,
+            "unit_price": 0.12,
+            "estimated_cost": 0.02,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "lowfat_yogurt",
+            "name": "Low-fat plain yogurt",
+            "unit": "cup",
+            "required": 0.6875,
+            "pantry_used": 0,
+            "to_buy": 0.6875,
+            "unit_price": 1.2,
+            "estimated_cost": 0.825,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "marinara_g",
+            "name": "Marinara pasta sauce (generic estimate; check label)",
+            "unit": "g",
+            "required": 562.5,
+            "pantry_used": 0,
+            "to_buy": 562.5,
+            "unit_price": 0.004,
+            "estimated_cost": 2.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "onion_raw_g",
+            "name": "洋葱 / Onion, raw",
+            "unit": "g",
+            "required": 281.25,
+            "pantry_used": 0,
+            "to_buy": 281.25,
+            "unit_price": 0.002,
+            "estimated_cost": 0.5625,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "oyster_sauce_tbsp",
+            "name": "蚝油 / Oyster sauce; check label",
+            "unit": "tbsp",
+            "required": 4.5,
+            "pantry_used": 0,
+            "to_buy": 4.5,
+            "unit_price": 0.12,
+            "estimated_cost": 0.54,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "pasta_dry_g",
+            "name": "意面 / Pasta, dry enriched",
+            "unit": "g",
+            "required": 337.5,
+            "pantry_used": 0,
+            "to_buy": 337.5,
+            "unit_price": 0.004,
+            "estimated_cost": 1.35,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "pecans",
+            "name": "Unsalted pecans, chopped",
+            "unit": "cup",
+            "required": 0.0938,
+            "pantry_used": 0,
+            "to_buy": 0.0938,
+            "unit_price": 3,
+            "estimated_cost": 0.2812,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "pineapple_drained_cup",
+            "name": "Canned pineapple chunks, drained",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.7,
+            "estimated_cost": 0.35,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "powdered_sugar",
+            "name": "Powdered sugar",
+            "unit": "tsp",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.02,
+            "estimated_cost": 0.0075,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "quick_oats",
+            "name": "Quick-cooking oats, dry",
+            "unit": "cup",
+            "required": 0.1875,
+            "pantry_used": 0,
+            "to_buy": 0.1875,
+            "unit_price": 0.65,
+            "estimated_cost": 0.1219,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "red_pepper_flakes",
+            "name": "Red pepper flakes",
+            "unit": "tsp",
+            "required": 0.2143,
+            "pantry_used": 0,
+            "to_buy": 0.2143,
+            "unit_price": 0.1,
+            "estimated_cost": 0.0214,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "refried_beans_fatfree_cup",
+            "name": "Fat-free refried beans, prepared; check label",
+            "unit": "cup",
+            "required": 0.9375,
+            "pantry_used": 0,
+            "to_buy": 0.9375,
+            "unit_price": 0.65,
+            "estimated_cost": 0.6094,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "rice_cooked_g",
+            "name": "熟米饭 / White rice, already cooked",
+            "unit": "g",
+            "required": 2050.0,
+            "pantry_used": 0,
+            "to_buy": 2050.0,
+            "unit_price": 0.002,
+            "estimated_cost": 4.1,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "rice_vinegar",
+            "name": "Rice vinegar",
+            "unit": "tbsp",
+            "required": 0.625,
+            "pantry_used": 0,
+            "to_buy": 0.625,
+            "unit_price": 0.06,
+            "estimated_cost": 0.0375,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt",
+            "name": "Salt",
+            "unit": "tsp",
+            "required": 2.25,
+            "pantry_used": 0,
+            "to_buy": 2.25,
+            "unit_price": 0.01,
+            "estimated_cost": 0.0225,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt_g",
+            "name": "盐 / Salt",
+            "unit": "g",
+            "required": 3.0,
+            "pantry_used": 0,
+            "to_buy": 3.0,
+            "unit_price": 0.001,
+            "estimated_cost": 0.003,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "scallion_count",
+            "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+            "unit": "count",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.15,
+            "estimated_cost": 0.225,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sesame_oil",
+            "name": "Sesame oil",
+            "unit": "tbsp",
+            "required": 1.1071,
+            "pantry_used": 0,
+            "to_buy": 1.1071,
+            "unit_price": 0.25,
+            "estimated_cost": 0.2768,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sesame_seeds",
+            "name": "Sesame seeds",
+            "unit": "tbsp",
+            "required": 0.3125,
+            "pantry_used": 0,
+            "to_buy": 0.3125,
+            "unit_price": 0.15,
+            "estimated_cost": 0.0469,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "skim_milk",
+            "name": "Fat-free skim milk",
+            "unit": "cup",
+            "required": 0.7969,
+            "pantry_used": 0,
+            "to_buy": 0.7969,
+            "unit_price": 0.35,
+            "estimated_cost": 0.2789,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "soy_sauce",
+            "name": "Soy sauce",
+            "unit": "tbsp",
+            "required": 1.6875,
+            "pantry_used": 0,
+            "to_buy": 1.6875,
+            "unit_price": 0.08,
+            "estimated_cost": 0.135,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "soy_sauce_low_sodium",
+            "name": "Low-sodium soy sauce",
+            "unit": "cup",
+            "required": 0.2143,
+            "pantry_used": 0,
+            "to_buy": 0.2143,
+            "unit_price": 0.8,
+            "estimated_cost": 0.1714,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "strawberry_sliced",
+            "name": "Strawberries, sliced",
+            "unit": "cup",
+            "required": 1.4375,
+            "pantry_used": 0,
+            "to_buy": 1.4375,
+            "unit_price": 1.4,
+            "estimated_cost": 2.0125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sugar",
+            "name": "Sugar",
+            "unit": "tsp",
+            "required": 9.75,
+            "pantry_used": 0,
+            "to_buy": 9.75,
+            "unit_price": 0.015,
+            "estimated_cost": 0.1462,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_medium_count",
+            "name": "Tomato, medium, one whole (selected size)",
+            "unit": "count",
+            "required": 0.9375,
+            "pantry_used": 0,
+            "to_buy": 0.9375,
+            "unit_price": 0.55,
+            "estimated_cost": 0.5156,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_raw_g",
+            "name": "西红柿 / Tomato, raw edible portion",
+            "unit": "g",
+            "required": 930.0,
+            "pantry_used": 0,
+            "to_buy": 930.0,
+            "unit_price": 0.003,
+            "estimated_cost": 2.79,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vanilla_yogurt_lowfat",
+            "name": "Low-fat vanilla yogurt; check package",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.8,
+            "estimated_cost": 0.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vegetable_oil",
+            "name": "Vegetable oil",
+            "unit": "tsp",
+            "required": 28.3125,
+            "pantry_used": 0,
+            "to_buy": 28.3125,
+            "unit_price": 0.035,
+            "estimated_cost": 0.9909,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "water",
+            "name": "Water",
+            "unit": "cup",
+            "required": 1.3036,
+            "pantry_used": 0,
+            "to_buy": 1.3036,
+            "unit_price": 0,
+            "estimated_cost": 0.0,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "water_ml",
+            "name": "Water (tap)",
+            "unit": "ml",
+            "required": 25.0,
+            "pantry_used": 0,
+            "to_buy": 25.0,
+            "unit_price": 0,
+            "estimated_cost": 0.0,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "wheat_flour",
+            "name": "Whole-wheat flour",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.45,
+            "estimated_cost": 0.1688,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "white_pepper_tsp",
+            "name": "白胡椒粉 / Ground white pepper",
+            "unit": "tsp",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.1,
+            "estimated_cost": 0.0375,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "wholewheat_spaghetti",
+            "name": "Whole-wheat spaghetti, dry",
+            "unit": "oz",
+            "required": 2.5,
+            "pantry_used": 0,
+            "to_buy": 2.5,
+            "unit_price": 0.16,
+            "estimated_cost": 0.4,
+            "price_basis": "classroom scenario, not observed market price"
+          }
+        ],
+        "unique_recipes": 11,
+        "nutrition_basis": "MedlinePlus published per-serving label; not independently recomputed. Source variants and rounding introduce uncertainty.; MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.; Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed.; Published stir-fry label x 1.5 + USDA cooked-rice estimate. Approximate source label across stated alternatives; not recomputed from broccoli head weight.; Source-reported per-serving label; not independently recomputed; approximate for source alternatives.; Sum of stated source component servings plus USDA SR Legacy prepared rice/egg estimates. No invented recipe label.; USDA SR Legacy ingredient estimates; total divided by 2. Water has zero macros; no cooking-retention adjustment. Dry sherry selected instead of Shaoxing wine. Oil conversion uses 14 g per tbsp / 3 tsp.; USDA SR Legacy ingredient-sum estimate for selected raw edible foods, large eggs (50 g each), canola oil (218 g per 240 ml US recipe cup), and cooked rice; no cooking retention factor. Source estimated calories NOT used.; USDA SR Legacy ingredient-sum estimate per person; edible weights and selected variant; not a laboratory recipe measurement. Oil ml->g from USDA 218g/US cup; cloves 3g. No cooking retention factor.",
+        "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+      },
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 48.91,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 12.5,
+          "skim_milk": 0.7969,
+          "vegetable_oil": 28.3125,
+          "flour_tortilla_10in": 3.75,
+          "refried_beans_fatfree_cup": 0.9375,
+          "cheddar": 1.875,
+          "tomato_medium_count": 0.9375,
+          "chicken_breast_raw": 1.5,
+          "dry_sherry_tbsp": 5.0,
+          "salt": 2.25,
+          "cornstarch": 7.7143,
+          "oyster_sauce_tbsp": 4.5,
+          "soy_sauce": 1.6875,
+          "chicken_broth": 0.375,
+          "sugar": 9.75,
+          "broccoli_head": 1.5,
+          "garlic_clove": 8.4375,
+          "ginger_minced_tsp": 1.5,
+          "water": 1.3036,
+          "rice_cooked_g": 2050.0,
+          "cauliflower_raw_g": 150.0,
+          "salt_g": 3.0,
+          "canola_ml": 34.25,
+          "water_ml": 25.0,
+          "egg_hardboiled": 2.0,
+          "banana_small": 1.0,
+          "granola_lowfat": 1.1875,
+          "vanilla_yogurt_lowfat": 0.5,
+          "honey": 0.1667,
+          "pineapple_drained_cup": 0.5,
+          "pasta_dry_g": 337.5,
+          "beef_85_raw_g": 150.0,
+          "onion_raw_g": 281.25,
+          "marinara_g": 562.5,
+          "tomato_raw_g": 930.0,
+          "scallion_count": 1.5,
+          "white_pepper_tsp": 0.375,
+          "sesame_oil": 1.1071,
+          "ground_beef": 0.6429,
+          "ground_ginger": 0.2143,
+          "garlic_powder": 0.6429,
+          "brown_sugar": 1.7143,
+          "soy_sauce_low_sodium": 0.2143,
+          "red_pepper_flakes": 0.2143,
+          "broccoli_chopped": 3.8973,
+          "bulgur_cooked": 2.5714,
+          "wheat_flour": 0.375,
+          "quick_oats": 0.1875,
+          "baking_powder": 0.75,
+          "pecans": 0.0938,
+          "strawberry_sliced": 1.4375,
+          "blackberries": 0.375,
+          "blueberries_fresh": 1.0625,
+          "powdered_sugar": 0.375,
+          "lowfat_yogurt": 0.6875,
+          "wholewheat_spaghetti": 2.5,
+          "rice_vinegar": 0.625,
+          "chicken_cooked_diced": 0.4688,
+          "sesame_seeds": 0.3125
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 11,
+        "max_recipe_occurrences": 4,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 250.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      },
+      "new_recipes_used": [
+        "cn-howtocook-tomato-egg-rice",
+        "medlineplus:breakfast-banana-split"
+      ],
+      "http_status": "ready_for_review"
+    },
+    "changed_requirements": {
+      "profile": {
+        "budget": 60.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 80.0,
+        "max_minutes": 30,
+        "allergens": [
+          "peanut"
+        ],
+        "excluded_ingredients": [],
+        "cuisine_preference": "Chinese 中式",
+        "preferences": "",
+        "pantry": [
+          {
+            "ingredient_id": "egg",
+            "quantity": 4.0,
+            "unit": "count"
+          }
+        ],
+        "prices": {}
+      },
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "skillet-mac-and-cheese",
+          "servings": 2.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.75
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "servings": 2.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-banana-split",
+          "servings": 2.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "servings": 3.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.75
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "servings": 2.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "servings": 3.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "skillet-mac-and-cheese",
+          "servings": 2.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.75
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:vegetables-and-turkey-stir-fry",
+          "servings": 3.0
+        }
+      ],
+      "repair_event": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "eligible_recipes_by_slot": {
+          "breakfast": 6,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "feasible_day_options": 94,
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Nutrition uses source labels or documented USDA ingredient estimates; it is not independently measured.",
+          "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+          "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+          "USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.",
+          "Meal-prep defaults limit repetition, source portions and energy distribution. These are product rules, not clinical dietary limits; taste and practicality still need your review."
+        ],
+        "meal_quality": {
+          "passed": true,
+          "violations": [],
+          "policy_version": "meal-prep-v1",
+          "unique_recipes": 9,
+          "max_recipe_occurrences": 4,
+          "portion_violations": 0,
+          "meals": [
+            {
+              "day": 1,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.5,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.078,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.312,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.25,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.312,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.625,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.312,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "lunch",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "dinner",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "breakfast",
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 1,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One defined person portion; do not inflate egg/rice volume to satisfy targets. Shares rice-egg family with existing variants."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 180.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 8.0,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "salt_g",
+                  "name": "盐 / Salt",
+                  "quantity": 1.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "dinner",
+              "recipe_id": "skillet-mac-and-cheese",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1,
+                "max": 2,
+                "preferred": 1.5,
+                "note": "At most 3/4 cup dry macaroni and 2.5 oz cheese."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 1.0,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "macaroni_dry",
+                  "name": "Macaroni, dry",
+                  "quantity": 0.75,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "butter",
+                  "name": "Butter",
+                  "quantity": 0.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour",
+                  "name": "All-purpose flour",
+                  "quantity": 1.0,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "dry_mustard",
+                  "name": "Dry mustard",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "lowfat_milk",
+                  "name": "Low-fat milk",
+                  "quantity": 0.625,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 2.5,
+                  "unit": "oz"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.75,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.086,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.344,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.344,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.688,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.344,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "lunch",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "dinner",
+              "recipe_id": "medlineplus:tuna-veggie-melt",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 2,
+                "preferred": 2,
+                "note": "1 source portion = one whole muffin / 174 g. Cap at two muffins / 348 g, 600 kcal."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "celery_chopped",
+                  "name": "Celery, chopped",
+                  "quantity": 0.167,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "carrot_grated_cup",
+                  "name": "Carrot, grated",
+                  "quantity": 0.333,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "mayonnaise",
+                  "name": "Regular mayonnaise; check package",
+                  "quantity": 0.042,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.167,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "wholewheat_english_muffin",
+                  "name": "Whole-wheat English muffin, one whole muffin; check label",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 1.333,
+                  "unit": "oz"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-banana-split",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 2,
+                "preferred": 2,
+                "note": "Maximum one whole banana split: 1 banana, 1/2 cup each cereal, yogurt and pineapple (two source portions, 354 g reported)."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "banana_small",
+                  "name": "Banana, small, one whole",
+                  "quantity": 1.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "granola_lowfat",
+                  "name": "Low-fat granola; check package allergens",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vanilla_yogurt_lowfat",
+                  "name": "Low-fat vanilla yogurt; check package",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "honey",
+                  "name": "Honey",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "pineapple_drained_cup",
+                  "name": "Canned pineapple chunks, drained",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "dinner",
+              "recipe_id": "medlineplus:stovetop-tuna-casserole",
+              "servings": 3.0,
+              "portion_rule": {
+                "min": 2.25,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "Source cup is 155 g; 2.5 portions = 388 g, cap 465 g / 3.43 oz dry noodles. Source batch has 7 cups."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg_noodles_dry_oz",
+                  "name": "Egg noodles, dry",
+                  "quantity": 3.429,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "peas_frozen",
+                  "name": "Peas, frozen",
+                  "quantity": 0.857,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cream_chicken_10_5oz_can",
+                  "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.143,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "prepared_mustard_tbsp",
+                  "name": "Prepared mustard",
+                  "quantity": 0.429,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_bouillon_tsp",
+                  "name": "Chicken bouillon; check label",
+                  "quantity": 0.429,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "onion_powder",
+                  "name": "Onion powder",
+                  "quantity": 0.214,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.054,
+                  "unit": "tsp"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.75,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.086,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.344,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.344,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.688,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.344,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "lunch",
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One portion = 2 eggs, 250 g tomatoes and 200 g cooked rice. Do not inflate to meet protein targets."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 250.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "white_pepper_tsp",
+                  "name": "白胡椒粉 / Ground white pepper",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sesame_oil",
+                  "name": "Sesame oil",
+                  "quantity": 0.083,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 4.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.0,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "dinner",
+              "recipe_id": "medlineplus:tuna-veggie-melt",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1.5,
+                "max": 2,
+                "preferred": 2,
+                "note": "1 source portion = one whole muffin / 174 g. Cap at two muffins / 348 g, 600 kcal."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "celery_chopped",
+                  "name": "Celery, chopped",
+                  "quantity": 0.167,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "carrot_grated_cup",
+                  "name": "Carrot, grated",
+                  "quantity": 0.333,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "mayonnaise",
+                  "name": "Regular mayonnaise; check package",
+                  "quantity": 0.042,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.167,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "wholewheat_english_muffin",
+                  "name": "Whole-wheat English muffin, one whole muffin; check label",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 1.333,
+                  "unit": "oz"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "breakfast",
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 1,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One defined person portion; do not inflate egg/rice volume to satisfy targets. Shares rice-egg family with existing variants."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "西红柿 / Tomato, raw edible portion",
+                  "quantity": 180.0,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2.0,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "菜籽油 / Canola oil",
+                  "quantity": 8.0,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "salt_g",
+                  "name": "盐 / Salt",
+                  "quantity": 1.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 200.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "lunch",
+              "recipe_id": "medlineplus:stovetop-tuna-casserole",
+              "servings": 3.0,
+              "portion_rule": {
+                "min": 2.25,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "Source cup is 155 g; 2.5 portions = 388 g, cap 465 g / 3.43 oz dry noodles. Source batch has 7 cups."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg_noodles_dry_oz",
+                  "name": "Egg noodles, dry",
+                  "quantity": 3.429,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "peas_frozen",
+                  "name": "Peas, frozen",
+                  "quantity": 0.857,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cream_chicken_10_5oz_can",
+                  "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.143,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "prepared_mustard_tbsp",
+                  "name": "Prepared mustard",
+                  "quantity": 0.429,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_bouillon_tsp",
+                  "name": "Chicken bouillon; check label",
+                  "quantity": 0.429,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "onion_powder",
+                  "name": "Onion powder",
+                  "quantity": 0.214,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.054,
+                  "unit": "tsp"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "dinner",
+              "recipe_id": "skillet-mac-and-cheese",
+              "servings": 2.0,
+              "portion_rule": {
+                "min": 1,
+                "max": 2,
+                "preferred": 1.5,
+                "note": "At most 3/4 cup dry macaroni and 2.5 oz cheese."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 1.0,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "macaroni_dry",
+                  "name": "Macaroni, dry",
+                  "quantity": 0.75,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "butter",
+                  "name": "Butter",
+                  "quantity": 0.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour",
+                  "name": "All-purpose flour",
+                  "quantity": 1.0,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "dry_mustard",
+                  "name": "Dry mustard",
+                  "quantity": 0.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "lowfat_milk",
+                  "name": "Low-fat milk",
+                  "quantity": 0.625,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 2.5,
+                  "unit": "oz"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "breakfast",
+              "recipe_id": "medlineplus:breakfast-burritos",
+              "servings": 2.75,
+              "portion_rule": {
+                "min": 2,
+                "max": 3,
+                "preferred": 2.5,
+                "note": "One source portion is HALF a burrito / 121 g. Preferred 1.25 whole burritos / 303 g; cap 1.5 burritos / 363 g, with 1.5 eggs."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.086,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.344,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.344,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.688,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.344,
+                  "unit": "count"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1.0,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "蚝油 / Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "西兰花 / Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "鲜姜末 / Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "熟米饭 / White rice, already cooked",
+                  "quantity": 250.0,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "dinner",
+              "recipe_id": "medlineplus:vegetables-and-turkey-stir-fry",
+              "servings": 3.0,
+              "portion_rule": {
+                "min": 2.5,
+                "max": 3,
+                "preferred": 3,
+                "note": "Maximum 2.25 source cups (480 g reported), including 1.125 cups cooked rice, 3/8 cup turkey and 3/4 cup vegetables."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_chopped",
+                  "name": "Broccoli, chopped",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "carrot_diced_cup",
+                  "name": "Carrot, diced",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_thin_slice",
+                  "name": "Fresh ginger, thin slice; source has no mass",
+                  "quantity": 0.75,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.188,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "turkey_cooked_diced_cup",
+                  "name": "Turkey breast, already cooked and diced",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 0.188,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "brown_rice_cooked",
+                  "name": "Brown rice, already cooked",
+                  "quantity": 1.125,
+                  "unit": "cup"
+                }
+              ]
+            }
+          ]
+        },
+        "days": [
+          {
+            "day": 1,
+            "kcal": 1885.937,
+            "protein_g": 87.038,
+            "carbs_g": 214.952,
+            "fat_g": 68.124
+          },
+          {
+            "day": 2,
+            "kcal": 1873.637,
+            "protein_g": 95.749,
+            "carbs_g": 223.487,
+            "fat_g": 59.097
+          },
+          {
+            "day": 3,
+            "kcal": 1844.437,
+            "protein_g": 85.063,
+            "carbs_g": 195.277,
+            "fat_g": 78.724
+          },
+          {
+            "day": 4,
+            "kcal": 1814.0,
+            "protein_g": 89.225,
+            "carbs_g": 272.425,
+            "fat_g": 37.9
+          },
+          {
+            "day": 5,
+            "kcal": 1844.437,
+            "protein_g": 85.063,
+            "carbs_g": 195.277,
+            "fat_g": 78.724
+          },
+          {
+            "day": 6,
+            "kcal": 1839.637,
+            "protein_g": 84.524,
+            "carbs_g": 237.062,
+            "fat_g": 57.197
+          },
+          {
+            "day": 7,
+            "kcal": 1811.5,
+            "protein_g": 95.975,
+            "carbs_g": 220.675,
+            "fat_g": 52.4
+          }
+        ],
+        "estimated_purchase_cost": 41.22,
+        "groceries": [
+          {
+            "ingredient_id": "banana_small",
+            "name": "Banana, small, one whole",
+            "unit": "count",
+            "required": 1.0,
+            "pantry_used": 0,
+            "to_buy": 1.0,
+            "unit_price": 0.25,
+            "estimated_cost": 0.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "black_pepper",
+            "name": "Ground black pepper",
+            "unit": "tsp",
+            "required": 0.4405,
+            "pantry_used": 0,
+            "to_buy": 0.4405,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0352,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_chopped",
+            "name": "Broccoli, chopped",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.65,
+            "estimated_cost": 0.2438,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_head",
+            "name": "西兰花 / Broccoli, one head; source does not specify mass",
+            "unit": "count",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 1.6,
+            "estimated_cost": 2.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "brown_rice_cooked",
+            "name": "Brown rice, already cooked",
+            "unit": "cup",
+            "required": 1.125,
+            "pantry_used": 0,
+            "to_buy": 1.125,
+            "unit_price": 0.35,
+            "estimated_cost": 0.3937,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "butter",
+            "name": "Butter",
+            "unit": "tsp",
+            "required": 1.0,
+            "pantry_used": 0,
+            "to_buy": 1.0,
+            "unit_price": 0.04,
+            "estimated_cost": 0.04,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "canola_ml",
+            "name": "菜籽油 / Canola oil",
+            "unit": "ml",
+            "required": 16.0,
+            "pantry_used": 0,
+            "to_buy": 16.0,
+            "unit_price": 0.006,
+            "estimated_cost": 0.096,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "carrot_diced_cup",
+            "name": "Carrot, diced",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.45,
+            "estimated_cost": 0.1688,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "carrot_grated_cup",
+            "name": "Carrot, grated",
+            "unit": "cup",
+            "required": 0.6667,
+            "pantry_used": 0,
+            "to_buy": 0.6667,
+            "unit_price": 0.45,
+            "estimated_cost": 0.3,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "celery_chopped",
+            "name": "Celery, chopped",
+            "unit": "cup",
+            "required": 0.3333,
+            "pantry_used": 0,
+            "to_buy": 0.3333,
+            "unit_price": 0.45,
+            "estimated_cost": 0.15,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cheddar",
+            "name": "Cheddar cheese",
+            "unit": "oz",
+            "required": 10.3542,
+            "pantry_used": 0,
+            "to_buy": 10.3542,
+            "unit_price": 0.35,
+            "estimated_cost": 3.624,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_bouillon_tsp",
+            "name": "Chicken bouillon; check label",
+            "unit": "tsp",
+            "required": 0.8571,
+            "pantry_used": 0,
+            "to_buy": 0.8571,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0686,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_breast_raw",
+            "name": "Boneless skinless chicken breast, raw",
+            "unit": "lb",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 3.5,
+            "estimated_cost": 5.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_broth",
+            "name": "Reduced-sodium chicken broth; check package",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.45,
+            "estimated_cost": 0.1688,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cornstarch",
+            "name": "Cornstarch",
+            "unit": "tsp",
+            "required": 6.0,
+            "pantry_used": 0,
+            "to_buy": 6.0,
+            "unit_price": 0.025,
+            "estimated_cost": 0.15,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cream_chicken_10_5oz_can",
+            "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+            "unit": "count",
+            "required": 0.8571,
+            "pantry_used": 0,
+            "to_buy": 0.8571,
+            "unit_price": 1.1,
+            "estimated_cost": 0.9429,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "dry_mustard",
+            "name": "Dry mustard",
+            "unit": "tsp",
+            "required": 0.25,
+            "pantry_used": 0,
+            "to_buy": 0.25,
+            "unit_price": 0.1,
+            "estimated_cost": 0.025,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "dry_sherry_tbsp",
+            "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+            "unit": "tbsp",
+            "required": 5.0,
+            "pantry_used": 0,
+            "to_buy": 5.0,
+            "unit_price": 0.12,
+            "estimated_cost": 0.6,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg",
+            "name": "Egg",
+            "unit": "count",
+            "required": 15.375,
+            "pantry_used": 4.0,
+            "to_buy": 11.375,
+            "unit_price": 0.25,
+            "estimated_cost": 2.8438,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg_noodles_dry_oz",
+            "name": "Egg noodles, dry",
+            "unit": "oz",
+            "required": 6.8571,
+            "pantry_used": 0,
+            "to_buy": 6.8571,
+            "unit_price": 0.15,
+            "estimated_cost": 1.0286,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "flour",
+            "name": "All-purpose flour",
+            "unit": "tbsp",
+            "required": 2.0,
+            "pantry_used": 0,
+            "to_buy": 2.0,
+            "unit_price": 0.025,
+            "estimated_cost": 0.05,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "flour_tortilla_10in",
+            "name": "Flour tortilla, 10-inch; check label",
+            "unit": "count",
+            "required": 5.375,
+            "pantry_used": 0,
+            "to_buy": 5.375,
+            "unit_price": 0.35,
+            "estimated_cost": 1.8812,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "garlic_clove",
+            "name": "Garlic clove",
+            "unit": "count",
+            "required": 6.375,
+            "pantry_used": 0,
+            "to_buy": 6.375,
+            "unit_price": 0.07,
+            "estimated_cost": 0.4463,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ginger_minced_tsp",
+            "name": "鲜姜末 / Fresh ginger, minced",
+            "unit": "tsp",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.06,
+            "estimated_cost": 0.09,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ginger_thin_slice",
+            "name": "Fresh ginger, thin slice; source has no mass",
+            "unit": "count",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.04,
+            "estimated_cost": 0.03,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "granola_lowfat",
+            "name": "Low-fat granola; check package allergens",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 1.0,
+            "estimated_cost": 0.5,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "honey",
+            "name": "Honey",
+            "unit": "tbsp",
+            "required": 0.1667,
+            "pantry_used": 0,
+            "to_buy": 0.1667,
+            "unit_price": 0.12,
+            "estimated_cost": 0.02,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "lowfat_milk",
+            "name": "Low-fat milk",
+            "unit": "cup",
+            "required": 1.25,
+            "pantry_used": 0,
+            "to_buy": 1.25,
+            "unit_price": 0.35,
+            "estimated_cost": 0.4375,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "macaroni_dry",
+            "name": "Macaroni, dry",
+            "unit": "cup",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.5,
+            "estimated_cost": 0.75,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "mayonnaise",
+            "name": "Regular mayonnaise; check package",
+            "unit": "cup",
+            "required": 0.0833,
+            "pantry_used": 0,
+            "to_buy": 0.0833,
+            "unit_price": 0.8,
+            "estimated_cost": 0.0667,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "onion_powder",
+            "name": "Onion powder",
+            "unit": "tsp",
+            "required": 0.4286,
+            "pantry_used": 0,
+            "to_buy": 0.4286,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0343,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "oyster_sauce_tbsp",
+            "name": "蚝油 / Oyster sauce; check label",
+            "unit": "tbsp",
+            "required": 4.5,
+            "pantry_used": 0,
+            "to_buy": 4.5,
+            "unit_price": 0.12,
+            "estimated_cost": 0.54,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "peas_frozen",
+            "name": "Peas, frozen",
+            "unit": "cup",
+            "required": 1.7143,
+            "pantry_used": 0,
+            "to_buy": 1.7143,
+            "unit_price": 0.55,
+            "estimated_cost": 0.9429,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "pineapple_drained_cup",
+            "name": "Canned pineapple chunks, drained",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.7,
+            "estimated_cost": 0.35,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "prepared_mustard_tbsp",
+            "name": "Prepared mustard",
+            "unit": "tbsp",
+            "required": 0.8571,
+            "pantry_used": 0,
+            "to_buy": 0.8571,
+            "unit_price": 0.06,
+            "estimated_cost": 0.0514,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "refried_beans_fatfree_cup",
+            "name": "Fat-free refried beans, prepared; check label",
+            "unit": "cup",
+            "required": 1.3438,
+            "pantry_used": 0,
+            "to_buy": 1.3438,
+            "unit_price": 0.65,
+            "estimated_cost": 0.8734,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "rice_cooked_g",
+            "name": "熟米饭 / White rice, already cooked",
+            "unit": "g",
+            "required": 2000.0,
+            "pantry_used": 0,
+            "to_buy": 2000.0,
+            "unit_price": 0.002,
+            "estimated_cost": 4.0,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt",
+            "name": "Salt",
+            "unit": "tsp",
+            "required": 2.6875,
+            "pantry_used": 0,
+            "to_buy": 2.6875,
+            "unit_price": 0.01,
+            "estimated_cost": 0.0269,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt_g",
+            "name": "盐 / Salt",
+            "unit": "g",
+            "required": 3.0,
+            "pantry_used": 0,
+            "to_buy": 3.0,
+            "unit_price": 0.001,
+            "estimated_cost": 0.003,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "scallion_count",
+            "name": "小葱 / Scallion, medium stalk (15 g edible estimate)",
+            "unit": "count",
+            "required": 2.8333,
+            "pantry_used": 0,
+            "to_buy": 2.8333,
+            "unit_price": 0.15,
+            "estimated_cost": 0.425,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sesame_oil",
+            "name": "Sesame oil",
+            "unit": "tbsp",
+            "required": 0.25,
+            "pantry_used": 0,
+            "to_buy": 0.25,
+            "unit_price": 0.25,
+            "estimated_cost": 0.0625,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "skim_milk",
+            "name": "Fat-free skim milk",
+            "unit": "cup",
+            "required": 0.6217,
+            "pantry_used": 0,
+            "to_buy": 0.6217,
+            "unit_price": 0.35,
+            "estimated_cost": 0.2176,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "soy_sauce",
+            "name": "Soy sauce",
+            "unit": "tbsp",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.08,
+            "estimated_cost": 0.06,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sugar",
+            "name": "Sugar",
+            "unit": "tsp",
+            "required": 7.6875,
+            "pantry_used": 0,
+            "to_buy": 7.6875,
+            "unit_price": 0.015,
+            "estimated_cost": 0.1153,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_medium_count",
+            "name": "Tomato, medium, one whole (selected size)",
+            "unit": "count",
+            "required": 1.3438,
+            "pantry_used": 0,
+            "to_buy": 1.3438,
+            "unit_price": 0.55,
+            "estimated_cost": 0.7391,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_raw_g",
+            "name": "西红柿 / Tomato, raw edible portion",
+            "unit": "g",
+            "required": 1110.0,
+            "pantry_used": 0,
+            "to_buy": 1110.0,
+            "unit_price": 0.003,
+            "estimated_cost": 3.33,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tuna_water_5oz_can",
+            "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+            "unit": "count",
+            "required": 2.1905,
+            "pantry_used": 0,
+            "to_buy": 2.1905,
+            "unit_price": 1.1,
+            "estimated_cost": 2.4095,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "turkey_cooked_diced_cup",
+            "name": "Turkey breast, already cooked and diced",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 1.8,
+            "estimated_cost": 0.675,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vanilla_yogurt_lowfat",
+            "name": "Low-fat vanilla yogurt; check package",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.8,
+            "estimated_cost": 0.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vegetable_oil",
+            "name": "Vegetable oil",
+            "unit": "tsp",
+            "required": 24.9688,
+            "pantry_used": 0,
+            "to_buy": 24.9688,
+            "unit_price": 0.035,
+            "estimated_cost": 0.8739,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "water",
+            "name": "Water",
+            "unit": "cup",
+            "required": 2.875,
+            "pantry_used": 0,
+            "to_buy": 2.875,
+            "unit_price": 0,
+            "estimated_cost": 0.0,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "white_pepper_tsp",
+            "name": "白胡椒粉 / Ground white pepper",
+            "unit": "tsp",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.1,
+            "estimated_cost": 0.0375,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "wholewheat_english_muffin",
+            "name": "Whole-wheat English muffin, one whole muffin; check label",
+            "unit": "count",
+            "required": 4.0,
+            "pantry_used": 0,
+            "to_buy": 4.0,
+            "unit_price": 0.5,
+            "estimated_cost": 2.0,
+            "price_basis": "classroom scenario, not observed market price"
+          }
+        ],
+        "unique_recipes": 9,
+        "nutrition_basis": "MedlinePlus published per-source-serving estimate; selected variants and label rounding remain approximate.; Published MedlinePlus per-source-serving label; selected source variants, rounding and brands remain approximate, not independently recomputed.; Published stir-fry label x 1.5 + USDA cooked-rice estimate. Approximate source label across stated alternatives; not recomputed from broccoli head weight.; Source-reported per-serving label; not independently recomputed; approximate for source alternatives.; USDA SR Legacy ingredient estimates; total divided by 2. Water has zero macros; no cooking-retention adjustment. Dry sherry selected instead of Shaoxing wine. Oil conversion uses 14 g per tbsp / 3 tsp.; USDA SR Legacy ingredient-sum estimate for selected raw edible foods, large eggs (50 g each), canola oil (218 g per 240 ml US recipe cup), and cooked rice; no cooking retention factor. Source estimated calories NOT used.",
+        "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+      },
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 41.22,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 11.375,
+          "skim_milk": 0.6217,
+          "vegetable_oil": 24.9688,
+          "flour_tortilla_10in": 5.375,
+          "refried_beans_fatfree_cup": 1.3438,
+          "cheddar": 10.3542,
+          "tomato_medium_count": 1.3438,
+          "tomato_raw_g": 1110.0,
+          "scallion_count": 2.8333,
+          "salt": 2.6875,
+          "white_pepper_tsp": 0.375,
+          "sesame_oil": 0.25,
+          "dry_sherry_tbsp": 5.0,
+          "sugar": 7.6875,
+          "water": 2.875,
+          "rice_cooked_g": 2000.0,
+          "chicken_breast_raw": 1.5,
+          "cornstarch": 6.0,
+          "oyster_sauce_tbsp": 4.5,
+          "soy_sauce": 0.75,
+          "chicken_broth": 0.375,
+          "broccoli_head": 1.5,
+          "garlic_clove": 6.375,
+          "ginger_minced_tsp": 1.5,
+          "canola_ml": 16.0,
+          "salt_g": 3.0,
+          "macaroni_dry": 1.5,
+          "butter": 1.0,
+          "flour": 2.0,
+          "dry_mustard": 0.25,
+          "lowfat_milk": 1.25,
+          "tuna_water_5oz_can": 2.1905,
+          "celery_chopped": 0.3333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "black_pepper": 0.4405,
+          "wholewheat_english_muffin": 4.0,
+          "banana_small": 1.0,
+          "granola_lowfat": 0.5,
+          "vanilla_yogurt_lowfat": 0.5,
+          "honey": 0.1667,
+          "pineapple_drained_cup": 0.5,
+          "egg_noodles_dry_oz": 6.8571,
+          "peas_frozen": 1.7143,
+          "cream_chicken_10_5oz_can": 0.8571,
+          "prepared_mustard_tbsp": 0.8571,
+          "chicken_bouillon_tsp": 0.8571,
+          "onion_powder": 0.4286,
+          "broccoli_chopped": 0.375,
+          "carrot_diced_cup": 0.375,
+          "ginger_thin_slice": 0.75,
+          "turkey_cooked_diced_cup": 0.375,
+          "brown_rice_cooked": 1.125
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 9,
+        "max_recipe_occurrences": 4,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 250.0,
+        "max_hardboiled_eggs_per_meal": 0.0,
+        "practical_checks_met": true
+      },
+      "new_recipes_used": [
+        "cn-howtocook-tomato-egg-rice",
+        "medlineplus:breakfast-banana-split",
+        "medlineplus:vegetables-and-turkey-stir-fry"
+      ],
+      "http_status": "ready_for_review"
+    }
+  },
+  "http": {
+    "catalog_matches": true,
+    "new_meals_assessed": 8,
+    "zero_budget_approval_status": 422,
+    "saved_plan_unchanged": true
+  }
+}

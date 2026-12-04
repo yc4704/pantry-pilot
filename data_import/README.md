@@ -1,6 +1,8 @@
 # 已下载和清理的菜谱库
 
-本目录保存来源和清理层。生产规划由原来的 `../data/recipes.json` 加上明确审核的 `../data/reviewed_supplement.json` 组成，网页已有23个可选餐单选项。SQLite/JSONL仍保留原始待审核状态；审批覆盖层单独保存，避免重跑清理覆盖人工复核。
+本目录保存来源和清理层。生产规划由原始 `../data/recipes.json` 加上 `reviewed_supplement.json`、`quick_supplement.json` 和 `internal_batch2.json` 三个审核覆盖层组成；目前共48条记录、33个独立成餐选项、160条食材记录。SQLite/JSONL保留导入时的待审核状态，最终准入以覆盖层和份量规则为准。历史数字见下文；最新结果见 [内部第二批](../docs/内部菜谱第二批清理结果.md)。
+
+第二批复现：`python -m data_import.promote_internal_batch2`；检查：`python scripts/check_internal_batch2.py`（要求本地应用已重建启动，无真实GLM调用）。23条来源有明确复核结论，其中8个餐食接入，15条暂不接入；原始文件哈希逐条验证。`cleaned/internal_batch2_source_facts.json` 保存本批来源字段，`cleaned/internal_batch2_review.csv` 提供组内查看清单。
 
 ## 文件
 

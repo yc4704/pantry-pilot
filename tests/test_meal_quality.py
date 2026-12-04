@@ -64,7 +64,8 @@ def test_weekly_repair_reports_narrow_catalog_and_never_relaxes_targets():
     from app.practical import repair_week
     c = load_catalog(); old = baseline('changed_requirements')
     # Preserve the original narrow-catalog regression after adding quick meals.
-    new_ids = {r['id'] for r in json.loads((Path(__file__).parents[1]/'data/quick_supplement.json').read_text(encoding='utf-8'))['recipes']}
+    new_ids = {r['id'] for name in ('quick_supplement.json','internal_batch2.json')
+               for r in json.loads((Path(__file__).parents[1]/'data'/name).read_text(encoding='utf-8'))['recipes']}
     c['recipes'] = [r for r in c['recipes'] if r['id'] not in new_ids]
     p = Profile(**old['profile'])
     meals, event = repair_week(p, [Meal(**m) for m in old['meals']], c, c['recipes'])

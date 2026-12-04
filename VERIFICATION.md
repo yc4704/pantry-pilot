@@ -1,5 +1,15 @@
 # Verification record
 
+## Internal candidate batch 2 — 2026-12-03
+
+- Reviewed 23 existing candidate source files with matching SHA256. Eight meal options admitted; 15 blocked with explicit evidence gaps. Production: **48 records, 33 standalone options, 160 ingredient records**. Review history has 89 events for 87 distinct sources, not 89 new recipes. See [batch report](docs/内部菜谱第二批清理结果.md) and `data_import/cleaned/internal_batch2_review.csv`.
+- Final regression: **112 Python tests passed** (one upstream Starlette/AnyIO deprecation warning), **3 Node tests passed**, JS syntax and Git whitespace checks passed. The full suite stalls at local TestClient in the restricted Windows sandbox; the reported run completed outside that sandbox. No model credentials printed or committed.
+- Independent source review found missing apple/pineapple food-family exclusions and an omitted salad chilling requirement. Added a failing regression, fixed aliases and preserved the chilling step with unknown total time, then reran the full suite. Veggie skillet eggs also retain unknown total time because the source header contradicts its instructions.
+- `artifacts/internal-batch2-verification.json`: live Docker catalog matches local data; all eight new records evaluated through real HTTP. Two preserved archived profiles pass deterministic weekly repair, independent arithmetic and practicality checks, using new recipes. Scenario purchase costs $48.91 and $41.22. These are **not fresh GLM outputs**, actual store prices or a held-out success-rate study. Zero-budget approval returns 422; saved plan unchanged.
+- Under default daily energy targets, <=30-minute coverage rises from 3 to 6 breakfasts and from 6 to 10 choices in each main-meal slot. Milk-excluded quick breakfasts rise from 0 to 1, still insufficient for a seven-day week with the four-repeat cap. Chinese egg/rice variants share a family cap; additional variants are not independent culinary variety. Cooked-rice/turkey dependencies and authored assembly estimates remain visible.
+
+Reproduce: `python -m data_import.promote_internal_batch2`, rebuild the app, then `python scripts/check_internal_batch2.py`. Raw archives are preserved; source facts and decisions are separate from production admission.
+
 ## Quick meal expansion and exact failed-profile retest — 2026-12-03
 
 - Added **five <=30-minute lunch/dinner options**, including tomato-egg rice and chicken-broccoli rice, and one quick breakfast burrito variant. Runtime catalog: **40 records / 25 standalone choices / 66 source reviews**. Original 60 reviews are unchanged. Chinese recipe sources are English-language primary authors; these are Chinese-style dishes, not claimed Chinese-language source records.

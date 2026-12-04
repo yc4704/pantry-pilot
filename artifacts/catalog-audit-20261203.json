@@ -1,0 +1,134 @@
+{
+  "scope": "Current local production loader and candidate JSONL; coverage only, not a fresh weekly planning or GLM test",
+  "recipe_records": 40,
+  "standalone_options": 25,
+  "ingredient_records": 145,
+  "candidate_documents": 612,
+  "source_review_records": 66,
+  "scenarios": {
+    "baseline": {
+      "breakfast": [
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-burritos",
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+        "medlineplus:savory-oatmeal",
+        "overnight-oatmeal",
+        "tofu-scramble"
+      ],
+      "lunch": [
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "one-pan-spaghetti",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ],
+      "dinner": [
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "one-pan-spaghetti",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ]
+    },
+    "30min": {
+      "breakfast": [
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-burritos",
+        "tofu-scramble"
+      ],
+      "lunch": [
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "skillet-mac-and-cheese"
+      ],
+      "dinner": [
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "skillet-mac-and-cheese"
+      ]
+    },
+    "30min_no_milk": {
+      "breakfast": [],
+      "lunch": [
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice"
+      ],
+      "dinner": [
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice"
+      ]
+    },
+    "30min_no_egg": {
+      "breakfast": [
+        "medlineplus:berry-blast-off",
+        "tofu-scramble"
+      ],
+      "lunch": [
+        "cn-chicken-broccoli-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "skillet-mac-and-cheese"
+      ],
+      "dinner": [
+        "cn-chicken-broccoli-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "skillet-mac-and-cheese"
+      ]
+    },
+    "30min_no_soy": {
+      "breakfast": [],
+      "lunch": [
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "skillet-mac-and-cheese"
+      ],
+      "dinner": [
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "skillet-mac-and-cheese"
+      ]
+    },
+    "30min_no_wheat": {
+      "breakfast": [
+        "tofu-scramble"
+      ],
+      "lunch": [
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes"
+      ],
+      "dinner": [
+        "cn-tomato-egg-quick-rice",
+        "medlineplus:southwestern-stuffed-potatoes"
+      ]
+    }
+  }
+}
