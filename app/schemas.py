@@ -108,6 +108,16 @@ class AgentInput(CalendarInput):
     mode: Literal['one_shot', 'verify_only', 'agent'] = 'agent'
 
 
+class ProfileWrite(StrictModel):
+    version: int = Field(ge=0, strict=True)
+    profile: Profile
+
+
+class PantryWrite(StrictModel):
+    version: int = Field(ge=0, strict=True)
+    items: list[PantryItem] = Field(max_length=200)
+
+
 class ModelPlan(StrictModel):
     meals: list[Meal] = Field(min_length=21, max_length=21)
 
@@ -174,3 +184,50 @@ class CheckinInput(StrictModel):
     @classmethod
     def valid_zone(cls, value):
         return zone_name(value) if value is not None else None
+
+
+class ReplaceMealInput(CalendarInput):
+    date: str
+    meal: Literal['breakfast', 'lunch', 'dinner']
+    plan_version: int = Field(ge=1, strict=True)
+    recipe_id: str | None = Field(default=None, min_length=1, max_length=120)
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+
+class ChatInput(StrictModel):
+    text: str = Field(min_length=1, max_length=1200)
+    conversation_id: str | None = Field(default=None, min_length=1, max_length=64)
+    version: int = Field(ge=0, strict=True)
+    date: str | None = None
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        if value is not None:
+            parse_date(value)
+        return value
+
+    @field_validator('timezone')
+    @classmethod
+    def valid_zone(cls, value):
+        return zone_name(value) if value is not None else None
+
+
+class ChatIntent(StrictModel):
+    action: Literal['summary', 'replace', 'clarify']
+    date: str | None
+    meal: Literal['breakfast', 'lunch', 'dinner'] | None
+    recipe_id: str | None = Field(max_length=120)
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        if value is not None:
+            parse_date(value)
+        return value

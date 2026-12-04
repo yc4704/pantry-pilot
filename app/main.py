@@ -8,9 +8,14 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .agent import run_agent, interpret
-from .core import load_catalog, assess, validate_catalog, NUTRIENTS
+from .core import load_catalog, assess, validate_catalog, validate_profile, NUTRIENTS
 from .model import get_model, ModelError
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
+from .schemas import ProfileWrite, PantryWrite, CalendarInput
+from .schemas import ReplaceMealInput
+from .schemas import ChatInput
+from .chat import respond
+from .replacements import replacement
 from .checkins import post_checkin, assess_saved
 from .calendar import plan_calendar, monday
 from .daily import today_view, put_log, context as daily_context
@@ -62,7 +67,7 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.exception_handler(KeyError)
     async def missing(request, exc):
         from fastapi.responses import JSONResponse
-        return JSONResponse(status_code=404, content={'detail': 'Proposal not found'})
+        return JSONResponse(status_code=404, content={'detail': 'Requested resource not found'})
 
     @app.get('/health')
     def health():
@@ -80,6 +85,40 @@ def create_app(catalog=None, db_path=None, model=None):
     def get_catalog():
         return catalog
 
+    @app.get('/api/profile')
+    def get_profile():
+        return store.settings()
+
+    @app.put('/api/profile')
+    def save_profile(payload: ProfileWrite):
+        validate_profile(payload.profile, catalog)
+        return store.write_settings(payload.version, lambda _: payload.profile.model_dump())
+
+    @app.get('/api/pantry')
+    def get_pantry():
+        state = store.settings()
+        return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry']}
+
+    @app.put('/api/pantry')
+    def save_pantry(payload: PantryWrite):
+        def update(current):
+            profile = Profile(**{**current, 'pantry': [i.model_dump() for i in payload.items]})
+            validate_profile(profile, catalog)
+            return profile.model_dump()
+        state = store.write_settings(payload.version, update)
+        return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry']}
+
+    @app.get('/api/plans/week')
+    def week(week_start: str, timezone: str | None = None):
+        dates = CalendarInput(week_start=week_start, timezone=timezone)
+        snapshot = store.day_snapshot(week_start, dates.week_start)
+        plan = snapshot['plan']
+        if plan:
+            plan['assessment'] = assess_saved(plan, catalog, snapshot['week_logs'])
+        return {'week_start': week_start, 'plan': plan, 'logs': snapshot['week_logs'],
+                'status': 'approved' if plan else ('draft' if snapshot['draft_id'] else 'none'),
+                'draft_id': snapshot['draft_id']}
+
     @app.post('/api/assess')
     def check(payload: PlanInput):
         return assess(payload.profile, payload.meals, catalog, payload.day_types)
@@ -87,6 +126,14 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.post('/api/interpret')
     def interpret_input(payload: InterpretationInput):
         return {'suggested_fields': interpret(payload.text, model), 'requires_confirmation': True}
+
+    @app.post('/api/chat')
+    def chat(payload: ChatInput):
+        return respond(store, catalog, model, payload)
+
+    @app.get('/api/chat/{key}')
+    def conversation(key: str):
+        return store.conversation(key)
 
     @app.post('/api/proposals/manual')
     def manual(payload: PlanInput):
@@ -99,16 +146,27 @@ def create_app(catalog=None, db_path=None, model=None):
         dates = plan_calendar(payload.week_start, payload.timezone)
         return store.create({**run_agent(payload.profile, catalog, model, mode=payload.mode), **dates})
 
+    @app.post('/api/proposals/replace-meal')
+    def replace_meal(payload: ReplaceMealInput):
+        return replacement(store, catalog, payload)
+
     @app.get('/api/proposals/{key}')
     def get_proposal(key: str):
         return store.get(key)
 
     @app.post('/api/proposals/{key}/approve')
     def approve(key: str, payload: Approval):
-        def validate(proposal):
+        def validate(proposal, logs):
             if proposal.get('kind') == 'day_adjust':
                 daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'], writing=True)
-            return assess_saved(proposal, catalog)
+            if proposal.get('kind') == 'meal_replace':
+                if not proposal['replacement_found']:
+                    raise ValueError('No verified replacement was found. Request a different meal or recipe.')
+                date, _, _ = daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'])
+                from .calendar import local_today
+                if date < local_today(proposal['adjustment_timezone']):
+                    raise Conflict('This replacement is now in the past. Request a fresh proposal.')
+            return assess_saved(proposal, catalog, logs)
         # Validate inside the same write transaction as version checks and saving.
         return store.approve(key, validate)
 

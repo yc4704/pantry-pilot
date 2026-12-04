@@ -3,7 +3,7 @@ from itertools import product
 import uuid
 
 from . import calendar
-from .core import assess, NUTRIENTS
+from .core import assess, retrieve, NUTRIENTS
 from .daily import context, nutrition
 from .quality import portion_options, meal_energy_ok
 from .schemas import Profile, Meal
@@ -15,7 +15,7 @@ def effective_type(profile, day, record):
     return 'rest' if record['result'] == 'rest' else 'training'
 
 
-def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None):
+def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None, past_days=()):
     result = assess(profile, meals, catalog, day_types)
     recorded_days = {}
     for row in week_logs if week_logs is not None else logs:
@@ -47,7 +47,9 @@ def projected_assessment(profile, meals, catalog, day, day_types, logs, week_log
         if totals['protein_g'] < target.protein_min - 1e-6:
             errors.append({'code': 'protein', 'day': checked_day, 'message': f"Day {checked_day}: eaten plus remaining protein {totals['protein_g']:g} g below {target.protein_min:g} g."})
         result['days'][checked_day - 1].update(totals)
-    result.update(passed=not errors, violations=errors, consumption_basis='Logged snapshots plus remaining planned meals',
+    historical = [v for v in errors if v.get('day') in past_days and v['code'] in ('calories', 'protein')]
+    errors = [v for v in errors if v not in historical]
+    result.update(passed=not errors, violations=errors, historical_deviations=historical, consumption_basis='Logged snapshots plus remaining planned meals',
                   projected={k: result['days'][day - 1][k] for k in NUTRIENTS})
     if result['meal_quality']:
         quality = result['meal_quality']
@@ -56,7 +58,8 @@ def projected_assessment(profile, meals, catalog, day, day_types, logs, week_log
     return result
 
 
-def adjustment(plan, logs, catalog, record, day, zone, week_logs):
+def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacement=True, search_budget=None):
+    search_budget = [12000] if search_budget is None else search_budget
     profile = Profile(**plan['profile'])
     original = [Meal(**m) for m in plan['meals']]
     logged_slots = {r['meal'] for r in logs}
@@ -72,17 +75,20 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs):
         recipe = recipes.get(meal.recipe_id)
         domains.append(tuple(p for p in portion_options(recipe, catalog)
                              if 'meal_quality_policy' not in catalog or meal_energy_ok(target, recipe, p, meal.meal)) if recipe else ())
-    before = projected_assessment(profile, original, catalog, day, overrides, logs, week_logs)
+    before = projected_assessment(profile, original, catalog, day, overrides, logs, week_logs, past_days(plan))
     best, checked, score = original, before, None
     searched = 0
     for portions in product(*domains):
+        if search_budget[0] <= 0:
+            break
+        search_budget[0] -= 1
         searched += 1
         projected = {k: eaten[k] + sum(recipes[m.recipe_id]['nutrition_per_serving'][k] * p for m, p in zip(editable, portions)) for k in NUTRIENTS}
         if not target.kcal_min - 1e-6 <= projected['kcal'] <= target.kcal_max + 1e-6 or projected['protein_g'] < target.protein_min - 1e-6:
             continue
         replacements = {m.meal: p for m, p in zip(editable, portions)}
         candidate = [m.model_copy(update={'servings': replacements[m.meal]}) if m.day == day and m.meal in replacements else m for m in original]
-        verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs)
+        verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan))
         if not verification['passed']:
             continue
         rank = (sum(m.servings != p for m, p in zip(editable, portions)),
@@ -91,6 +97,22 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs):
         if score is None or rank < score:
             best, checked, score = candidate, verification, rank
     passed = checked['passed']
+    if not passed and allow_replacement:
+        from .replacements import meal_changes
+        for meal in editable:
+            candidates = [r for r in retrieve(profile, catalog) if meal.meal in r['meal_types']
+                          and r['id'] != meal.recipe_id and portion_options(r, catalog)][:6]
+            for recipe in candidates:
+                if search_budget[0] <= 0:
+                    break
+                swapped = [m.model_copy(update={'recipe_id': recipe['id']}) if m is meal else m for m in original]
+                variant = {**plan, 'meals': [m.model_dump() for m in swapped]}
+                proposal = adjustment(variant, logs, catalog, record, day, zone, week_logs, False, search_budget)
+                if proposal['assessment']['passed']:
+                    proposal['before_assessment'] = before
+                    proposal['changes'] = meal_changes(original, [Meal(**m) for m in proposal['meals']])
+                    proposal['search'].update(strategy='catalog_replacement', combinations=12000-search_budget[0], limit=12000)
+                    return proposal
     return {'kind': 'day_adjust', 'mode': 'deterministic', 'model': None, 'trace': [],
             'profile': profile.model_dump(), 'meals': [m.model_dump() for m in best],
             'week_start': plan['week_start'], 'timezone': plan.get('timezone', zone),
@@ -100,8 +122,10 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs):
             'before_assessment': before, 'status': 'ready_for_review' if passed else 'needs_changes',
             'changes': [{'meal': old.meal, 'recipe_id': old.recipe_id, 'before': old.servings, 'after': new.servings}
                         for old, new in zip(original, best) if old != new],
-            'search': {'combinations': searched, 'reason': 'Verified remaining portions; review before saving.' if passed else
-                       'No passing adjustment found with these recipes and portion limits. Targets and saved menu remain unchanged.'}}
+            'search': {'combinations': 12000-search_budget[0] if allow_replacement else searched,
+                       'limit': 12000, 'strategy': 'portions' if passed else 'bounded_catalog_search',
+                       'reason': 'Verified remaining portions; review before saving.' if passed else
+                       'No passing adjustment found within bounded catalog and portion search. Targets and saved menu remain unchanged.'}}
 
 
 def post_checkin(store, catalog, payload):
@@ -125,9 +149,18 @@ def post_checkin(store, catalog, payload):
 def assess_saved(payload, catalog, week_logs=None):
     profile = Profile(**payload['profile'])
     meals = [Meal(**m) for m in payload['meals']]
-    if payload.get('kind') == 'day_adjust' or week_logs:
+    if payload.get('kind') in ('day_adjust', 'meal_replace') or week_logs:
         day = calendar.parse_date(payload['adjustment_date']).isoweekday() if payload.get('adjustment_date') else 1
-        observed = week_logs if week_logs is not None else payload.get('week_logs_snapshot', payload['logs_snapshot'])
+        observed = week_logs if week_logs is not None else payload.get('week_logs_snapshot', payload.get('logs_snapshot', []))
         logs = [r for r in observed if calendar.parse_date(r['date']).isoweekday() == day]
-        return projected_assessment(profile, meals, catalog, day, payload.get('day_types'), logs, observed)
+        return projected_assessment(profile, meals, catalog, day, payload.get('day_types'), logs, observed, past_days(payload))
     return assess(profile, meals, catalog, payload.get('day_types'))
+
+
+def past_days(plan):
+    from datetime import timedelta
+    if not plan.get('week_start'):
+        return ()
+    start = calendar.parse_date(plan['week_start'])
+    today = calendar.local_today(calendar.zone_name(plan.get('timezone')))
+    return tuple(d for d in range(1, 8) if start + timedelta(days=d - 1) < today)

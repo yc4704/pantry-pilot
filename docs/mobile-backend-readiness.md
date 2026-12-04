@@ -1,5 +1,7 @@
 # 手机版后端准备与数据需求核对
 
+最新接口：独立档案/库存、按周读取、换餐、Ask Avo 和训练补救见 [backend-workflows-api.md](backend-workflows-api.md)。下文是开发前审计和前两批状态，勿据此判断当前功能是否缺失。
+
 核对日期：2026-12-03。依据：`origin/docs/v0-mobile-handoff` 的提交 `63678bc`，以及当前 `app/main.py`、`app/schemas.py`、`app/store.py`、`app/core.py`。
 
 状态：本文保留开发前的数据差距和范围说明；第一批日期、进食记录和 Today 已在 `feature/mobile-today-backend` 实现并测试，实际接口见 [mobile-today-api.md](mobile-today-api.md)。第二批训练打卡与剩余餐次份量调整已实现，新增接口与边界见 [training-checkin-api.md](training-checkin-api.md)。下文的开发前差距不代表最新完成状态。Claude 设计稿和完整 PRD 尚未读取，尚未与实际新页面联调，也未更新运行中的容器。

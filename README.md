@@ -4,6 +4,8 @@
 
 [中文组内交接](docs/组内交接说明_2026-12-03.md) · [Data review](docs/60条菜谱复核与接入结果.md) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
+Mobile backend integration on `feature/mobile-today-backend`: [profile, pantry, week selection, meal replacement and Ask Avo API](docs/backend-workflows-api.md), [Today and meal logs](docs/mobile-today-api.md), [training check-ins](docs/training-checkin-api.md). The existing desktop frontend has not been replaced. Chat provides bounded plan summaries and reviewed single-meal proposals; it never approves changes automatically.
+
 A locally hosted meal-planning web app with GLM cloud API assistance. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
 
 **Current evidence:** See `VERIFICATION.md` for the latest real GLM text/vision smoke checks and regression results. Two isolated-object photos have been tested; real kitchen-photo accuracy remains unmeasured. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.

@@ -28,6 +28,8 @@ class Store:
                 CREATE TABLE IF NOT EXISTS checkins (date TEXT PRIMARY KEY, payload TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS activity_state (id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL);
                 INSERT OR IGNORE INTO activity_state VALUES (1,0);
+                CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL, payload TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY, version INTEGER NOT NULL, payload TEXT NOT NULL);
             ''')
             db.commit()
 
@@ -35,6 +37,68 @@ class Store:
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         return db
+
+    @staticmethod
+    def _settings(db):
+        from .schemas import Profile
+        row = db.execute('SELECT version,payload FROM settings WHERE id=1').fetchone()
+        if row:
+            return {'version': row['version'], 'source': 'saved', 'profile': json.loads(row['payload'])}
+        latest = db.execute('SELECT payload FROM plans ORDER BY version DESC LIMIT 1').fetchone()
+        return {'version': 0, 'source': 'latest_plan' if latest else 'default',
+                'profile': Profile(**json.loads(latest['payload'])['profile']).model_dump() if latest else Profile().model_dump()}
+
+    def settings(self):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            return self._settings(db)
+
+    def conversation(self, key):
+        with closing(self.connect()) as db:
+            row = db.execute('SELECT * FROM conversations WHERE id=?', (key,)).fetchone()
+            if row is None:
+                raise KeyError(key)
+            return {**json.loads(row['payload']), 'conversation_id': key, 'version': row['version']}
+
+    @staticmethod
+    def _state_token(db):
+        return (db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0],
+                db.execute('SELECT COALESCE(MAX(version),0) FROM plans').fetchone()[0])
+
+    def state_token(self):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            return self._state_token(db)
+
+    def save_conversation(self, key, version, state, token, proposal=None):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT version FROM conversations WHERE id=?', (key,)).fetchone()
+            if (row['version'] if row else 0) != version or token != self._state_token(db):
+                raise Conflict('Conversation, plan or settings changed. Refresh before sending another message.')
+            if proposal is not None:
+                current = self._week_plan(db, proposal['week_start'])
+                if proposal['activity_revision'] != token[0] or proposal['base_version'] != token[1] or not current or current['version'] != proposal['source_plan_version']:
+                    raise Conflict('Replacement context changed. Refresh and retry.')
+                proposal_id = uuid.uuid4().hex
+                db.execute('INSERT INTO proposals VALUES (?,?,?)', (proposal_id, json.dumps(proposal, allow_nan=False), token[1]))
+                proposal = {**proposal, 'id': proposal_id}
+                state = {**state, 'last_proposal_id': proposal_id}
+            db.execute('INSERT INTO conversations VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload',
+                       (key, version+1, json.dumps(state, allow_nan=False)))
+            return {**state, 'conversation_id': key, 'version': version+1, 'proposal': proposal}
+
+    def write_settings(self, version, update):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            current = self._settings(db)
+            if version != current['version']:
+                raise Conflict('Settings changed. Reload profile and pantry before saving.')
+            profile = update(current['profile'])
+            db.execute('INSERT INTO settings VALUES (1,?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,payload=excluded.payload',
+                       (version + 1, json.dumps(profile, allow_nan=False)))
+            db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
+            return {'version': version + 1, 'source': 'saved', 'profile': profile}
 
     def create(self, payload):
         with closing(self.connect()) as db, db:
@@ -74,13 +138,18 @@ class Store:
             if row is None:
                 raise KeyError(key)
             payload = json.loads(row['payload'])
-            if payload.get('kind') == 'day_adjust':
+            if payload.get('kind') in ('day_adjust', 'meal_replace'):
                 revision = db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0]
                 current = self._week_plan(db, payload['week_start'])
                 if revision != payload['activity_revision'] or current is None or current['version'] != payload['source_plan_version']:
                     raise Conflict('Meals, check-in or plan changed. Request a fresh adjustment.')
+            current = self._week_plan(db, payload['week_start']) if payload.get('week_start') else None
+            logs = self._week_logs(db, payload['week_start']) if payload.get('week_start') else []
+            if current:
+                from .replacements import protect_slots
+                protect_slots(current, payload, logs)
             if validate is not None:
-                payload['assessment'] = validate(payload)
+                payload['assessment'] = validate(payload, logs)
             if not payload['assessment']['passed']:
                 raise ValueError('Cannot approve a plan with unmet requirements')
             version = db.execute('SELECT COALESCE(MAX(version),0) FROM plans').fetchone()[0]
@@ -170,3 +239,26 @@ class Store:
                 db.execute('INSERT INTO proposals VALUES (?,?,?)', (key, json.dumps(proposal, allow_nan=False), base))
                 proposal = {**proposal, 'id': key, 'base_version': base}
             return {**details, 'checkin': record, 'proposal': proposal}
+
+    def replacement_snapshot(self, week_start, version):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            plan = self._week_plan(db, week_start)
+            if plan is None or plan['version'] != version:
+                raise Conflict('No matching approved plan. Reload the selected week.')
+            return {'plan': plan, 'logs': self._week_logs(db, week_start),
+                    'revision': db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0],
+                    'base': db.execute('SELECT COALESCE(MAX(version),0) FROM plans').fetchone()[0]}
+
+    def create_replacement(self, payload, snapshot):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            current = self._week_plan(db, payload['week_start'])
+            revision = db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0]
+            base = db.execute('SELECT COALESCE(MAX(version),0) FROM plans').fetchone()[0]
+            if not current or current['version'] != snapshot['plan']['version'] or revision != snapshot['revision'] or base != snapshot['base']:
+                raise Conflict('Plan or observations changed while preparing the replacement. Refresh and retry.')
+            key = uuid.uuid4().hex
+            payload = {**payload, 'activity_revision': revision}
+            db.execute('INSERT INTO proposals VALUES (?,?,?)', (key, json.dumps(payload, allow_nan=False), base))
+            return {**payload, 'id': key, 'base_version': base}

@@ -1,0 +1,20 @@
+{
+  "mode": "live_glm",
+  "catalog_records": 48,
+  "limits": "Fixed synthetic user, real catalog, scenario prices; temporary database, no live user state changed.",
+  "turns": [
+    {
+      "input": "我想换一道菜。",
+      "http_status": 503,
+      "action": null,
+      "text": null,
+      "error": "GLM request timed out. Try again later; manual planning still works.",
+      "proposal_status": null,
+      "changes": null
+    }
+  ],
+  "model_calls": 1,
+  "saved_version": 1,
+  "settings_version": 2,
+  "passed": false
+}

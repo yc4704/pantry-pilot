@@ -100,12 +100,12 @@ def test_snapshot_survives_plan_and_catalog_changes(daily, profile, meals, catal
     client, _ = daily
     approve(client, profile, meals)
     original = log(client).json()
-    changed = [dict(m, servings=1.25 if m['day'] == 4 and m['meal'] == 'breakfast' else 1) for m in meals]
+    changed = [dict(m, servings=1.5 if m['day'] == 4 and m['meal'] == 'lunch' else 1) for m in meals]
     approve(client, dict(profile, kcal_max=1800), changed)
     assert log(client, version=1).status_code == 409
     catalog['recipes'][0]['nutrition_per_serving']['kcal'] = 700
     body = client.get('/api/today').json()
-    assert body['meals'][0]['planned']['kcal'] == 875
+    assert body['meals'][0]['planned']['kcal'] == 700
     assert body['meals'][0]['eaten']['kcal'] == original['eaten']['kcal']
     updated = log(client, version=2, portion=1).json()
     assert updated['planned_servings'] == 1 and updated['eaten']['kcal'] == 500
@@ -168,8 +168,9 @@ def test_delete_then_relog_uses_replacement_meal(daily, profile, meals):
     old = log(client, portion=0.25).json()
     assert old['eaten']['kcal'] == 125
     changed = [dict(m, servings=1.25 if m['day'] == 4 and m['meal'] == 'breakfast' else 1) for m in meals]
+    # Correct the old log first; a logged meal is now protected on every approval path.
+    assert client.delete('/api/meal-logs?date=2026-12-03&meal=breakfast&plan_version=1').status_code == 200
     approve(client, dict(profile, kcal_max=1800), changed)
-    assert client.delete('/api/meal-logs?date=2026-12-03&meal=breakfast&plan_version=2').status_code == 200
     new = log(client, version=2, portion=1).json()
     assert new['id'] != old['id'] and new['plan_version'] == 2
     assert new['eaten']['kcal'] == 625

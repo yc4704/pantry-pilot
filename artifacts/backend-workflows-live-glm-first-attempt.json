@@ -1,0 +1,29 @@
+{
+  "mode": "live_glm",
+  "catalog_records": 48,
+  "limits": "Fixed synthetic user, real catalog, scenario prices; temporary database, no live user state changed.",
+  "turns": [
+    {
+      "input": "我想换一道菜。",
+      "http_status": 200,
+      "action": "clarify",
+      "text": "Which meal would you like to replace: breakfast, lunch or dinner?",
+      "error": null,
+      "proposal_status": null,
+      "changes": null
+    },
+    {
+      "input": "换今天的晚餐，选库里面另一道符合当前要求的就行。",
+      "http_status": 503,
+      "action": null,
+      "text": null,
+      "error": "BigModel rate limit reached. Try again later; manual planning still works.",
+      "proposal_status": null,
+      "changes": null
+    }
+  ],
+  "model_calls": 2,
+  "saved_version": 1,
+  "settings_version": 2,
+  "passed": false
+}

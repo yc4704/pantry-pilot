@@ -89,8 +89,8 @@ def test_stale_adjustment_rejected(setup, mutation):
     elif mutation == 'checkin':
         checkin(client, 'as_planned')
     else:
-        p = client.post('/api/proposals/manual', json={'profile': profile, 'meals': meals}).json()
-        accept(client, p)
+        p = client.post('/api/proposals/manual', json={'profile': profile, 'meals': meals, 'week_start': '2026-12-07'}).json()
+        assert accept(client, p).status_code == 200
     assert accept(client, proposal).status_code == 409
 
 
