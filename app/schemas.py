@@ -1,6 +1,8 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, field_validator
+
+from .calendar import parse_date, zone_name
 
 Amount = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Allergen = Literal['milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy', 'sesame']
@@ -47,12 +49,29 @@ class Meal(StrictModel):
     servings: float = Field(ge=0.25, le=4)
 
 
-class PlanInput(StrictModel):
+class CalendarInput(StrictModel):
+    week_start: str | None = None
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('week_start')
+    @classmethod
+    def monday_only(cls, value):
+        if value is not None and parse_date(value).weekday() != 0:
+            raise ValueError('week_start must be a Monday.')
+        return value
+
+    @field_validator('timezone')
+    @classmethod
+    def valid_zone(cls, value):
+        return zone_name(value) if value is not None else None
+
+
+class PlanInput(CalendarInput):
     profile: Profile
     meals: list[Meal] = Field(max_length=21)
 
 
-class AgentInput(StrictModel):
+class AgentInput(CalendarInput):
     profile: Profile
     mode: Literal['one_shot', 'verify_only', 'agent'] = 'agent'
 
@@ -76,3 +95,29 @@ class ExtractedPreferences(StrictModel):
 
 class Approval(StrictModel):
     confirm: Literal[True]
+
+
+class MealLogInput(StrictModel):
+    date: str
+    meal: Literal['breakfast', 'lunch', 'dinner']
+    portion: float
+    plan_version: int = Field(ge=1, strict=True)
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('portion', mode='before')
+    @classmethod
+    def portion_choice(cls, value):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value not in (0.25, 0.5, 0.75, 1):
+            raise ValueError('portion must be 0.25, 0.5, 0.75 or 1 of the planned meal.')
+        return value
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+    @field_validator('timezone')
+    @classmethod
+    def valid_zone(cls, value):
+        return zone_name(value) if value is not None else None

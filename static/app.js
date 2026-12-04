@@ -4,6 +4,7 @@ const money = n => n == null ? 'Unknown' : `$${Number(n).toFixed(2)}`;
 const slots = ['breakfast', 'lunch', 'dinner'];
 const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 let catalog, recipes, meals = [], proposal = null, assessment = null, busy = false, suggested = null;
+let planCalendar = {};
 
 async function api(url, body) {
   const response = await fetch(url, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -96,9 +97,12 @@ function showAssessment(result) {
   $('groceries').innerHTML=result.groceries.map(g=>`<tr><td>${esc(g.name)}<span class="meal-note">${esc(g.price_basis)}</span></td><td>${g.required} ${esc(g.unit)}</td><td>${g.pantry_used}</td><td><strong>${g.to_buy} ${esc(g.unit)}</strong></td><td>${money(g.estimated_cost)}</td></tr>`).join('');
 }
 function showProposal(p) {
+  planCalendar=p.week_start?{week_start:p.week_start,timezone:p.timezone}:{};
   proposal=p;meals=p.meals;drawMenu();showAssessment(p.assessment);
   $('approve').disabled=!p.assessment.passed;
   $('plan-state').textContent=p.version?`Saved plan · version ${p.version}`:`${p.mode==='manual'?'Manual':'AI'} draft · not saved`;
+  if(p.week_start)$('plan-state').textContent+=` · Week of ${p.week_start}`;
+  else $('plan-state').textContent+=' · Undated legacy plan; checking creates a dated draft';
   $('trace').innerHTML=p.trace?.length?p.trace.map(t=>`<article><strong>Attempt ${t.attempt}</strong> · ${t.seconds}s · ${t.error?esc(t.error):t.assessment.passed?'checks passed':`${t.assessment.violations.length} unmet checks`}${t.tool_event?`<p>Portion tool adjusted ${t.tool_event.changed_meals} meals without changing recipes.</p>`:''}${t.weekly_tool_event?`<p>Practical planning tool replaced ${t.weekly_tool_event.changed_recipes} recipe choices. ${esc(t.weekly_tool_event.reason)} Your confirmed targets stayed unchanged.</p>`:''}<details><summary>View model output and tool feedback</summary><pre>${esc(JSON.stringify({model_output:t.response,error:t.error,before_tool:t.before_tool?.violations,portion_tool:t.tool_event,weekly_tool:t.weekly_tool_event,final_feedback:t.assessment.violations},null,2))}</pre></details></article>`).join(''):'<p>No model was used for this draft.</p>';
 }
 function drawPantry() {
@@ -127,10 +131,11 @@ $('profile-form').addEventListener('submit',e=>{e.preventDefault();run(async()=>
   notice(result.assessment.passed?'Draft ready. Review the menu and confirm to save.':'The assistant could not satisfy every target. Review the checks; your targets were not changed.',result.assessment.passed?'success':'error');
 });});
 $('starter').onclick=()=>{
+  planCalendar={};
   meals=[];for(let day=1;day<=7;day++)for(const slot of slots){const options=catalog.recipes.filter(r=>r.meal_types.includes(slot)&&standaloneRecipe(r));if(options.length){const r=options[(day-1+(slot==='dinner'?1:0))%options.length];meals.push({day,meal:slot,recipe_id:r.id,servings:catalog.meal_quality_policy?.recipes[r.id]?.preferred||1});}}
   markDirty();drawMenu();notice('Editable starter filled without AI. Adjust recipes and portions, then check.');
 };
-$('check').onclick=()=>run(async()=>{const result=await api('/api/proposals/manual',{profile:profile(),meals});showProposal(result);notice(result.assessment.passed?'Checks passed. Review and confirm to save.':'Some targets are unmet. Edit the menu or explicitly adjust your form.',result.assessment.passed?'success':'error');});
+$('check').onclick=()=>run(async()=>{const result=await api('/api/proposals/manual',{profile:profile(),meals,...planCalendar});showProposal(result);notice(result.assessment.passed?'Checks passed. Review and confirm to save.':'Some targets are unmet. Edit the menu or explicitly adjust your form.',result.assessment.passed?'success':'error');});
 $('approve').onclick=()=>run(async()=>{if(!proposal)return;const saved=await api(`/api/proposals/${proposal.id}/approve`,{confirm:true});showProposal(saved);notice('Plan saved. Pantry quantities are unchanged.','success');});
 $('load-saved').onclick=()=>run(async()=>{const saved=await api('/api/plans/latest');if(!saved){notice('No saved plan yet. Build, check and confirm a draft first.');return;}applyProfile(saved.profile);showProposal(saved);notice('Loaded your last confirmed plan.','success');});
 $('interpret').onclick=()=>run(async()=>{notice('Reading your request with the configured AI…');const result=await api('/api/interpret',{text:$('preferences').value});suggested=result.suggested_fields;$('interpret-result').textContent=JSON.stringify(suggested,null,2);$('interpret-dialog').showModal();notice('Review suggested form changes before applying.');});

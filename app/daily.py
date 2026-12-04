@@ -1,0 +1,85 @@
+"""Daily views and consumption snapshots; no LLM and no inventory mutation."""
+import uuid
+
+from . import calendar
+from .core import NUTRIENTS, SLOTS, assess
+from .schemas import Meal, Profile
+from .store import Conflict
+
+
+def context(value=None, timezone=None, writing=False):
+    zone = calendar.zone_name(timezone)
+    today = calendar.local_today(zone)
+    day = calendar.parse_date(value) if value is not None else today
+    if writing and day != today:
+        raise Conflict('Meal records can only be changed for today in the selected timezone.')
+    return day, zone, day == today
+
+
+def nutrition(recipe, servings):
+    return {key: round(recipe['nutrition_per_serving'][key] * servings, 4) for key in NUTRIENTS}
+
+
+def put_log(store, catalog, payload):
+    day, zone, _ = context(payload.date, payload.timezone, writing=True)
+    start = calendar.monday(day)
+    recipes = {r['id']: r for r in catalog['recipes']}
+
+    def make_record(plan, previous):
+        if previous is not None:
+            # Changing a consumed proportion still refers to the originally logged meal.
+            record = dict(previous)
+        else:
+            selected = next((m for m in plan['meals'] if m['day'] == day.isoweekday() and m['meal'] == payload.meal), None)
+            if selected is None or selected['recipe_id'] not in recipes:
+                raise Conflict('The planned meal is unavailable. Review the plan before recording it.')
+            recipe = recipes[selected['recipe_id']]
+            record = {'id': uuid.uuid4().hex, 'date': payload.date, 'meal': payload.meal,
+                      'recipe_id': recipe['id'], 'title': recipe['title'],
+                      'planned_servings': selected['servings'], 'plan_version': plan['version'],
+                      'planned': nutrition(recipe, selected['servings'])}
+        record.update(portion=payload.portion, timezone=zone, logged_at=calendar.utc_now().isoformat())
+        record['eaten'] = {key: round(record['planned'][key] * payload.portion, 4) for key in NUTRIENTS}
+        return record
+
+    return store.write_log(payload.date, start.isoformat(), payload.meal, payload.plan_version, make_record)
+
+
+def today_view(store, catalog, date=None, timezone=None):
+    day, zone, editable = context(date, timezone)
+    start = calendar.monday(day).isoformat()
+    snapshot = store.day_snapshot(day.isoformat(), start)
+    plan = snapshot['plan']
+    result = {'date': day.isoformat(), 'timezone': zone, 'week_start': start, 'day': day.isoweekday(),
+              'plan_status': 'none', 'plan_version': None, 'proposal_id': None,
+              'day_type': None, 'day_type_source': None, 'targets': None, 'planned': None,
+              'eaten': None, 'meals': [], 'violations': [], 'plan_violations': [], 'checkin': None,
+              'editable': False}
+    if plan is None:
+        result['plan_status'] = 'draft' if snapshot['draft_id'] else ('undated' if snapshot['undated'] else 'none')
+        result['proposal_id'] = snapshot['draft_id']
+        return result
+    profile = Profile(**plan['profile'])
+    assessment = assess(profile, [Meal(**m) for m in plan['meals']], catalog)
+    recipes = {r['id']: r for r in catalog['recipes']}
+    logs = {row['meal']: row for row in snapshot['logs']}
+    meals = []
+    for slot in SLOTS:
+        meal = next((m for m in plan['meals'] if m['day'] == day.isoweekday() and m['meal'] == slot), None)
+        if meal is None:
+            continue
+        recipe = recipes.get(meal['recipe_id'])
+        recorded = logs.get(slot)
+        meals.append({**meal, 'title': recipe['title'] if recipe else meal['recipe_id'],
+                      'planned': nutrition(recipe, meal['servings']) if recipe else None,
+                      'log': recorded, 'eaten': recorded['eaten'] if recorded else None})
+    result.update(plan_status='approved', plan_version=plan['version'], editable=editable,
+                  targets={'kcal_min': profile.kcal_min, 'kcal_max': profile.kcal_max,
+                           'kcal_display': (profile.kcal_min + profile.kcal_max) / 2,
+                           'protein_min': profile.protein_min},
+                  planned={key: assessment['days'][day.weekday()][key] for key in NUTRIENTS},
+                  eaten={key: round(sum(row['eaten'][key] for row in logs.values()), 4) for key in NUTRIENTS},
+                  meals=meals,
+                  violations=[v for v in assessment['violations'] if v.get('day') == day.isoweekday()],
+                  plan_violations=[v for v in assessment['violations'] if 'day' not in v])
+    return result

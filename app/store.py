@@ -21,6 +21,9 @@ class Store:
                 CREATE TABLE IF NOT EXISTS plans (
                     version INTEGER PRIMARY KEY AUTOINCREMENT, proposal_id TEXT UNIQUE NOT NULL,
                     payload TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS meal_logs (
+                    date TEXT NOT NULL, meal TEXT NOT NULL, payload TEXT NOT NULL,
+                    PRIMARY KEY(date, meal));
             ''')
             db.commit()
 
@@ -65,3 +68,51 @@ class Store:
                 raise Conflict('Another plan was approved. Review a new proposal before replacing it.')
             result = db.execute('INSERT INTO plans(proposal_id,payload) VALUES (?,?)', (key, row['payload']))
             return {**payload, 'version': result.lastrowid, 'id': key}
+
+    @staticmethod
+    def _week_plan(db, week_start):
+        row = db.execute('SELECT * FROM plans WHERE json_extract(payload, \'$.week_start\')=? '
+                         'ORDER BY version DESC LIMIT 1', (week_start,)).fetchone()
+        return None if row is None else {**json.loads(row['payload']), 'version': row['version'], 'id': row['proposal_id']}
+
+    @staticmethod
+    def _logs(db, day):
+        return [json.loads(row['payload']) for row in db.execute(
+            'SELECT payload FROM meal_logs WHERE date=? ORDER BY meal', (day,))]
+
+    def day_snapshot(self, day, week_start):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            plan = self._week_plan(db, week_start)
+            draft = db.execute('SELECT id FROM proposals WHERE json_extract(payload, \'$.week_start\')=? '
+                               'AND id NOT IN (SELECT proposal_id FROM plans) ORDER BY rowid DESC LIMIT 1',
+                               (week_start,)).fetchone()
+            latest = db.execute('SELECT payload FROM plans ORDER BY version DESC LIMIT 1').fetchone()
+            undated = latest is not None and not json.loads(latest['payload']).get('week_start')
+            return {'plan': plan, 'logs': self._logs(db, day),
+                    'draft_id': draft['id'] if draft else None, 'undated': undated}
+
+    def write_log(self, day, week_start, meal, version, make_record):
+        """Check plan version and save its consumption snapshot in one transaction."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            plan = self._week_plan(db, week_start)
+            if plan is None:
+                raise Conflict('No approved dated plan for this week.')
+            if plan['version'] != version:
+                raise Conflict('The plan changed. Refresh Today before recording a meal.')
+            row = db.execute('SELECT payload FROM meal_logs WHERE date=? AND meal=?', (day, meal)).fetchone()
+            previous = json.loads(row['payload']) if row else None
+            record = make_record(plan, previous)
+            db.execute('INSERT INTO meal_logs VALUES (?,?,?) ON CONFLICT(date,meal) DO UPDATE SET payload=excluded.payload',
+                       (day, meal, json.dumps(record, allow_nan=False)))
+            return record
+
+    def delete_log(self, day, week_start, meal, version):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            plan = self._week_plan(db, week_start)
+            if plan is None or plan['version'] != version:
+                raise Conflict('No matching approved plan. Refresh Today before undoing a record.')
+            db.execute('DELETE FROM meal_logs WHERE date=? AND meal=?', (day, meal))
+        return {'deleted': True, 'date': day, 'meal': meal}

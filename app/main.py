@@ -1,7 +1,8 @@
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Query
+from typing import Literal
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
@@ -9,7 +10,9 @@ from starlette.concurrency import run_in_threadpool
 from .agent import run_agent, interpret
 from .core import load_catalog, assess, validate_catalog
 from .model import get_model, ModelError
-from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal
+from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput
+from .calendar import plan_calendar, monday
+from .daily import today_view, put_log, context as daily_context
 from .store import Store, Conflict
 from .vision import ZhipuVision, VisionError, api_key, MAX_IMAGE_BYTES, MODEL as VISION_MODEL
 
@@ -87,12 +90,13 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.post('/api/proposals/manual')
     def manual(payload: PlanInput):
         result = assess(payload.profile, payload.meals, catalog)
-        return store.create({**payload.model_dump(), 'assessment': result, 'mode': 'manual',
+        return store.create({**payload.model_dump(), **plan_calendar(payload.week_start, payload.timezone), 'assessment': result, 'mode': 'manual',
             'model': None, 'trace': [], 'status': 'ready_for_review' if result['passed'] else 'needs_changes'})
 
     @app.post('/api/proposals')
     def propose(payload: AgentInput):
-        return store.create(run_agent(payload.profile, catalog, model, mode=payload.mode))
+        dates = plan_calendar(payload.week_start, payload.timezone)
+        return store.create({**run_agent(payload.profile, catalog, model, mode=payload.mode), **dates})
 
     @app.get('/api/proposals/{key}')
     def get_proposal(key: str):
@@ -119,6 +123,25 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.get('/')
     def index():
         return FileResponse(ROOT / 'static' / 'index.html')
+
+    @app.get('/api/today')
+    def today(date: str | None = None, timezone: str | None = None):
+        return today_view(store, catalog, date, timezone)
+
+    @app.get('/api/meal-logs')
+    def meal_logs(date: str | None = None, timezone: str | None = None):
+        day, _, _ = daily_context(date, timezone)
+        return store.day_snapshot(day.isoformat(), monday(day).isoformat())['logs']
+
+    @app.put('/api/meal-logs')
+    def record_meal(payload: MealLogInput):
+        return put_log(store, catalog, payload)
+
+    @app.delete('/api/meal-logs')
+    def undo_meal(date: str, meal: Literal['breakfast', 'lunch', 'dinner'],
+                  plan_version: int = Query(ge=1), timezone: str | None = None):
+        day, _, _ = daily_context(date, timezone, writing=True)
+        return store.delete_log(day.isoformat(), monday(day).isoformat(), meal, plan_version)
 
     app.mount('/static', StaticFiles(directory=ROOT / 'static'), name='static')
     return app
