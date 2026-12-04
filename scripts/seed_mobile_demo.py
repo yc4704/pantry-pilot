@@ -60,6 +60,35 @@ class StarterModel:
         return json.dumps({'meals': self.meals})
 
 
+def stock_demo_pantry(client, timezone):
+    """Fill an empty pantry so Kitchen shows full, low and missing baskets, and logging breakfast shrinks some.
+
+    Deterministic: today's breakfast ingredients are fully stocked; the rest rotate full / half / none.
+    Spices (unit tsp) rotate have / don't have. Never touches a pantry that already has items.
+    """
+    pantry = client.get('/api/pantry').json()
+    if pantry['items']:
+        return 0
+    groceries = client.get('/api/groceries', params={'timezone': timezone}).json()
+    today = client.get('/api/today', params={'timezone': timezone}).json()
+    breakfast = {m['recipe_id'] for m in today['meals'] if m['meal'] == 'breakfast'}
+    catalog = client.get('/api/catalog').json()
+    recipes = {r['id']: r for r in catalog['recipes']}
+    breakfast_ids = {row['ingredient_id'] for key in breakfast for row in recipes[key]['ingredients']}
+    items = []
+    for index, row in enumerate(groceries['groceries']):
+        if row['unit'] == 'tsp':
+            amount = row['required'] if index % 2 == 0 else 0
+        elif row['ingredient_id'] in breakfast_ids:
+            amount = row['required']
+        else:
+            amount = (row['required'], row['required'] / 2, 0)[index % 3]
+        if amount > 0:
+            items.append({'ingredient_id': row['ingredient_id'], 'quantity': round(amount, 2), 'unit': row['unit']})
+    client.put('/api/pantry', json={'version': pantry['version'], 'items': items}).raise_for_status()
+    return len(items)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--db', default=os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
@@ -89,6 +118,9 @@ def main():
     approved = client.post(f"/api/proposals/{proposal['id']}/approve", json={'confirm': True})
     approved.raise_for_status()
     print(f"Saved plan v{approved.json()['version']} for the week of {today['week_start']} in {args.db}.")
+    stocked = stock_demo_pantry(client, args.timezone)
+    if stocked:
+        print(f'Stocked a demo kitchen with {stocked} items (only because the pantry was empty).')
     print('Open http://localhost:8000/mobile')
 
 
