@@ -65,7 +65,7 @@ def run_agent(profile, catalog, model, mode='agent', max_revisions=2):
         'Use daily_targets for each day, including training/rest differences; these override the base daily targets. '
         'Match meal slots. Use available pantry ingredients. Recipe portion_rule min/max are hard limits; '
         'preferred is a target when feasible. Source servings are not numbers of people: inspect actual ingredients. '
-        'Follow meal_quality_policy: no same recipe/family within a day, cap weekly recipe and main-family repeats, '
+        'Follow meal_quality_policy: no same recipe/family within a day, cap weekly recipe repeats and family repeats separately for breakfast and mains, '
         'and never repeat the same family in the same slot for more than consecutive_slot_limit days. '
         'Breakfast energy must be 15% of kcal_min to 40% of kcal_max; lunch/dinner 25% of kcal_min to 50% of kcal_max. '
         'Use quarter-serving increments within each reviewed range. Never turn drinks, sides or dry granola into a full meal. '

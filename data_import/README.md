@@ -1,6 +1,8 @@
 # 已下载和清理的菜谱库
 
-本目录保存来源和清理层。生产规划由原始 `../data/recipes.json` 加上 `reviewed_supplement.json`、`quick_supplement.json` 和 `internal_batch2.json` 三个审核覆盖层组成；目前共48条记录、33个独立成餐选项、160条食材记录。SQLite/JSONL保留导入时的待审核状态，最终准入以覆盖层和份量规则为准。历史数字见下文；最新结果见 [内部第二批](../docs/内部菜谱第二批清理结果.md)。
+本目录保存来源和清理层。生产规划由原始 `../data/recipes.json` 加上 `reviewed_supplement.json`、`quick_supplement.json`、`internal_batch2.json` 和 `fitness_supplement.json` 四个审核覆盖层组成；目前共56条记录、41个独立成餐选项、167条食材记录。最新8条是基于原菜谱和称重 USDA 配餐设计的应用组合餐，不是新增8个独立原始食谱。SQLite/JSONL保留导入时的待审核状态，最终准入以覆盖层和份量规则为准。历史数字见下文；最新结果见 [搜索和高能量餐食验证](../docs/search-and-fitness-verification.md)。
+
+高能量组合餐复现：`python -m data_import.promote_fitness_meals`。使用已有 USDA 官方归档，或仓库内 `data/usda_fitness_reference.json` 摘录；没有自动联网下载。父菜谱数量与上限保留，附加克数和营养可逐项重算；作者设计的搭配、时间估计和情景价格与原始来源事实分别标记。
 
 第二批复现：`python -m data_import.promote_internal_batch2`；检查：`python scripts/check_internal_batch2.py`（要求本地应用已重建启动，无真实GLM调用）。23条来源有明确复核结论，其中8个餐食接入，15条暂不接入；原始文件哈希逐条验证。`cleaned/internal_batch2_source_facts.json` 保存本批来源字段，`cleaned/internal_batch2_review.csv` 提供组内查看清单。
 

@@ -18,10 +18,12 @@ def changed_case():
     return next(c['result'] for c in report['cases'] if c['case']=='changed_requirements')
 
 
-def test_quick_meals_are_in_runtime_shortlist_with_traceable_time_and_quantities():
+def test_quick_meals_are_in_runtime_catalog_with_traceable_time_and_quantities():
     c = load_catalog(); p = Profile(**changed_case()['profile'])
     lookup = {r['id']:r for r in c['recipes']}
-    assert NEW_IDS <= {r['id'] for r in shortlist(p,c)}
+    # The LLM shortlist stays capped at 18; deterministic recovery can use all
+    # eligible recipes. Later additions must not evict these from the catalog.
+    assert NEW_IDS <= {r['id'] for r in retrieve(p,c)}
     for rid in NEW_IDS:
         r = lookup[rid]
         assert r['minutes'] <= 30 and r['source_sha256'] and r['time_basis']

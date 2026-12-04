@@ -1,0 +1,4671 @@
+{
+  "code_base": "ff2c7e236357958287e87ccee8665e041118a675",
+  "model_calls": 0,
+  "code_sha256": {
+    "app/practical.py": "2527dfe5534632487ac3c2ffc83786311eeb0caa550c15480ee39499f8c78c74",
+    "app/core.py": "a8620ec36e735ff3b1e4099e09df4673f48dd519cd70c4e7198edd7afa12637b",
+    "app/quality.py": "d770a2689941c689ec23cca3303636ec9ce7d31408e272c60639801c91075e1e",
+    "app/checkins.py": "a167924a64a1c2486bdbc8f2db83f2c5e82dafd9886550406de0e8e82dc1f921"
+  },
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "assumptions": {
+    "budget": 75,
+    "prices": "existing scenario prices",
+    "max_minutes": null,
+    "pantry": [],
+    "allergens": [],
+    "cuisine_preference": "",
+    "targets": [
+      [
+        1700,
+        2300,
+        90
+      ],
+      [
+        1800,
+        2400,
+        90
+      ],
+      [
+        2000,
+        2600,
+        100
+      ],
+      [
+        2300,
+        2900,
+        110
+      ]
+    ],
+    "seed_plan": "empty draft; isolates deterministic search"
+  },
+  "limits": "Not a reproduction of unknown teammate inputs or GLM output. No targets, portion bounds or variety rules relaxed.",
+  "cases": [
+    {
+      "target": [
+        1700,
+        2300,
+        90
+      ],
+      "pool": "shortlist",
+      "candidate_count": 18,
+      "candidate_ids": [
+        "cn-howtocook-tomato-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:tofu-breakfast",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-zucchini-egg-rice",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:breakfast-burritos"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1700.0,
+        "kcal_max": 2300.0,
+        "protein_min": 90.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 12,
+          "dinner": 12
+        },
+        "portion_options_by_slot": {
+          "breakfast": 21,
+          "lunch": 24,
+          "dinner": 24
+        },
+        "feasible_day_portion_combinations": 4680,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2298.3869999999997,
+          "protein": 159.0435,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:tomato-egg-chicken-rice",
+              "title": "Tomato egg rice with chicken",
+              "portion": 1.0,
+              "family": "rice-egg-plate",
+              "kcal": 794.637,
+              "protein": 53.234
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "2": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "3": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "4": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "5": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "6": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "7": {
+            "feasible_day_options": 1144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          }
+        },
+        "feasible_day_options": 1144,
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 12,
+          "dinner": 12
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 1.891,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "beef-and-broccoli",
+          "servings": 2.5
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:berry-blast-off",
+          "servings": 2.5
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "cn-zucchini-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-banana-split",
+          "servings": 2.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "cn-cauliflower-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 1997.7,
+          "protein_g": 132.367,
+          "carbs_g": 218.387,
+          "fat_g": 68.38,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 1992.637,
+          "protein_g": 121.524,
+          "carbs_g": 265.297,
+          "fat_g": 52.607,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 1993.898,
+          "protein_g": 98.632,
+          "carbs_g": 255.577,
+          "fat_g": 57.695,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 1976.687,
+          "protein_g": 95.62,
+          "carbs_g": 237.414,
+          "fat_g": 72.776,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 1968.296,
+          "protein_g": 91.261,
+          "carbs_g": 272.553,
+          "fat_g": 52.973,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2011.327,
+          "protein_g": 105.032,
+          "carbs_g": 272.443,
+          "fat_g": 54.615,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 1915.014,
+          "protein_g": 104.913,
+          "carbs_g": 226.803,
+          "fat_g": 63.206,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 51.25,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 51.25,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "extra_firm_tofu": 5.6,
+          "onion_chopped": 0.4,
+          "bell_pepper_chopped": 0.4,
+          "vegetable_oil": 12.3375,
+          "frozen_spinach": 4.0,
+          "garlic_powder": 0.6679,
+          "salt": 1.5125,
+          "black_pepper": 0.4202,
+          "cheddar": 4.1083,
+          "fitness_wholewheat_bread_g": 100.0,
+          "fitness_milk_2pct_g": 488.0,
+          "potato_medium_count": 1.0,
+          "black_beans_drained_cup": 0.5,
+          "salsa": 0.375,
+          "corn": 0.5,
+          "fitness_chicken_roasted_g": 400.0,
+          "fitness_almonds_g": 110.0,
+          "ground_beef": 0.2679,
+          "ground_ginger": 0.0893,
+          "brown_sugar": 0.7143,
+          "soy_sauce_low_sodium": 0.0893,
+          "cornstarch": 3.7143,
+          "sesame_oil": 0.4405,
+          "red_pepper_flakes": 0.0893,
+          "water": 0.5536,
+          "broccoli_chopped": 2.1786,
+          "bulgur_cooked": 1.0714,
+          "strawberry_sliced": 0.625,
+          "granola_lowfat": 1.625,
+          "blueberries_fresh": 0.625,
+          "lowfat_yogurt": 0.625,
+          "tomato_raw_g": 660.0,
+          "egg": 10.25,
+          "canola_ml": 38.5,
+          "salt_g": 7.5,
+          "rice_cooked_g": 1650.0,
+          "tuna_water_5oz_can": 1.0952,
+          "celery_chopped": 0.1667,
+          "scallion_count": 1.1667,
+          "carrot_grated_cup": 0.3333,
+          "mayonnaise": 0.0417,
+          "wholewheat_english_muffin": 2.0,
+          "fitness_black_beans_g": 300.0,
+          "skim_milk": 0.3147,
+          "flour_tortilla_10in": 2.75,
+          "refried_beans_fatfree_cup": 0.6875,
+          "tomato_medium_count": 0.6875,
+          "fitness_banana_g": 100.0,
+          "chicken_breast_raw": 0.75,
+          "dry_sherry_tbsp": 2.4167,
+          "oyster_sauce_tbsp": 2.25,
+          "soy_sauce": 0.375,
+          "chicken_broth": 0.1875,
+          "sugar": 3.625,
+          "broccoli_head": 0.75,
+          "garlic_clove": 5.25,
+          "ginger_minced_tsp": 0.75,
+          "zucchini_raw_g": 250.0,
+          "banana_small": 2.0,
+          "vanilla_yogurt_lowfat": 1.0,
+          "honey": 0.3333,
+          "pineapple_drained_cup": 1.0,
+          "white_pepper_tsp": 0.125,
+          "carrot_diced_cup": 0.75,
+          "ginger_thin_slice": 1.5,
+          "turkey_cooked_diced_cup": 0.75,
+          "brown_rice_cooked": 2.25,
+          "cauliflower_raw_g": 150.0,
+          "water_ml": 25.0,
+          "egg_hardboiled": 2.0,
+          "egg_noodles_dry_oz": 3.4286,
+          "peas_frozen": 0.8571,
+          "cream_chicken_10_5oz_can": 0.4286,
+          "prepared_mustard_tbsp": 0.4286,
+          "chicken_bouillon_tsp": 0.4286,
+          "onion_powder": 0.2143,
+          "fitness_greek_yogurt_g": 200.0,
+          "pasta_dry_g": 180.0,
+          "beef_85_raw_g": 80.0,
+          "onion_raw_g": 150.0,
+          "marinara_g": 300.0
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 18,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        1700,
+        2300,
+        90
+      ],
+      "pool": "full_catalog",
+      "candidate_count": 45,
+      "candidate_ids": [
+        "beef-and-broccoli",
+        "blueberry-tofu-smoothie",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-howtocook-tomato-egg-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-tomato-rice-egg",
+        "cn-zucchini-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tofu-breakfast",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "green-pea-soup",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "medlineplus:breakfast-burritos",
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+        "medlineplus:pasta-caprese",
+        "medlineplus:peach-sundae",
+        "medlineplus:quick-beef-casserole",
+        "medlineplus:salmon-pasta-skillet",
+        "medlineplus:savory-oatmeal",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:skillet-granola",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "medlineplus:turkey-salad",
+        "medlineplus:vegetables-and-turkey-stir-fry",
+        "medlineplus:veggie-skillet-eggs",
+        "one-pan-spaghetti",
+        "overnight-oatmeal",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "tofu-scramble",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1700.0,
+        "kcal_max": 2300.0,
+        "protein_min": 90.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 28,
+          "dinner": 28
+        },
+        "portion_options_by_slot": {
+          "breakfast": 43,
+          "lunch": 67,
+          "dinner": 67
+        },
+        "feasible_day_portion_combinations": 31436,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos",
+            "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+            "medlineplus:peach-sundae",
+            "medlineplus:savory-oatmeal",
+            "medlineplus:veggie-skillet-eggs",
+            "overnight-oatmeal",
+            "tofu-scramble"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:pasta-caprese",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:turkey-salad",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "vegetarian-chili",
+            "zucchini-rice-egg"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:pasta-caprese",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:turkey-salad",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "vegetarian-chili",
+            "zucchini-rice-egg"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2298.3869999999997,
+          "protein": 159.0435,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:tomato-egg-chicken-rice",
+              "title": "Tomato egg rice with chicken",
+              "portion": 1.0,
+              "family": "rice-egg-plate",
+              "kcal": 794.637,
+              "protein": 53.234
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "2": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "3": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "4": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "5": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "6": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          },
+          "7": {
+            "feasible_day_options": 8374,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 28,
+              "dinner": 28
+            }
+          }
+        },
+        "feasible_day_options": 8374,
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 28,
+          "dinner": 28
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 17.529,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:peach-sundae",
+          "servings": 1.5
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:salmon-pasta-skillet",
+          "servings": 3.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-cauliflower-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "salmon-potato-plate",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "zucchini-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "one-pan-spaghetti",
+          "servings": 2.5
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "servings": 2.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 1998.45,
+          "protein_g": 131.173,
+          "carbs_g": 225.352,
+          "fat_g": 65.601,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 1999.7,
+          "protein_g": 122.015,
+          "carbs_g": 263.23,
+          "fat_g": 60.069,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2001.296,
+          "protein_g": 91.648,
+          "carbs_g": 268.295,
+          "fat_g": 60.244,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 1998.637,
+          "protein_g": 123.236,
+          "carbs_g": 249.154,
+          "fat_g": 55.128,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 1983.0,
+          "protein_g": 96.095,
+          "carbs_g": 271.61,
+          "fat_g": 51.62,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 1793.637,
+          "protein_g": 96.249,
+          "carbs_g": 224.487,
+          "fat_g": 50.597,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2006.627,
+          "protein_g": 98.224,
+          "carbs_g": 248.905,
+          "fat_g": 67.617,
+          "kcal_min": 1700.0,
+          "kcal_max": 2300.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 49.33,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 49.33,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "butter": 3.4,
+          "peach_sliced_cup": 0.6,
+          "brown_sugar": 0.9,
+          "cinnamon": 0.075,
+          "vanilla_yogurt_lowfat": 1.4,
+          "vegetable_oil": 5.5875,
+          "broccoli_chopped": 0.375,
+          "carrot_diced_cup": 0.375,
+          "garlic_clove": 3.375,
+          "ginger_thin_slice": 0.75,
+          "salt": 1.0229,
+          "turkey_cooked_diced_cup": 0.375,
+          "sugar": 1.4375,
+          "brown_rice_cooked": 1.125,
+          "fitness_chicken_roasted_g": 300.0,
+          "fitness_almonds_g": 85.0,
+          "potato_medium_count": 1.0,
+          "black_beans_drained_cup": 0.5,
+          "salsa": 0.375,
+          "corn": 0.5,
+          "cheddar": 6.1917,
+          "banana_small": 1.0,
+          "granola_lowfat": 0.5,
+          "honey": 0.1667,
+          "pineapple_drained_cup": 0.5,
+          "fitness_greek_yogurt_g": 200.0,
+          "tuna_water_5oz_can": 2.119,
+          "celery_chopped": 0.3333,
+          "scallion_count": 1.3333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "black_pepper": 0.8399,
+          "wholewheat_english_muffin": 4.0,
+          "fitness_black_beans_g": 300.0,
+          "wholegrain_elbows_cup": 0.75,
+          "onion_chopped": 0.4625,
+          "salmon_5oz_can": 0.5,
+          "tomato_small_count": 1.0,
+          "lemon_juice_tbsp": 1.5,
+          "parsley_dry": 0.5,
+          "egg": 8.25,
+          "skim_milk": 0.5275,
+          "flour_tortilla_10in": 4.25,
+          "refried_beans_fatfree_cup": 1.0625,
+          "tomato_medium_count": 1.0625,
+          "fitness_milk_2pct_g": 732.0,
+          "fitness_banana_g": 200.0,
+          "cauliflower_raw_g": 150.0,
+          "salt_g": 4.5,
+          "canola_ml": 28.5,
+          "water_ml": 25.0,
+          "rice_cooked_g": 1400.0,
+          "egg_hardboiled": 4.0,
+          "salmon_raw": 4.0,
+          "parsnip_raw": 0.1667,
+          "potato_raw": 0.3333,
+          "lowfat_yogurt": 0.1667,
+          "garlic_powder": 0.6917,
+          "extra_firm_tofu": 5.6,
+          "bell_pepper_chopped": 0.4,
+          "frozen_spinach": 4.0,
+          "fitness_wholewheat_bread_g": 100.0,
+          "tomato_raw_g": 360.0,
+          "egg_noodles_dry_oz": 6.2857,
+          "peas_frozen": 1.5714,
+          "cream_chicken_10_5oz_can": 0.7857,
+          "prepared_mustard_tbsp": 0.7857,
+          "chicken_bouillon_tsp": 0.7857,
+          "onion_powder": 0.3929,
+          "zucchini_medium": 0.6667,
+          "pasta_sauce_cup": 0.1667,
+          "mozzarella_shredded": 0.1667,
+          "parmesan_tbsp": 0.6667,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.125,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "broccoli_head": 0.375,
+          "ginger_minced_tsp": 0.375,
+          "water": 1.0,
+          "ground_beef": 0.125,
+          "onion_medium": 0.25,
+          "tomato_sauce": 3.75,
+          "oregano": 0.5,
+          "rosemary": 0.125,
+          "spaghetti_dry": 3.0,
+          "parmesan": 1.0,
+          "pasta_dry_g": 90.0,
+          "beef_85_raw_g": 40.0,
+          "onion_raw_g": 75.0,
+          "marinara_g": 150.0
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 20,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        1800,
+        2400,
+        90
+      ],
+      "pool": "shortlist",
+      "candidate_count": 18,
+      "candidate_ids": [
+        "cn-howtocook-tomato-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:tofu-breakfast",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-zucchini-egg-rice",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:breakfast-burritos"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 90.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 12,
+          "dinner": 12
+        },
+        "portion_options_by_slot": {
+          "breakfast": 21,
+          "lunch": 23,
+          "dinner": 23
+        },
+        "feasible_day_portion_combinations": 3608,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "2": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "3": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "4": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "5": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "6": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          },
+          "7": {
+            "feasible_day_options": 1092,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 12,
+              "dinner": 12
+            }
+          }
+        },
+        "feasible_day_options": 1092,
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 12,
+          "dinner": 12
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 1.814,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "cn-cauliflower-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-banana-split",
+          "servings": 2.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:berry-blast-off",
+          "servings": 2.5
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "beef-and-broccoli",
+          "servings": 2.5
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2100.627,
+          "protein_g": 102.449,
+          "carbs_g": 274.33,
+          "fat_g": 59.017,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2097.296,
+          "protein_g": 111.263,
+          "carbs_g": 289.475,
+          "fat_g": 55.304,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2101.087,
+          "protein_g": 121.556,
+          "carbs_g": 243.115,
+          "fat_g": 73.508,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2073.337,
+          "protein_g": 122.599,
+          "carbs_g": 266.697,
+          "fat_g": 59.096,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 1989.937,
+          "protein_g": 96.103,
+          "carbs_g": 225.092,
+          "fat_g": 77.534,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2107.75,
+          "protein_g": 124.597,
+          "carbs_g": 289.452,
+          "fat_g": 51.612,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2095.4,
+          "protein_g": 128.59,
+          "carbs_g": 245.63,
+          "fat_g": 70.808,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 53.67,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 53.67,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 8.75,
+          "skim_milk": 0.4576,
+          "vegetable_oil": 10.0875,
+          "flour_tortilla_10in": 2.75,
+          "refried_beans_fatfree_cup": 0.6875,
+          "cheddar": 5.1083,
+          "tomato_medium_count": 0.6875,
+          "fitness_milk_2pct_g": 488.0,
+          "fitness_banana_g": 100.0,
+          "pasta_dry_g": 90.0,
+          "beef_85_raw_g": 40.0,
+          "onion_raw_g": 75.0,
+          "marinara_g": 150.0,
+          "canola_ml": 28.5,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "salt": 1.2312,
+          "cornstarch": 2.2143,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "sugar": 2.5,
+          "broccoli_head": 0.375,
+          "garlic_clove": 3.75,
+          "ginger_minced_tsp": 0.375,
+          "water": 0.4286,
+          "rice_cooked_g": 1200.0,
+          "extra_firm_tofu": 5.6,
+          "onion_chopped": 0.4,
+          "bell_pepper_chopped": 0.4,
+          "frozen_spinach": 4.0,
+          "garlic_powder": 0.6679,
+          "black_pepper": 0.4738,
+          "fitness_wholewheat_bread_g": 100.0,
+          "cauliflower_raw_g": 150.0,
+          "salt_g": 4.5,
+          "water_ml": 25.0,
+          "egg_hardboiled": 2.0,
+          "egg_noodles_dry_oz": 6.8571,
+          "peas_frozen": 1.7143,
+          "tuna_water_5oz_can": 1.5238,
+          "cream_chicken_10_5oz_can": 0.8571,
+          "prepared_mustard_tbsp": 0.8571,
+          "chicken_bouillon_tsp": 0.8571,
+          "onion_powder": 0.4286,
+          "fitness_black_beans_g": 450.0,
+          "banana_small": 3.0,
+          "granola_lowfat": 2.125,
+          "vanilla_yogurt_lowfat": 1.5,
+          "honey": 0.5,
+          "pineapple_drained_cup": 1.5,
+          "fitness_greek_yogurt_g": 400.0,
+          "fitness_almonds_g": 170.0,
+          "tomato_raw_g": 610.0,
+          "broccoli_chopped": 2.1786,
+          "carrot_diced_cup": 0.75,
+          "ginger_thin_slice": 1.5,
+          "turkey_cooked_diced_cup": 0.75,
+          "brown_rice_cooked": 2.25,
+          "fitness_chicken_roasted_g": 500.0,
+          "potato_medium_count": 2.0,
+          "black_beans_drained_cup": 1.0,
+          "salsa": 0.75,
+          "corn": 1.0,
+          "celery_chopped": 0.1667,
+          "scallion_count": 1.1667,
+          "carrot_grated_cup": 0.3333,
+          "mayonnaise": 0.0417,
+          "wholewheat_english_muffin": 2.0,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.4405,
+          "strawberry_sliced": 0.625,
+          "blueberries_fresh": 0.625,
+          "lowfat_yogurt": 0.625,
+          "ground_beef": 0.2679,
+          "ground_ginger": 0.0893,
+          "brown_sugar": 0.7143,
+          "soy_sauce_low_sodium": 0.0893,
+          "red_pepper_flakes": 0.0893,
+          "bulgur_cooked": 1.0714
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 17,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        1800,
+        2400,
+        90
+      ],
+      "pool": "full_catalog",
+      "candidate_count": 45,
+      "candidate_ids": [
+        "beef-and-broccoli",
+        "blueberry-tofu-smoothie",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-howtocook-tomato-egg-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-tomato-rice-egg",
+        "cn-zucchini-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tofu-breakfast",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "green-pea-soup",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "medlineplus:breakfast-burritos",
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+        "medlineplus:pasta-caprese",
+        "medlineplus:peach-sundae",
+        "medlineplus:quick-beef-casserole",
+        "medlineplus:salmon-pasta-skillet",
+        "medlineplus:savory-oatmeal",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:skillet-granola",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "medlineplus:turkey-salad",
+        "medlineplus:vegetables-and-turkey-stir-fry",
+        "medlineplus:veggie-skillet-eggs",
+        "one-pan-spaghetti",
+        "overnight-oatmeal",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "tofu-scramble",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 1800.0,
+        "kcal_max": 2400.0,
+        "protein_min": 90.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 27,
+          "dinner": 27
+        },
+        "portion_options_by_slot": {
+          "breakfast": 43,
+          "lunch": 61,
+          "dinner": 61
+        },
+        "feasible_day_portion_combinations": 18296,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos",
+            "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+            "medlineplus:peach-sundae",
+            "medlineplus:savory-oatmeal",
+            "medlineplus:veggie-skillet-eggs",
+            "overnight-oatmeal",
+            "tofu-scramble"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:turkey-salad",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "vegetarian-chili",
+            "zucchini-rice-egg"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-howtocook-tomato-egg-rice",
+            "cn-tomato-egg-quick-rice",
+            "cn-zucchini-egg-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:turkey-salad",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "vegetarian-chili",
+            "zucchini-rice-egg"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "2": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "3": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "4": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "5": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "6": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          },
+          "7": {
+            "feasible_day_options": 6352,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 27,
+              "dinner": 27
+            }
+          }
+        },
+        "feasible_day_options": 6352,
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 27,
+          "dinner": 27
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 13.076,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:stovetop-tuna-casserole",
+          "servings": 2.5
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+          "servings": 1.25
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "zucchini-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "one-pan-spaghetti",
+          "servings": 2.5
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "servings": 2.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "salmon-potato-plate",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2100.627,
+          "protein_g": 102.449,
+          "carbs_g": 274.33,
+          "fat_g": 59.017,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2099.7,
+          "protein_g": 119.515,
+          "carbs_g": 279.73,
+          "fat_g": 60.819,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2101.7,
+          "protein_g": 121.155,
+          "carbs_g": 283.53,
+          "fat_g": 56.609,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2103.75,
+          "protein_g": 133.114,
+          "carbs_g": 231.355,
+          "fat_g": 70.694,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 1919.637,
+          "protein_g": 108.234,
+          "carbs_g": 224.732,
+          "fat_g": 59.047,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2107.937,
+          "protein_g": 96.455,
+          "carbs_g": 235.579,
+          "fat_g": 85.885,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 1932.637,
+          "protein_g": 98.849,
+          "carbs_g": 282.882,
+          "fat_g": 44.427,
+          "kcal_min": 1800.0,
+          "kcal_max": 2400.0,
+          "protein_min": 90.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 51.74,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 51.74,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 10.875,
+          "skim_milk": 1.1391,
+          "vegetable_oil": 11.025,
+          "flour_tortilla_10in": 4.25,
+          "refried_beans_fatfree_cup": 1.0625,
+          "cheddar": 6.1917,
+          "tomato_medium_count": 1.0625,
+          "fitness_milk_2pct_g": 732.0,
+          "fitness_banana_g": 200.0,
+          "pasta_dry_g": 90.0,
+          "beef_85_raw_g": 40.0,
+          "onion_raw_g": 75.0,
+          "marinara_g": 150.0,
+          "canola_ml": 21.0,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "salt": 1.2729,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "sugar": 2.75,
+          "broccoli_head": 0.375,
+          "garlic_clove": 1.875,
+          "ginger_minced_tsp": 0.375,
+          "water": 1.125,
+          "rice_cooked_g": 1350.0,
+          "banana_small": 1.0,
+          "granola_lowfat": 0.5,
+          "vanilla_yogurt_lowfat": 0.5,
+          "honey": 0.1667,
+          "pineapple_drained_cup": 0.5,
+          "fitness_greek_yogurt_g": 200.0,
+          "fitness_almonds_g": 85.0,
+          "tuna_water_5oz_can": 2.5476,
+          "celery_chopped": 0.3333,
+          "scallion_count": 1.8333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "black_pepper": 0.8935,
+          "wholewheat_english_muffin": 4.0,
+          "fitness_black_beans_g": 450.0,
+          "egg_noodles_dry_oz": 9.7143,
+          "peas_frozen": 2.4286,
+          "cream_chicken_10_5oz_can": 1.2143,
+          "prepared_mustard_tbsp": 1.2143,
+          "chicken_bouillon_tsp": 1.2143,
+          "onion_powder": 0.6071,
+          "wheat_flour": 0.3125,
+          "quick_oats": 0.1562,
+          "baking_powder": 0.625,
+          "pecans": 0.0781,
+          "strawberry_sliced": 0.625,
+          "blackberries": 0.3125,
+          "blueberries_fresh": 0.3125,
+          "powdered_sugar": 0.3125,
+          "potato_medium_count": 1.0,
+          "black_beans_drained_cup": 0.5,
+          "salsa": 0.375,
+          "corn": 0.5,
+          "fitness_chicken_roasted_g": 300.0,
+          "extra_firm_tofu": 5.6,
+          "onion_chopped": 0.4,
+          "bell_pepper_chopped": 0.4,
+          "frozen_spinach": 4.0,
+          "garlic_powder": 0.6917,
+          "fitness_wholewheat_bread_g": 100.0,
+          "broccoli_chopped": 0.375,
+          "carrot_diced_cup": 0.375,
+          "ginger_thin_slice": 0.75,
+          "turkey_cooked_diced_cup": 0.375,
+          "brown_rice_cooked": 1.125,
+          "zucchini_medium": 0.6667,
+          "pasta_sauce_cup": 0.1667,
+          "mozzarella_shredded": 0.1667,
+          "parmesan_tbsp": 0.6667,
+          "egg_hardboiled": 2.0,
+          "tomato_raw_g": 610.0,
+          "salt_g": 3.0,
+          "ground_beef": 0.125,
+          "onion_medium": 0.25,
+          "tomato_sauce": 3.75,
+          "oregano": 0.5,
+          "rosemary": 0.125,
+          "spaghetti_dry": 3.0,
+          "parmesan": 1.0,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.0833,
+          "salmon_raw": 4.0,
+          "parsnip_raw": 0.1667,
+          "potato_raw": 0.3333,
+          "lowfat_yogurt": 0.1667,
+          "butter": 1.0
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 19,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        2000,
+        2600,
+        100
+      ],
+      "pool": "shortlist",
+      "candidate_count": 18,
+      "candidate_ids": [
+        "cn-howtocook-tomato-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:tofu-breakfast",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-zucchini-egg-rice",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:breakfast-burritos"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 2000.0,
+        "kcal_max": 2600.0,
+        "protein_min": 100.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "portion_options_by_slot": {
+          "breakfast": 20,
+          "lunch": 20,
+          "dinner": 20
+        },
+        "feasible_day_portion_combinations": 1288,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "2": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "3": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "4": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "5": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "6": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "7": {
+            "feasible_day_options": 634,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          }
+        },
+        "feasible_day_options": 634,
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 1.167,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "cn-cauliflower-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2303.7,
+          "protein_g": 129.24,
+          "carbs_g": 321.655,
+          "fat_g": 54.469,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2298.387,
+          "protein_g": 159.043,
+          "carbs_g": 244.042,
+          "fat_g": 74.931,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2305.937,
+          "protein_g": 109.745,
+          "carbs_g": 271.144,
+          "fat_g": 86.695,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2244.996,
+          "protein_g": 115.978,
+          "carbs_g": 270.505,
+          "fat_g": 76.373,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 2207.387,
+          "protein_g": 129.121,
+          "carbs_g": 276.014,
+          "fat_g": 63.059,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2141.7,
+          "protein_g": 133.155,
+          "carbs_g": 239.53,
+          "fat_g": 73.359,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2111.964,
+          "protein_g": 114.041,
+          "carbs_g": 279.25,
+          "fat_g": 60.762,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 53.84,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 53.84,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "banana_small": 2.0,
+          "granola_lowfat": 1.0,
+          "vanilla_yogurt_lowfat": 1.0,
+          "honey": 0.3333,
+          "pineapple_drained_cup": 1.0,
+          "fitness_greek_yogurt_g": 400.0,
+          "fitness_almonds_g": 170.0,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "salt": 1.2312,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "sugar": 2.5,
+          "broccoli_head": 0.375,
+          "vegetable_oil": 10.4625,
+          "garlic_clove": 3.75,
+          "ginger_minced_tsp": 0.375,
+          "water": 0.25,
+          "rice_cooked_g": 1500.0,
+          "egg_noodles_dry_oz": 6.8571,
+          "peas_frozen": 1.7143,
+          "tuna_water_5oz_can": 2.1905,
+          "cream_chicken_10_5oz_can": 0.8571,
+          "skim_milk": 0.5513,
+          "prepared_mustard_tbsp": 0.8571,
+          "chicken_bouillon_tsp": 0.8571,
+          "onion_powder": 0.4286,
+          "black_pepper": 0.6405,
+          "fitness_black_beans_g": 600.0,
+          "extra_firm_tofu": 5.6,
+          "onion_chopped": 0.4,
+          "bell_pepper_chopped": 0.4,
+          "frozen_spinach": 4.0,
+          "garlic_powder": 0.4,
+          "cheddar": 7.1917,
+          "fitness_wholewheat_bread_g": 100.0,
+          "fitness_milk_2pct_g": 732.0,
+          "broccoli_chopped": 0.75,
+          "carrot_diced_cup": 0.75,
+          "ginger_thin_slice": 1.5,
+          "turkey_cooked_diced_cup": 0.75,
+          "brown_rice_cooked": 2.25,
+          "fitness_chicken_roasted_g": 600.0,
+          "tomato_raw_g": 790.0,
+          "egg": 12.25,
+          "canola_ml": 36.5,
+          "salt_g": 6.0,
+          "flour_tortilla_10in": 4.25,
+          "refried_beans_fatfree_cup": 1.0625,
+          "tomato_medium_count": 1.0625,
+          "fitness_banana_g": 200.0,
+          "scallion_count": 1.8333,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.0833,
+          "celery_chopped": 0.3333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "wholewheat_english_muffin": 4.0,
+          "cauliflower_raw_g": 150.0,
+          "water_ml": 25.0,
+          "egg_hardboiled": 2.0,
+          "potato_medium_count": 2.0,
+          "black_beans_drained_cup": 1.0,
+          "salsa": 0.75,
+          "corn": 1.0,
+          "pasta_dry_g": 90.0,
+          "beef_85_raw_g": 40.0,
+          "onion_raw_g": 75.0,
+          "marinara_g": 150.0
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 14,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        2000,
+        2600,
+        100
+      ],
+      "pool": "full_catalog",
+      "candidate_count": 45,
+      "candidate_ids": [
+        "beef-and-broccoli",
+        "blueberry-tofu-smoothie",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-howtocook-tomato-egg-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-tomato-rice-egg",
+        "cn-zucchini-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tofu-breakfast",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "green-pea-soup",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "medlineplus:breakfast-burritos",
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+        "medlineplus:pasta-caprese",
+        "medlineplus:peach-sundae",
+        "medlineplus:quick-beef-casserole",
+        "medlineplus:salmon-pasta-skillet",
+        "medlineplus:savory-oatmeal",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:skillet-granola",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "medlineplus:turkey-salad",
+        "medlineplus:vegetables-and-turkey-stir-fry",
+        "medlineplus:veggie-skillet-eggs",
+        "one-pan-spaghetti",
+        "overnight-oatmeal",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "tofu-scramble",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 2000.0,
+        "kcal_max": 2600.0,
+        "protein_min": 100.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 23,
+          "dinner": 23
+        },
+        "portion_options_by_slot": {
+          "breakfast": 38,
+          "lunch": 44,
+          "dinner": 44
+        },
+        "feasible_day_portion_combinations": 3538,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "cn-howtocook-tomato-egg-rice",
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:berry-blast-off",
+            "medlineplus:breakfast-banana-split",
+            "medlineplus:breakfast-burritos",
+            "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+            "medlineplus:peach-sundae",
+            "medlineplus:savory-oatmeal",
+            "medlineplus:veggie-skillet-eggs",
+            "overnight-oatmeal",
+            "tofu-scramble"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "zucchini-rice-egg"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-cauliflower-rice-egg",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:salmon-pasta-skillet",
+            "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+            "medlineplus:southwestern-stuffed-potatoes",
+            "medlineplus:stir-fried-beef-and-potatoes",
+            "medlineplus:stovetop-tuna-casserole",
+            "medlineplus:tuna-veggie-melt",
+            "medlineplus:vegetables-and-turkey-stir-fry",
+            "one-pan-spaghetti",
+            "rice-with-chicken-and-vegetables",
+            "salmon-potato-plate",
+            "salsa-chicken-rice",
+            "skillet-mac-and-cheese",
+            "zucchini-rice-egg"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "2": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "3": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "4": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "5": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "6": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          },
+          "7": {
+            "feasible_day_options": 2012,
+            "eligible_recipes_by_slot": {
+              "breakfast": 13,
+              "lunch": 23,
+              "dinner": 23
+            }
+          }
+        },
+        "feasible_day_options": 2012,
+        "eligible_recipes_by_slot": {
+          "breakfast": 13,
+          "lunch": 23,
+          "dinner": 23
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 3.693,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "medlineplus:tuna-veggie-melt",
+          "servings": 2.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "zucchini-rice-egg",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "medlineplus:breakfast-burritos",
+          "servings": 2.5
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "one-pan-spaghetti",
+          "servings": 2.5
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2299.0,
+          "protein_g": 122.432,
+          "carbs_g": 298.117,
+          "fat_g": 67.471,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2298.387,
+          "protein_g": 159.043,
+          "carbs_g": 244.042,
+          "fat_g": 74.931,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2264.4,
+          "protein_g": 140.315,
+          "carbs_g": 273.555,
+          "fat_g": 68.708,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2239.0,
+          "protein_g": 116.737,
+          "carbs_g": 278.662,
+          "fat_g": 71.281,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 2041.687,
+          "protein_g": 106.12,
+          "carbs_g": 206.914,
+          "fat_g": 83.776,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2209.7,
+          "protein_g": 117.515,
+          "carbs_g": 311.23,
+          "fat_g": 56.569,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2116.337,
+          "protein_g": 130.179,
+          "carbs_g": 246.092,
+          "fat_g": 71.056,
+          "kcal_min": 2000.0,
+          "kcal_max": 2600.0,
+          "protein_min": 100.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 54.23,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 54.23,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 10.25,
+          "skim_milk": 0.5513,
+          "vegetable_oil": 10.4625,
+          "flour_tortilla_10in": 4.25,
+          "refried_beans_fatfree_cup": 1.0625,
+          "cheddar": 8.525,
+          "tomato_medium_count": 1.0625,
+          "fitness_milk_2pct_g": 732.0,
+          "fitness_banana_g": 200.0,
+          "tuna_water_5oz_can": 2.8571,
+          "celery_chopped": 0.5,
+          "scallion_count": 2.5,
+          "carrot_grated_cup": 1.0,
+          "mayonnaise": 0.125,
+          "black_pepper": 0.8696,
+          "wholewheat_english_muffin": 6.0,
+          "egg_noodles_dry_oz": 6.8571,
+          "peas_frozen": 1.7143,
+          "cream_chicken_10_5oz_can": 0.8571,
+          "prepared_mustard_tbsp": 0.8571,
+          "chicken_bouillon_tsp": 0.8571,
+          "onion_powder": 0.4286,
+          "fitness_black_beans_g": 600.0,
+          "extra_firm_tofu": 5.6,
+          "onion_chopped": 0.4,
+          "bell_pepper_chopped": 0.4,
+          "frozen_spinach": 4.0,
+          "garlic_powder": 0.525,
+          "salt": 1.2312,
+          "fitness_wholewheat_bread_g": 100.0,
+          "broccoli_chopped": 0.75,
+          "carrot_diced_cup": 0.75,
+          "garlic_clove": 2.25,
+          "ginger_thin_slice": 1.5,
+          "turkey_cooked_diced_cup": 0.75,
+          "sugar": 2.625,
+          "brown_rice_cooked": 2.25,
+          "fitness_chicken_roasted_g": 500.0,
+          "fitness_almonds_g": 170.0,
+          "tomato_raw_g": 610.0,
+          "canola_ml": 16.0,
+          "salt_g": 3.0,
+          "rice_cooked_g": 1200.0,
+          "banana_small": 2.0,
+          "granola_lowfat": 1.0,
+          "vanilla_yogurt_lowfat": 1.0,
+          "honey": 0.3333,
+          "pineapple_drained_cup": 1.0,
+          "fitness_greek_yogurt_g": 400.0,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "broccoli_head": 0.375,
+          "ginger_minced_tsp": 0.375,
+          "water": 1.125,
+          "potato_medium_count": 2.0,
+          "black_beans_drained_cup": 1.0,
+          "salsa": 0.75,
+          "corn": 1.0,
+          "zucchini_medium": 0.6667,
+          "pasta_sauce_cup": 0.1667,
+          "mozzarella_shredded": 0.1667,
+          "parmesan_tbsp": 0.6667,
+          "egg_hardboiled": 2.0,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.0833,
+          "ground_beef": 0.125,
+          "onion_medium": 0.25,
+          "tomato_sauce": 3.75,
+          "oregano": 0.5,
+          "rosemary": 0.125,
+          "spaghetti_dry": 3.0,
+          "parmesan": 1.0
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 15,
+        "max_recipe_occurrences": 2,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 2.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        2300,
+        2900,
+        110
+      ],
+      "pool": "shortlist",
+      "candidate_count": 18,
+      "candidate_ids": [
+        "cn-howtocook-tomato-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:tofu-breakfast",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "beef-and-broccoli",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-zucchini-egg-rice",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:breakfast-burritos"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 2300.0,
+        "kcal_max": 2900.0,
+        "protein_min": 110.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "portion_options_by_slot": {
+          "breakfast": 19,
+          "lunch": 16,
+          "dinner": 16
+        },
+        "feasible_day_portion_combinations": 104,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:breakfast-burritos"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "2": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "3": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "4": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "5": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "6": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          },
+          "7": {
+            "feasible_day_options": 96,
+            "eligible_recipes_by_slot": {
+              "breakfast": 7,
+              "lunch": 10,
+              "dinner": 10
+            }
+          }
+        },
+        "feasible_day_options": 96,
+        "eligible_recipes_by_slot": {
+          "breakfast": 7,
+          "lunch": 10,
+          "dinner": 10
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 0.257,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2548.75,
+          "protein_g": 145.739,
+          "carbs_g": 315.505,
+          "fat_g": 74.524,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2365.037,
+          "protein_g": 149.324,
+          "carbs_g": 280.362,
+          "fat_g": 74.855,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2333.0,
+          "protein_g": 133.657,
+          "carbs_g": 284.542,
+          "fat_g": 69.371,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2361.75,
+          "protein_g": 152.1,
+          "carbs_g": 286.375,
+          "fat_g": 67.694,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 2344.337,
+          "protein_g": 145.249,
+          "carbs_g": 289.462,
+          "fat_g": 71.116,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2326.637,
+          "protein_g": 113.82,
+          "carbs_g": 262.044,
+          "fat_g": 90.434,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2361.75,
+          "protein_g": 152.1,
+          "carbs_g": 286.375,
+          "fat_g": 67.694,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 58.5,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 58.5,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 10.5,
+          "skim_milk": 0.7098,
+          "vegetable_oil": 12.05,
+          "flour_tortilla_10in": 4.5,
+          "refried_beans_fatfree_cup": 1.125,
+          "cheddar": 7.7167,
+          "tomato_medium_count": 1.125,
+          "fitness_milk_2pct_g": 1220.0,
+          "fitness_banana_g": 300.0,
+          "egg_noodles_dry_oz": 10.2857,
+          "peas_frozen": 2.5714,
+          "tuna_water_5oz_can": 2.619,
+          "cream_chicken_10_5oz_can": 1.2857,
+          "prepared_mustard_tbsp": 1.2857,
+          "chicken_bouillon_tsp": 1.2857,
+          "onion_powder": 0.6429,
+          "black_pepper": 0.894,
+          "fitness_black_beans_g": 750.0,
+          "broccoli_chopped": 1.125,
+          "carrot_diced_cup": 1.125,
+          "garlic_clove": 2.625,
+          "ginger_thin_slice": 2.25,
+          "salt": 1.6187,
+          "turkey_cooked_diced_cup": 1.125,
+          "sugar": 2.6875,
+          "brown_rice_cooked": 3.375,
+          "fitness_chicken_roasted_g": 700.0,
+          "fitness_almonds_g": 195.0,
+          "banana_small": 2.0,
+          "granola_lowfat": 1.0,
+          "vanilla_yogurt_lowfat": 1.0,
+          "honey": 0.3333,
+          "pineapple_drained_cup": 1.0,
+          "fitness_greek_yogurt_g": 400.0,
+          "potato_medium_count": 2.0,
+          "black_beans_drained_cup": 1.0,
+          "salsa": 0.75,
+          "corn": 1.0,
+          "tomato_raw_g": 610.0,
+          "canola_ml": 16.0,
+          "salt_g": 3.0,
+          "rice_cooked_g": 1050.0,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "broccoli_head": 0.375,
+          "ginger_minced_tsp": 0.375,
+          "water": 0.25,
+          "celery_chopped": 0.3333,
+          "scallion_count": 1.8333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "wholewheat_english_muffin": 4.0,
+          "extra_firm_tofu": 11.2,
+          "onion_chopped": 0.8,
+          "bell_pepper_chopped": 0.8,
+          "frozen_spinach": 8.0,
+          "garlic_powder": 0.8,
+          "fitness_wholewheat_bread_g": 200.0,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.0833
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 10,
+        "max_recipe_occurrences": 3,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 0.0,
+        "practical_checks_met": true
+      }
+    },
+    {
+      "target": [
+        2300,
+        2900,
+        110
+      ],
+      "pool": "full_catalog",
+      "candidate_count": 45,
+      "candidate_ids": [
+        "beef-and-broccoli",
+        "blueberry-tofu-smoothie",
+        "cn-cauliflower-rice-egg",
+        "cn-chicken-broccoli-quick-rice",
+        "cn-howtocook-tomato-egg-rice",
+        "cn-tomato-egg-quick-rice",
+        "cn-tomato-rice-egg",
+        "cn-zucchini-egg-rice",
+        "fitness:banana-protein-bowl",
+        "fitness:burrito-breakfast",
+        "fitness:stuffed-potato-chicken",
+        "fitness:tofu-breakfast",
+        "fitness:tomato-egg-chicken-rice",
+        "fitness:tuna-bean-casserole",
+        "fitness:tuna-bean-melt",
+        "fitness:turkey-chicken-bowl",
+        "green-pea-soup",
+        "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+        "medlineplus:berry-blast-off",
+        "medlineplus:breakfast-banana-split",
+        "medlineplus:breakfast-burritos",
+        "medlineplus:oatmeal-pecan-waffles-or-pancakes",
+        "medlineplus:pasta-caprese",
+        "medlineplus:peach-sundae",
+        "medlineplus:quick-beef-casserole",
+        "medlineplus:salmon-pasta-skillet",
+        "medlineplus:savory-oatmeal",
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken",
+        "medlineplus:skillet-granola",
+        "medlineplus:southwestern-stuffed-potatoes",
+        "medlineplus:stir-fried-beef-and-potatoes",
+        "medlineplus:stovetop-tuna-casserole",
+        "medlineplus:tuna-veggie-melt",
+        "medlineplus:turkey-salad",
+        "medlineplus:vegetables-and-turkey-stir-fry",
+        "medlineplus:veggie-skillet-eggs",
+        "one-pan-spaghetti",
+        "overnight-oatmeal",
+        "rice-with-chicken-and-vegetables",
+        "salmon-potato-plate",
+        "salsa-chicken-rice",
+        "skillet-mac-and-cheese",
+        "tofu-scramble",
+        "vegetarian-chili",
+        "zucchini-rice-egg"
+      ],
+      "profile": {
+        "budget": 75.0,
+        "kcal_min": 2300.0,
+        "kcal_max": 2900.0,
+        "protein_min": 110.0,
+        "max_minutes": null,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null
+      },
+      "coverage": {
+        "eligible_recipes_by_slot": {
+          "breakfast": 12,
+          "lunch": 18,
+          "dinner": 18
+        },
+        "portion_options_by_slot": {
+          "breakfast": 30,
+          "lunch": 29,
+          "dinner": 29
+        },
+        "feasible_day_portion_combinations": 152,
+        "recipes_in_feasible_days": {
+          "breakfast": [
+            "fitness:banana-protein-bowl",
+            "fitness:burrito-breakfast",
+            "fitness:tofu-breakfast",
+            "medlineplus:breakfast-burritos"
+          ],
+          "lunch": [
+            "beef-and-broccoli",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:stovetop-tuna-casserole",
+            "one-pan-spaghetti",
+            "salmon-potato-plate",
+            "skillet-mac-and-cheese"
+          ],
+          "dinner": [
+            "beef-and-broccoli",
+            "cn-chicken-broccoli-quick-rice",
+            "cn-tomato-egg-quick-rice",
+            "fitness:stuffed-potato-chicken",
+            "fitness:tomato-egg-chicken-rice",
+            "fitness:tuna-bean-casserole",
+            "fitness:tuna-bean-melt",
+            "fitness:turkey-chicken-bowl",
+            "howtocook:dishes/staple/意式肉酱面/意式肉酱面",
+            "medlineplus:stovetop-tuna-casserole",
+            "one-pan-spaghetti",
+            "salmon-potato-plate",
+            "skillet-mac-and-cheese"
+          ]
+        },
+        "maximum_day_energy": {
+          "kcal": 2548.75,
+          "protein": 145.7395,
+          "choices": [
+            {
+              "id": "fitness:burrito-breakfast",
+              "title": "Breakfast burritos with milk and banana",
+              "portion": 1.0,
+              "family": "medlineplus:breakfast-burritos",
+              "kcal": 841.0,
+              "protein": 36.142
+            },
+            {
+              "id": "fitness:tuna-bean-casserole",
+              "title": "Tuna pasta casserole with black beans",
+              "portion": 1.0,
+              "family": "medlineplus:stovetop-tuna-casserole",
+              "kcal": 858.0,
+              "protein": 46.29
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        },
+        "maximum_protein_in_energy_range": {
+          "kcal": 2322.45,
+          "protein": 163.1745,
+          "choices": [
+            {
+              "id": "fitness:tofu-breakfast",
+              "title": "Tofu scramble with whole-wheat toast and milk",
+              "portion": 1.0,
+              "family": "tofu-scramble",
+              "kcal": 654.0,
+              "protein": 42.502
+            },
+            {
+              "id": "fitness:stuffed-potato-chicken",
+              "title": "Stuffed potato with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:southwestern-stuffed-potatoes",
+              "kcal": 818.7,
+              "protein": 57.365
+            },
+            {
+              "id": "fitness:turkey-chicken-bowl",
+              "title": "Turkey rice stir-fry with chicken and almonds",
+              "portion": 1.0,
+              "family": "medlineplus:vegetables-and-turkey-stir-fry",
+              "kcal": 849.75,
+              "protein": 63.3075
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "search": {
+        "tool": "practical_week_search",
+        "changed_recipes": 21,
+        "changed_meals": 21,
+        "scope": "Bounded recipe and quarter-portion search; confirmed targets unchanged.",
+        "beam_width": 32,
+        "branches_per_state": 8,
+        "daily_options": {
+          "1": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "2": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "3": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "4": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "5": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "6": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          },
+          "7": {
+            "feasible_day_options": 144,
+            "eligible_recipes_by_slot": {
+              "breakfast": 12,
+              "lunch": 18,
+              "dinner": 18
+            }
+          }
+        },
+        "feasible_day_options": 144,
+        "eligible_recipes_by_slot": {
+          "breakfast": 12,
+          "lunch": 18,
+          "dinner": 18
+        },
+        "reason": "Found and fully verified a practical week; user approval still required."
+      },
+      "seconds": 0.392,
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "cn-tomato-egg-quick-rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1.0
+        }
+      ],
+      "days": [
+        {
+          "day": 1,
+          "kcal": 2548.75,
+          "protein_g": 145.739,
+          "carbs_g": 315.505,
+          "fat_g": 74.524,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 2,
+          "kcal": 2365.037,
+          "protein_g": 149.324,
+          "carbs_g": 280.362,
+          "fat_g": 74.855,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 3,
+          "kcal": 2333.0,
+          "protein_g": 133.657,
+          "carbs_g": 284.542,
+          "fat_g": 69.371,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 4,
+          "kcal": 2361.75,
+          "protein_g": 152.1,
+          "carbs_g": 286.375,
+          "fat_g": 67.694,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 5,
+          "kcal": 2344.337,
+          "protein_g": 145.249,
+          "carbs_g": 289.462,
+          "fat_g": 71.116,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 6,
+          "kcal": 2326.637,
+          "protein_g": 113.82,
+          "carbs_g": 262.044,
+          "fat_g": 90.434,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        },
+        {
+          "day": 7,
+          "kcal": 2361.75,
+          "protein_g": 152.1,
+          "carbs_g": 286.375,
+          "fat_g": 67.694,
+          "kcal_min": 2300.0,
+          "kcal_max": 2900.0,
+          "protein_min": 110.0,
+          "day_type": "rest",
+          "day_type_source": "profile"
+        }
+      ],
+      "cost": 58.5,
+      "violations": {},
+      "independent": {
+        "coverage_valid": true,
+        "recipe_portions_valid": true,
+        "restriction_compliant": true,
+        "time_compliant": true,
+        "slot_compliant": true,
+        "calorie_days_met": 7,
+        "protein_days_met": 7,
+        "purchase_cost": 58.5,
+        "budget_met": true,
+        "grocery_to_buy": {
+          "egg": 10.5,
+          "skim_milk": 0.7098,
+          "vegetable_oil": 12.05,
+          "flour_tortilla_10in": 4.5,
+          "refried_beans_fatfree_cup": 1.125,
+          "cheddar": 7.7167,
+          "tomato_medium_count": 1.125,
+          "fitness_milk_2pct_g": 1220.0,
+          "fitness_banana_g": 300.0,
+          "egg_noodles_dry_oz": 10.2857,
+          "peas_frozen": 2.5714,
+          "tuna_water_5oz_can": 2.619,
+          "cream_chicken_10_5oz_can": 1.2857,
+          "prepared_mustard_tbsp": 1.2857,
+          "chicken_bouillon_tsp": 1.2857,
+          "onion_powder": 0.6429,
+          "black_pepper": 0.894,
+          "fitness_black_beans_g": 750.0,
+          "broccoli_chopped": 1.125,
+          "carrot_diced_cup": 1.125,
+          "garlic_clove": 2.625,
+          "ginger_thin_slice": 2.25,
+          "salt": 1.6187,
+          "turkey_cooked_diced_cup": 1.125,
+          "sugar": 2.6875,
+          "brown_rice_cooked": 3.375,
+          "fitness_chicken_roasted_g": 700.0,
+          "fitness_almonds_g": 195.0,
+          "banana_small": 2.0,
+          "granola_lowfat": 1.0,
+          "vanilla_yogurt_lowfat": 1.0,
+          "honey": 0.3333,
+          "pineapple_drained_cup": 1.0,
+          "fitness_greek_yogurt_g": 400.0,
+          "potato_medium_count": 2.0,
+          "black_beans_drained_cup": 1.0,
+          "salsa": 0.75,
+          "corn": 1.0,
+          "tomato_raw_g": 610.0,
+          "canola_ml": 16.0,
+          "salt_g": 3.0,
+          "rice_cooked_g": 1050.0,
+          "chicken_breast_raw": 0.375,
+          "dry_sherry_tbsp": 1.2917,
+          "cornstarch": 1.5,
+          "oyster_sauce_tbsp": 1.125,
+          "soy_sauce": 0.1875,
+          "chicken_broth": 0.0938,
+          "broccoli_head": 0.375,
+          "ginger_minced_tsp": 0.375,
+          "water": 0.25,
+          "celery_chopped": 0.3333,
+          "scallion_count": 1.8333,
+          "carrot_grated_cup": 0.6667,
+          "mayonnaise": 0.0833,
+          "wholewheat_english_muffin": 4.0,
+          "extra_firm_tofu": 11.2,
+          "onion_chopped": 0.8,
+          "bell_pepper_chopped": 0.8,
+          "frozen_spinach": 8.0,
+          "garlic_powder": 0.8,
+          "fitness_wholewheat_bread_g": 200.0,
+          "white_pepper_tsp": 0.125,
+          "sesame_oil": 0.0833
+        },
+        "all_constraints_met": true
+      },
+      "practical": {
+        "unique_recipes": 10,
+        "max_recipe_occurrences": 3,
+        "portion_violations": 0,
+        "standalone_violations": 0,
+        "meal_energy_violations": 0,
+        "repeat_violations": 0,
+        "family_repeat_violations": 0,
+        "same_day_repeats": 0,
+        "consecutive_repeat_violations": 0,
+        "max_cooked_rice_g_per_meal": 300.0,
+        "max_hardboiled_eggs_per_meal": 0.0,
+        "practical_checks_met": true
+      }
+    }
+  ]
+}

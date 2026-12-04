@@ -99,20 +99,41 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
     passed = checked['passed']
     if not passed and allow_replacement:
         from .replacements import meal_changes
+        # Search the remaining meals together: a rest-to-training increase may
+        # require both mains to change. Logged meals and other days stay fixed.
+        available = retrieve(profile, catalog)
+        desired = ((target.kcal_min + target.kcal_max) / 2 - eaten['kcal']) / len(editable)
+        choices = []
         for meal in editable:
-            candidates = [r for r in retrieve(profile, catalog) if meal.meal in r['meal_types']
-                          and r['id'] != meal.recipe_id and portion_options(r, catalog)][:6]
-            for recipe in candidates:
-                if search_budget[0] <= 0:
-                    break
-                swapped = [m.model_copy(update={'recipe_id': recipe['id']}) if m is meal else m for m in original]
-                variant = {**plan, 'meals': [m.model_dump() for m in swapped]}
-                proposal = adjustment(variant, logs, catalog, record, day, zone, week_logs, False, search_budget)
-                if proposal['assessment']['passed']:
-                    proposal['before_assessment'] = before
-                    proposal['changes'] = meal_changes(original, [Meal(**m) for m in proposal['meals']])
-                    proposal['search'].update(strategy='catalog_replacement', combinations=12000-search_budget[0], limit=12000)
-                    return proposal
+            options = [(r, p) for r in available if meal.meal in r['meal_types']
+                       for p in portion_options(r, catalog)
+                       if 'meal_quality_policy' not in catalog or meal_energy_ok(target, r, p, meal.meal)]
+            options.sort(key=lambda option: (option[0]['id'] != meal.recipe_id,
+                         abs(option[0]['nutrition_per_serving']['kcal'] * option[1] - desired),
+                         option[0]['id'], option[1]))
+            choices.append(options)
+        for combination in product(*choices):
+            if search_budget[0] <= 0:
+                break
+            search_budget[0] -= 1
+            projected = {k: eaten[k] + sum(r['nutrition_per_serving'][k] * p for r, p in combination) for k in NUTRIENTS}
+            if not target.kcal_min - 1e-6 <= projected['kcal'] <= target.kcal_max + 1e-6 or projected['protein_g'] < target.protein_min - 1e-6:
+                continue
+            replacements = {m.meal: (r['id'], p) for m, (r, p) in zip(editable, combination)}
+            candidate = [m.model_copy(update={'recipe_id': replacements[m.meal][0], 'servings': replacements[m.meal][1]})
+                         if m.day == day and m.meal in replacements else m for m in original]
+            verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan))
+            if verification['passed']:
+                best, checked, passed = candidate, verification, True
+                break
+        if passed:
+            changes = meal_changes(original, best)
+        else:
+            changes = []
+    else:
+        changes = [{'meal': old.meal, 'recipe_id': old.recipe_id, 'before': old.servings, 'after': new.servings}
+                   for old, new in zip(original, best) if old != new]
+    replaced = any(old.recipe_id != new.recipe_id for old, new in zip(original, best))
     return {'kind': 'day_adjust', 'mode': 'deterministic', 'model': None, 'trace': [],
             'profile': profile.model_dump(), 'meals': [m.model_dump() for m in best],
             'week_start': plan['week_start'], 'timezone': plan.get('timezone', zone),
@@ -120,11 +141,11 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
             'source_plan_version': plan['version'], 'checkin_id': record['id'], 'logs_snapshot': logs, 'week_logs_snapshot': week_logs,
             'eaten': eaten, 'projected': checked['projected'], 'assessment': checked,
             'before_assessment': before, 'status': 'ready_for_review' if passed else 'needs_changes',
-            'changes': [{'meal': old.meal, 'recipe_id': old.recipe_id, 'before': old.servings, 'after': new.servings}
-                        for old, new in zip(original, best) if old != new],
+            'changes': changes,
             'search': {'combinations': 12000-search_budget[0] if allow_replacement else searched,
-                       'limit': 12000, 'strategy': 'portions' if passed else 'bounded_catalog_search',
-                       'reason': 'Verified remaining portions; review before saving.' if passed else
+                       'limit': 12000, 'strategy': 'catalog_replacement' if replaced else ('portions' if passed else 'bounded_catalog_search'),
+                       'joint_remaining_meals': replaced,
+                       'reason': 'Verified remaining meals and portions; review before saving.' if passed else
                        'No passing adjustment found within bounded catalog and portion search. Targets and saved menu remain unchanged.'}}
 
 

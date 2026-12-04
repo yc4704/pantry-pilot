@@ -15,7 +15,7 @@ def load_catalog(directory=DATA_DIR):
     catalog = {key: json.loads((Path(directory) / f'{key}.json').read_text(encoding='utf-8'))
                for key in ('ingredients', 'recipes')}
     quality_rules = {}
-    for filename in ('reviewed_supplement.json', 'quick_supplement.json', 'internal_batch2.json'):
+    for filename in ('reviewed_supplement.json', 'quick_supplement.json', 'internal_batch2.json', 'fitness_supplement.json'):
         supplement = Path(directory) / filename
         if not supplement.exists():
             continue
@@ -182,7 +182,7 @@ def assess(profile: Profile, meals: list[Meal], catalog, day_types=None):
     if any(r.get('nutrition_evidence') for r in selected_recipes):
         warnings.append('USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.')
     if any(r.get('components') for r in selected_recipes):
-        warnings.append('Combined meals are app-authored portions, not original source recipes. Rice and eggs are already cooked; unknown total preparation time fails any time-limit filter.')
+        warnings.append('Combined meals are app-authored portions, not original source recipes. Follow each recipe\'s cooked-food prerequisites; assembly times are estimates. Unknown total preparation time fails any time-limit filter.')
     if profile.cuisine_preference:
         available = {r.get('cuisine', 'general').lower() for r in catalog['recipes']}
         if not any(profile.cuisine_preference.lower() in cuisine for cuisine in available):

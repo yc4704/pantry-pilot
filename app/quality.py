@@ -32,7 +32,7 @@ def quality_assessment(profile, meals, catalog, day_types=None):
         return None
     lookup = {r['id']: r for r in catalog['recipes']}
     errors, details = [], []
-    counts, main_counts, family_counts = Counter(), Counter(), Counter()
+    counts, main_counts, family_counts, breakfast_families = Counter(), Counter(), Counter(), Counter()
     daily = defaultdict(list)
     slot_days = {}
     def add(code, message, **extra):
@@ -50,6 +50,8 @@ def quality_assessment(profile, meals, catalog, day_types=None):
         if meal.meal != 'breakfast':
             main_counts[recipe['id']] += 1
             family_counts[fam] += 1
+        else:
+            breakfast_families[fam] += 1
         if not rule:
             add('portion_policy_missing', label + ' has no reviewed meal portion range.', day=meal.day)
         else:
@@ -73,6 +75,9 @@ def quality_assessment(profile, meals, catalog, day_types=None):
     for fam, count in family_counts.items():
         if count > policy['main_repeat_limit'] and fam in grouped_families:
             add('family_repetition', f'{fam} variants appear {count} times; combined main-meal limit is {policy["main_repeat_limit"]}.')
+    for fam, count in breakfast_families.items():
+        if count > policy['breakfast_repeat_limit'] and fam in grouped_families:
+            add('family_repetition', f'{fam} variants appear {count} times at breakfast; combined breakfast limit is {policy["breakfast_repeat_limit"]}.')
     for day, families in daily.items():
         if len(families) != len(set(families)):
             add('same_day_repeat', f'Day {day}: choose different recipes/meal families within the day.', day=day)

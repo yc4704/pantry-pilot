@@ -1,0 +1,87 @@
+{
+  "release": "USDA SR Legacy April 2018",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "foods": [
+    {
+      "fdc_id": 168878,
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "per_100g": {
+        "protein_g": 2.69,
+        "fat_g": 0.28,
+        "carbs_g": 28.17,
+        "kcal": 130.0
+      }
+    },
+    {
+      "fdc_id": 170567,
+      "description": "Nuts, almonds",
+      "per_100g": {
+        "protein_g": 21.15,
+        "fat_g": 49.93,
+        "carbs_g": 21.55,
+        "kcal": 579.0
+      }
+    },
+    {
+      "fdc_id": 170894,
+      "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "per_100g": {
+        "protein_g": 10.19,
+        "fat_g": 0.39,
+        "carbs_g": 3.6,
+        "kcal": 59.0
+      }
+    },
+    {
+      "fdc_id": 171267,
+      "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+      "per_100g": {
+        "protein_g": 3.3,
+        "carbs_g": 4.8,
+        "kcal": 50.0,
+        "fat_g": 1.98
+      }
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "per_100g": {
+        "fat_g": 3.57,
+        "carbs_g": 0.0,
+        "kcal": 165.0,
+        "protein_g": 31.02
+      }
+    },
+    {
+      "fdc_id": 172688,
+      "description": "Bread, whole-wheat, commercially prepared",
+      "per_100g": {
+        "fat_g": 3.5,
+        "carbs_g": 42.71,
+        "kcal": 252.0,
+        "protein_g": 12.45
+      }
+    },
+    {
+      "fdc_id": 173735,
+      "description": "Beans, black, mature seeds, cooked, boiled, without salt",
+      "per_100g": {
+        "fat_g": 0.54,
+        "carbs_g": 23.71,
+        "kcal": 132.0,
+        "protein_g": 8.86
+      }
+    },
+    {
+      "fdc_id": 173944,
+      "description": "Bananas, raw",
+      "per_100g": {
+        "carbs_g": 22.84,
+        "kcal": 89.0,
+        "protein_g": 1.09,
+        "fat_g": 0.33
+      }
+    }
+  ]
+}
