@@ -198,6 +198,13 @@ class Store:
                     'checkin': self._checkin(db, day),
                     'draft_id': draft['id'] if draft else None, 'undated': undated}
 
+    def groceries_snapshot(self, week_start):
+        """Approved plan, its week's logs and the current settings, read together."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN')
+            return {'plan': self._week_plan(db, week_start), 'week_logs': self._week_logs(db, week_start),
+                    'settings': self._settings(db)}
+
     def write_log(self, day, week_start, meal, version, make_record, adjust_pantry=None):
         """Check plan version, save its consumption snapshot and adjust the pantry in one transaction.
 

@@ -18,7 +18,7 @@ from .chat import respond
 from .replacements import replacement, replacement_options
 from .checkins import post_checkin, assess_saved
 from .calendar import plan_calendar, monday
-from .daily import today_view, put_log, context as daily_context
+from .daily import today_view, put_log, remaining_groceries, context as daily_context
 from .store import Store, Conflict
 from .vision import ZhipuVision, VisionError, api_key, MAX_IMAGE_BYTES, MODEL as VISION_MODEL
 
@@ -118,6 +118,11 @@ def create_app(catalog=None, db_path=None, model=None):
         return {'week_start': week_start, 'plan': plan, 'logs': snapshot['week_logs'],
                 'status': 'approved' if plan else ('draft' if snapshot['draft_id'] else 'none'),
                 'draft_id': snapshot['draft_id']}
+
+    @app.get('/api/groceries')
+    def groceries(week_start: str | None = None, timezone: str | None = None):
+        # Remaining unlogged meals from today on, against the current pantry (not the plan snapshot).
+        return remaining_groceries(store, catalog, week_start, timezone)
 
     @app.post('/api/assess')
     def check(payload: PlanInput):

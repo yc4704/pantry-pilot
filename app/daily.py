@@ -5,6 +5,7 @@ log keeps `pantry_used` so that changing the portion or undoing the log restores
 Spices (catalog unit `tsp`) are tracked as have/don't have and are never deducted. Pantry items that
 reach 0 are removed; restoring re-adds them.
 """
+from datetime import timedelta
 import uuid
 
 from . import calendar
@@ -101,6 +102,45 @@ def put_log(store, catalog, payload):
 
     return store.write_log(payload.date, start.isoformat(), payload.meal, payload.plan_version,
                            make_record, adjust_pantry)
+
+
+def remaining_groceries(store, catalog, week_start=None, timezone=None):
+    """Groceries for the approved plan's unlogged meals from today on, against the current pantry.
+
+    Unlike the plan's frozen assessment, this uses the saved settings pantry and prices, so logging a
+    meal or putting shopping on the shelf changes the list. Totals ignore coverage and nutrition checks.
+    """
+    zone = calendar.zone_name(timezone)
+    start = calendar.parse_date(week_start) if week_start else calendar.monday(calendar.local_today(zone))
+    if start.weekday() != 0:
+        raise ValueError('week_start must be a Monday.')
+    snapshot = store.groceries_snapshot(start.isoformat())
+    plan, settings = snapshot['plan'], snapshot['settings']
+    saved = settings['profile']
+    result = {'week_start': start.isoformat(), 'timezone': zone, 'plan_version': None,
+              'settings_version': settings['version'], 'budget': saved['budget'],
+              'groceries': [], 'estimated_purchase_cost': 0.0, 'meals': []}
+    if plan is None:
+        return result
+    today = calendar.local_today(calendar.zone_name(plan.get('timezone') or zone))
+    logged = {(row['date'], row['meal']) for row in snapshot['week_logs']}
+    remaining = []
+    for meal in plan['meals']:
+        day = (start + timedelta(days=meal['day'] - 1)).isoformat()
+        if day >= today.isoformat() and (day, meal['meal']) not in logged:
+            remaining.append((day, Meal(**meal)))
+    profile = Profile(**{**plan['profile'], 'pantry': saved['pantry'], 'prices': saved['prices']})
+    checked = assess(profile, [meal for _, meal in remaining], catalog, plan.get('day_types'))
+    recipes = {r['id']: r for r in catalog['recipes']}
+    uses = {}
+    for day, meal in remaining:
+        for row in recipes[meal.recipe_id]['ingredients'] if meal.recipe_id in recipes else []:
+            uses.setdefault(row['ingredient_id'], []).append({'date': day, 'meal': meal.meal, 'recipe_id': meal.recipe_id})
+    result.update(plan_version=plan['version'], estimated_purchase_cost=checked['estimated_purchase_cost'],
+                  groceries=[{**row, 'meals': uses.get(row['ingredient_id'], [])} for row in checked['groceries']],
+                  meals=[{'date': day, 'meal': meal.meal, 'recipe_id': meal.recipe_id, 'servings': meal.servings}
+                         for day, meal in remaining])
+    return result
 
 
 def today_view(store, catalog, date=None, timezone=None):
