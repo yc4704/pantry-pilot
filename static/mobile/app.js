@@ -3,6 +3,10 @@
 // Any change to the saved menu goes through proposal -> user confirms -> /approve.
 import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
+import {
+  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry,
+  splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS,
+} from './food.js';
 
 const $view = document.getElementById('view');
 const $nav = document.getElementById('nav');
@@ -19,7 +23,8 @@ const state = {
   catalog: null, recipes: {}, ingredients: {}, policy: {},
   today: null,
   weekStart: null,
-  chat: { id: null, version: 0, messages: [] },
+  chat: { id: null, version: 0, messages: [], loaded: false, context: null },
+  bought: [],  // "Put on shelf" this session, newest first; client-side only, for Undo
 };
 
 // ---------- helpers ----------
@@ -84,9 +89,10 @@ function toast(message, { action, onAction, error = false, ms = 4000 } = {}) {
 }
 const toastError = e => toast(e instanceof ApiError ? e.message : 'Something went wrong.', { error: true, ms: 6000 });
 
-function closeSheet() { $overlay.innerHTML = ''; }
+function closeSheet() { $overlay.innerHTML = ''; document.body.classList.remove('sheet-open'); }
 function openSheet(html, bind) {
   document.querySelector('.toast')?.remove();
+  document.body.classList.add('sheet-open');
   $overlay.innerHTML = `<div class="sheet-backdrop"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
   const backdrop = $overlay.firstElementChild;
   backdrop.addEventListener('click', e => { if (e.target === backdrop) closeSheet(); });
@@ -220,7 +226,7 @@ async function renderToday() {
       ${t.meals.map(m => mealRow(m, t)).join('')}</section>
     <section class="quick">
       <a href="#/avo"><span class="q-icon" style="background:var(--mint)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3F7D1C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><strong>Ask Avo</strong><span class="d">Swap a meal, check today</span></a>
-      <a href="#/shop"><span class="q-icon" style="background:#FCEFD6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5731A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><strong>Groceries</strong><span class="d">What to buy this week</span></a>
+      <a href="#/kitchen/buy"><span class="q-icon" style="background:#FCEFD6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5731A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><strong>To buy</strong><span class="d">What's left to shop this week</span></a>
     </section>`;
   bindToday(t);
 }
@@ -305,9 +311,9 @@ function bindToday(t) {
     b.disabled = true;
     const meal = b.dataset.log;
     try {
-      await api.logMeal({ date: t.date, meal, portion: 1, plan_version: t.plan_version });
+      const saved = await api.logMeal({ date: t.date, meal, portion: 1, plan_version: t.plan_version });
       await route();
-      toast(`Logged ${meal} · full portion`, {
+      toast(`Logged ${meal}${shelfNote(saved)}`, {
         action: 'Undo', ms: 5000, onAction: async () => {
           try { await api.undoMeal({ date: t.date, meal, plan_version: t.plan_version }); await route(); }
           catch (e) { toastError(e); }
@@ -343,70 +349,112 @@ async function doCheckin(t, result) {
 }
 
 // ================= MEAL DETAIL =================
+const shelfNote = saved => {
+  const n = (saved?.pantry_used || []).length;
+  return n ? ` · ${n} item${n === 1 ? '' : 's'} off your shelf` : '';
+};
+const pantryMap = items => Object.fromEntries((items || []).map(i => [i.ingredient_id, i.quantity]));
+const ateLabel = p => (+p === 1 ? 'Ate it all' : `Ate ${portionLabel(p)}`);
+
 async function renderMeal(slot) {
   await ensureCatalog();
-  const t = await api.today();
+  const [t, pantry] = await Promise.all([api.today(), api.pantry().catch(() => null)]);
   state.today = t;
   const m = t.meals?.find(x => x.meal === slot);
   if (!m) { location.hash = '#/today'; return; }
   const r = state.recipes[m.recipe_id] || {};
   const log = m.log;
   const rule = state.policy[m.recipe_id] || { min: 0.25, max: 4 };
-  let portion = log ? log.portion : 1;
+  const have = pantryMap(pantry?.items);
   let servings = m.servings;
+  let pop = null;  // 'log' | 'servings' | null
   const allergens = (r.allergens || []).length ? `contains ${r.allergens.join(', ').replace(/_/g, ' ')}` : 'no listed allergens';
-
-  const ingredients = (r.ingredients || []).map(i => {
-    const ing = state.ingredients[i.ingredient_id] || {};
-    return `<li>${esc(cleanTitle(ing.name || i.ingredient_id))} · ${num(i.quantity * m.servings, 2)} ${esc(i.unit)}</li>`;
-  }).join('');
-  const steps = (Array.isArray(r.instructions) ? r.instructions : [r.instructions]).filter(Boolean).map(s => `<li>${esc(s)}</li>`).join('');
   const source = r.source_url ? (() => { try { return new URL(r.source_url).hostname.replace(/^www\./, ''); } catch { return 'source'; } })() : '';
+  const where = `${DAY_SHORT[t.day - 1]} ${m.meal}`;
+
+  // Ingredients for the planned servings: recipe quantities are for source_servings.
+  const items = uniqueLabels((r.ingredients || []).map(row => {
+    const ing = state.ingredients[row.ingredient_id] || {};
+    const info = foodInfo(row.ingredient_id, ing);
+    const need = ingredientAmount(row, m.servings, r);
+    const onShelf = info.spice ? (have[row.ingredient_id] || 0) > 0 : (have[row.ingredient_id] || 0) >= need - 1e-6;
+    return { ...info, need, onShelf, keywords: ingredientKeywords(ing, row.ingredient_id) };
+  }));
+  const mains = items.filter(i => !i.spice), spices = items.filter(i => i.spice);
+  const toBuy = items.filter(i => !i.onShelf).length;
+  const { note, steps } = splitSteps(r.instructions);
+  const done = new Set();
+
+  const shelf = () => `<section class="card"><div class="row-between"><h2>What you'll need</h2><span class="small muted">for ${servingsLabel(m.servings)}</span></div>
+    <div class="mini-shelf">${mains.map(i => `<div class="mbasket${!log && !i.onShelf ? ' missing' : ''}">
+        <span class="memoji">${i.emoji}</span><span class="mname">${esc(i.label)}</span><span class="mamt">${esc(formatAmount(i.need, i.unit))}</span>
+        ${log ? '' : `<span class="mbadge ${i.onShelf ? 'ok' : 'buy'}">${i.onShelf ? '✓' : '🛒 Buy'}</span>`}</div>`).join('')}</div>
+    ${spices.length ? `<div class="jars">${spices.map(i => `<span class="jar${!log && !i.onShelf ? ' missing' : ''}" title="${esc(formatAmount(i.need, i.unit))}">${i.emoji} ${esc(i.label)}${log ? '' : (i.onShelf ? ' ✓' : ' 🛒')}</span>`).join('')}</div>` : ''}
+    ${log ? '<p class="small muted" style="margin:10px 0 0">Logged — what you used has come off your shelf.</p>'
+      : toBuy ? `<p style="margin:10px 0 0"><a class="small" style="font-weight:800" href="#/kitchen/buy">🛒 ${toBuy} item${toBuy === 1 ? ' is' : 's are'} on your To buy list ›</a></p>`
+      : '<p class="small muted" style="margin:10px 0 0">Everything is on your shelf.</p>'}</section>`;
+
+  const stepHtml = (text, i) => {
+    const parts = stepParts(text, items);
+    const body = parts.map(p => p.text !== undefined ? esc(p.text)
+      : p.duration ? `<span class="tchip">⏱ ${esc(p.duration)}</span>`
+      : `<span class="ichip">${p.emoji} ${esc(p.label)}</span>`).join('');
+    return `<li class="rstep${done.has(i) ? ' done' : ''}"><span class="tile">${stepEmoji(text, parts)}<i>${i + 1}</i></span>
+      <p>${body}</p><input type="checkbox" data-step="${i}" ${done.has(i) ? 'checked' : ''} aria-label="Step ${i + 1} done"></li>`;
+  };
+  const recipeCard = () => `<section class="recipe-card"><header><span>📖 Recipe</span><span class="small">${servingsLabel(m.servings)}${r.minutes ? ` · ${r.minutes} min` : ''}</span></header>
+    <div class="paper">${note ? `<p class="rnote">${esc(note)}</p>` : ''}
+      ${steps.length ? `<ol class="rsteps">${steps.map(stepHtml).join('')}</ol>` : '<p class="small muted">No steps listed for this recipe.</p>'}
+      <p class="small muted" style="margin:12px 0 0">${source ? `Source: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(source)}</a> · ` : ''}nutrition from source labels and USDA estimates, not lab-measured.</p></div></section>`;
+
+  const popover = () => {
+    if (pop === 'log') return `<div class="popover" role="dialog" aria-label="How much did you eat?"><p class="ptitle">How much did you eat?</p>
+      <div class="portions">${PORTIONS.map(([v, l]) => `<button type="button" data-portion="${v}" aria-pressed="${log?.portion === v}">${l}</button>`).join('')}</div>
+      ${log ? '<p class="center" style="margin:10px 0 0"><button class="ghost" type="button" id="unlog" style="color:var(--coral)">Remove log</button></p>' : ''}</div>`;
+    if (pop === 'servings') return `<div class="popover" role="dialog" aria-label="Planned servings"><p class="ptitle">Planned servings</p>
+      <div class="row-between"><div class="stepper"><button type="button" id="minus" aria-label="Fewer servings">−</button><output id="serv">${num(servings, 2)}</output><button type="button" id="plus" aria-label="More servings">+</button></div>
+      <button class="pill primary" type="button" id="check-serv" ${servings === m.servings ? 'disabled' : ''}>Check</button></div>
+      <p class="small muted" style="margin:8px 0 0">Reviewed range ${num(rule.min, 2)}–${num(rule.max, 2)}. Avo re-checks today's targets before saving.</p></div>`;
+    return '';
+  };
 
   const draw = () => {
-    const preview = { kcal: m.planned.kcal * portion, protein_g: m.planned.protein_g * portion };
-    const sameAsLog = log && log.portion === portion;
     $view.innerHTML = `<header class="top"><div><button class="back" type="button" id="back">${ICONS.back}Today</button>
         <p class="kicker" style="margin-top:6px">${esc(longDate(t.date))}${t.day_type ? ' · ' + cap(t.day_type) + ' day' : ''}</p></div></header>
-      <section class="card"><span class="slot small muted" style="font-weight:800">${cap(slot)}</span>
+      <section class="card hero"><span class="slot small muted" style="font-weight:800">${cap(slot)}</span>
         <h2 style="font-size:22px;margin-top:2px">${esc(cleanTitle(m.title))}</h2>
         <p class="sub" style="margin-bottom:0">Planned ${servingsLabel(m.servings)} · ${esc(allergens)}${r.minutes ? ` · ${r.minutes} min` : ''}</p>
         <div class="stats"><div><b>${num(m.planned.kcal)}</b><span>kcal</span></div><div><b>${num(m.planned.protein_g)} g</b><span>protein</span></div>
-          <div><b>${num(m.planned.carbs_g)} g</b><span>carbs</span></div><div><b>${num(m.planned.fat_g)} g</b><span>fat</span></div></div></section>
-      ${t.editable ? `<section class="card"><h2>How much did you eat?</h2><p class="sub">Of the planned ${servingsLabel(log ? log.planned_servings : m.servings)}</p>
-        <div class="portions" role="radiogroup" aria-label="Portion eaten">${PORTIONS.map(([v, l]) =>
-          `<button type="button" role="radio" aria-pressed="${v === portion}" aria-checked="${v === portion}" data-portion="${v}">${l}</button>`).join('')}</div>
-        <p class="small muted center" style="margin:12px 0">${log ? `Logged ${portionLabel(log.portion)} · ${num(log.eaten.kcal)} kcal so far` : `Adds about ${num(preview.kcal)} kcal and ${num(preview.protein_g)} g protein to today`}</p>
-        <button class="pill primary block" type="button" id="log" ${sameAsLog ? 'disabled' : ''}>${sameAsLog ? `${ICONS.check}Logged ${portionLabel(portion)}` : `Log ${portionLabel(portion)} portion`}</button>
-        ${log ? '<p class="center" style="margin:10px 0 0"><button class="ghost" type="button" id="unlog" style="color:var(--coral)">Remove log</button></p>' : '<p class="small muted center" style="margin:10px 0 0">Not eaten yet</p>'}
-      </section>` : ''}
-      ${t.editable && !log ? `<section class="card"><h2>Change this meal</h2>
-        <div class="row-between" style="margin-top:12px"><span style="font-weight:700">Planned servings</span>
-          <div class="stepper"><button type="button" id="minus" aria-label="Fewer servings">−</button><output id="serv">${num(servings, 2)}</output><button type="button" id="plus" aria-label="More servings">+</button></div></div>
-        <p class="small muted" style="margin:8px 0 12px">Reviewed range ${num(rule.min, 2)}–${num(rule.max, 2)}. Avo re-checks today's targets before saving.</p>
-        <button class="pill block" type="button" id="check-serv" ${servings === m.servings ? 'disabled' : ''}>Check this change</button>
-        <button class="pill primary block" type="button" id="swap" style="margin-top:10px">Swap this meal with Avo</button></section>` : ''}
-      <section class="card"><h2>Recipe</h2><p class="sub">For ${servingsLabel(m.servings)}</p><ul class="list">${ingredients}</ul>
-        ${steps ? `<h2 style="margin-top:14px;font-size:16px">Steps</h2><ol class="list">${steps}</ol>` : ''}
-        <p class="small muted" style="margin:12px 0 0">${source ? `Source: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(source)}</a> · ` : ''}nutrition from source labels and USDA estimates, not lab-measured.</p></section>`;
+          <div><b>${num(m.planned.carbs_g)} g</b><span>carbs</span></div><div><b>${num(m.planned.fat_g)} g</b><span>fat</span></div></div>
+        ${log ? `<p class="small" style="margin:10px 0 0"><b>Eaten:</b> ${portionLabel(log.portion)} · ${num(log.eaten.kcal)} kcal · ${num(log.eaten.protein_g)} g protein</p>` : ''}
+        ${t.editable ? `<div class="actrow">
+          <button type="button" class="act${log ? ' on' : ''}" id="act-log" aria-expanded="${pop === 'log'}">✓ ${log ? ateLabel(log.portion) : 'Log meal'}</button>
+          <button type="button" class="act" id="act-serv" aria-expanded="${pop === 'servings'}" ${log ? 'disabled' : ''}>× ${servingsLabel(m.servings)} ▾</button>
+          <button type="button" class="act" id="act-swap" ${log ? 'disabled' : ''}>🔄 Swap</button></div>
+          ${log ? '<p class="small muted" style="margin:8px 0 0">Already eaten — remove the log to change it.</p>' : ''}${popover()}`
+          : '<p class="small muted" style="margin:10px 0 0">Logging and changes are only open for today.</p>'}
+      </section>${shelf()}${recipeCard()}`;
     bind();
   };
 
   const bind = () => {
     document.getElementById('back').onclick = () => { location.hash = '#/today'; };
-    $view.querySelectorAll('[data-portion]').forEach(b => b.onclick = () => { portion = +b.dataset.portion; draw(); });
-    const logBtn = document.getElementById('log');
-    if (logBtn) logBtn.onclick = async () => {
-      logBtn.disabled = true;
+    const toggle = (id, name) => { const b = document.getElementById(id); if (b) b.onclick = () => { pop = pop === name ? null : name; servings = m.servings; draw(); }; };
+    toggle('act-log', 'log'); toggle('act-serv', 'servings');
+    const swap = document.getElementById('act-swap');
+    if (swap) swap.onclick = () => openSwapSheet(t, m);
+    $view.querySelectorAll('[data-portion]').forEach(b => b.onclick = async () => {
+      const portion = +b.dataset.portion;
+      $view.querySelectorAll('[data-portion]').forEach(x => { x.disabled = true; });
       try {
-        await api.logMeal({ date: t.date, meal: slot, portion, plan_version: t.plan_version });
-        toast(`Logged ${slot} · ${portionLabel(portion)}`);
-        location.hash = '#/today';
-      } catch (e) { toastError(e); logBtn.disabled = false; }
-    };
+        const saved = await api.logMeal({ date: t.date, meal: slot, portion, plan_version: t.plan_version });
+        await renderMeal(slot);
+        toast(`Logged ${slot} · ${portionLabel(portion)}${shelfNote(saved)}`);
+      } catch (e) { toastError(e); renderMeal(slot); }
+    });
     const unlog = document.getElementById('unlog');
     if (unlog) unlog.onclick = async () => {
-      try { await api.undoMeal({ date: t.date, meal: slot, plan_version: t.plan_version }); toast(`Removed ${slot} log`); renderMeal(slot); }
+      try { await api.undoMeal({ date: t.date, meal: slot, plan_version: t.plan_version }); await renderMeal(slot); toast(`Removed ${slot} log · put back on your shelf`); }
       catch (e) { toastError(e); }
     };
     const step = d => { servings = Math.min(rule.max, Math.max(rule.min, Math.round((servings + d) * 4) / 4)); draw(); };
@@ -414,18 +462,79 @@ async function renderMeal(slot) {
     const plus = document.getElementById('plus'); if (plus) plus.onclick = () => step(0.25);
     const check = document.getElementById('check-serv');
     if (check) check.onclick = () => proposeServings(t, m, servings);
-    const swap = document.getElementById('swap');
-    if (swap) swap.onclick = async () => {
-      busy('Avo is looking for a swap…');
-      try {
-        const p = await api.replaceMeal({ date: t.date, meal: slot, plan_version: t.plan_version });
-        showProposal(p, {
-          title: p.replacement_found ? `New ${slot} idea` : 'No swap found',
-          intro: p.replacement_found ? 'Picked from reviewed recipes and re-checked against your targets.' : 'Your saved menu is unchanged.',
-          onDone: ok => { if (ok) location.hash = '#/today'; },
-        });
-      } catch (e) { closeSheet(); toastError(e); }
-    };
+    $view.querySelectorAll('[data-step]').forEach(box => box.onchange = () => {
+      const i = +box.dataset.step;
+      if (box.checked) done.add(i); else done.delete(i);
+      box.closest('.rstep').classList.toggle('done', box.checked);
+    });
+  };
+  draw();
+}
+
+// Swap: 3 verified options from the backend; shelf/buy badges use the current pantry and catalog prices.
+async function openSwapSheet(t, m) {
+  busy('Avo is finding verified swaps…');
+  let res, pantry, profile;
+  try {
+    [res, pantry, profile] = await Promise.all([
+      api.replaceOptions({ date: t.date, meal: m.meal, plan_version: t.plan_version }), api.pantry(), api.profile()]);
+  } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); return; }
+  const have = pantryMap(pantry.items);
+  const prices = profile.profile?.prices || {};
+  const shelfInfo = (recipeId, servings) => {
+    const recipe = state.recipes[recipeId];
+    if (!recipe) return '';
+    const mains = recipe.ingredients.filter(row => !isSpice(state.ingredients[row.ingredient_id]));
+    let short = 0, cost = 0, priced = true;
+    for (const row of mains) {
+      const gap = ingredientAmount(row, servings, recipe) - (have[row.ingredient_id] || 0);
+      if (gap <= 1e-6) continue;
+      short += 1;
+      const price = prices[row.ingredient_id] ?? state.ingredients[row.ingredient_id]?.price_per_unit;
+      if (price === undefined || price === null) priced = false; else cost += gap * price;
+    }
+    return short ? `🛒 Buy ${short}${priced ? ` · ${money(cost)}` : ''}` : `🧺 ${mains.length}/${mains.length} on shelf`;
+  };
+  const cur = res.current;
+  let picked = null;
+  const label = `${DAY_SHORT[t.day - 1]} ${m.meal}`;
+  const card = o => {
+    const diff = o.kcal - cur.kcal;
+    return `<button type="button" class="swap-opt" data-pick="${esc(o.recipe_id)}" aria-pressed="${picked === o.recipe_id}">
+      <span class="stitle">${esc(cleanTitle(o.title))}</span>
+      <span class="sline"><b>${num(o.kcal)} kcal</b> · ${num(o.protein_g)} g protein <span class="sdiff ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${num(Math.abs(diff))} kcal vs now</span></span>
+      <span class="sline muted">× ${servingsLabel(o.servings)}${o.minutes ? ` · ${num(o.minutes)} min` : ''} · ${shelfInfo(o.recipe_id, o.servings)}</span></button>`;
+  };
+  const draw = () => {
+    openSheet(`<h2>Swap ${esc(label)}</h2>
+      <p class="muted small" style="margin:4px 0 12px">Now: ${esc(cleanTitle(cur.title))} · ${num(cur.kcal)} kcal · ${num(cur.protein_g)} g protein. Each option is re-checked against today's targets.</p>
+      ${res.options.length ? `<div class="swap-list">${res.options.map(card).join('')}</div>`
+        : '<div class="notice warn" style="margin:0">No verified swap fits today\'s targets with the current recipes.</div>'}
+      <p class="center" style="margin:14px 0 0"><button class="ghost" type="button" id="to-avo">None of these? Tell Avo what you feel like ›</button></p>
+      <div class="actions"><button class="pill" type="button" id="swap-cancel">Keep my meal</button>
+        ${res.options.length ? `<button class="pill primary" type="button" id="swap-save" ${picked ? '' : 'disabled'}>Confirm &amp; save</button>` : ''}</div>`, sheet => {
+      sheet.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { picked = b.dataset.pick; draw(); });
+      sheet.querySelector('#swap-cancel').onclick = closeSheet;
+      sheet.querySelector('#to-avo').onclick = () => {
+        state.chat.context = { date: t.date, meal: m.meal, label, title: cleanTitle(m.title) };
+        closeSheet();
+        location.hash = '#/avo';
+      };
+      const save = sheet.querySelector('#swap-save');
+      if (save) save.onclick = async () => {
+        save.disabled = true; save.textContent = 'Saving…';
+        try {
+          const p = await api.replaceMeal({ date: t.date, meal: m.meal, plan_version: t.plan_version, recipe_id: picked });
+          if (!p.replacement_found || !p.assessment?.passed) {
+            closeSheet(); toast('That swap no longer fits today. Your meal is unchanged — try again.', { error: true, ms: 6000 }); return;
+          }
+          const ok = await approveProposal(p);
+          closeSheet();
+          if (ok) { toast(`Saved. ${cap(m.meal)} is now ${cleanTitle(state.recipes[picked]?.title || '')}.`); location.hash = '#/today'; }
+          else route();
+        } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); }
+      };
+    });
   };
   draw();
 }
@@ -507,7 +616,7 @@ async function renderWeek() {
   $view.innerHTML = `${head}<div class="days" role="list">${daysStrip}</div>
     <div class="week-pet">${avo(mood, { width: 86 })}<div class="bubble left"><p class="big" style="font-size:17px">${okCount} of 7 days on target</p>
       <p class="note">${esc(tidy(firstBad) || (draft ? 'Looks good. Confirm to save this week.' : 'Nice work — your week is set.'))}</p></div></div>
-    <a class="card" href="#/shop" style="display:block;text-decoration:none;color:inherit"><div class="row-between"><h2 style="font-size:16px">Groceries to buy</h2>
+    <a class="card" href="#/kitchen/buy" style="display:block;text-decoration:none;color:inherit"><div class="row-between"><h2 style="font-size:16px">Groceries to buy</h2>
       <span style="font-weight:800">${money(a.estimated_purchase_cost)}${budget ? ` <span class="muted small">of ${money(budget)}</span>` : ''}</span></div>
       <p class="sub" style="margin-bottom:0">After using your pantry · scenario prices, not store totals ›</p></a>
     <section class="card">${rows}</section>${how}
@@ -555,30 +664,263 @@ async function generateWeek(ws) {
   }
 }
 
-// ================= SHOP =================
-async function renderShop() {
-  if (!state.weekStart) state.weekStart = state.today?.week_start || mondayOf(isoDate(new Date()));
-  const res = await api.week(state.weekStart);
-  const plan = res.plan;
-  const head = `<header class="top"><div><p class="kicker">${esc(shortDate(state.weekStart))} – ${esc(shortDate(addDays(state.weekStart, 6)))}</p><h1>Groceries</h1></div></header>`;
-  if (!plan) {
-    $view.innerHTML = `${head}<div class="empty">${avo('happy', { width: 120 })}<p>Save a plan for this week and your grocery list shows up here.</p>
-      <a class="pill primary" href="#/week" style="text-decoration:none">Go to week</a></div>`;
-    return;
+// ================= KITCHEN =================
+// Pantry writes always refetch first and apply the change to the latest items, because every meal log
+// also changes the pantry and the settings version. One retry covers a log landing in between.
+async function changePantry(change) {
+  for (let attempt = 0; ; attempt++) {
+    const fresh = await api.pantry();
+    try { return await api.savePantry({ version: fresh.version, items: change(fresh.items) }); }
+    catch (e) { if (!e.conflict || attempt) throw e; }
   }
-  const a = plan.assessment || {};
-  const items = (a.groceries || []).filter(g => g.to_buy > 0).sort((x, y) => y.estimated_cost - x.estimated_cost);
-  const fromPantry = (a.groceries || []).filter(g => g.pantry_used > 0).length;
-  const budget = plan.profile?.budget;
-  const over = budget && a.estimated_purchase_cost > budget;
-  $view.innerHTML = `${head}
-    <section class="card"><div class="row-between"><div><p class="small muted" style="margin:0;font-weight:700">Estimated total</p>
-      <p style="margin:2px 0 0;font-size:30px;font-weight:800;${over ? 'color:var(--coral)' : ''}">${money(a.estimated_purchase_cost)}</p></div>
-      ${budget ? `<span class="verdict ${over ? 'bad' : 'ok'}">${over ? 'Over' : 'Within'} ${money(budget)} budget</span>` : ''}</div>
-      <p class="sub" style="margin-bottom:0">${items.length} items to buy${fromPantry ? ` · ${fromPantry} covered by your pantry` : ''}. ${esc(a.budget_basis || '')}</p></section>
-    <section class="card">${items.map(g => `<div class="grocery"><div><b>${esc(cleanTitle(g.name))}</b><div class="amt">${num(g.to_buy, 2)} ${esc(g.unit)}${g.pantry_used ? ` · ${num(g.pantry_used, 2)} from pantry` : ''}</div></div>
-      <span style="font-weight:800">${money(g.estimated_cost)}</span></div>`).join('') || '<p class="muted">Everything is covered by your pantry.</p>'}</section>
-    <p class="small muted" style="margin:12px 20px">Prices are classroom scenario prices or your own quotes, not live store prices. Manage pantry items in the <a href="/">desktop planner</a>.</p>`;
+}
+
+const mealLabel = row => `${DAY_SHORT[(parseDate(row.date).getDay() + 6) % 7]} ${row.meal}`;
+
+async function renderKitchen(view) {
+  await ensureCatalog();
+  const tab = view === 'buy' ? 'buy' : 'shelves';
+  const [g, pantry, t] = await Promise.all([api.groceries(), api.pantry(), api.today().catch(() => null)]);
+  const todayIso = t?.date || isoDate(new Date());
+  const have = pantryMap(pantry.items);
+  const rows = Object.fromEntries((g.groceries || []).map(row => [row.ingredient_id, row]));
+  const ids = new Set([...pantry.items.filter(i => i.quantity > 0).map(i => i.ingredient_id), ...Object.keys(rows)]);
+  const foods = uniqueLabels([...ids].map(id => {
+    const ing = state.ingredients[id] || {};
+    const info = foodInfo(id, ing);
+    const row = rows[id];
+    const qty = have[id] || 0;
+    const level = basketLevel(qty, row ? row.to_buy : 0, info.spice);
+    const needBuy = info.spice ? !(qty > 0) && !!row : (row?.to_buy || 0) > 1e-6;
+    return { ...info, have: qty, row, level, needBuy, today: !!row?.meals?.some(x => x.date === todayIso) };
+  })).sort((a, b) => a.label.localeCompare(b.label));
+  const buy = foods.filter(f => f.needBuy);
+
+  const head = `<header class="top"><div><p class="kicker">${g.plan_version ? `Remaining meals · ${esc(shortDate(g.week_start))} week` : 'No saved plan this week'}</p><h1>Kitchen</h1></div></header>
+    <div class="seg" role="tablist"><a role="tab" href="#/kitchen" aria-selected="${tab === 'shelves'}">Shelves</a>
+      <a role="tab" href="#/kitchen/buy" aria-selected="${tab === 'buy'}">To buy${buy.length ? ` · ${buy.length}` : ''}</a></div>`;
+  const addButtons = `<div class="choices" style="margin-top:12px"><button class="pill primary" type="button" data-scan>📷 Scan with camera</button><button class="pill" type="button" data-manual>✍️ Add manually</button></div>`;
+
+  if (tab === 'shelves') {
+    // Banner: what the most recent meal log took off the shelf, with Undo.
+    const last = (t?.meals || []).map(x => x.log).filter(l => l?.pantry_used?.length).sort((a, b) => (b.logged_at || '').localeCompare(a.logged_at || ''))[0];
+    const banner = last && t.editable ? `<div class="shelf-banner"><span>${cap(last.meal)} took ${last.pantry_used.map(u => {
+        const info = foodInfo(u.ingredient_id, state.ingredients[u.ingredient_id]);
+        return `${info.emoji} ${esc(formatAmount(u.amount, u.unit))} ${esc(info.name.toLowerCase())}`;
+      }).join(', ')} off the shelf.</span><button type="button" id="undo-log">Undo</button></div>` : '';
+    const basket = f => {
+      const fill = f.level === 'full' ? f.emoji.repeat(3) : f.level === 'low' ? f.emoji : '';
+      const amount = f.spice ? (f.have > 0 ? 'Have it' : 'Need it')
+        : f.have > 0 ? `${formatAmount(f.have, f.unit)}${f.needBuy ? ` · buy ${formatAmount(f.row.to_buy, f.unit)}` : ''}`
+        : `Buy ${formatAmount(f.row?.to_buy || 0, f.unit)}`;
+      return `<div class="basket ${f.level}${f.spice ? ' spice' : ''}">${f.today ? '<span class="today-tag">Today</span>' : ''}
+        <span class="fill" aria-hidden="true">${fill}</span><span class="bname">${esc(f.label)}</span><span class="bamt">${esc(amount)}</span></div>`;
+    };
+    const zones = ZONES.map(([zone, title]) => {
+      const list = foods.filter(f => f.zone === zone);
+      return list.length ? `<section class="card zone"><h2>${title}</h2><div class="baskets">${list.map(basket).join('')}</div></section>` : '';
+    }).join('');
+    $view.innerHTML = `${head}${banner}${foods.length ? `
+      <p class="small muted" style="margin:10px 20px 0">Full basket: enough for the rest of this week's meals · one: running low · empty: buy it.</p>${zones}`
+      : `<div class="empty">${avo('happy', { width: 120 })}<p>Your kitchen is empty. Scan your fridge or add what you have, and Avo will track it as you cook.</p></div>`}
+      <section class="card"><h2>Add to your kitchen</h2>${addButtons}</section>`;
+    const undo = document.getElementById('undo-log');
+    if (undo) undo.onclick = async () => {
+      undo.disabled = true;
+      try { await api.undoMeal({ date: last.date, meal: last.meal, plan_version: t.plan_version }); toast(`Removed ${last.meal} log · put back on your shelf`); route(); }
+      catch (e) { toastError(e); route(); }
+    };
+  } else {
+    const leftToBuy = buy.reduce((sum, f) => sum + (f.row?.estimated_cost || 0), 0);
+    const unpriced = buy.some(f => f.row && f.row.estimated_cost === null);
+    const budget = g.budget;
+    const over = budget && leftToBuy > budget;
+    const row = f => {
+      const meals = [...new Map((f.row?.meals || []).map(x => [`${x.date}${x.meal}`, mealLabel(x)])).values()];
+      const amount = f.spice ? 'Need it' : `Buy ${formatAmount(f.row.to_buy, f.unit)}${f.have > 0 ? ` · have ${formatAmount(f.have, f.unit)}` : ''}`;
+      return `<div class="buy-row" data-id="${esc(f.id)}"><label class="buy-main"><input type="checkbox" data-tick="${esc(f.id)}" aria-label="Bought ${esc(f.label)}">
+          <span class="buy-text"><b>${esc(f.label)}</b><span class="small">${esc(amount)}</span>
+          ${meals.length ? `<span class="small muted">${esc(meals.slice(0, 3).join(', '))}${meals.length > 3 ? ` +${meals.length - 3}` : ''}</span>` : ''}</span>
+          <span class="buy-cost">${f.row?.estimated_cost === null ? 'price?' : money(f.row?.estimated_cost)}</span><span class="buy-emoji" aria-hidden="true">${f.emoji}</span></label>
+        <div class="bought-step" hidden></div></div>`;
+    };
+    const groups = SECTIONS.map(([section, title]) => {
+      const list = buy.filter(f => f.section === section);
+      return list.length ? `<h3 class="sec">${title}</h3>${list.map(row).join('')}` : '';
+    }).join('');
+    const bought = state.bought.length ? `<section class="card"><h2>Bought</h2>${state.bought.map((b, i) => `<div class="buy-row done"><div class="buy-main">
+        <span class="buy-text"><b>${esc(b.name)}</b><span class="small">Put ${esc(b.spice ? 'on the spice rack' : formatAmount(b.quantity, b.unit) + ' on the shelf')}</span></span>
+        <button class="ghost" type="button" data-unbuy="${i}">Undo</button><span class="buy-emoji" aria-hidden="true">${b.emoji}</span></div></div>`).join('')}</section>` : '';
+    $view.innerHTML = `${head}
+      <section class="card budget"><div class="row-between"><div><p class="small muted" style="margin:0;font-weight:700">Left to buy</p>
+        <p style="margin:2px 0 0;font-size:30px;font-weight:800;${over ? 'color:var(--coral)' : ''}">${money(leftToBuy)}${unpriced ? '<span class="small muted"> + unpriced</span>' : ''}</p></div>
+        ${budget ? `<span class="verdict ${over ? 'bad' : 'ok'}">of ${money(budget)} weekly budget</span>` : ''}</div>
+        ${budget ? `<div class="bar" style="margin-top:10px"><b style="width:${Math.min(100, leftToBuy / budget * 100).toFixed(1)}%;background:${over ? 'var(--coral)' : 'var(--green)'}"></b></div>` : ''}
+        <p class="sub" style="margin:8px 0 0">For meals not yet eaten from today on, after what's on your shelves. Scenario prices, not store totals.</p></section>
+      ${!g.plan_version ? `<div class="empty">${avo('happy', { width: 110 })}<p>Save a plan for this week and your shopping list shows up here.</p><a class="pill primary" href="#/week" style="text-decoration:none">Go to week</a></div>`
+        : `<section class="card">${groups || '<p class="muted" style="margin:0">Everything for the rest of the week is on your shelves. 🎉</p>'}</section>`}${bought}`;
+
+    $view.querySelectorAll('[data-tick]').forEach(box => box.onchange = () => {
+      const f = foods.find(x => x.id === box.dataset.tick);
+      const panel = box.closest('.buy-row').querySelector('.bought-step');
+      panel.hidden = !box.checked;
+      if (!box.checked) { panel.innerHTML = ''; return; }
+      let qty = f.spice ? Math.max(1, Math.ceil(f.row?.required || 1)) : Math.round(f.row.to_buy * 100) / 100;
+      const draw = () => {
+        panel.innerHTML = f.spice ? `<button class="pill primary" type="button" data-shelve>Put on the spice rack</button>`
+          : `<p class="small" style="margin:0 0 6px;font-weight:800">How much did you buy?</p><div class="row-between">
+            <div class="stepper qty"><button type="button" data-d="-1" aria-label="Less">−</button><input type="number" min="0" step="any" value="${qty}" aria-label="Amount bought in ${esc(f.unit)}"><span class="unit">${esc(f.unit)}</span><button type="button" data-d="1" aria-label="More">+</button></div>
+            <button class="pill primary" type="button" data-shelve ${qty > 0 ? '' : 'disabled'}>Put on shelf</button></div>`;
+        panel.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const st = stepFor(f.unit, qty); qty = Math.max(0, Math.round((qty + st * +b.dataset.d) * 100) / 100); draw(); });
+        const input = panel.querySelector('input');
+        if (input) input.oninput = () => { qty = Math.max(0, +input.value || 0); panel.querySelector('[data-shelve]').disabled = !(qty > 0); };
+        panel.querySelector('[data-shelve]').onclick = async e => {
+          e.currentTarget.disabled = true;
+          const add = { ingredient_id: f.id, quantity: qty, unit: f.unit };
+          try {
+            await changePantry(items => mergePantry(items, [add]));
+            state.bought.unshift({ ...add, name: f.label, emoji: f.emoji, spice: f.spice });
+            await route();
+            toast(`${f.emoji} ${f.label} is on your shelf`, { action: 'Undo', onAction: () => unbuy(0) });
+          } catch (err) { toastError(err); route(); }
+        };
+      };
+      draw();
+    });
+    $view.querySelectorAll('[data-unbuy]').forEach(b => b.onclick = () => unbuy(+b.dataset.unbuy));
+  }
+  $view.querySelectorAll('[data-scan]').forEach(b => b.onclick = openScanSheet);
+  $view.querySelectorAll('[data-manual]').forEach(b => b.onclick = openAddManual);
+}
+
+async function unbuy(index) {
+  const b = state.bought[index];
+  if (!b) return;
+  try {
+    await changePantry(items => subtractPantry(items, [b]));
+    state.bought.splice(index, 1);
+    toast(`Took ${b.name} back off the shelf`);
+  } catch (e) { toastError(e); }
+  route();
+}
+
+// ---------- scan & add manually ----------
+function openScanSheet() {
+  openSheet(`<h2>Add to your kitchen</h2><p class="muted small" style="margin:4px 0 14px">Avo suggests items from a photo; you confirm amounts before anything is saved.</p>
+    <label class="scan-choice"><input type="file" accept="image/*" id="scan-file" class="sr-only">
+      <span class="sc-icon">📷</span><span><b>Scan with camera</b><span class="small muted">Take a photo of your fridge or groceries</span></span></label>
+    <button class="scan-choice" type="button" id="scan-manual"><span class="sc-icon">✍️</span><span><b>Add manually</b><span class="small muted">Search for an ingredient and set the amount</span></span></button>`, sheet => {
+    sheet.querySelector('#scan-file').onchange = e => { const file = e.target.files?.[0]; if (file) scanPhoto(file); };
+    sheet.querySelector('#scan-manual').onclick = openAddManual;
+  });
+}
+
+// Downscale on the device: phone photos are often over the 5 MB limit; JPEG also avoids HEIC.
+async function prepareImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = url; });
+    const canvas = max => {
+      const scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return c;
+    };
+    const blob = await new Promise(resolve => canvas(1600).toBlob(resolve, 'image/jpeg', 0.85));
+    return { blob, thumb: canvas(360).toDataURL('image/jpeg', 0.7) };
+  } catch {
+    throw new ApiError(415, "This photo format can't be read here. Try a JPEG or PNG.");
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function scanPhoto(file) {
+  busy('Avo is looking at your photo…', 'happy');
+  try {
+    const { blob, thumb } = await prepareImage(file);
+    const res = await api.recognize(blob);
+    await ensureCatalog();
+    await loadChat();
+    const rows = (res.items || []).map(item => {
+      const ing = item.ingredient_id ? state.ingredients[item.ingredient_id] : null;
+      return { name: item.name, note: item.note || '', ingredient_id: ing ? item.ingredient_id : null, include: !!ing, quantity: null, unit: ing?.unit || '' };
+    });
+    const matched = rows.filter(r => r.ingredient_id).length;
+    state.chat.messages.push({ who: 'me', image: thumb });
+    state.chat.messages.push({ who: 'avo', scan: { rows, saved: null, skipped: false }, text: !rows.length
+      ? "I couldn't spot any food in that photo. Try a closer shot, or add items manually."
+      : `I spotted ${rows.length} item${rows.length === 1 ? '' : 's'}${matched < rows.length ? ` (${matched} match our recipes)` : ''}. I can't tell amounts from a photo, so add how much you have, then save.` });
+    closeSheet();
+    if (location.hash === '#/avo') route(); else location.hash = '#/avo';
+  } catch (e) {
+    closeSheet();
+    if (e.status === 503) toast(e.message, { error: true, ms: 8000, action: 'Add manually', onAction: openAddManual });
+    else toastError(e);
+  }
+}
+
+async function openAddManual() {
+  await ensureCatalog();
+  let pantry;
+  try { pantry = await api.pantry(); } catch (e) { toastError(e); return; }
+  const have = pantryMap(pantry.items);
+  const all = Object.entries(state.ingredients).map(([id, ing]) => ({ ...foodInfo(id, ing), full: String(ing.name || id).split(' / ').pop().split(';')[0] }))
+    .sort((a, b) => a.full.localeCompare(b.full));
+  let query = '', pick = null, qty = 0;
+  const results = () => {
+    const q = query.trim().toLowerCase();
+    if (!q) return '<p class="small muted" style="margin:10px 2px">Type to search the ingredients our recipes use.</p>';
+    const list = all.filter(f => f.full.toLowerCase().includes(q) || f.id.includes(q.replace(/\s+/g, '_'))).slice(0, 8);
+    return list.length ? list.map(f => `<button type="button" class="am-item" data-am="${esc(f.id)}"><span>${f.emoji}</span><span class="am-name">${esc(f.full)}</span>
+        <span class="small muted">${(have[f.id] || 0) > 0 ? (f.spice ? 'have' : 'have ' + esc(formatAmount(have[f.id], f.unit))) : esc(f.unit)}</span></button>`).join('')
+      : '<p class="small muted" style="margin:10px 2px">No matching ingredient in our recipes.</p>';
+  };
+  const picked = () => {
+    const now = have[pick.id] || 0;
+    if (pick.spice) return `<div class="am-pick"><p class="am-title">${pick.emoji} ${esc(pick.full)}</p>
+      <p class="small muted">${now > 0 ? 'Already on your spice rack.' : 'Spices are tracked as have / don\'t have.'}</p>
+      <div class="actions"><button class="pill" type="button" id="am-back">Back</button><button class="pill primary" type="button" id="am-add" ${now > 0 ? 'disabled' : ''}>Add to kitchen</button></div></div>`;
+    return `<div class="am-pick"><p class="am-title">${pick.emoji} ${esc(pick.full)}</p>
+      <div class="stepper qty" style="justify-content:center;margin:12px 0"><button type="button" data-d="-1" aria-label="Less">−</button>
+        <input type="number" min="0" step="any" value="${qty}" id="am-qty" aria-label="Amount in ${esc(pick.unit)}"><span class="unit">${esc(pick.unit)}</span><button type="button" data-d="1" aria-label="More">+</button></div>
+      <p class="center small" id="am-after">You have ${esc(formatAmount(now, pick.unit))} → <b>${esc(formatAmount(now + qty, pick.unit))}</b> after</p>
+      <div class="actions"><button class="pill" type="button" id="am-back">Back</button><button class="pill primary" type="button" id="am-add" ${qty > 0 ? '' : 'disabled'}>Add to kitchen</button></div></div>`;
+  };
+  const draw = () => {
+    openSheet(`<h2>Add manually</h2>${pick ? picked() : `<input type="search" id="am-q" placeholder="Search ingredients" autocomplete="off" value="${esc(query)}" aria-label="Search ingredients" style="margin-top:12px">
+      <div class="am-results" id="am-results">${results()}</div>`}`, sheet => {
+      const q = sheet.querySelector('#am-q');
+      if (q) {
+        q.focus(); q.setSelectionRange(q.value.length, q.value.length);
+        q.oninput = () => { query = q.value; sheet.querySelector('#am-results').innerHTML = results(); bindResults(sheet); };
+        bindResults(sheet);
+      }
+      const back = sheet.querySelector('#am-back'); if (back) back.onclick = () => { pick = null; draw(); };
+      sheet.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { qty = Math.max(0, Math.round((qty + stepFor(pick.unit, qty) * +b.dataset.d) * 100) / 100); draw(); });
+      const input = sheet.querySelector('#am-qty');
+      if (input) input.oninput = () => {
+        qty = Math.max(0, +input.value || 0);
+        const now = have[pick.id] || 0;
+        sheet.querySelector('#am-after').innerHTML = `You have ${esc(formatAmount(now, pick.unit))} → <b>${esc(formatAmount(now + qty, pick.unit))}</b> after`;
+        sheet.querySelector('#am-add').disabled = !(qty > 0);
+      };
+      const add = sheet.querySelector('#am-add');
+      if (add) add.onclick = async () => {
+        add.disabled = true;
+        const amount = pick.spice ? 1 : qty;
+        try {
+          await changePantry(items => mergePantry(items, [{ ingredient_id: pick.id, quantity: amount, unit: pick.unit }]));
+          closeSheet();
+          toast(`${pick.emoji} Added ${pick.spice ? pick.name : formatAmount(amount, pick.unit) + ' ' + pick.name.toLowerCase()} to your kitchen`);
+          if (location.hash.startsWith('#/kitchen')) route();
+        } catch (e) { toastError(e); add.disabled = false; }
+      };
+    });
+  };
+  const bindResults = sheet => sheet.querySelectorAll('[data-am]').forEach(b => b.onclick = () => {
+    pick = all.find(f => f.id === b.dataset.am); qty = stepFor(pick.unit, 0); draw();
+  });
+  draw();
 }
 
 // ================= ME =================
@@ -610,7 +952,7 @@ async function renderMe() {
         <div class="chips">${ALLERGENS.map(([v, l]) => `<button type="button" class="chip danger" data-allergen="${v}" aria-pressed="${draft.allergens.includes(v)}">${l}</button>`).join('')}</div></div></section>
     <div style="margin:16px"><button class="pill primary block" type="button" id="save">Save settings</button>
       <p class="small muted center" style="margin:10px 0 0">Saving doesn't change this week's saved menu. New targets apply to your next plan.</p></div>
-    <section class="card"><a href="/" class="row-between" style="text-decoration:none;color:inherit"><span style="font-weight:800">Pantry &amp; fridge photo</span><span class="muted">Desktop planner ›</span></a>
+    <section class="card"><a href="#/kitchen" class="row-between" style="text-decoration:none;color:inherit"><span style="font-weight:800">Kitchen &amp; fridge photo</span><span class="muted">Kitchen ›</span></a>
       <div class="row-between" style="margin-top:12px"><span style="font-weight:800">Recipe library</span><span class="muted">${state.catalog ? state.catalog.recipes.length + ' reviewed meals' : 'Reviewed meals'}</span></div></section>`;
 
   $view.querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
@@ -633,6 +975,13 @@ async function renderMe() {
     draft.budget = +document.getElementById('budget').value;
     btn.disabled = true; btn.textContent = 'Saving…';
     try {
+      // Meal logs change the pantry and the settings version: apply these edits onto the latest settings.
+      const fresh = await api.profile();
+      if (fresh.version !== version) {
+        for (const key of ['training_days', 'training_targets', 'rest_targets', 'budget', 'max_minutes', 'allergens']) fresh.profile[key] = draft[key];
+        Object.assign(draft, fresh.profile);
+        version = fresh.version;
+      }
       const saved = await api.saveProfile({ version, profile: draft });
       version = saved.version;
       toast('Saved. New targets apply to your next plan.');
@@ -648,48 +997,149 @@ async function renderMe() {
 function storedChatId() { try { return localStorage.getItem('pp-chat-id'); } catch { return null; } }
 function storeChatId(id) { try { localStorage.setItem('pp-chat-id', id); } catch { /* storage unavailable */ } }
 
-async function renderAvo() {
-  await ensureCatalog();
+// Restores saved text history once. Scan cards and photos are client-side only in v0 and are lost on reload.
+async function loadChat() {
   const c = state.chat;
-  if (!c.messages.length) {
-    const id = storedChatId();
-    if (id) {
-      try {
-        const h = await api.chatHistory(id);
-        c.id = h.conversation_id; c.version = h.version;
-        c.messages = (h.messages || []).map(m => ({ who: m.role === 'user' ? 'me' : 'avo', text: m.content }));
-      } catch { /* expired or missing conversation: start fresh */ }
-    }
-  }
-  $view.innerHTML = `<header class="top"><div class="avo-head">${avoAvatar(48)}<div><p class="kicker">Your meal sidekick</p><h1 style="font-size:24px">Ask Avo</h1></div></div></header>
-    <div class="chat" id="chat"></div>
-    <form class="chat-input" id="chat-form"><input id="chat-text" autocomplete="off" placeholder="Ask about today's meals or a swap…" aria-label="Message Avo" maxlength="1200">
-      <button class="pill primary" type="submit">Send</button></form>`;
-  drawChat();
-  document.getElementById('chat-form').onsubmit = e => { e.preventDefault(); const i = document.getElementById('chat-text'); if (i.value.trim()) sendChat(i.value.trim()); i.value = ''; };
+  if (c.loaded) return;
+  c.loaded = true;
+  const id = storedChatId();
+  if (!id || c.messages.length) return;
+  try {
+    const h = await api.chatHistory(id);
+    c.id = h.conversation_id; c.version = h.version;
+    c.messages = (h.messages || []).map(m => ({ who: m.role === 'user' ? 'me' : 'avo', text: m.content }));
+  } catch { /* expired or missing conversation: start fresh */ }
 }
 
-function drawChat() {
+async function renderAvo() {
+  await ensureCatalog();
+  await loadChat();
+  const ctx = state.chat.context;
+  $view.innerHTML = `<header class="top"><div class="avo-head">${avoAvatar(48)}<div><p class="kicker">Your meal sidekick</p><h1 style="font-size:24px">Ask Avo</h1></div></div></header>
+    <div class="chat" id="chat"></div>
+    <form class="chat-input" id="chat-form">${ctx ? `<div class="ctx-chip"><span>Changing: ${esc(ctx.label)} · ${esc(ctx.title)}</span><button type="button" id="ctx-clear" aria-label="Stop changing this meal">×</button></div>` : ''}
+      <div class="chat-row"><input id="chat-text" autocomplete="off" ${ctx ? '' : 'placeholder="Ask about today\'s meals or a swap…"'} aria-label="Message Avo" maxlength="1200">
+      <button class="pill primary" type="submit">Send</button></div></form>`;
+  drawChat();
+  document.getElementById('chat-form').onsubmit = e => { e.preventDefault(); const i = document.getElementById('chat-text'); if (i.value.trim()) sendChat(i.value.trim()); i.value = ''; };
+  const clear = document.getElementById('ctx-clear');
+  if (clear) clear.onclick = () => { state.chat.context = null; renderAvo(); };
+  if (ctx) document.getElementById('chat-text').focus();
+  bindScanCards(document.getElementById('chat'));
+}
+
+const scanReady = scan => {
+  const chosen = scan.rows.filter(r => r.include && r.ingredient_id);
+  return { chosen, missing: chosen.filter(r => !(r.quantity > 0)).length };
+};
+
+function scanCard(m, i) {
+  const scan = m.scan;
+  if (scan.saved !== null) return `<div class="scan-done">Saved ${scan.saved} item${scan.saved === 1 ? '' : 's'} to your kitchen ✓ · <a href="#/kitchen">View shelves</a></div>`;
+  if (scan.skipped) return '<div class="scan-done muted">Skipped — nothing was saved.</div>';
+  if (!scan.rows.length) return '';
+  const { chosen, missing } = scanReady(scan);
+  return `<div class="scan-card" data-scan="${i}">${scan.rows.map((r, j) => {
+      const ing = r.ingredient_id ? state.ingredients[r.ingredient_id] : null;
+      const info = ing ? foodInfo(r.ingredient_id, ing) : null;
+      if (!info) return `<div class="scan-row off"><input type="checkbox" disabled aria-label="${esc(r.name)} cannot be saved"><span class="semoji">❔</span>
+        <span class="sname">${esc(r.name)}<small>Not in our recipes</small></span></div>`;
+      const need = r.include && !(r.quantity > 0);
+      return `<div class="scan-row${need ? ' need' : ''}${r.include ? '' : ' skip'}"><input type="checkbox" data-inc="${i}:${j}" ${r.include ? 'checked' : ''} aria-label="Include ${esc(info.name)}">
+        <span class="semoji">${info.emoji}</span><span class="sname">${esc(info.name)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</span>
+        <span class="stepper qty"><button type="button" data-qd="${i}:${j}:-1" aria-label="Less">−</button><input type="number" min="0" step="any" data-qty="${i}:${j}" value="${r.quantity ?? ''}" placeholder="?" aria-label="Amount of ${esc(info.name)} in ${esc(info.unit)}"><span class="unit">${esc(info.unit)}</span><button type="button" data-qd="${i}:${j}:1" aria-label="More">+</button></span></div>`;
+    }).join('')}
+    <p class="small scan-hint" ${missing ? '' : 'hidden'}>Add an amount for each highlighted item, or uncheck it.</p>
+    <div class="actions"><button class="pill" type="button" data-scan-skip="${i}">Skip</button>
+      <button class="pill primary" type="button" data-scan-save="${i}" ${chosen.length && !missing ? '' : 'disabled'}>Save ${chosen.length} to kitchen</button></div></div>`;
+}
+
+// Scan card controls are bound once on the chat box, so typing an amount never re-renders the chat.
+function bindScanCards(box) {
+  if (!box) return;
+  const at = key => { const [i, j] = key.split(':').map(Number); return { m: state.chat.messages[i], i, row: state.chat.messages[i]?.scan?.rows[j] }; };
+  const refresh = i => {
+    const el = box.querySelector(`[data-scan="${i}"]`);
+    if (!el) return;
+    const { chosen, missing } = scanReady(state.chat.messages[i].scan);
+    el.querySelectorAll('.scan-row').forEach((rowEl, j) => {
+      const r = state.chat.messages[i].scan.rows[j];
+      if (!r.ingredient_id) return;
+      rowEl.classList.toggle('need', r.include && !(r.quantity > 0));
+      rowEl.classList.toggle('skip', !r.include);
+    });
+    el.querySelector('.scan-hint').hidden = !missing;
+    const save = el.querySelector('[data-scan-save]');
+    save.disabled = !chosen.length || !!missing;
+    save.textContent = `Save ${chosen.length} to kitchen`;
+  };
+  box.addEventListener('input', e => {
+    const key = e.target.dataset.qty;
+    if (!key) return;
+    const { i, row } = at(key);
+    const v = e.target.value.trim();
+    row.quantity = v === '' ? null : Math.max(0, +v || 0);
+    refresh(i);
+  });
+  box.addEventListener('change', e => {
+    const key = e.target.dataset.inc;
+    if (!key) return;
+    const { i, row } = at(key);
+    row.include = e.target.checked;
+    refresh(i);
+  });
+  box.addEventListener('click', async e => {
+    const step = e.target.closest('[data-qd]');
+    if (step) {
+      const [i, j, d] = step.dataset.qd.split(':');
+      const { row } = at(`${i}:${j}`);
+      const now = row.quantity || 0;
+      row.quantity = Math.max(0, Math.round((now + stepFor(row.unit, now) * +d) * 100) / 100);
+      box.querySelector(`[data-qty="${i}:${j}"]`).value = row.quantity;
+      refresh(+i);
+      return;
+    }
+    const skip = e.target.closest('[data-scan-skip]');
+    if (skip) { state.chat.messages[+skip.dataset.scanSkip].scan.skipped = true; drawChat(false); return; }
+    const save = e.target.closest('[data-scan-save]');
+    if (save) {
+      const scan = state.chat.messages[+save.dataset.scanSave].scan;
+      const { chosen, missing } = scanReady(scan);
+      if (!chosen.length || missing) return;
+      save.disabled = true; save.textContent = 'Saving…';
+      try {
+        await changePantry(items => mergePantry(items, chosen.map(r => ({ ingredient_id: r.ingredient_id, quantity: r.quantity, unit: state.ingredients[r.ingredient_id].unit }))));
+        scan.saved = new Set(chosen.map(r => r.ingredient_id)).size;
+        drawChat(false);
+      } catch (err) { toastError(err); refresh(+save.dataset.scanSave); }
+    }
+  });
+}
+
+function drawChat(scroll = true) {
   const box = document.getElementById('chat');
   if (!box) return;
   const c = state.chat;
   const intro = `<div class="msg">${avoAvatar(32)}<div class="text">Hi! I can show what's on your menu or swap one meal for a verified alternative. Every swap is re-checked against your targets, and nothing is saved until you confirm.</div></div>`;
   box.innerHTML = intro + c.messages.map((m, i) => {
-    if (m.who === 'me') return `<div class="msg me"><div class="text">${esc(m.text)}</div></div>`;
+    if (m.who === 'me') return m.image ? `<div class="msg me"><img class="photo" src="${m.image}" alt="Your photo"></div>` : `<div class="msg me"><div class="text">${esc(m.text)}</div></div>`;
     return `<div class="msg${m.error ? ' err' : ''}">${avoAvatar(32)}<div style="min-width:0;flex:1"><div class="text">${esc(m.text)}</div>
+      ${m.scan ? scanCard(m, i) : ''}
       ${m.summary ? summaryCard(m.summary) : ''}${m.proposal ? `<div style="margin-top:8px">${proposalBody(m.proposal)}
         ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button><button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
         ${m.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.done)}</p>` : ''}</div>` : ''}</div></div>`;
   }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted">Avo is thinking…</div></div>` : '')
-    + (!c.messages.length ? `<div class="suggest">${["What's on my menu today?", 'Swap my dinner', "Swap tomorrow's lunch"].map(s => `<button class="chip" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '');
+    + (!c.messages.length && !c.context ? `<div class="suggest">${["What's on my menu today?", 'Swap my dinner', "Swap tomorrow's lunch"].map(s => `<button class="chip" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '');
   box.querySelectorAll('[data-suggest]').forEach(b => b.onclick = () => sendChat(b.dataset.suggest));
   box.querySelectorAll('[data-approve]').forEach(b => b.onclick = async () => {
     const m = c.messages[+b.dataset.approve]; b.disabled = true;
-    m.done = (await approveProposal(m.proposal)) ? 'Saved to your menu.' : 'Not saved.';
-    drawChat();
+    const ok = await approveProposal(m.proposal);
+    m.done = ok ? 'Saved to your menu.' : 'Not saved.';
+    if (ok) c.context = null;
+    if (ok && !document.querySelector('.ctx-chip')) drawChat(); else renderAvo();
   });
   box.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { c.messages[+b.dataset.skip].done = 'Kept your current menu.'; drawChat(); });
-  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  if (scroll) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 }
 
 function summaryCard(ctx) {
@@ -703,14 +1153,24 @@ async function sendChat(text) {
   const c = state.chat;
   if (c.pending) return;
   c.messages.push({ who: 'me', text });
+  // v0: chat cannot edit scan results, so corrections go back to the card.
+  const lastAvo = [...c.messages].reverse().find(m => m.who === 'avo');
+  if (lastAvo?.scan && lastAvo.scan.saved === null && !lastAvo.scan.skipped && lastAvo.scan.rows.some(r => r.ingredient_id)) {
+    c.messages.push({ who: 'avo', text: "I can't change scan results from chat yet. Uncheck an item or set its amount right in the card above, then tap Save — or Skip it to ask me something else." });
+    drawChat();
+    return;
+  }
   c.pending = true; drawChat();
+  const ctx = c.context;
   try {
-    const r = await api.chat({ text, version: c.version, conversation_id: c.id || undefined });
+    // A swap started from a meal page names that meal and date, so Avo changes the right slot.
+    const r = await api.chat({ text: ctx ? `For my ${ctx.meal} on ${ctx.date} (now ${ctx.title}): ${text}` : text,
+      version: c.version, conversation_id: c.id || undefined, date: ctx?.date });
     c.id = r.conversation_id; c.version = r.version; storeChatId(r.conversation_id);
     c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null });
   } catch (e) {
     let msg = e instanceof ApiError ? e.message : 'Something went wrong.';
-    if (e.modelDown) msg = "My language model is busy or unavailable right now, so I couldn't read that. Try again in a moment — or open a meal on Today and tap “Swap this meal”, which works without me.";
+    if (e.modelDown) msg = "My language model is busy or unavailable right now, so I couldn't read that. Try again in a moment — or open a meal on Today and tap “Swap”, which works without me.";
     if (e.conflict && c.id) { try { const h = await api.chatHistory(c.id); c.version = h.version; } catch { /* ignore */ } msg += ' Please send it again.'; }
     c.messages.push({ who: 'avo', text: msg, error: true });
   }
@@ -722,29 +1182,31 @@ const NAV = [
   ['today', 'Today', '<path d="M3 11l9-7 9 7v9H3z"/>'],
   ['week', 'Week', '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
   null,
-  ['shop', 'Shop', '<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>'],
+  ['kitchen', 'Kitchen', '<path d="M4 4h16v16H4zM4 12h16M9 8h1M9 16h1"/>'],
   ['me', 'Me', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
 ];
 function drawNav(active) {
   $nav.innerHTML = NAV.map(item => item
-    ? `<a href="#/${item[0]}" ${item[0] === active ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${item[2]}</svg>${item[1]}</a>`
-    : '<button class="plus" type="button" id="plus" aria-label="Quick actions" aria-haspopup="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>').join('');
-  document.getElementById('plus').onclick = () => {
-    if (document.querySelector('.menu')) { document.querySelector('.menu').remove(); return; }
-    const menu = document.createElement('div');
-    menu.className = 'menu';
-    menu.innerHTML = '<a href="#/avo">Ask Avo</a><a href="#/today">Check in &amp; log a meal</a><a href="#/week">Plan this week</a><a href="/">Scan fridge (desktop)</a>';
-    menu.onclick = () => menu.remove();
-    document.body.appendChild(menu);
-  };
+    ? `<a href="#/${item[0]}" ${item[0] === active ? 'aria-current="page"' : ''}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${item[2]}</svg>${item[1]}</a>`
+    : '<button class="plus" type="button" id="camera" aria-label="Add to kitchen: scan or add manually"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>').join('');
+  document.getElementById('camera').onclick = openScanSheet;
 }
 
-const ROUTES = { today: renderToday, week: renderWeek, shop: renderShop, me: renderMe, avo: renderAvo, meal: renderMeal };
+// Floating Avo: every page except Ask Avo; CSS hides it while a sheet is open.
+const $fab = document.createElement('a');
+$fab.className = 'fab-avo';
+$fab.href = '#/avo';
+$fab.setAttribute('aria-label', 'Ask Avo');
+$fab.innerHTML = avoAvatar(64);
+document.body.appendChild($fab);
+
+const ROUTES = { today: renderToday, week: renderWeek, kitchen: renderKitchen, me: renderMe, avo: renderAvo, meal: renderMeal };
 async function route() {
-  document.querySelector('.menu')?.remove();
-  const [name = 'today', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  let [name = 'today', arg] = location.hash.replace(/^#\/?/, '').split('/');
+  if (name === 'shop') { name = 'kitchen'; arg = 'buy'; }
   const page = ROUTES[name] ? name : 'today';
   drawNav(page === 'meal' ? 'today' : page === 'avo' ? '' : page);
+  $fab.hidden = page === 'avo';
   try { await ROUTES[page](arg); }
   catch (e) { console.error(e); errorCard(e, route); }
 }

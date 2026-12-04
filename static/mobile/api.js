@@ -79,6 +79,27 @@ export const api = {
   proposal: (id) => request('GET', `/api/proposals/${encodeURIComponent(id)}`),
   approve: (id) => request('POST', `/api/proposals/${encodeURIComponent(id)}/approve`, { body: { confirm: true } }),
 
+  replaceOptions: ({ date, meal, plan_version }) =>
+    request('POST', '/api/proposals/replace-options', { body: { date, meal, plan_version, ...tz } }),
+
+  // Kitchen: remaining-week groceries against the current pantry, and the pantry itself.
+  groceries: (week_start) => request('GET', '/api/groceries', { query: { week_start, ...tz } }),
+  pantry: () => request('GET', '/api/pantry'),
+  savePantry: ({ version, items }) => request('PUT', '/api/pantry', { body: { version, items } }),
+  // Photo recognition: raw image body; returns suggestions only and never changes the pantry.
+  recognize: async (blob) => {
+    let response;
+    try {
+      response = await fetch('/api/pantry/recognize', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
+    } catch {
+      throw new ApiError(0, 'Cannot reach the PantryPilot server. Is it running?');
+    }
+    let data = null;
+    try { data = await response.json(); } catch { /* empty body */ }
+    if (!response.ok) throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+    return data;
+  },
+
   // Me
   profile: () => request('GET', '/api/profile'),
   saveProfile: ({ version, profile }) => request('PUT', '/api/profile', { body: { version, profile } }),
