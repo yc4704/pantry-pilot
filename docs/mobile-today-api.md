@@ -1,5 +1,7 @@
 # 手机版第一批可用接口
 
+2026-12-04 更新：记餐现在会扣库存，并新增换餐选项和剩余周采购清单接口，见 [kitchen-swap-api.md](kitchen-swap-api.md)。下文中“记录不扣库存”“不自动扣除已吃食材”的描述已被取代。
+
 后续更新：独立档案、库存、指定周查询、单餐替换和聊天已实现，见 [backend-workflows-api.md](backend-workflows-api.md)。下文保留第一批接口说明，未实现清单是历史状态。
 
 更新：训练打卡及两套目标已补充，最新字段和流程见 [training-checkin-api.md](training-checkin-api.md)。下文保留第一批对接说明；其中 day_type/checkin 为空及训练接口尚未实现的描述已被新说明取代。
