@@ -60,14 +60,19 @@ the current 48-recipe catalog can satisfy. Higher targets currently fail; see "K
 - On 409 the UI tells the user something changed and refreshes. It never retries an old proposal.
 - On 503 (model unavailable), chat and plan generation explain it and point to non-LLM paths (Swap, the seed script).
 
-## Known limits (to discuss)
+## Known limits (retested 2026-12-04 on backend d672e6f)
 
-1. **The catalog cannot reach lifter-level targets.** With 48 recipes and conservative portion caps, the
-   theoretical maximum is about 2,070 kcal per day. Targets of 1800–2400 kcal / 90 g already fail, and switching
-   a rest day to a training day usually returns "Needs changes". The UI shows this honestly. The fix is
-   data-side: more high-protein recipes and wider reviewed portion ranges.
-2. **9 recipes have Chinese titles and steps.** Bilingual titles ("中文 / English") show their English half. Pure
-   Chinese ones need English fields in the data.
-3. **Chat and weekly generation need GLM.** Rerun `scripts/check_backend_workflows.py --live-glm` before the demo.
-4. Pantry editing and the fridge photo stay on the desktop page (`/`) for v0.
-5. The changing-servings sheet shows the day's planned total, not eaten plus remaining.
+1. **Lifter-level targets now work.** The four screenshot targets (up to 2300–2900 kcal / 110 g) and mixed
+   training/rest weeks (training 2400–2800 / 130 g, rest 2100–2500 / 110 g) all plan successfully. The demo seed
+   now uses training 2300–2900 / 110 g and rest 2000–2600 / 100 g.
+2. **Rest → training after breakfast is logged can still fail.** The two remaining mains top out at about
+   858 + 850 kcal, so a 525 kcal breakfast cannot reach a 2300 kcal floor. The same switch before any meal is
+   logged succeeds. The UI says the logged meals are the reason. Asking the check-in early in the day avoids it;
+   a snack slot (v1) would remove it.
+3. **High targets plus a milk or wheat allergy still fail**, because most new high-energy plates contain milk or
+   wheat. Peanut, fish and shellfish exclusions pass.
+4. **3 recipes still have Chinese-only titles and steps** (清炒花菜, 糖拌西红柿, 意式肉酱面). Bilingual titles show
+   their English half.
+5. **Chat and weekly generation need GLM.** Rerun `scripts/check_backend_workflows.py --live-glm` before the demo.
+6. Pantry editing and the fridge photo stay on the desktop page (`/`) for v0.
+7. The changing-servings sheet shows the day's planned total, not eaten plus remaining.

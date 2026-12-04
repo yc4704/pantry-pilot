@@ -8,8 +8,8 @@ Usage (from the repo root):
     python scripts/seed_mobile_demo.py            # uses STATE_DB or state/planner.db
     python scripts/seed_mobile_demo.py --db /tmp/demo.db --force
 
-The demo targets are sized to what the current 48-recipe catalog can support. They are
-example numbers for a demo, not nutrition advice.
+The demo targets match the lifter-level targets the backend verified on 2026-12-04
+(see docs/search-and-fitness-verification.md). They are example numbers, not nutrition advice.
 """
 import argparse
 import json
@@ -27,10 +27,10 @@ from app.main import create_app  # noqa: E402
 
 DEMO_PROFILE = {
     'budget': 90,
-    'kcal_min': 1600, 'kcal_max': 2200, 'protein_min': 80,
+    'kcal_min': 2000, 'kcal_max': 2600, 'protein_min': 100,
     'training_days': [1, 3, 5, 6],
-    'training_targets': {'kcal_min': 1700, 'kcal_max': 2300, 'protein_min': 90},
-    'rest_targets': {'kcal_min': 1500, 'kcal_max': 2000, 'protein_min': 75},
+    'training_targets': {'kcal_min': 2300, 'kcal_max': 2900, 'protein_min': 110},
+    'rest_targets': {'kcal_min': 2000, 'kcal_max': 2600, 'protein_min': 100},
 }
 
 

@@ -141,7 +141,8 @@ function proposalBody(p) {
   const issues = (a.violations || []).slice(0, 4).map(v => `<li>${esc(tidy(v.message))}</li>`).join('');
   return `<div class="proposal">
     <span class="verdict ${passed ? 'ok' : 'bad'}">${passed ? ICONS.check + ' Checks passed' : 'Needs changes'}</span>
-    ${p.changes?.length ? `<div style="margin-top:8px">${changeLines(p)}</div>` : ''}
+    ${p.changes?.length ? `<div style="margin-top:8px">${changeLines(p)}</div>`
+      : (p.kind === 'day_adjust' && passed ? `<p class="small" style="margin:10px 0 0"><b>No meal changes needed.</b> Confirm to switch today to ${esc(p.day_type || 'the new')}-day targets.</p>` : '')}
     ${impact}${reason}
     ${!passed && issues ? `<div class="notice warn" style="margin:10px 0 0"><b>Why Avo can't save this yet</b><ul>${issues}</ul></div>` : ''}
   </div>`;
@@ -322,10 +323,15 @@ async function doCheckin(t, result) {
     const r = await api.checkin({ date: t.date, plan_version: t.plan_version, result });
     await route();
     if (r.reason === 'review_adjustment' && r.proposal) {
+      r.proposal.day_type = r.new_day_type;
       const passed = r.proposal.assessment?.passed;
       showProposal(r.proposal, {
         title: r.new_day_type === 'rest' ? 'Lighter meals for a rest day' : 'More fuel for training',
-        intro: passed ? "Avo resized today's remaining meals for your new targets." : "Avo couldn't fit the new targets with today's remaining meals.",
+        intro: !passed ? (r.proposal.eaten?.kcal > 0
+            ? "The meals you've already logged leave too little room to reach the new targets with today's remaining meals."
+            : "Avo couldn't fit the new targets with today's remaining meals.")
+          : r.proposal.changes?.length ? "Avo adjusted today's remaining meals for your new targets."
+          : `Today's meals already fit a ${r.new_day_type} day.`,
         onDone: () => route(),
       });
     } else if (r.reason === 'all_meals_logged') {
