@@ -199,6 +199,11 @@ class ReplaceMealInput(CalendarInput):
         return value
 
 
+class ReplaceOptionsInput(ReplaceMealInput):
+    """Same request as replace-meal, without choosing a recipe."""
+    recipe_id: None = None
+
+
 class ChatInput(StrictModel):
     text: str = Field(min_length=1, max_length=1200)
     conversation_id: str | None = Field(default=None, min_length=1, max_length=64)

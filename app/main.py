@@ -12,10 +12,10 @@ from .core import load_catalog, assess, validate_catalog, validate_profile, NUTR
 from .model import get_model, ModelError
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
 from .schemas import ProfileWrite, PantryWrite, CalendarInput
-from .schemas import ReplaceMealInput
+from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput
 from .chat import respond
-from .replacements import replacement
+from .replacements import replacement, replacement_options
 from .checkins import post_checkin, assess_saved
 from .calendar import plan_calendar, monday
 from .daily import today_view, put_log, context as daily_context
@@ -149,6 +149,10 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.post('/api/proposals/replace-meal')
     def replace_meal(payload: ReplaceMealInput):
         return replacement(store, catalog, payload)
+
+    @app.post('/api/proposals/replace-options')
+    def replace_options(payload: ReplaceOptionsInput):
+        return replacement_options(store, catalog, payload)
 
     @app.get('/api/proposals/{key}')
     def get_proposal(key: str):

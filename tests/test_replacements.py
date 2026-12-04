@@ -74,3 +74,53 @@ def test_past_nutrition_deviation_does_not_block_today(setup):
     assert p['assessment']['passed']
     assert p['assessment']['historical_deviations']
     assert client.post('/api/proposals/' + p['id'] + '/approve', json={'confirm': True}).status_code == 200
+
+
+@pytest.fixture
+def many(tmp_path, catalog, profile, meals, monkeypatch):
+    monkeypatch.setattr(calendar, 'utc_now', lambda: datetime(2026, 12, 3, 17, tzinfo=timezone.utc))
+    catalog = deepcopy(catalog)
+    for n in range(1, 5):
+        other = deepcopy(catalog['recipes'][0])
+        other.update(id=f'alt-{n}', title=f'Alternative {n}', minutes=10 + n)
+        catalog['recipes'].append(other)
+    client = TestClient(create_app(catalog=catalog, db_path=tmp_path / 'state.db'))
+    data = {'profile': profile, 'meals': meals, 'week_start': '2026-11-30', 'timezone': 'America/New_York'}
+    p = client.post('/api/proposals/manual', json=data).json()
+    assert client.post('/api/proposals/' + p['id'] + '/approve', json={'confirm': True}).status_code == 200
+    return client
+
+
+def test_replace_options_returns_three_distinct_verified(many):
+    response = many.post('/api/proposals/replace-options', json=request())
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body['current'] == {'recipe_id': 'rice-egg', 'title': 'Test rice and eggs', 'servings': 1,
+                               'kcal': 500, 'protein_g': 20}
+    ids = [o['recipe_id'] for o in body['options']]
+    assert len(ids) == 3 and len(set(ids)) == 3 and 'rice-egg' not in ids
+    option = body['options'][0]
+    assert set(option) == {'recipe_id', 'title', 'servings', 'kcal', 'protein_g', 'minutes',
+                           'day_kcal', 'day_protein_g', 'estimated_purchase_cost'}
+    assert option['day_kcal'] == 1500
+    # Nothing is persisted.
+    assert many.get('/api/plans/latest').json()['version'] == 1
+    assert many.post('/api/proposals/replace-options', json=request(recipe_id='alt-1')).status_code == 422
+
+
+def test_replace_options_blocked_on_logged_or_past_meal(many):
+    assert many.put('/api/meal-logs', json=request(meal='breakfast', portion=1)).status_code == 200
+    assert many.post('/api/proposals/replace-options', json=request(meal='breakfast')).status_code == 409
+    assert many.post('/api/proposals/replace-options', json=request(date='2026-12-02')).status_code == 409
+    assert many.post('/api/proposals/replace-options', json=request(plan_version=2)).status_code == 409
+
+
+def test_replace_options_agree_with_replace_meal(many):
+    options = many.post('/api/proposals/replace-options', json=request()).json()['options']
+    for option in options:
+        proposal = many.post('/api/proposals/replace-meal', json=request(recipe_id=option['recipe_id'])).json()
+        assert proposal['replacement_found']
+        assert proposal['changes'] == [{'day': 4, 'meal': 'dinner', 'recipe_id': 'rice-egg',
+                                        'new_recipe_id': option['recipe_id'], 'before': 1, 'after': option['servings']}]
+        assert proposal['assessment']['projected']['kcal'] == option['day_kcal']
+        assert proposal['assessment']['estimated_purchase_cost'] == option['estimated_purchase_cost']
