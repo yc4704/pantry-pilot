@@ -5,7 +5,7 @@
 ## What this release contains
 10 manually curated recipe records and 62 ingredient identities for a classroom meal-planning prototype. **Nine recipes are eligible for computed plans.** Applesauce French Toast is retained for source inspection but excluded from planning because its cooking oil amount is unspecified. Primary pages are NIH/NLM MedlinePlus Healthy Recipes, which credit Oregon State University Food Hero. These are not Food.com records and are not USDA FoodData Central ingredient-level calculations.
 
-The earlier Food.com audit found missing units and ingredient/quantity alignment errors. That raw dataset remains unchanged outside this application. MyPlate.gov was inaccessible through the research tool; the accessible myplate.food site describes itself as an independent mirror. This release therefore uses directly inspected MedlinePlus pages instead.
+The earlier Food.com audit found missing units and ingredient/quantity alignment errors. That raw dataset remains outside this application. An independent MyPlate mirror was not used as an authoritative USDA source. The base records use directly inspected MedlinePlus pages.
 
 ## Verified and derived fields
 - Each recipe's URL, complete quantified ingredient list, stated number of servings, per-serving calories/protein/carbohydrate/fat, and total time were read from its source page.
@@ -39,6 +39,6 @@ Do not describe dietary filtering as clinical allergy safety.
 ## Scope and suitability
 This small library supports retrieval, portion scaling, pantry accounting, deterministic checks and debugging bounded model revisions. It is not a balanced representative food dataset, a model-training corpus, or sufficient evidence of nutritional adequacy.
 It has limited cuisines and too few dishes to guarantee diverse seven-day menus. Nutritional infeasibility must be reported; do not silently relax targets to make a demo succeed.
-Full source HTML was not downloaded: a network escalation request was interrupted. sources/verified_source_records.json is a manually captured structured evidence record from the successfully read web pages, not an archived HTML file.
-The independent parent review matched overnight-oatmeal, rice-with-chicken-and-vegetables, tofu-scramble and beef-and-broccoli against their source pages, including servings, total times, ingredients and four nutrition fields. Other entries were reviewed once during curation.
+At the initial base-curation stage, `sources/verified_source_records.json` stored structured evidence from source pages rather than full HTML. The later import added archived source files under `data_import/raw/`; see the import guide for hashes and licenses.
+A separate cross-check matched overnight-oatmeal, rice-with-chicken-and-vegetables, tofu-scramble and beef-and-broccoli against their source pages, including servings, total times, ingredients and four nutrition fields. Other base entries were reviewed once during curation.
 

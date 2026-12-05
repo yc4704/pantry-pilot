@@ -84,7 +84,7 @@ def test_range_of_servings_cannot_become_first_endpoint():
 
 
 def test_chinese_conversion_notes_are_not_food_quantities():
-    # Actual calculation notes in 虎皮肘子 and 咕噜肉.
+    # Source calculation notes from braised pork hock and sweet-and-sour pork.
     row = parse_ingredient('1 汤匙 = 15ml', 'zh')
     assert 'food_name_unresolved' in row['issues']
     assert 'unit_conversion_note' in row['issues']
@@ -94,7 +94,7 @@ def test_chinese_conversion_notes_are_not_food_quantities():
 
 
 def test_chinese_multiple_ingredients_never_silently_collapse_to_first():
-    # Actual 猪皮冻 calculation line; keep original text and block auto-readiness.
+    # Source pork-aspic line: preserve its original text and block auto-readiness.
     row = parse_ingredient('主料:猪皮 1kg、水 4kg', 'zh')
     assert 'multiple_amounts_review' in row['issues']
     assert row['raw'] == '主料:猪皮 1kg、水 4kg'

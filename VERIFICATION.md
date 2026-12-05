@@ -1,5 +1,14 @@
 # Verification record
 
+## English submission review — 2026-12-04
+
+- Reorganized the README, quickstart, API contracts and data-review reports in English. Renamed eleven project documents and removed obsolete chat instructions and a private design-canvas link. Historical results remain dated, and AI-assisted development is acknowledged.
+- Checked 35 project Markdown files, 101 relative links, Python comments/docstrings and frontend/configuration text. Original-language source records, stable identifiers, multilingual fixtures and historical experiment outputs are explicit exceptions. [Audit results](artifacts/english-submission-review-20261204.json).
+- Checked English display for all 56 production recipe titles/instructions and 167 ingredient names. Original production records and source files are unchanged. The source verifier checked 635 file hashes and SQLite/JSONL consistency across 613 documents, including one quarantined template.
+- Fresh regression: **213 Python tests passed** with one upstream Starlette/AnyIO deprecation warning; **15 Node tests passed**. The restricted Windows run stalled in TestClient and was stopped; the completed Python run used the same environment outside that restriction. No live GLM requests were made for this cleanup.
+- Updated the source-verification report to distinguish 45 quantity-complete tagged records from **41 standalone planning options** after meal-policy checks. This is a reporting clarification, not a catalog expansion.
+- Updated the optional share-package scripts to use English instructions, include configuration examples, nested documentation and the historical fixture required by regression tests, and report measured test counts instead of a fixed historical count. A fresh extracted package passed all **213 Python tests**, source consistency checks, ZIP integrity and manifest hashes. Provider credentials and private runtime state remain excluded. This used the existing Windows Python environment, not a clean dependency installation.
+
 ## Hosted Render demo — 2026-12-04
 
 - [Live mobile app](https://pantry-pilot-demo.onrender.com/mobile), deployed from `feature/mobile-cloud-integration` at `b05cb8c`; Render reports Docker Free / Live. Public health returned status `ok` and 56 recipes.
@@ -26,7 +35,7 @@
 
 ## Internal candidate batch 2 — 2026-12-03
 
-- Reviewed 23 existing candidate source files with matching SHA256. Eight meal options admitted; 15 blocked with explicit evidence gaps. Production: **48 records, 33 standalone options, 160 ingredient records**. Review history has 89 events for 87 distinct sources, not 89 new recipes. See [batch report](docs/内部菜谱第二批清理结果.md) and `data_import/cleaned/internal_batch2_review.csv`.
+- Reviewed 23 existing candidate source files with matching SHA256. Eight meal options admitted; 15 blocked with explicit evidence gaps. Production: **48 records, 33 standalone options, 160 ingredient records**. Review history has 89 events for 87 distinct sources, not 89 new recipes. See [batch report](docs/recipe-review-batch2.md) and `data_import/cleaned/internal_batch2_review.csv`.
 - Final regression: **112 Python tests passed** (one upstream Starlette/AnyIO deprecation warning), **3 Node tests passed**, JS syntax and Git whitespace checks passed. The full suite stalls at local TestClient in the restricted Windows sandbox; the reported run completed outside that sandbox. No model credentials printed or committed.
 - Independent source review found missing apple/pineapple food-family exclusions and an omitted salad chilling requirement. Added a failing regression, fixed aliases and preserved the chilling step with unknown total time, then reran the full suite. Veggie skillet eggs also retain unknown total time because the source header contradicts its instructions.
 - `artifacts/internal-batch2-verification.json`: live Docker catalog matches local data; all eight new records evaluated through real HTTP. Two preserved archived profiles pass deterministic weekly repair, independent arithmetic and practicality checks, using new recipes. Scenario purchase costs $48.91 and $41.22. These are **not fresh GLM outputs**, actual store prices or a held-out success-rate study. Zero-budget approval returns 422; saved plan unchanged.
@@ -43,7 +52,7 @@ Reproduce: `python -m data_import.promote_internal_batch2`, rebuild the app, the
 - Separate deterministic HTTP evidence `artifacts/quick-catalog-http-20261203T223726Z.json` uses an archived GLM draft, not a fresh model call: repaired plan passes independent arithmetic/practical checks at $48.12; zero-budget approval returns 422. Both tests preserve saved-plan state. Four pantry eggs are deducted once; purchases remain proportional quantities, not rounded package checkout totals.
 - Final regression: **106 Python tests passed**, one upstream deprecation warning; **3 Node tests passed**, JS syntax passed. Fresh review exposed missing mustard/chicken/tomato ingredient-family aliases and hidden time explanations; both fixed. Actual browser inspection confirmed 25 choices, new dropdown options, scaled ingredient quantities and time assumptions in both the recipe library and meal details, with no captured console errors. Final Docker image rebuilt with these fixes.
 
-Reproduce with `python data_import/promote_quick.py`, `python scripts/check_quick_catalog.py` and `python scripts/check_practical_meals.py --case changed_requirements`. The first HTTP script is deterministic and the second makes real GLM requests. Source choices and exclusions: [30分钟菜谱接入与复测](docs/30分钟菜谱接入与复测.md).
+Reproduce with `python data_import/promote_quick.py`, `python scripts/check_quick_catalog.py` and `python scripts/check_practical_meals.py --case changed_requirements`. The first HTTP script is deterministic and the second makes real GLM requests. Source choices and exclusions: [Quick-meal review](docs/quick-meal-review.md).
 
 ## Practical meal portions and repetition — 2026-12-03
 
@@ -55,7 +64,7 @@ Reproduce with `python data_import/promote_quick.py`, `python scripts/check_quic
 - Browser inspection verified source-portion labels, reference-only recipe labels, expanded ingredient quantities and disabled approval for a failing manual draft; no captured console errors. The final app container was rebuilt after code simplification.
 - **Limits:** synthetic development cases, not held-out effectiveness or taste testing. A constrained search failure is not proof of infeasibility. Short-cooking-time coverage needs expansion; hosted rate limits persist. Rules are product defaults, not medical validation. All costs remain proportional classroom scenario estimates.
 
-Chinese explanation: [餐单实用性优化与验证](docs/餐单实用性优化与验证.md). Reproduce all real API cases with `python scripts/check_practical_meals.py`, or retry one using `--case initial`.
+Policy explanation: [Meal-quality verification](docs/meal-quality-verification.md). Reproduce all real API cases with `python scripts/check_practical_meals.py`, or retry one using `--case initial`.
 
 ## GLM text migration and local Qwen removal — 2026-12-03
 
@@ -77,11 +86,11 @@ Chinese explanation: [餐单实用性优化与验证](docs/餐单实用性优化
 - Subsequent real API smoke test: after configuring the key and recreating the app container, two public Fruits-360 photos were submitted through the actual `/api/pantry/recognize` endpoint. Both returned HTTP 200 from GLM-4.6V-Flash: banana in 5.34 seconds mapped to `banana`; tomato in 6.83 seconds was named `tomato_large` but remained unmatched (`ingredient_id: null`). User confirmation remained required and no quantities were inferred. Evidence: `artifacts/vision-live-smoke-2026-12-03.json`, including source links. These are two simple isolated-object images, not an accuracy benchmark or a cluttered-kitchen evaluation.
 - **Not yet verified:** real-world ingredient accuracy across a held-out image set or mobile layout for the new review table. Photos do not estimate weights or create new catalog ingredients. Text planning was subsequently migrated to GLM as documented above.
 
-Setup and limitations: [智谱拍照录入配置](docs/智谱拍照录入配置.md).
+Setup and limitations: [Photo-assisted entry](docs/photo-recognition.md).
 
 ## Recipe promotion update
 
-Current recipe promotion: **58 tests passed**, real browser regression and Docker HTTP checks passed. Production contains **34 records / 23 selectable meal options**. All 60 prioritized sources have explicit decisions; 19 source recipes were accepted and 5 app-authored meal combinations added. Of the 60 sources, 15 participate in planning, 4 remain components, 41 remain blocked for documented reasons. See `docs/60条菜谱复核与接入结果.md`.
+Current recipe promotion: **58 tests passed**, real browser regression and Docker HTTP checks passed. Production contains **34 records / 23 selectable meal options**. All 60 prioritized sources have explicit decisions; 19 source recipes were accepted and 5 app-authored meal combinations added. Of the 60 sources, 15 participate in planning, 4 remain components, 41 remain blocked for documented reasons. See `docs/recipe-review-batch1.md`.
 
 The real HTTP integration fixture uses new English and Chinese meals, passes default calorie/protein/budget targets, deducts 300g pantry cauliflower, and recalculates groceries after a meal replacement. Evidence: `artifacts/promoted-http-check.json`. This hand-selected fixture is not an AI output or a model success-rate claim.
 

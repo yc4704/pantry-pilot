@@ -1,6 +1,6 @@
 # Mobile integration and deployable team demo — 2026-12-04
 
-The implementation is on `feature/mobile-cloud-integration`, based on the teammate's latest mobile frontend. The owner has created the Render service, and the [hosted mobile demo](https://pantry-pilot-demo.onrender.com/mobile) is live. Initial deployment and the hosted checks below used commit `b05cb8c7da4aa58adf117b684965fc091afbc825`.
+The implementation is on `feature/mobile-cloud-integration`, based on the contributed mobile frontend. The [hosted mobile demo](https://pantry-pilot-demo.onrender.com/mobile) runs on Render. Initial deployment and the hosted checks below used commit `b05cb8c7da4aa58adf117b684965fc091afbc825`. The later English submission cleanup synchronizes the reviewed version to `main`; the branch inventory below is the earlier integration snapshot.
 
 ## Which branches were inspected
 
@@ -15,9 +15,9 @@ All tracked blobs in each remote branch snapshot were read, with exact revisions
 
 The older handoff's two documents remain available in [that branch](https://github.com/yc4704/pantry-pilot/tree/docs/v0-mobile-handoff/docs/handoff). Current contracts are [backend workflows](backend-workflows-api.md), [Today](mobile-today-api.md), [training check-ins](training-checkin-api.md) and the [mobile endpoint map](mobile-frontend.md). The final fetch found no additional teammate commits.
 
-## What the teammate contributed and what this integration adds
+## Mobile implementation and integration changes
 
-The teammate's plain HTML/CSS/JS mobile app includes Today, Week, Kitchen, Me, Ask Avo, camera/manual inventory entry, meal detail views and confirmation sheets. Backend additions include pantry deduction on logging with undo, three verified replacement options, and remaining-week groceries based on unlogged meals. Those changes, styles and reference designs are retained.
+The contributed plain HTML/CSS/JS mobile app includes Today, Week, Kitchen, Me, Ask Avo, camera/manual inventory entry, meal detail views and confirmation sheets. Backend additions include pantry deduction on logging with undo, three verified replacement options, and remaining-week groceries based on unlogged meals. Those changes, styles and reference designs are retained.
 
 This integration adds:
 

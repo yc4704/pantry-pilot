@@ -1,66 +1,35 @@
-# 截图目标诊断：搜索漏解与菜谱覆盖是两个问题
+# Unchanged-target feasibility diagnosis
 
-日期：2026-12-04。被诊断应用版本 ff2c7e2。未修改应用代码、营养目标、菜谱数据、份量上限或重复规则。结果文件记录实际 catalog SHA256。
+Historical baseline: December 4, 2026, before search repair and the fitness supplement. Results describe that catalog and policy version, not the current application's limit. The original screenshot did not include a full profile; controlled tests used budget $75, empty pantry, no exclusions and no cuisine preference, with unrestricted and 30-minute variants. No GLM calls were used.
 
-## 条件与方法
+## Baseline results
 
-四组每日目标完全照截图：1700–2300 kcal / 至少90g蛋白质；1800–2400 / 90g；2000–2600 / 100g；2300–2900 / 110g。第一轮每天使用相同目标，周预算75美元（库中情景价），空库存、无过敏/排除条件、无菜系偏好、无烹饪时间上限。第二轮只增加30分钟上限。截图没有给出完整输入，因此这是受控诊断，不是组员原请求的精确复现。
+| Daily target | Shortlist search | Full eligible search |
+|---|---|---|
+| 1700–2300 kcal / at least 90 g protein | Passed, $49.91 | Passed, $52.71 |
+| 1800–2400 / 90 g | Failed on day 7 | Passed, $51.42 |
+| 2000–2600 / 100 g | No daily candidate | 16 daily combinations, no valid week |
+| 2300–2900 / 110 g | No daily candidate | No daily candidate |
 
-没有调用GLM，也没有修改真实用户状态。直接调用现有确定性周搜索，使用空草稿隔离搜索能力；真实模型草稿会影响原搜索的排序，因此结果不等于所有真实模型运行的成功率。
+Costs are scenario estimates. The complete filtered pool contained 37 candidate records, not 37 standalone meal options. Enumeration used legal quarter-serving ranges, meal-energy rules and family constraints.
 
-比较当前 shortlist 和完整检索库。完整检索返回37条硬过滤候选，不代表37道可独立成餐菜谱；份量策略和餐次适用性进一步筛选，未把参考菜/配菜当作完整餐。诊断枚举当前0.25份网格内、满足单餐能量分配和同日不同菜系家族规则的所有三餐组合；之后测试原周搜索。额外的诊断回溯程序用于寻找可行周餐单，未替换产品规划器。所有成功见证均通过生产核验、独立营养/预算复算、独立实用性检查。
+For 1800–2400/90 g, backtracking found a full week in the same shortlist: 1804–1914.534 kcal/day, protein 90.225–95.25 g, cost $50.49 and maximum repetition four. Under the 30-minute filter, both original searches failed on day 7, while backtracking found a $44.57 week at 1811.5–1970 kcal and 90.225–95.975 g protein. The beam width of eight and 32 expansion limit discarded paths needed for later variety: this was a search miss, not simply missing data.
 
-## 结果
+For 2000–2600/100 g, every feasible daily combination required the same breakfast burrito, so the four-repeat cap prevented a seven-day solution. Only two daily combinations remained under the 30-minute filter.
 
-| 每日目标 | 原搜索+当前候选，无时间上限 | 原搜索+完整库，无时间上限 | 诊断结论 |
-|---|---|---|---|
-| 1700–2300 / 90g | 成功，$49.91 | 成功，$52.71 | 基础场景可支持 |
-| 1800–2400 / 90g | 第7天搜索耗尽 | 成功，$51.42 | 原候选中也存在合格周计划，原搜索漏解 |
-| 2000–2600 / 100g | 无合格一日组合 | 有16个合格三餐份数组合，但周搜索失败 | 当前规则下早餐覆盖不足，不能铺满一周 |
-| 2300–2900 / 110g | 无合格一日组合 | 无合格一日组合 | 当前三餐结构和审核份量下能量上限不足 |
+For 2300–2900/110 g, the highest legal daily energy was **2068.75 kcal**:
 
-“16个组合”是份量组合数，包含午晚餐互换，不是16种独立菜谱。
+```text
+Breakfast burritos: 3 × 210 = 630 kcal
+One-pan spaghetti: 3 × 240 = 720 kcal
+Salmon with parsnips: 1.25 × 575 = 718.75 kcal
+Total: 2068.75 kcal
+```
 
-## 1800目标：已经获得可行见证，确认存在搜索问题
+Improving search alone could not reach the 2300 kcal lower bound in that catalog. Reviewed complete meals or explicitly quantified additions were required. This bound is historical and does not apply after the fitness supplement.
 
-诊断回溯只改变探索顺序和保留分支方式，不增加候选、不放宽限制：
+## Reproduction and follow-up
 
-- 原18条 shortlist：找到完整21餐，7天热量1804–1914.534 kcal，蛋白质90.225–95.25g，周情景成本$50.49，最高重复4次，全部核验通过。
-- 完整库：找到周计划，成本$47.78，最高重复2次。
-- 加30分钟限制：原 shortlist 和完整库的原周搜索都在第7天失败；回溯在相同候选内找到合格21餐，成本$44.57，7天热量1811.5–1970 kcal，蛋白质90.225–95.975g，最高重复4次。
+Use `scripts/diagnose_screenshot_targets.py` for the baseline and its 30-minute option, and `scripts/diagnose_week_backtracking.py` for reference witnesses. Dated baseline, quick30 and backtracking artifacts retain exact inputs and results. A failed search does not establish global infeasibility beyond the enumerated catalog and policies.
 
-原实现按品质偏差和已有草稿变化排序，每个状态只扩展8条，最多保留32条路径。它可能提前丢弃后面才能完成整周的组合。扩大候选能改善某些情况，但不是完整修复；30分钟场景即使使用完整过滤库仍会漏解。上述正例证明搜索漏解，不代表诊断回溯已经具备所有生产保障或全局最优性。
-
-## 2000目标：可行的一天不等于可行的一周
-
-完整库的全部合格日组合都必须使用 Breakfast Burritos 作为早餐。现有规则同一道早餐每周最多4次、同餐位连续最多2天。若7天都要求2000–2600 kcal / 100g，就必须吃7次该早餐，与规则矛盾。因此此例不只是搜索没找到；在当前菜谱、份量、三餐结构和重复政策下，不能构成合格的一周。
-
-30分钟场景只有2个合格日组合，仍依赖同一道早餐。混合训练/休息目标的周计划是另一问题，不能由本例直接推断必然失败。
-
-## 2300目标：当前结构的可计算能量上限已经低于下限
-
-完整库、无时间限制、现有审核份量范围和同日不重复规则下，枚举所得最大三餐合计为2068.75 kcal：
-
-- Breakfast Burritos，3份：630 kcal。
-- One-Pan Spaghetti，3份：720 kcal。
-- Salmon with mashed parsnips and potatoes，1.25份：718.75 kcal。
-
-合计已低于2300 kcal的目标下限，尚未考虑一周重复约束，因此提高搜索力度也无法解决。此上限只适用于当前库及产品餐食模型，不是人体需求判断或所有食物的上限。
-
-## 下一步建议
-
-1. 先修整周搜索的分支排序/多样性保留或增加受限回溯兜底，把1800目标两个失败场景固定为回归测试。不能仅把LLM候选无限加长。
-2. 定向补能与主餐组合满足较高目标的早餐，以及能量、蛋白质充足的完整主餐；评价“能新增多少合格日/周组合”，不只统计新增菜谱数。
-3. 若增加主食、蛋白质配菜、加餐，应建立真实食材数量和营养依据，计入采购与预算；不能靠无依据放大现有份量或降低目标让演示通过。
-4. 获得组员完整请求和原始trace后，用相同输入复测，区分候选排序、时间/饮食限制和训练前已吃记录的影响。
-
-## 可复现证据
-
-- `python scripts/diagnose_screenshot_targets.py`
-- `python scripts/diagnose_screenshot_targets.py --max-minutes 30 --suffix quick30`
-- `python scripts/diagnose_week_backtracking.py`
-- `artifacts/screenshot-targets-baseline.json`：8个当前候选/全库对照结果。
-- `artifacts/screenshot-targets-quick30.json`：8个30分钟对照结果。
-- `artifacts/screenshot-targets-backtracking.json`：4份完整合格周计划及独立核验结果。
-
-失败搜索的空返回不代表0元就能吃一周；报告以null表示没有候选计划的成本。诊断回溯保留了原按菜谱三元组压缩的日选项，其负结果不能当作一般性的不可行证明；本报告的不可行判断分别来自早餐唯一性与枚举能量上限。
+The [follow-up verification](search-and-fitness-verification.md) documents bounded backtracking, eight reviewed meal combinations and tests with all original targets unchanged.

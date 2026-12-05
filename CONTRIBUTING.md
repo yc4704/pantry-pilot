@@ -1,33 +1,28 @@
-# Working together on PantryPilot
+# Contributing to PantryPilot
 
-This is a course-project MVP with a local, single-user app. The repository is public for review and portfolio visibility; write access is managed separately by the owner.
+The current combined application is on `feature/mobile-cloud-integration`. Follow [QUICKSTART.md](QUICKSTART.md) to run it. The hosted service is a shared demonstration workspace; development tests should use isolated local state.
 
-## First run
+## Changes and review
 
-Follow README.md for Docker startup. To develop locally, create a Python 3.12 virtual environment, install `requirements-dev.txt`, and run `python -m pytest -q` from the repository root. The current suite has 58 tests; model weights and network inference are not required for those tests. For actual browser checks install Chromium with `python -m playwright install chromium`.
+Create a focused branch from the integration branch and open a pull request describing the behavior changed, validation performed and any data assumptions. Preserve other contributors' work and avoid force-pushing shared branches. Contributors without write access can fork the repository.
 
-## Contribution workflow
+For code changes, run the relevant tests and the full Python/Node suites before review:
 
-1. Clone the repository and create a focused branch, for example `git switch -c feature/meal-variety`.
-2. Keep edits focused on one task. Do not overwrite other contributors' work or force-push to main.
-3. Run the relevant tests and the full suite before opening a pull request.
-4. Explain what changed, how it was tested, and any new data assumptions. Include before/after examples where useful.
-5. Keep source attribution, raw/cooked ingredient state, portion basis and measured-versus-estimated values explicit.
+```sh
+python -m pytest -q
+node --test tests/*.cjs
+```
 
-If you do not have write access, fork the public repository and open a pull request. Read access does not allow direct pushes. The owner can grant collaborator access after confirming each member's GitHub username.
+Live GLM checks are separate from automated regression tests. Identify test doubles, record provider failures, and avoid interpreting engineering test counts as model accuracy. Keep test artifacts dated and tied to their catalog/configuration.
 
 ## Data changes
 
-- Production data is `data/recipes.json`, `data/ingredients.json` and `data/reviewed_supplement.json`.
-- `data/recipe_library.sqlite` and `data_import/cleaned/recipes.jsonl` are the broader source archive. Candidates are not automatically eligible for meal planning.
-- Edit explicit review rules in `data_import/promote_reviewed.py` and regenerate the supplement. Run `python -m data_import.verify_library` and the tests.
-- Never fill missing quantities, serving counts, nutrition or prices with undisclosed guesses. Keep blocked-source reasons.
-- Runtime approval state is local `state/` or the Docker volume, never a shared Git file.
+Production data includes `data/recipes.json`, `data/ingredients.json` and four supplements: `reviewed_supplement.json`, `quick_supplement.json`, `internal_batch2.json` and `fitness_supplement.json`. The SQLite/JSONL archive contains candidates, not automatic planning options.
 
-## Evidence and current priorities
+Update the relevant `data_import/promote_*.py` review rules, regenerate the supplement and run `python -m data_import.verify_library`. Retain source attribution, hashes, serving basis, food state and conversion evidence. Missing quantities, nutrition or prices must remain explicit. Update `data/english_display.json` when a reviewed source translation changes; its fingerprints prevent stale overlays.
 
-See VERIFICATION.md. Engineering test success is distinct from LLM recommendation quality. Historical small-catalog evaluation and the new single AI smoke case must not be mixed into one success-rate claim.
+Write documentation, comments and interface copy in English. Preserve original-language source records, stable identifiers and multilingual test fixtures. Do not rewrite historical evaluation outputs to match a later implementation.
 
-Priority work: reasonable meal portions and variety; feasible reference profiles; better source coverage; genuine price observations; stronger local-model comparisons. Photo recognition, model training and framework migrations are future scope, not implemented features.
+## Private state
 
-Do not commit tokens, `.env`, model weights, personal meal plans, generated environments or runtime logs. Preserve third-party attribution. Public visibility does not substitute for selecting a code license with the team.
+Do not commit keys, passcodes, `.env`, model weights, runtime environments or personal meal logs. Runtime state belongs in `state/` or the Docker volume. Use `.env.example` for configuration names without credentials. Preserve third-party licenses and attribution; public visibility alone does not grant a new code license.

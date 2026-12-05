@@ -44,7 +44,7 @@ const mondayOf = iso => { const d = parseDate(iso); d.setDate(d.getDate() - ((d.
 const tidy = s => String(s ?? '').replace(/\d+\.\d+/g, n => Math.round(+n).toLocaleString('en-US'));
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-// Some reviewed recipes are bilingual ("中文 / English"); the English UI shows the English half.
+// Some reviewed titles are bilingual; the English UI shows the English half.
 function cleanTitle(title) {
   return displayRecipeTitle(title, state.catalog?.recipes || []);
 }

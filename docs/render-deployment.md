@@ -13,7 +13,7 @@ This deploys the existing FastAPI backend and both frontends together. GLM still
 ## Recreate the service
 
 1. Sign in to Render using the GitHub account that can authorize `yc4704/pantry-pilot`.
-2. Create a **Blueprint**, select this repository and **`feature/mobile-cloud-integration`**, and use `render.yaml`. Review that the service plan is **Free**. Do not choose the older `main` branch for this version.
+2. Create a **Blueprint**, select this repository and **`feature/mobile-cloud-integration`**, and use `render.yaml`. Review that the service plan is **Free**. The reviewed version is also synchronized to `main`; keep the selected deployment branch consistent with the blueprint.
 3. Supply **ZHIPU_API_KEY** in Render's secret/environment prompt: the complete BigModel standard API key. The blueprint generates a random **DEMO_PASSCODE**. Retrieve that passcode from the service's Environment panel and share it privately with teammates. Do not put either value in GitHub, frontend code, URLs or screenshots.
 4. The blueprint sets `APP_ENV=cloud`, `MODEL_PROVIDER=glm`, `SEED_DEMO=1`, `APP_TIMEZONE=America/New_York`, `PORT=8000` and `STATE_DB=/app/state/planner.db`. Docker starts one worker using `python scripts/start_server.py`. No separate frontend build or CORS configuration is needed.
 5. Wait for a successful build and `/health` check. Open the HTTPS service URL plus `/mobile`, enter the team passcode, and test the checklist below.

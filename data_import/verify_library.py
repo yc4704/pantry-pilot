@@ -46,6 +46,7 @@ def main():
     supplement_path = ROOT.parent/'data/reviewed_supplement.json'
     if supplement_path.exists():
         from app.core import load_catalog
+        from app.quality import portion_options
         production = load_catalog()
         supplement = json.loads(supplement_path.read_text(encoding='utf-8'))
         source_by_id = {r['id']:r for r in rows}
@@ -57,6 +58,8 @@ def main():
         report['explicitly_reviewed_sources']=len(review)
         report['production_recipe_records']=len(production['recipes'])
         report['selectable_meal_options']=sum(bool(r['meal_types']) and r.get('quantities_complete') is not False for r in production['recipes'])
+        report['standalone_planning_options']=sum(bool(r['meal_types']) and r.get('quantities_complete') is not False and bool(portion_options(r, production)) for r in production['recipes'])
+        report['option_count_note']='selectable_meal_options is the historical quantity-complete count; standalone_planning_options also applies reviewed meal policies.'
         report['review_overlay_source_hashes_verified']=True
     db.close()
     (ROOT/'cleaned/verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')

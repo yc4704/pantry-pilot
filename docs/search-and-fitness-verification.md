@@ -1,59 +1,45 @@
-# 搜索修复与高能量餐食补充
+# Search recovery and complete-meal expansion
 
-本次保留截图中的四档营养目标。原问题同时涉及搜索漏解与可成餐数据覆盖：旧库的 1800–2400 kcal / 90g 场景已有解，但窄 beam 搜索会遗漏；更高目标需要补充合适的完整餐食。原诊断见 [修复前报告](screenshot-target-diagnosis-2026-12-04.md)，原 JSON 证据保持不变。
+December 4, 2026. The changes address two distinct failures found in the [baseline diagnosis](screenshot-target-diagnosis-2026-12-04.md): search discarded feasible weekly combinations, and the old catalog could not reach the highest calorie target within reviewed portions. All four target ranges were preserved.
 
-## 实际改动
+## Search changes
 
-- 周计划保留快速 beam 搜索，失败后增加有上限的多样性回溯。LLM 仍最多接收 18 个候选；候选集不能给出合格方案时，确定性修复工具扩大到全部符合过滤条件且有份量规则的菜谱。
-- 回溯最多 5,000 节点 / 500,000 次候选扫描；仍检查累计采购、库存、重复、当天搭配和份量。失败只表示限定搜索未找到解，不宣称数学上无解。
-- 训练打卡不再仅尝试前六个候选、只换一道餐。它联合搜索当天尚未打卡的餐食，保留 12,000 次组合上限；保护已记录餐食和其他日期，完整核验后仍由用户批准。
-- 加入 8 个应用设计的完整组合餐：3 个早餐、5 个午晚餐，包括番茄鸡蛋鸡肉饭。它们由已审核原菜谱和称重的 USDA 配餐组成，**不是新下载的八道独立原始食谱**。
+The fast beam search remains the first path. A bounded diversity backtracking fallback explores up to 5,000 nodes and 500,000 candidate scans. Deterministic repair can expand beyond the model's 18-item shortlist while preserving hard filters. Final verification and user approval remain required. The search is bounded, not globally optimal.
 
-正式数据现在为 **56 条记录、41 个可独立成餐选项、167 条食材记录**。其余记录仍作为配菜/参考，不能作为整餐。组合版和原版共享菜式家族，早餐、午晚餐分别计数，避免通过换名字绕过每周上限。独立复核发现原早餐校验只按菜谱 ID 计数，现已补齐家族计数，并在搜索、最终核验和独立评估中保持一致。已有原菜谱份量上限、每周次数上限、目标与预算验证不变。
+Training-day adjustment now jointly searches recipes and portions for uneaten slots, up to 12,000 combinations. It leaves eaten meals, other dates and targets unchanged. Parent and variant recipes share family counts so new combinations cannot bypass repetition policies.
 
-## 新组合餐及证据
+## Eight authored combinations
 
-下表是一份完整组合餐的估计值；规划只允许 0.75 或 1 份，所有食材同步缩放。
+The supplement adds three breakfasts and five mains. These combine reviewed parent recipes with weighed USDA additions; they are not new published source recipes. Production totals are 56 records, 41 standalone options and 167 ingredient records.
 
-| 组合餐 | kcal | 蛋白质 g | 时间估计 min |
+| Complete meal | kcal | Protein (g) | Minutes |
 |---|---:|---:|---:|
-| 豆腐炒蔬菜＋全麦吐司＋牛奶 | 654.0 | 42.5 | 25 |
-| 早餐卷饼＋牛奶＋香蕉 | 841.0 | 36.1 | 30 |
-| 香蕉酸奶碗＋希腊酸奶＋杏仁 | 751.7 | 38.7 | 10 |
-| 金枪鱼意面＋黑豆 | 858.0 | 46.3 | 30 |
-| 金枪鱼蔬菜麦芬＋黑豆 | 798.0 | 53.3 | 25 |
-| 酿土豆＋熟鸡胸肉＋杏仁 | 818.7 | 57.4 | 20 |
-| 火鸡蔬菜饭＋熟鸡胸肉＋杏仁 | 849.8 | 63.3 | 25 |
-| 番茄鸡蛋饭＋熟鸡胸肉＋额外米饭 | 794.6 | 53.2 | 25 |
+| Tofu vegetables with toast and milk | 654.0 | 42.5 | 25 |
+| Breakfast burritos with milk and banana | 841.0 | 36.1 | 30 |
+| Banana split with Greek yogurt and almonds | 751.7 | 38.7 | 10 |
+| Tuna casserole with black beans | 858.0 | 46.3 | 30 |
+| Tuna veggie melts with black beans | 798.0 | 53.3 | 25 |
+| Stuffed potato with chicken and almonds | 818.7 | 57.4 | 20 |
+| Turkey rice stir-fry with chicken and almonds | 849.8 | 63.3 | 25 |
+| Tomato egg rice with chicken | 794.6 | 53.2 | 25 |
 
-营养算法：原菜谱每份标签/已记录估算 × 选用份数 ＋ 每项配餐克数 × USDA 每 100g 营养 ÷ 100。原料数量按原菜谱产出份数缩放后合并。新增番茄鸡蛋鸡肉饭包含合计 300g 熟米饭，其中 100g 为明确增加的配餐；不是把原版菜谱的份量上限提高。新增组合最多一份。
+Reviewed portions are 0.75 or 1 plate. Nutrition equals scaled parent-label values plus USDA nutrient values for explicit added grams. The tomato-egg plate includes 300 g cooked rice, explicitly adding 100 g rather than inflating the parent's source portion.
 
-- 数据：[fitness_supplement.json](../data/fitness_supplement.json)。每条含父菜谱 ID、父菜谱 JSON 哈希、配餐 FDC ID 和克数、份量规则、烹饪前提及过敏原。
-- USDA 摘录：[usda_fitness_reference.json](../data/usda_fitness_reference.json)。来自本地已存 USDA SR Legacy April 2018 官方归档，保存归档 SHA256。
-- 重建：`python -m data_import.promote_fitness_meals`。有原始归档则重新抽取；无归档则使用提交的八项食物营养摘录。连续重建的两个输出文件字节一致。
-- 数据局限：原菜谱营养标签与 USDA 标准食物都不是实际成品化验；商品品牌、油吸收和烹调损耗可能不同。时间为原菜谱时间加 5 分钟组装估计，尚未厨房实测。米饭、鸡肉、火鸡、黑豆等明确要求已煮熟；从生食材开始不适用相同时间。价格是课堂情景假设，不是实时商店报价。
+Parent hashes, USDA identifiers, grams, portion policies and exclusions are retained. The reference extract contains eight foods and supports seven new ingredient identities. Cooked-food prerequisites and a five-minute assembly allowance are explicit. Times were not measured in a kitchen, and prices remain classroom assumptions.
 
-## 原目标验证结果
+## Unchanged-target regression
 
-统一测试条件：每周预算 $75，空库存，无食物排除/过敏原限制，无菜系偏好；每个目标分别测试不限时间和每餐 ≤30 分钟，并分别以 18 候选 shortlist 与完整可检索库启动，共 **16 个场景，全部通过**。每日热量、蛋白质、预算、21 个餐位、重复和份量分别由生产校验器及独立评估脚本复核。
+Four targets × unrestricted/30-minute filter × shortlist/full eligible pool yielded **16/16 passing deterministic scenarios**, checked independently for arithmetic and meal policies. All used budget $75, empty pantry and no exclusions.
 
-下表展示 ≤30 分钟、shortlist 启动的实际结果。每行都是七天全部达标，不是周平均掩盖单日失败。
+| Daily target | Seven-day kcal range, 30-minute shortlist | Minimum protein | Scenario cost |
+|---|---:|---:|---:|
+| 1700–2300 kcal / 90 g | 1992.6–2010.6 | 98.6 g | $52.96 |
+| 1800–2400 / 90 g | 2068.5–2118.9 | 107.7 g | $53.34 |
+| 2000–2600 / 100 g | 2176.3–2305.9 | 109.7 g | $55.51 |
+| 2300–2900 / 110 g | 2326.6–2548.8 | 113.8 g | $58.50 |
 
-| 保留的每日目标 | 七天每日热量范围 kcal | 最低单日蛋白质 g | 周采购估价 | 结果 |
-|---|---:|---:|---:|---|
-| 1700–2300 / ≥90g | 1992.6–2010.6 | 98.6 | $52.96 | 7/7 天通过 |
-| 1800–2400 / ≥90g | 2068.5–2118.9 | 107.7 | $53.34 | 7/7 天通过 |
-| 2000–2600 / ≥100g | 2176.3–2305.9 | 109.7 | $55.51 | 7/7 天通过 |
-| 2300–2900 / ≥110g | 2326.6–2548.8 | 113.8 | $58.50 | 7/7 天通过 |
+The original-catalog 1800–2400/90 g search miss is recovered, while an empty-pantry zero-budget request still fails. Rest-to-training tests cover a change from 1500–2000/75 g to 2300–2900/110 g both before any meal is eaten and after breakfast is logged.
 
-证据：[不限时间](../artifacts/screenshot-targets-after-search-and-fitness.json)、[30 分钟](../artifacts/screenshot-targets-after-search-and-fitness-quick30.json)。每份包含输入、具体餐单、每天营养、采购金额、搜索轨迹及独立评估结果；记录父提交和执行时源文件/数据哈希，区分工作区改动与父提交。
+The historical regression passed 180 Python and seven Node tests. API integration used isolated state and an explicitly identified model test double, including approval and oversized-plate rejection. These are tool/data results, not a new live-GLM success rate.
 
-补充回归：旧库不含新组合餐时，原 1800–2400/90g 两个漏解场景均恢复；零预算仍失败。休息日 1500–2000/75g 切到训练日 2300–2900/110g，分别验证尚未用餐和已完整吃完早餐两种情况；已吃早餐与其他日期不改动。
-
-API 集成使用临时 SQLite 数据库，验证真实 `/api/catalog`、agent 工具修复、提案批准/保存，以及超份量提案被拒绝。模型使用明确标注的测试替身，**不是新一次真实 GLM 云端成功率测试**。当前不保证任意预算、过敏限制、剩余可调整餐位都必定有解；失败保持明确提示。
-
-最终完整回归：**180 个 Python 测试、7 个 Node 前端逻辑测试通过**。独立代码复核发现的早餐原版/变体重复绕过，已保存完整失败样例并按 RED→GREEN 修复；无待处理审查项。最终 16 场景结果的代码和数据 SHA256 与本次提交文件一致。
-
-## 组员使用
-
-更新的是 `feature/mobile-today-backend` 分支，未合并 main。拉取该分支后按 README 重启后端；若使用 Docker，需要重新 build/up 才会加载新数据。数据文件随代码提交，无需再次下载 USDA 大归档，也不需要手工运行清理脚本。前端接口及餐位结构不变，读取新后端即可使用新餐食。
+Rebuild with `python -m data_import.promote_fitness_meals`; the committed reference extract avoids a large USDA download. Dated `artifacts/` results contain the post-search, fitness and quick30 evidence. See [VERIFICATION.md](../VERIFICATION.md) for later integration and hosted checks.

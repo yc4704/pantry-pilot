@@ -96,7 +96,7 @@ export const ZONES = [['fridge', 'Fridge'], ['shelf', 'Pantry shelf'], ['spice',
 export const SECTIONS = [['produce', 'Produce'], ['meat', 'Meat & fish'], ['dairy', 'Dairy & eggs'],
   ['grains', 'Bread & grains'], ['pantry', 'Pantry & cans'], ['frozen', 'Frozen'], ['spices', 'Spices & sauces']];
 
-// Bilingual catalog names ("中文 / English"): show the English half, before any qualifying comma.
+// Bilingual catalog names: show the English half, before any qualifying comma.
 export function foodName(ing, id) {
   const name = String((ing && ing.name) || id || '');
   const english = name.includes(' / ') ? name.split(' / ').pop() : name;

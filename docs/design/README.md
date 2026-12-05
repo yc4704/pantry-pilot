@@ -1,8 +1,7 @@
 # PantryPilot mobile design (v0)
 
-Static exports of the design canvas, rendered 2026-12-04 at 390 px wide (1.5× pixels). The live canvas
-is https://claude.ai/artifact/QwDpxKEMxzmVVas79bPQVs. It is private to Xinyue, so these PNGs are the
-shared reference for the team, the report and the video.
+Static exports from a Claude-assisted design prototype, rendered December 4, 2026 at 390 px wide
+(1.5× pixels). These PNGs are shared design references; the original editable canvas is not distributed.
 
 The early boards (Today, Week, Me, Ask Avo) still show the old bottom nav: a "+" button and a Shop tab.
 The app now uses **Today · Week · camera · Kitchen · Me**, with a floating Avo bottom-right, as on the
@@ -26,4 +25,4 @@ later boards.
 | 14 | Add manually | [14-addmanual.png](14-addmanual.png) | Kitchen |
 
 Numbers and dishes in the mockups are illustrative. The running app shows backend-computed values from
-the reviewed recipe catalog. Product rules behind these screens are in `docs/handoff/next-sprint.md` §2.
+the reviewed recipe catalog. Interaction decisions are in [the design record](../handoff/next-sprint.md).

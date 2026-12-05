@@ -20,7 +20,9 @@
   "nutrition_verification_scope": "Parsing and prior transcription consistency only, not scientific nutrition truth.",
   "raw_import_requires_explicit_review_overlay": true,
   "explicitly_reviewed_sources": 60,
-  "production_recipe_records": 34,
-  "selectable_meal_options": 23,
+  "production_recipe_records": 56,
+  "selectable_meal_options": 45,
+  "standalone_planning_options": 41,
+  "option_count_note": "selectable_meal_options is the historical quantity-complete count; standalone_planning_options also applies reviewed meal policies.",
   "review_overlay_source_hashes_verified": true
 }

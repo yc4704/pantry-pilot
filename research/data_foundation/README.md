@@ -1,22 +1,16 @@
-# Data foundation audit
+# Historical data-foundation audit
 
-Read `../../docs/数据与功能优先项审计.md` first. This is a research/design deliverable, not the new production catalog or planner.
+Start with [the initial audit](../../docs/data-readiness-audit.md). These files describe the early catalog and proposed contracts; they are not the current production catalog or planner.
 
-## Reproduce offline
-
-From the meal-planner root:
-
-```powershell
-.\.venv\Scripts\python.exe -m research.data_foundation.audit_current
-.\.venv\Scripts\python.exe -m pytest tests/test_data_audit.py -q
+```sh
+python -m research.data_foundation.audit_current
+python -m pytest tests/test_data_audit.py -q
 ```
 
-`coverage_report.json` contains original profile settings, filtered candidates, optimistic nutrient bounds, restricted-search witnesses and two arithmetic checks. `coverage_summary.csv` is its compact human-readable export. Original application data and original model study remain unchanged.
+`coverage_report.json` retains profile settings, filtered candidates, optimistic nutrient bounds, restricted-search witnesses and independent arithmetic checks. `coverage_summary.csv` is the compact export. Re-running scripts against changed application data may differ from the saved historical record.
 
-The search enumerates quarter-serving choices for the current one-recipe-per-slot model, repeating one day seven times. It is intentionally NOT the proposed production solver; variety, meal composition, realistic meal portions and observed prices are absent. A witness proves only current numerical constraints. No result proves optimality across arbitrary weeks. A miss is not a global infeasibility proof.
+The original search enumerated quarter-serving choices for a one-recipe-per-slot model and repeated one day seven times. It did not include the later variety, complete-meal, realistic-portion or observed-price requirements. A witness proves only the tested numerical constraints; a miss is not global infeasibility.
 
-`source_registry.json` records source-read scope and unknowns. No new raw corpus was downloaded: network access failed inside the sandbox, and the escalation request was declined. No alternative download route was attempted. Web document inspection and pre-existing local data underpin the conclusions.
+`source_registry.json` records the sources inspected and remaining unknowns at that stage. The larger archive was imported later, as described in [recipe import review](../../docs/recipe-import-review.md).
 
-`meal_contract_example.json` is a placeholder design example with null unknowns, not a real recipe or executable JSON schema. `acceptance_cases.json` contains 23 developmental test definitions; only three have this phase's audit evidence, not end-to-end product acceptance. The remainder are definition-only, including new features not implemented yet.
-
-This work does not change the current web app, consume pantry stock, retrain a model, or publish a repository.
+`meal_contract_example.json` is a design example with null unknowns, not a real recipe or executable schema. `acceptance_cases.json` contains 23 development definitions. Only three had audit evidence at that stage, rather than end-to-end acceptance. Chinese source examples and language fixtures are retained as data. Current outcomes are in [VERIFICATION.md](../../VERIFICATION.md).
