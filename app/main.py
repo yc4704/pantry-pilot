@@ -10,6 +10,8 @@ from starlette.concurrency import run_in_threadpool
 from .agent import run_agent, interpret
 from .core import load_catalog, assess, validate_catalog, validate_profile, NUTRIENTS
 from .model import get_model, ModelError
+from .presentation import english_catalog
+from .access import install_access
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
 from .schemas import ProfileWrite, PantryWrite, CalendarInput
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
@@ -28,9 +30,11 @@ ROOT = Path(__file__).resolve().parents[1]
 def create_app(catalog=None, db_path=None, model=None):
     catalog = load_catalog() if catalog is None else catalog
     validate_catalog(catalog)
+    catalog = english_catalog(catalog)
     store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
     model = model or get_model()
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
+    install_access(app)
 
     @app.exception_handler(VisionError)
     async def vision_error(request, exc):
@@ -83,7 +87,7 @@ def create_app(catalog=None, db_path=None, model=None):
 
     @app.get('/api/catalog')
     def get_catalog():
-        return catalog
+        return {**catalog, 'shared_demo': bool(os.getenv('DEMO_PASSCODE'))}
 
     @app.get('/api/profile')
     def get_profile():

@@ -8,6 +8,10 @@ services:
       MODEL_BASE_URL: http://model:8080/v1
       MODEL_NAME: qwen2.5-1.5b-instruct
       ZHIPU_API_KEY: ${ZHIPU_API_KEY:-}
+      DEMO_PASSCODE: ${DEMO_PASSCODE:-}
+      APP_ENV: ${APP_ENV:-local}
+      SEED_DEMO: ${SEED_DEMO:-0}
+      APP_TIMEZONE: ${APP_TIMEZONE:-America/New_York}
     volumes:
       - planner-state:/app/state
   model:

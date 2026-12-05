@@ -5,6 +5,13 @@
 // Spices are tracked as have / don't have and are never deducted (backend rule: catalog unit tsp).
 export const isSpice = ing => (ing && ing.unit) === 'tsp';
 
+export function displayRecipeTitle(title, recipes = []) {
+  const text = String(title || '');
+  const reviewed = recipes.find(r => r.source_text?.title === text);
+  if (reviewed) return reviewed.title;
+  return text.includes(' / ') ? text.split(' / ').pop().trim() : text;
+}
+
 // Explicit picks where keyword rules would guess wrong. [emoji, zone, section]
 const FOOD_IDS = {
   butter: ['🧈', 'spice', 'dairy'],

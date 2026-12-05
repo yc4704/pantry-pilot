@@ -1,7 +1,9 @@
 # Mobile frontend (v0)
 
 Branch `feature/mobile-frontend`, built on `feature/mobile-today-backend`. Plain HTML/CSS/JS served by the
-existing FastAPI app, so there is no build step. The old desktop page at `/` is unchanged.
+existing FastAPI app, so there is no build step. The combined English/cloud version is on
+`feature/mobile-cloud-integration`; it retains the mobile design and repairs the desktop page at `/`.
+See [deployment](render-deployment.md) and [verification](cloud-integration-verification.md).
 
 ## Run it
 
@@ -25,8 +27,9 @@ pantry is empty it also stocks a deterministic demo kitchen: today's breakfast i
 week's ingredients rotating full / half / none, and every other spice. That makes Kitchen show full, low and empty
 baskets, and logging breakfast visibly shrinks some of them. A
 deterministic starter menu stands in for the model, and the real repair tools and checks decide whether the
-plan passes. The demo targets (training 1700–2300 kcal / 90 g, rest 1500–2000 kcal / 75 g) are sized to what
-the current 48-recipe catalog can satisfy. Higher targets currently fail; see "Known limits" below.
+plan passes. The demo targets are training 2300–2900 kcal / 110 g and rest 2000–2600 kcal / 100 g,
+with 56 production records (41 standalone options). Startup seeding preserves existing profiles, any
+approved plan and current-week drafts; use `--force` only for an intentional demo reset.
 
 ## Files
 
@@ -96,8 +99,8 @@ itself and while a sheet is open.
    a snack slot (v1) would remove it.
 3. **High targets plus a milk or wheat allergy still fail**, because most new high-energy plates contain milk or
    wheat. Peanut, fish and shellfish exclusions pass.
-4. **3 recipes still have Chinese-only titles and steps** (清炒花菜, 糖拌西红柿, 意式肉酱面). Bilingual titles show
-   their English half.
+4. **English display is corrected on the integration branch.** Nine reviewed translations cover titles and
+   steps; legacy saved titles resolve through the catalog. Source text remains available for provenance.
 5. **Chat and weekly generation need GLM.** Rerun `scripts/check_backend_workflows.py --live-glm` before the demo.
 6. **Scan cards and photos are client-side only.** They live in the Ask Avo page state and are lost on reload; the
    text conversation is restored. Chat cannot edit scan results: while a scan card is unsaved, typed corrections get
@@ -110,6 +113,6 @@ itself and while a sheet is open.
    minutes come from the backend.
 9. **The meal page's "N items are on your To buy list" is a link, not an add.** The To buy list already includes
    every unlogged meal from today on, so there is nothing to add.
-10. The desktop page (`/`) shows "Cannot read properties of undefined (reading 'map')" with the seeded plan. This
-   predates the Kitchen work (same API responses before and after) and is not addressed here.
+10. The desktop source-review renderer now accepts composition records with `production_ids` and no
+    `raw_ingredients`; the prior undefined `.map` error is fixed and covered by a regression.
 11. The changing-servings sheet shows the day's planned total, not eaten plus remaining.

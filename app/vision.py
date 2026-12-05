@@ -87,7 +87,7 @@ class ZhipuVision:
             'otherwise use null. Never choose a cooked ingredient for raw food just because it is similar. '
             'Do not infer hidden contents, weight, volume, nutrition, safety or freshness. '
             'Combine repeated sightings of the same ingredient into one suggestion. '
-            'No food visible: return {"items":[]}. At most 30 items. Names may be Chinese or English. '
+            'No food visible: return {"items":[]}. At most 30 items. Use English names and notes for the English interface. '
             'Catalog choices: ' + json.dumps(choices, ensure_ascii=False))
         payload = {'model': MODEL, 'stream': False, 'max_tokens': 1800,
                    'thinking': {'type': 'disabled'}, 'messages': [{'role': 'user', 'content': [

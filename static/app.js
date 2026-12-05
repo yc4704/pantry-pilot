@@ -10,6 +10,7 @@ let trainingSettings = {};
 async function api(url, body) {
   const response = await fetch(url, body === undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const data = await response.json();
+  if (response.status === 401) location.replace('/login');
   if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail || data));
   return data;
 }
@@ -115,7 +116,7 @@ function drawRecipes() {
   const selectable=catalog.recipes.filter(standaloneRecipe);
   $('catalog-counts').textContent=`${selectable.length} standalone meal options · ${catalog.recipes.length-selectable.length} components / reference recipes · ${(catalog.reviewed_sources||[]).length} source review records`;
   $('recipe-list').innerHTML=catalog.recipes.map(r=>`<details><summary>${esc(r.title)} — ${standaloneRecipe(r)?'Standalone meal option':'Component / reference'}</summary><p class="recipe-meta">${r.source_servings} ${r.components?'defined meal':'source'} servings · ${r.minutes??'Unknown'} minutes · ${r.nutrition_per_serving.kcal} kcal / serving · ${r.nutrition_per_serving.protein_g} g protein / serving</p>${r.quantities_complete===false?'<p class="callout">Reference only: incomplete quantities. Excluded from meal planning.</p>':''}<p>Listed / conservatively flagged allergens: ${esc(r.allergens.join(', ')||'None listed')}</p><p>${esc(r.nutrition_basis||'Source-reported per-serving label')}</p><p class="small">${esc(catalog.meal_quality_policy?.recipes[r.id]?.note||'')}</p><p class="small">${esc(r.data_notes||'')}</p>${r.time_basis?`<p class="small">Time: ${esc(r.time_basis)}</p>`:''}<ul>${r.ingredients.map(i=>`<li>${Number(i.quantity.toFixed(4))} ${esc(i.unit)} ${esc(catalog.ingredients[i.ingredient_id].name)}</li>`).join('')}</ul><ol>${r.instructions.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Read original recipe</a></details>`).join('');
-  $('source-review-list').innerHTML=(catalog.reviewed_sources||[]).map(r=>`<details data-review-id="${esc(r.id)}"><summary>${esc(r.title)} — ${esc(r.decision)}</summary><p>${esc(r.review_notes)}</p><p>Planning options: ${esc(r.planning_ids.map(id=>recipes[id]?.title||id).join('; ')||'Not eligible')}</p><ul>${r.raw_ingredients.map(line=>`<li>${esc(line)}</li>`).join('')}</ul><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Source</a></details>`).join('');
+  $('source-review-list').innerHTML=(catalog.reviewed_sources||[]).map(r=>`<details data-review-id="${esc(r.id)}"><summary>${esc(r.title||r.id)} — ${esc(r.decision)}</summary><p>${esc(r.review_notes)}</p><p>Planning options: ${esc((r.planning_ids||r.production_ids||[]).map(id=>recipes[id]?.title||id).join('; ')||'Not eligible')}</p><ul>${(r.raw_ingredients||[]).map(line=>`<li>${esc(line)}</li>`).join('')}</ul><a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Source</a></details>`).join('');
 }
 
 function download(name, content, type) {

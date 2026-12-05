@@ -4,7 +4,7 @@
 
 [中文组内交接](docs/组内交接说明_2026-12-03.md) · [Data review](docs/60条菜谱复核与接入结果.md) · [Verification](VERIFICATION.md) · [Contributing](CONTRIBUTING.md)
 
-Mobile backend integration on `feature/mobile-today-backend`: [profile, pantry, week selection, meal replacement and Ask Avo API](docs/backend-workflows-api.md), [Today and meal logs](docs/mobile-today-api.md), [training check-ins](docs/training-checkin-api.md). The existing desktop frontend has not been replaced. Chat provides bounded plan summaries and reviewed single-meal proposals; it never approves changes automatically.
+The combined app is on **`feature/mobile-cloud-integration`**, based on the teammate's latest `feature/mobile-frontend`. It includes both `/mobile` and the original desktop page `/`, with the existing backend and recipe data. See the [branch integration summary](docs/cloud-integration-verification.md), [mobile guide](docs/mobile-frontend.md), and [Render deployment instructions](docs/render-deployment.md). Chat provides bounded plan summaries and reviewed single-meal proposals; it never approves changes automatically.
 
 A locally hosted meal-planning web app with GLM cloud API assistance. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
 
@@ -19,7 +19,7 @@ Both text and photo features use your **standard BigModel API key**. Text planni
 ```sh
 git clone https://github.com/yc4704/pantry-pilot.git
 cd pantry-pilot
-git switch feature/mobile-today-backend
+git switch feature/mobile-cloud-integration
 ```
 
 Copy `.env.example` to `.env` **only if `.env` does not already exist**, set `ZHIPU_API_KEY`, then:
@@ -28,9 +28,9 @@ Copy `.env.example` to `.env` **only if `.env` does not already exist**, set `ZH
 docker compose up --build -d app
 ```
 
-Open **http://127.0.0.1:8000** (API docs: **http://127.0.0.1:8000/docs**). After changing the key, run `docker compose up -d --force-recreate app`. `.env` is excluded from Git and the image build context. Do not share it or print expanded Compose configuration. A configured key is not proof of valid authentication; actual actions check the connection.
+Open **http://127.0.0.1:8000/mobile** (desktop: `/`, API docs: `/docs`). After changing the key, run `docker compose up -d --force-recreate app`. `.env` is excluded from Git and the image build context. Do not share it or print expanded Compose configuration. A configured key is not proof of valid authentication; actual actions check the connection.
 
-Windows without Docker: run `.\setup.ps1`, configure `.env`, then `.\start.ps1`. The default no longer downloads or starts Qwen. Python 3.12+ is required. Manual tools work without a key. The app is a local single-user service; do not expose its unauthenticated port to the internet. `docker compose down` preserves approved plans in the named volume; do not use `down -v` unless you intend to erase them.
+Windows without Docker: run `.\setup.ps1`, configure `.env`, then `.\start.ps1`. The default no longer downloads or starts Qwen. Python 3.12+ is required. Manual tools work without a key. Local development is unauthenticated unless `DEMO_PASSCODE` is set; use the [guarded deployment configuration](docs/render-deployment.md) before exposing the service. `docker compose down` preserves approved plans in the named volume; do not use `down -v` unless you intend to erase them. Hosted team demos share one workspace, not individual accounts.
 
 ## Cloud data and photo confirmation
 

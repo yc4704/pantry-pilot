@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-05T00:27:42.029908+00:00",
+  "location": "local application, live BigModel API",
+  "limits": "Synthetic profile and temporary database; not a Render connectivity or recognition-accuracy benchmark.",
+  "checks": [
+    {
+      "case": "weekly_generation",
+      "http_status": 200,
+      "seconds": 21.44,
+      "passed": true,
+      "meals": 21,
+      "model": "glm-4.7-flash"
+    },
+    {
+      "case": "chat_replacement",
+      "http_status": 200,
+      "seconds": 5.14,
+      "action": "replace",
+      "found": true,
+      "passed": true,
+      "saved_plan_unchanged": true
+    },
+    {
+      "case": "confirm_replacement_in_temporary_state",
+      "http_status": 200,
+      "seconds": 0.05
+    },
+    {
+      "case": "photo_recognition",
+      "http_status": 429,
+      "seconds": 0.47,
+      "items": null,
+      "requires_confirmation": null,
+      "error": "BigModel is rate limited. Wait before trying again; manual entry still works."
+    }
+  ],
+  "passed": false
+}

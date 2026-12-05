@@ -1,0 +1,106 @@
+{
+  "howtocook:dishes/vegetable_dish/清炒花菜": {
+    "title": "Stir-fried cauliflower",
+    "instructions": [
+      "Use the fixed ingredient variant listed on this page.",
+      "Wash the cauliflower and cut it into small florets. Thinly slice thick stems.",
+      "Peel and slice the garlic.",
+      "Bring 1000 ml drinking water to a boil over high heat.",
+      "Blanch the cauliflower for 2-3 minutes, until paler and slightly softened.",
+      "Drain the cauliflower and set aside.",
+      "Heat 15 ml cooking oil in a hot pan over high heat.",
+      "Add the garlic slices and stir briefly until fragrant.",
+      "Add the drained cauliflower and stir-fry over medium-high heat for about 2 minutes.",
+      "Add 3 g salt and toss evenly.",
+      "Pour 50 ml drinking water around the edge of the pan, cover, and simmer for 1 minute.",
+      "Uncover, toss evenly, and serve."
+    ],
+    "source_sha256": "eb228ae492b3344d84b92d31c04afb332c2c393404efcb4292ef1e70193a9462"
+  },
+  "howtocook:dishes/vegetable_dish/糖拌西红柿/糖拌西红柿": {
+    "title": "Chilled tomatoes with sugar",
+    "instructions": [
+      "Use the fixed ingredient variant listed on this page.",
+      "Score a star into the tomato skin.",
+      "Loosen the skin by scalding in boiling water for 30 seconds. The source also describes rotating a tomato held on a chopstick over a gas flame for 10 seconds.",
+      "Peel the tomatoes.",
+      "Cut into pieces and remove the stem ends. Cutting along the grooves helps retain the juice.",
+      "Arrange one layer of tomato pieces evenly on a plate.",
+      "Sprinkle with sugar; repeat the layers until all tomatoes are used.",
+      "Refrigerate for 10 minutes.",
+      "Serve chilled."
+    ],
+    "source_sha256": "71a4d6f22162b0aa58587fbfb735362de31c9343b0e61ffe26a5c64fc8dd7127"
+  },
+  "howtocook:dishes/staple/意式肉酱面/意式肉酱面": {
+    "title": "Pasta with meat sauce",
+    "instructions": [
+      "Use the fixed ingredient variant listed on this page.",
+      "Bring water to a boil and cook the pasta for 6-12 minutes.",
+      "While the water heats, prepare the sauce as described below; keep track of the pasta cooking time.",
+      "Dice the onion.",
+      "Heat the oil in a pan over medium heat and add the onion.",
+      "Stir frequently until the onion is translucent, without burning it.",
+      "Add the ground meat and break it up while stirring, until browned.",
+      "Add the prepared pasta sauce and stir to combine.",
+      "Drain the cooked pasta and mix it with the meat sauce, or serve the sauce over the pasta."
+    ],
+    "source_sha256": "80b7ae598d320144cefaf58ab012ddc1b20007e7a7ce8f52db154284bc0d60bd"
+  },
+  "cn-cauliflower-rice-egg": {
+    "title": "Cauliflower, rice & eggs",
+    "instructions": [
+      "The listed ingredients make one complete plate. The cauliflower portion is half of the source recipe; use the rice and eggs listed on this page.",
+      "Wash and cut the cauliflower into florets and slice the garlic. Blanch the cauliflower in extra boiling water for 2-3 minutes and drain. Blanching water is not an edible ingredient quantity.",
+      "Heat the listed canola oil, briefly stir-fry the garlic, then add the cauliflower and stir-fry for about 2 minutes.",
+      "Add the listed salt and drinking water, cover for about 1 minute, then uncover and toss.",
+      "Serve with the listed already-cooked rice and peeled hard-boiled eggs. Do not add the source recipe's full-batch oil and salt again."
+    ],
+    "source_sha256": "3e288a86dab934e91b94e318442d24699b9e31f143f6d9119f6a52796c2a8a92"
+  },
+  "cn-tomato-rice-egg": {
+    "title": "Tomato side, rice & eggs",
+    "instructions": [
+      "This is one complete plate. The tomato side uses half of the source recipe; measure from this page's ingredient list.",
+      "Wash the tomatoes, scald in boiling water for about 30 seconds, peel, remove stem ends and cut into pieces. Layer with the listed sugar and refrigerate for about 10 minutes.",
+      "Serve the chilled tomato side separately alongside the listed already-cooked rice and peeled hard-boiled eggs."
+    ],
+    "source_sha256": "7066a6137b82a9e6b238eb63ba7e40760a75d150602382b65544505d9f29cef7"
+  },
+  "cn-tomato-egg-quick-rice": {
+    "title": "Tomato egg with ready-cooked rice",
+    "instructions": [
+      "The full ingredient list makes two servings. Rice must already be cooked; menu multipliers apply per person. Beat the eggs, cut the tomatoes and finely chop the scallions.",
+      "Use two-thirds of the listed oil to cook the eggs, then remove them. Use the remaining oil for the tomatoes and scallions; add the listed sugar, salt, water and seasonings.",
+      "Return the eggs and cook with the tomatoes until fully cooked and the sauce thickens. Serve with 200 g cooked rice per person. Cooking time excludes cooking rice from raw."
+    ],
+    "source_sha256": "c91873ac3eabc9f71a4eccb84b72d8269c683b4c0b36c435ad8df4f4154fcfe6"
+  },
+  "cn-chicken-broccoli-quick-rice": {
+    "title": "Chicken broccoli with ready-cooked rice",
+    "instructions": [
+      "The listed ingredients make one complete plate: about 170 g raw chicken breast, 3/8 head of broccoli and 250 g cooked rice. Use these quantities, not the source recipe's entire batch.",
+      "Thinly slice the chicken. Marinate for 10 minutes using one-third of the listed cooking-wine substitute, two-thirds of the salt and one-quarter of the starch. Meanwhile, cut the vegetables and combine the remaining seasonings for the sauce.",
+      "Steam-fry the broccoli with the listed water until tender, then remove it. Stir-fry the chicken in the listed oil, add garlic and ginger, then return the broccoli and sauce. Cook the chicken fully and thicken the sauce. Serve with already-cooked rice."
+    ],
+    "source_sha256": "3c7ad04e83d8a9a3ca7be8fb93abeb13f88958969e0bd9436a726f9afd2f9985"
+  },
+  "cn-howtocook-tomato-egg-rice": {
+    "title": "HowToCook tomato egg rice",
+    "instructions": [
+      "This fixed recipe serves one person: 180 g tomatoes, 2 eggs, 8 ml oil and 1.5 g salt, served with 200 g cooked rice.",
+      "Wash and cut the tomatoes. Beat the eggs with 1 g of the listed salt. Heat the oil, cook the eggs until set and remove them. Cook the tomatoes in the same pan until softened, then return the eggs and add the remaining 0.5 g salt; cook through.",
+      "Serve with hot, already-cooked rice. Do not add optional sugar, scallions, vinegar, ketchup or meat. Menu multipliers scale this fixed recipe proportionally."
+    ],
+    "source_sha256": "ca5ca86d9a4c31aaa9cc275db47531fba8328643fce8ec5ea14773fa50ef67b1"
+  },
+  "cn-zucchini-egg-rice": {
+    "title": "Zucchini egg rice",
+    "instructions": [
+      "The listed quantities make two servings: 500 g zucchini, 100 g tomatoes, 3 eggs, 10 ml oil and 6 g salt, served with 400 g cooked rice.",
+      "Wash and cut the vegetables and beat the eggs. Cook the eggs in 5 ml oil until set, then remove them.",
+      "Soften the tomatoes in the remaining 5 ml oil. Add the zucchini and all the salt, and stir-fry over low heat for 4-5 minutes. Return the eggs and cook through. Serve with 200 g cooked rice per person."
+    ],
+    "source_sha256": "bb339de16ba537227224c93144e4d9579b0219f6b0043b86ce927d123ff53272"
+  }
+}

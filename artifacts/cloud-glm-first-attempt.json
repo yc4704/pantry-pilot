@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-12-05T00:13:20.554516+00:00",
+  "location": "local application, live BigModel API",
+  "limits": "Synthetic profile and temporary database; not a Render connectivity or recognition-accuracy benchmark.",
+  "checks": [
+    {
+      "case": "weekly_generation",
+      "http_status": 503,
+      "seconds": 9.08,
+      "passed": false,
+      "meals": 0,
+      "model": null,
+      "error": "BigModel rate limit reached. Try again later; manual planning still works."
+    },
+    {
+      "case": "photo_recognition",
+      "http_status": 429,
+      "seconds": 0.51,
+      "items": null,
+      "requires_confirmation": null,
+      "error": "BigModel is rate limited. Wait before trying again; manual entry still works."
+    }
+  ],
+  "passed": false
+}

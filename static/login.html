@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PantryPilot · Team demo</title>
+<style>
+body{margin:0;background:#faf9f1;color:#233b1a;font:16px/1.6 system-ui,sans-serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(380px,calc(100% - 64px));padding:32px}h1{font-size:32px;line-height:1.2}label{display:block;font-weight:650}
+input,button{box-sizing:border-box;width:100%;padding:14px;border-radius:12px;font:inherit;margin-top:10px}
+input{border:1px solid #9aab90;background:white}button{border:0;background:#315e22;color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}small{display:block;margin-top:24px;color:#586550}#message{color:#a83221;min-height:24px}
+</style><script src="/static/login.js" defer></script></head>
+<body><main><p>PantryPilot</p><h1>Welcome to the team demo</h1>
+<p>Plan meals, manage your kitchen, and ask Avo for help.</p>
+<form id="login"><label for="passcode">Team passcode</label><input id="passcode" type="password" autocomplete="current-password" required maxlength="512">
+<button type="submit">Open PantryPilot</button><p id="message" role="status"></p></form>
+<small>This is one shared demo workspace. Changes are visible to everyone. On free hosting, saved meals and kitchen records may reset after inactivity or a restart. Sample data is for demonstration.</small>
+</main></body></html>

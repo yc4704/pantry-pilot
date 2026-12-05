@@ -3,6 +3,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const load = () => import('../static/mobile/food.js');
 
+test('legacy saved Chinese recipe titles use the reviewed English catalog display', async () => {
+  const { displayRecipeTitle } = await load();
+  const recipes = [{title: 'Pasta with meat sauce', source_text: {title: '意式肉酱面的做法'}}];
+  assert.equal(displayRecipeTitle('意式肉酱面的做法', recipes), 'Pasta with meat sauce');
+  assert.equal(displayRecipeTitle('番茄炒蛋饭 / Tomato egg rice', recipes), 'Tomato egg rice');
+  assert.equal(displayRecipeTitle('Oatmeal', recipes), 'Oatmeal');
+});
+
 test('ingredient amounts divide by source servings and small pounds show as ounces', async () => {
   const { ingredientAmount, formatAmount } = await load();
   const amount = ingredientAmount({ quantity: 0.75, unit: 'lb' }, 2.5, { source_servings: 7 });

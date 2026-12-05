@@ -89,22 +89,29 @@ def stock_demo_pantry(client, timezone):
     return len(items)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--db', default=os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
     parser.add_argument('--timezone', default=os.getenv('APP_TIMEZONE', 'America/New_York'))
     parser.add_argument('--force', action='store_true', help='Seed even if this week already has a saved plan')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     Path(args.db).parent.mkdir(parents=True, exist_ok=True)
 
     catalog = load_catalog()
     client = TestClient(create_app(catalog=catalog, db_path=args.db, model=StarterModel(catalog)))
-    today = client.get('/api/today', params={'timezone': args.timezone}).json()
+    # Internal client uses the same access check as any caller; never bypass cloud auth.
+    if os.getenv('DEMO_PASSCODE'):
+        client.headers['Authorization'] = 'Bearer ' + os.environ['DEMO_PASSCODE']
+    today = client.get('/api/today', params={'timezone': args.timezone}).raise_for_status().json()
     if today['plan_status'] == 'approved' and not args.force:
         print(f"Week of {today['week_start']} already has a saved plan (v{today['plan_version']}). Use --force to add another.")
         return
 
     current = client.get('/api/profile').json()
+    if not args.force and (current['source'] != 'default' or today['plan_status'] != 'none'
+                           or client.get('/api/plans/latest').json() is not None):
+        print('Existing workspace found; demo initialization skipped. Use --force only for an intentional reset.')
+        return
     profile = {**current['profile'], **DEMO_PROFILE}
     saved = client.put('/api/profile', json={'version': current['version'], 'profile': profile})
     saved.raise_for_status()

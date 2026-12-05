@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: pantry-pilot-demo
+    runtime: docker
+    plan: free
+    repo: https://github.com/yc4704/pantry-pilot
+    branch: feature/mobile-cloud-integration
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: cloud
+      - key: MODEL_PROVIDER
+        value: glm
+      - key: ZHIPU_API_KEY
+        sync: false
+      - key: DEMO_PASSCODE
+        generateValue: true
+      - key: SEED_DEMO
+        value: "1"
+      - key: APP_TIMEZONE
+        value: America/New_York
+      - key: PORT
+        value: "8000"
+      - key: STATE_DB
+        value: /app/state/planner.db

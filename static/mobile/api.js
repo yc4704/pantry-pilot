@@ -47,6 +47,7 @@ async function request(method, path, { query, body } = {}) {
   let data = null;
   try { data = await response.json(); } catch { /* empty body */ }
   if (!response.ok) {
+    if (response.status === 401) window.location.replace('/login');
     throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
   }
   return data;
@@ -96,12 +97,16 @@ export const api = {
     }
     let data = null;
     try { data = await response.json(); } catch { /* empty body */ }
-    if (!response.ok) throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+    if (!response.ok) {
+      if (response.status === 401) window.location.replace('/login');
+      throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+    }
     return data;
   },
 
   // Me
   profile: () => request('GET', '/api/profile'),
+  logout: () => request('POST', '/auth/logout'),
   saveProfile: ({ version, profile }) => request('PUT', '/api/profile', { body: { version, profile } }),
 
   // Ask Avo

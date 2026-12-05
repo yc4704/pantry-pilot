@@ -1,5 +1,10 @@
 # Next sprint handoff: Kitchen, scan-in-chat, meal detail v2
 
+Integration update (2026-12-04): this is a historical planning handoff. The current implementation,
+English display fixes and guarded cloud startup are summarized in
+[cloud-integration-verification.md](../cloud-integration-verification.md). Use the latest tests and
+deployment guide rather than the historical counts or unresolved display notes below.
+
 Written 2026-12-04 by the planning session (Claude) for the coding session (Claude Code) on
 branch `feature/mobile-frontend`. Course delivery is **2026-12-07**. Read this file fully before
 changing code. When a decision below is unclear, ask Xinyue rather than guessing.

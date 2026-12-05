@@ -5,7 +5,7 @@ import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry,
-  splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS,
+  splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
 } from './food.js';
 
 const $view = document.getElementById('view');
@@ -46,9 +46,7 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Some reviewed recipes are bilingual ("中文 / English"); the English UI shows the English half.
 function cleanTitle(title) {
-  const t = String(title || '');
-  if (t.includes(' / ')) return t.split(' / ').pop().trim();
-  return t.replace(/的做法$/, '');
+  return displayRecipeTitle(title, state.catalog?.recipes || []);
 }
 const recipeTitle = id => cleanTitle(state.recipes[id]?.title || id);
 
@@ -953,7 +951,13 @@ async function renderMe() {
     <div style="margin:16px"><button class="pill primary block" type="button" id="save">Save settings</button>
       <p class="small muted center" style="margin:10px 0 0">Saving doesn't change this week's saved menu. New targets apply to your next plan.</p></div>
     <section class="card"><a href="#/kitchen" class="row-between" style="text-decoration:none;color:inherit"><span style="font-weight:800">Kitchen &amp; fridge photo</span><span class="muted">Kitchen ›</span></a>
-      <div class="row-between" style="margin-top:12px"><span style="font-weight:800">Recipe library</span><span class="muted">${state.catalog ? state.catalog.recipes.length + ' reviewed meals' : 'Reviewed meals'}</span></div></section>`;
+      <div class="row-between" style="margin-top:12px"><span style="font-weight:800">Recipe library</span><span class="muted">${state.catalog ? state.catalog.recipes.length + ' reviewed meals' : 'Reviewed meals'}</span></div></section>
+    ${state.catalog?.shared_demo ? '<section class="card"><p class="small muted">Shared team demo: everyone sees these changes. Free hosting may reset saved records after inactivity or a restart.</p><button class="pill" id="sign-out" type="button">Sign out</button></section>' : ''}`;
+
+  const signOut = document.getElementById('sign-out');
+  if (signOut) signOut.onclick = async () => {
+    try { await api.logout(); location.replace('/login'); } catch (e) { toastError(e); }
+  };
 
   $view.querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
     const d = +b.dataset.day; const on = draft.training_days.includes(d);

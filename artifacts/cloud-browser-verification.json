@@ -1,0 +1,13 @@
+{
+  "base_url": "http://127.0.0.1:8014",
+  "checks": [
+    "all mobile routes load in English at 390px without overflow",
+    "mobile meal log and undo run against real backend",
+    "nine translated recipe detail views and legacy saved titles (render-only fixtures)",
+    "desktop saved menu and all source review schemas render",
+    "sign out removes authenticated browser access"
+  ],
+  "live_model": false,
+  "passed": true,
+  "page_errors": []
+}
