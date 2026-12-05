@@ -1,11 +1,19 @@
 # Verification record
 
+## Hosted Render demo — 2026-12-04
+
+- [Live mobile app](https://pantry-pilot-demo.onrender.com/mobile), deployed from `feature/mobile-cloud-integration` at `b05cb8c`; Render reports Docker Free / Live. Public health returned status `ok` and 56 recipes.
+- Anonymous mobile access redirected to login; team login, Today, Week and Kitchen worked. The initialized sample week displayed 7/7 days on target; this was not a fresh hosted GLM weekly-generation test.
+- A real hosted GLM dinner replacement returned a proposal passing checks, with daily totals 2,368 kcal / 149 g protein against the unchanged 2,300–2,900 kcal / >=110 g target. It was left unapproved.
+- Hosted photo recognition was not completed: computer-use tooling stopped at the file picker. Do not interpret this as a successful recognition or a confirmed app failure. [Exact hosted observations and remaining checks](docs/cloud-integration-verification.md#hosted-acceptance-checks--2026-12-04).
+- This update changes documentation only; earlier automated test counts below refer to their original runs and were not rerun for these prose edits.
+
 ## Mobile integration and guarded cloud startup — 2026-12-04
 
 - Integrated the latest teammate frontend `c621d7d` with the contained main/backend changes on `feature/mobile-cloud-integration`; all four remote branch snapshots were inventoried. [Branch comparison, changes and evidence](docs/cloud-integration-verification.md).
 - **213 Python tests and 15 Node tests passed**. Docker build/start and real browser login, mobile routes, meal log/undo, English rendering, desktop library and logout passed. Display-only fixtures are identified separately from real backend interactions.
 - Real GLM retry: weekly generation returned 21 meals and passed checks; chat replacement and explicit approval passed in temporary state. **Images still returned HTTP 429 rate limits**, so the combined live smoke remains failed; the initial failed attempt is retained.
-- Render blueprint and instructions are ready. No account/service was created and Render-to-GLM connectivity is unverified. Provider key stays server-side; free hosting uses shared, ephemeral demo state. Original source facts and planning targets are unchanged.
+- At this earlier local verification stage, the Render blueprint and instructions were ready but no service had been created. The subsequent hosted checks are recorded above. Provider key stays server-side; free hosting uses shared, ephemeral demo state. Original source facts and planning targets are unchanged.
 
 ## Search recovery and complete-meal expansion — 2026-12-04
 

@@ -6,7 +6,17 @@
 
 The combined app is on **`feature/mobile-cloud-integration`**, based on the teammate's latest `feature/mobile-frontend`. It includes both `/mobile` and the original desktop page `/`, with the existing backend and recipe data. See the [branch integration summary](docs/cloud-integration-verification.md), [mobile guide](docs/mobile-frontend.md), and [Render deployment instructions](docs/render-deployment.md). Chat provides bounded plan summaries and reviewed single-meal proposals; it never approves changes automatically.
 
-A locally hosted meal-planning web app with GLM cloud API assistance. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
+A meal-planning web app with GLM cloud API assistance, available as a hosted team demo or a local installation. Users confirm targets, ingredient exclusions, pantry quantities and a weekly budget. The assistant retrieves source-linked recipes, proposes a weekly menu and revises it using deterministic tool feedback. Manual planning and arithmetic also work without an LLM.
+
+## Open the hosted team demo
+
+**[Open PantryPilot](https://pantry-pilot-demo.onrender.com/mobile)** — enter the team passcode shared privately by the project owner. Teammates using this link do not need to clone the repository, install Docker or supply a GLM API key. The desktop interface is available at the same site's `/` route.
+
+The live service deploys **`feature/mobile-cloud-integration`**, not `main`. Use this branch for integration work; a future merge into `main` must also be reflected in the deployment configuration. Do not commit the team passcode, provider key or `.env`.
+
+This is one shared demo workspace: meal plans, pantry and logs are shared. Free hosting can sleep when idle and lose local state after sleep, restart or redeploy; startup recreates a sample week only in an empty workspace. It does not recover previous user records.
+
+**Hosted checks on December 4, 2026:** login, Today, Week and Kitchen loaded; the saved sample week displayed 7/7 days on target; a real GLM dinner-replacement proposal passed checks and was left unapproved. Hosted photo recognition remains unverified. See the [live acceptance record](docs/cloud-integration-verification.md#hosted-acceptance-checks--2026-12-04) for exact scope and pending checks.
 
 **Current evidence:** See `VERIFICATION.md` for the latest real GLM text/vision smoke checks and regression results. Two isolated-object photos have been tested; real kitchen-photo accuracy remains unmeasured. Prices are classroom scenarios. The older nine-recipe development study passed 1/6 profiles; this is historical evidence, not the expanded catalog's success rate. Read `VERIFICATION.md` before interpreting this as a reliable planning product.
 

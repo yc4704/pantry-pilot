@@ -2,7 +2,15 @@
 
 This deploys the existing FastAPI backend and both frontends together. GLM still runs at BigModel. Teammates need only the hosted `/mobile` URL and the team passcode; they do not need a model key, Python, Docker or a local model.
 
-## Create the service when the team has an account
+## Current hosted service
+
+- Team demo: **https://pantry-pilot-demo.onrender.com/mobile** (desktop: `/`).
+- Render service: `pantry-pilot-demo`, Docker Free, Ohio; deployed branch: **`feature/mobile-cloud-integration`**.
+- Initial live deployment verified December 4, 2026 at commit `b05cb8c`. See the [hosted acceptance record](cloud-integration-verification.md#hosted-acceptance-checks--2026-12-04).
+- Share the URL and team passcode privately with teammates. Keep `ZHIPU_API_KEY` in Render environment settings; visitors do not need their own key. Never publish either secret in GitHub or screenshots.
+- This service was created as a Web Service using the public repository URL. A GitHub push is not proof of a successful deployment. Check the Render **Live** commit after updates; if automatic deploys are not configured, use **Manual Deploy** for this branch. Re-deployment can reset the shared demo state.
+
+## Recreate the service
 
 1. Sign in to Render using the GitHub account that can authorize `yc4704/pantry-pilot`.
 2. Create a **Blueprint**, select this repository and **`feature/mobile-cloud-integration`**, and use `render.yaml`. Review that the service plan is **Free**. Do not choose the older `main` branch for this version.
@@ -43,4 +51,4 @@ For durable portfolio use, add persistent storage and user isolation before adve
 - [Docker deployment](https://render.com/docs/docker)
 - [Blueprint fields](https://render.com/docs/blueprint-spec)
 
-Preparing and testing this repository does not create a Render service. Live Render-to-BigModel connectivity must be checked after the owner creates the service.
+The current service has passed a real Render-to-BigModel text replacement check. Hosted photo recognition and the remaining acceptance checks are still pending; consult the linked acceptance record rather than treating deployment success as full feature verification.

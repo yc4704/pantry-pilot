@@ -1,6 +1,6 @@
 # Mobile integration and deployable team demo — 2026-12-04
 
-The implementation is on `feature/mobile-cloud-integration`, based on the teammate's latest mobile frontend. The owner has not created a Render account; no hosted service or public app URL has been created.
+The implementation is on `feature/mobile-cloud-integration`, based on the teammate's latest mobile frontend. The owner has created the Render service, and the [hosted mobile demo](https://pantry-pilot-demo.onrender.com/mobile) is live. Initial deployment and the hosted checks below used commit `b05cb8c7da4aa58adf117b684965fc091afbc825`.
 
 ## Which branches were inspected
 
@@ -36,8 +36,19 @@ The production catalog remains **56 records / 41 standalone choices / 167 ingred
 - Real GLM tests used an isolated database and a synthetic profile, not a deployed Render service. The first run returned rate limits for text and image. On one later serial retry, weekly generation returned **21 meals, passed checks, 21.44s**; chat replacement passed in **5.14s**, left the saved plan unchanged until approval, and approval succeeded. [First attempt](../artifacts/cloud-glm-first-attempt.json), [retry results](../artifacts/cloud-glm-verification.json).
 - **Photo recognition remained HTTP 429 (provider rate limit) in both runs.** The overall live smoke is therefore marked `passed: false`. This is not evidence that a kitchen-photo accuracy target has been met. The app keeps manual inventory entry available; no paid/model fallback was introduced.
 
+## Hosted acceptance checks — 2026-12-04
+
+These are observations from the actual Render service, separate from the earlier local tests:
+
+- Render reported **Live**, Docker **Free**, branch `feature/mobile-cloud-integration`, deployed commit `b05cb8c`. The public `/health` response was `{"status":"ok","recipes":56,"version":"0.1.0"}`.
+- Opening `/mobile` without a session redirected to `/login`. The configured team passcode successfully opened the mobile app; no credentials were added to repository files.
+- Today showed the December 4 training-day sample: **2,399 kcal / 155 g protein**, against **2,300–2,900 kcal / at least 110 g protein**. Week showed **7 of 7 days on target**. This is the initialized sample plan, not evidence of fresh weekly GLM generation on Render.
+- Kitchen loaded pantry entries and remaining purchase quantities in English. These observations are not a full audit of every translated recipe or route.
+- A real Ask Avo request, “Replace today's dinner with another verified recipe,” returned a checked alternative: **Stuffed potato with chicken and almonds**, replacing **Turkey rice stir-fry with chicken and almonds**. The proposed daily totals were **2,368 kcal / 149 g protein**, with **Checks passed** and an explicit **Confirm & save** action. The proposal was not approved during this check.
+- The photo-upload flow opened, but computer-use tooling stopped at the file picker because it could not verify the active browser URL. **No hosted recognition result was obtained**; this is a test interruption, not a confirmed application or provider failure. Earlier local provider HTTP 429 results remain recorded above.
+
 ## Remaining acceptance work
 
-Once the owner has a Render account, deploy the blueprint, configure secrets there and run the deployment guide's acceptance checklist against the actual HTTPS URL. Test real image recognition again when provider capacity is available. Free hosting resets ephemeral SQLite state; demo initialization does not restore lost records. All teammates share one workspace. Durable storage and individual accounts remain outside this course-demo scope.
+Complete the [deployment checklist](render-deployment.md#acceptance-checklist-after-deployment) on the actual HTTPS service: fresh weekly GLM generation and approval, photo recognition and amount confirmation, log/undo, concurrent sessions, logout, and restart/reset behavior. Previous local checks do not substitute for these hosted checks. Free hosting resets ephemeral SQLite state; demo initialization does not restore lost records. All teammates share one workspace. Durable storage and individual accounts remain outside this course-demo scope.
 
 Existing planning limits remain: some high-target/allergen combinations and changes after a small logged breakfast can fail. The bounded planner reports unmet constraints rather than lowering targets.
