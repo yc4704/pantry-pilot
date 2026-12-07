@@ -14,6 +14,30 @@ def glm():
     return models.GlmModel()
 
 
+def test_flashx_text_request_keeps_vision_model(monkeypatch):
+    from app.vision import MODEL as vision_model
+    monkeypatch.setenv('GLM_TEXT_MODEL', 'glm-4.7-flashx')
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    requests = []
+    def post(url, **kwargs):
+        requests.append(kwargs['json'])
+        return httpx.Response(200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': '{}'}}]})
+    monkeypatch.setattr(httpx, 'post', post)
+    instance = models.get_model()
+    instance.complete([], ExtractedPreferences)
+    assert instance.name == requests[0]['model'] == 'glm-4.7-flashx'
+    assert vision_model == 'glm-4.6v-flash'
+
+
+def test_text_model_defaults_to_free_and_rejects_unknown(monkeypatch):
+    monkeypatch.delenv('GLM_TEXT_MODEL', raising=False)
+    assert glm().name == 'glm-4.7-flash'
+    monkeypatch.setenv('GLM_TEXT_MODEL', 'glm-4.7-flahsX')
+    with pytest.raises(ValueError, match='GLM_TEXT_MODEL'):
+        glm()
+
+
 def test_default_glm_and_explicit_local_selection(monkeypatch):
     assert hasattr(models, 'get_model'), 'Provider selection is not implemented'
     monkeypatch.delenv('MODEL_PROVIDER', raising=False)

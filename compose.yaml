@@ -5,6 +5,7 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       MODEL_PROVIDER: ${MODEL_PROVIDER:-glm}
+      GLM_TEXT_MODEL: ${GLM_TEXT_MODEL:-glm-4.7-flash}
       MODEL_BASE_URL: http://model:8080/v1
       MODEL_NAME: qwen2.5-1.5b-instruct
       ZHIPU_API_KEY: ${ZHIPU_API_KEY:-}

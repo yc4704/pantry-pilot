@@ -66,6 +66,9 @@ class GlmModel:
     provider = 'BigModel'
 
     def __init__(self):
+        self.name = os.getenv('GLM_TEXT_MODEL', 'glm-4.7-flash').strip()
+        if self.name not in {'glm-4.7-flash', 'glm-4.7-flashx'}:
+            raise ValueError('GLM_TEXT_MODEL must be glm-4.7-flash or glm-4.7-flashx')
         self._cooldown_until = 0
         self._cooldown_lock = Lock()
 

@@ -51,7 +51,7 @@ Web UI -> FastAPI -> confirmed profile and reviewed catalog
 
 The frontend uses plain HTML, CSS and JavaScript. `app/agent.py` implements a bounded Python workflow: one initial model proposal and at most two model revisions. Deterministic portion and recipe searches can repair a proposal within the original constraints. Search limits are explicit; an unsuccessful search is not a proof that no feasible plan exists.
 
-Text uses `glm-4.7-flash`; image recognition uses `glm-4.6v-flash`. Provider errors and rate limits are surfaced without an automatic paid-model fallback. Model output is parsed and validated in Python. This implementation uses neither LangGraph nor FAISS and does not fine-tune a CNN or LLM.
+Text defaults to `glm-4.7-flash`; set `GLM_TEXT_MODEL=glm-4.7-flashx` to opt into paid text requests. Image recognition stays on `glm-4.6v-flash`. See [text model configuration](docs/text-model-configuration.md) for setup and billing boundaries. Provider errors and rate limits are surfaced without an automatic paid-model fallback. Model output is parsed and validated in Python. This implementation uses neither LangGraph nor FAISS and does not fine-tune a CNN or LLM.
 
 ## Data
 
