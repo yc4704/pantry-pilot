@@ -1,5 +1,13 @@
 # PantryPilot
 
+Weekly planning searches the reviewed catalog first and validates all confirmed
+targets before contacting GLM. The model selects among up to three verified
+schedules; it cannot rewrite their recipes, portions, or targets. Selection uses
+one request with a 25-second HTTP timeout. Model errors or invalid selections
+return the verified base schedule with an explicit notice. Unresolved bounded
+search returns an unapproved draft and never silently relaxes targets. The
+`verify_only` mode retains model-first generation for evaluation comparisons.
+
 A weekly meal planner for students who cook for themselves and want to balance fitness targets, a grocery budget and available ingredients.
 
 [Live demo](https://pantry-pilot-demo.onrender.com/mobile) · [Quickstart](QUICKSTART.md) · [Verification](VERIFICATION.md) · [Data card](data/DATA_CARD.md) · [API contracts](docs/backend-workflows-api.md)

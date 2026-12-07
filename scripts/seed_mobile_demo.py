@@ -55,6 +55,8 @@ class StarterModel:
         return True
 
     def complete(self, messages, schema):
+        if schema.__name__ == 'PlanChoice':
+            return json.dumps({'choice': 0})
         if schema.__name__ != 'ModelPlan':
             raise RuntimeError('The demo starter only plans weeks; use GLM for chat.')
         return json.dumps({'meals': self.meals})

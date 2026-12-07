@@ -90,7 +90,11 @@ def test_agent_uses_real_practical_tool_and_reports_recipe_changes():
     result = run_agent(p, c, ScriptedModel([{'meals': old['meals']}]))
     assert result['assessment']['passed']
     assert result['trace'][0]['weekly_tool_event']['changed_recipes'] > 0
-    assert not result['trace'][0]['before_tool']['meal_quality']['passed']
+    # Search now runs before the model; an old-style full-plan response is
+    # rejected as an invalid selection without discarding the verified week.
+    assert result['trace'][0]['assessment']['passed']
+    assert result['execution'] == 'verified_fallback'
+    assert result['trace'][1]['error_code'] == 'invalid_choice'
     assert result['assessment']['estimated_purchase_cost'] <= 75
 
 

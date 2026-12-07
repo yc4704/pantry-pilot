@@ -606,7 +606,7 @@ async function renderWeek() {
 
   const trace = shown.trace || [];
   const toolUsed = trace.some(x => x.tool_event || x.weekly_tool_event);
-  const how = trace.length ? `<section class="card"><h2>How Avo built this plan</h2><ol class="steps">
+  const how = shown.execution ? `<section class="card"><h2>How Avo built this plan</h2><p>${esc(shown.notice)}</p></section>` : trace.length ? `<section class="card"><h2>How Avo built this plan</h2><ol class="steps">
       <li><span class="n">1</span><span>Picked 21 meals from ${(shown.candidate_ids || []).length || 'the'} reviewed recipes that fit your allergens and cooking time.</span></li>
       <li><span class="n">2</span><span>${trace.length} draft${trace.length > 1 ? 's' : ''} checked by the nutrition and budget tools${toolUsed ? '; the portion tool resized meals to close gaps' : ''}.</span></li>
       <li><span class="n${mood === 'worried' ? ' bad' : ''}">${mood === 'worried' ? '!' : '3'}</span><span>${mood === 'worried' ? "Some targets are still unmet. Avo won't lower your targets without asking." : (plan ? 'Every day passed, and you confirmed this plan.' : 'Every day passed. Nothing is saved until you confirm.')}</span></li></ol></section>` : '';

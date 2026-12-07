@@ -104,13 +104,13 @@ class GlmModel:
         try:
             for attempt in range(3):
                 response = httpx.post(ENDPOINT, json=payload, headers={'Authorization': 'Bearer ' + key},
-                                      timeout=90, follow_redirects=False)
+                                      timeout=25 if schema.__name__ == 'PlanChoice' else 90, follow_redirects=False)
                 code = provider_code(response) if response.is_error else None
                 if response.is_error:
                     event('model_upstream_error', provider=self.provider, model=self.name,
                           operation=schema.__name__, upstream_status=response.status_code,
                           provider_code=code, attempt=attempt + 1)
-                if response.status_code != 429 or code not in {'1302', '1303', '1305'}:
+                if schema.__name__ == 'PlanChoice' or response.status_code != 429 or code not in {'1302', '1303', '1305'}:
                     break
                 delay = retry_delay(response, 5 * 2 ** attempt + random.uniform(0, 1))
                 if attempt == 2 or delay > 20:

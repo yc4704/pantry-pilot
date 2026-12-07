@@ -55,6 +55,9 @@ def interpret(text, model):
 
 
 def run_agent(profile, catalog, model, mode='agent', max_revisions=2):
+    if mode == 'agent' and 'meal_quality_policy' in catalog:
+        from .search_first import plan_week
+        return plan_week(profile, catalog, model)
     started = time.perf_counter()
     candidates = shortlist(profile, catalog)
     profile_dict = profile.model_dump()
