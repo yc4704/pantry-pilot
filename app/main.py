@@ -12,6 +12,7 @@ from .core import load_catalog, assess, validate_catalog, validate_profile, NUTR
 from .model import get_model, ModelError
 from .presentation import english_catalog
 from .access import install_access
+from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
 from .schemas import ProfileWrite, PantryWrite, CalendarInput
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
@@ -35,6 +36,7 @@ def create_app(catalog=None, db_path=None, model=None):
     model = model or get_model()
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
     install_access(app)
+    install_diagnostics(app)
 
     @app.exception_handler(VisionError)
     async def vision_error(request, exc):
@@ -61,7 +63,13 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.exception_handler(ModelError)
     async def model_error(request, exc):
         from fastapi.responses import JSONResponse
-        return JSONResponse(status_code=503, content={'detail': str(exc)})
+        event('model_request_failed', path=request.url.path, error_code=exc.code, status=exc.status,
+              upstream_status=exc.upstream_status, provider_code=exc.provider_code, attempts=exc.attempts,
+              retry_after=exc.retry_after)
+        return JSONResponse(status_code=exc.status, content={'detail': str(exc), 'error_code': exc.code,
+                            'retryable': exc.retryable, 'retry_after': exc.retry_after,
+                            'request_id': request.state.request_id},
+                            headers={'Retry-After': str(exc.retry_after)} if exc.retry_after else None)
 
     @app.exception_handler(ValueError)
     async def value_error(request, exc):

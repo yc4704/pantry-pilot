@@ -3,6 +3,7 @@ from collections import deque
 import hashlib
 import hmac
 import json
+import math
 import os
 from pathlib import Path
 import secrets
@@ -11,6 +12,7 @@ import time
 
 from fastapi import Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from .diagnostics import event, request_id
 
 ROOT = Path(__file__).resolve().parents[1]
 COOKIE = 'pantry_session'
@@ -75,9 +77,15 @@ def install_access(app):
             return JSONResponse({'detail': 'Enter the team passcode to continue.'}, status_code=401)
         is_model = request.method == 'POST' and path.rstrip('/') in MODEL_PATHS
         if is_model:
-            if limited(model_attempts, 12) or not model_slot.acquire(blocking=False):
-                return JSONResponse({'detail': 'The shared AI assistant is busy or at its request limit. Retry shortly; manual tools still work.'},
-                                    status_code=429, headers={'Retry-After': '10'})
+            at_limit = limited(model_attempts, 12)
+            if at_limit or not model_slot.acquire(blocking=False):
+                delay = max(1, math.ceil(60 - (time.monotonic() - model_attempts[0]))) if at_limit else 10
+                code = 'assistant_rate_limited' if at_limit else 'assistant_busy'
+                event('model_request_blocked', path=path, error_code=code, status=429, retry_after=delay)
+                return JSONResponse({'detail': 'The shared AI assistant is handling other requests. Wait before retrying; manual tools still work.',
+                                     'error_code': code, 'retryable': True, 'retry_after': delay,
+                                     'request_id': request_id.get()},
+                                    status_code=429, headers={'Retry-After': str(delay)})
         try:
             response = await call_next(request)
             response.headers['Cache-Control'] = 'no-store'

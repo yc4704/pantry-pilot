@@ -4,6 +4,8 @@ This deploys the existing FastAPI backend and both frontends together. GLM still
 
 ## Current hosted service
 
+For model throttling, cooldowns and error-reference lookup, see [Model errors and retries](model-reliability.md).
+
 - Team demo: **https://pantry-pilot-demo.onrender.com/mobile** (desktop: `/`).
 - Render service: `pantry-pilot-demo`, Docker Free, Ohio; deployed branch: **`feature/mobile-cloud-integration`**.
 - Initial live deployment verified December 4, 2026 at commit `b05cb8c`. See the [hosted acceptance record](cloud-integration-verification.md#hosted-acceptance-checks--2026-12-04).

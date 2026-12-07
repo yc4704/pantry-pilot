@@ -1,15 +1,46 @@
 """Hosted GLM by default; explicit local Qwen adapter retained for comparisons."""
 import json
+import math
 import os
+import random
+import re
 import time
+from email.utils import parsedate_to_datetime
+from threading import Lock
 
 import httpx
 
 from .vision import api_key, ENDPOINT
+from .diagnostics import event
 
 
 class ModelError(RuntimeError):
-    pass
+    def __init__(self, message, *, code='model_unavailable', status=503, retryable=False,
+                 retry_after=None, provider_code=None, upstream_status=None, attempts=0):
+        super().__init__(message)
+        self.code, self.status, self.retryable = code, status, retryable
+        self.retry_after, self.provider_code = retry_after, provider_code
+        self.upstream_status, self.attempts = upstream_status, attempts
+
+
+def retry_delay(response, default):
+    value = response.headers.get('Retry-After', '')
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            seconds = parsedate_to_datetime(value).timestamp() - time.time()
+        except (ValueError, TypeError, OverflowError):
+            return default
+    return max(1, min(86400, math.ceil(seconds))) if math.isfinite(seconds) else default
+
+
+def provider_code(response):
+    try:
+        value = str(response.json().get('error', {}).get('code', ''))
+        return value if re.fullmatch(r'\d{4}', value) else None
+    except (ValueError, AttributeError):
+        return None
 
 
 def parse_model_json(text, schema):
@@ -55,14 +86,30 @@ class GlmModel:
     name = 'glm-4.7-flash'
     provider = 'BigModel'
 
+    def __init__(self):
+        self._cooldown_until = 0
+        self._cooldown_lock = Lock()
+
+    def limited(self, delay, code=None, attempts=0):
+        with self._cooldown_lock:
+            self._cooldown_until = max(self._cooldown_until, time.monotonic() + delay)
+        return ModelError('GLM is temporarily rate-limited or busy. Wait before retrying; manual meal swaps still work.',
+                          code='model_rate_limited', status=429, retryable=True, retry_after=delay,
+                          provider_code=code, upstream_status=429, attempts=attempts)
+
     def ready(self):
         # Configuration only. No paid/polling request and no connectivity claim.
         return bool(api_key())
 
     def complete(self, messages, schema):
+        with self._cooldown_lock:
+            remaining = math.ceil(self._cooldown_until - time.monotonic())
+        if remaining > 0:
+            raise ModelError('GLM is cooling down after a rate limit. Manual meal swaps still work.',
+                             code='model_rate_limited', status=429, retryable=True, retry_after=remaining)
         key = api_key()
         if not key:
-            raise ModelError('Set ZHIPU_API_KEY in the server .env file. Manual planning still works.')
+            raise ModelError('Set ZHIPU_API_KEY on the server. Manual planning still works.', code='model_auth')
         instruction = ('Return only one JSON object matching this JSON Schema. No markdown or explanation. '
                        'Use the specified field names and constraints exactly. JSON Schema: '
                        + json.dumps(schema.model_json_schema(), ensure_ascii=False))
@@ -70,35 +117,54 @@ class GlmModel:
         payload = {'model': self.name, 'stream': False, 'temperature': 0,
                    'max_tokens': 4096, 'thinking': {'type': 'disabled'},
                    'messages': [{'role': 'system', 'content': instruction}] + messages}
+        attempt = 0
+        start = time.perf_counter()
         try:
             for attempt in range(3):
                 response = httpx.post(ENDPOINT, json=payload, headers={'Authorization': 'Bearer ' + key},
                                       timeout=90, follow_redirects=False)
-                if response.status_code != 429 or attempt == 2:
+                code = provider_code(response) if response.is_error else None
+                if response.is_error:
+                    event('model_upstream_error', provider=self.provider, model=self.name,
+                          operation=schema.__name__, upstream_status=response.status_code,
+                          provider_code=code, attempt=attempt + 1)
+                if response.status_code != 429 or code not in {'1302', '1303', '1305'}:
                     break
-                try:
-                    code = str(response.json().get('error', {}).get('code'))
-                except (ValueError, AttributeError):
-                    code = ''
-                if code not in {'1302', '1303', '1305'}:
-                    break  # Never retry daily quota, balance, auth, or unknown errors.
-                time.sleep(2 ** (attempt + 1))
+                delay = retry_delay(response, 5 * 2 ** attempt + random.uniform(0, 1))
+                if attempt == 2 or delay > 20:
+                    raise self.limited(max(30, math.ceil(delay)), code, attempt + 1)
+                event('model_retry', model=self.name, attempt=attempt + 1, wait_seconds=round(delay, 2))
+                time.sleep(delay)
+            metadata = {'provider_code': code, 'upstream_status': response.status_code, 'attempts': attempt + 1}
             if response.status_code in (401, 403):
-                raise ModelError('BigModel rejected the key or model access. Check the standard API key and permissions.')
+                raise ModelError('BigModel rejected the key or model access. Ask the demo owner to check access.',
+                                 code='model_auth', **metadata)
             if response.status_code == 429:
-                raise ModelError('BigModel rate limit reached. Try again later; manual planning still works.')
+                if code == '1113':
+                    raise ModelError('BigModel reports an account balance issue. Ask the demo owner to check the account.',
+                                     code='model_billing', **metadata)
+                if code in {'1304', '1308', '1310', '1316', '1317', '1318', '1319', '1320', '1321'}:
+                    raise ModelError('The model usage quota is exhausted. Wait for the provider reset or contact the demo owner.',
+                                     code='model_quota_exhausted', **metadata)
+                raise ModelError('BigModel rejected this request. Ask the demo owner to check the provider error in the logs.',
+                                 code='model_provider_rejected', **metadata)
             response.raise_for_status()
             choice = response.json()['choices'][0]
             if choice.get('finish_reason') == 'length':
-                raise ModelError('GLM output reached its token limit. No complete plan was returned.')
+                raise ModelError('GLM output reached its token limit. No complete plan was returned.', code='model_invalid_output')
             content = choice['message']['content']
             if not isinstance(content, str) or not content.strip():
-                raise ModelError('GLM returned no usable text. Try again or use manual planning.')
+                raise ModelError('GLM returned no usable text. Try again or use manual planning.', code='model_invalid_output')
             return content
         except httpx.TimeoutException:
-            raise ModelError('GLM request timed out. Try again later; manual planning still works.') from None
+            event('model_timeout', model=self.name, operation=schema.__name__, attempt=attempt + 1,
+                  elapsed_seconds=round(time.perf_counter() - start, 2))
+            raise ModelError('GLM request timed out. Try again later; manual planning still works.',
+                             code='model_timeout', attempts=attempt + 1) from None
         except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError, AttributeError):
-            raise ModelError('BigModel could not return a usable response. Try again or use manual planning.') from None
+            event('model_response_error', model=self.name, operation=schema.__name__, attempt=attempt + 1)
+            raise ModelError('BigModel could not return a usable response. Try again or use manual planning.',
+                             code='model_unavailable', attempts=attempt + 1) from None
 
 
 def get_model():

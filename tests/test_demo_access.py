@@ -108,6 +108,9 @@ def test_model_calls_are_serialized_but_manual_routes_remain_available(tmp_path,
             response = client.post('/api/pantry/recognize', content=b'x', headers={**headers, 'Content-Type': 'image/jpeg'})
             assert response.status_code == 429
             assert 'Retry-After' in response.headers
+            assert response.json()['error_code'] == 'assistant_busy'
+            assert response.json()['retryable'] is True
+            assert response.json()['request_id'] == response.headers['X-Request-ID']
             assert client.get('/api/pantry', headers=headers).status_code == 200
         finally:
             release.set()

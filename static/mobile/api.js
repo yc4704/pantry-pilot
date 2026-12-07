@@ -8,10 +8,15 @@ export const TIMEZONE = (() => {
 })();
 
 export class ApiError extends Error {
-  constructor(status, message, detail) {
+  constructor(status, message, detail, metadata = {}) {
     super(message);
     this.status = status;
     this.detail = detail;
+    this.code = metadata.error_code;
+    this.retryable = metadata.retryable === true;
+    const seconds = Number(metadata.retry_after);
+    this.retryAfter = Number.isFinite(seconds) && seconds > 0 ? Math.min(86400, Math.ceil(seconds)) : 0;
+    this.requestId = metadata.request_id;
   }
   get conflict() { return this.status === 409; }
   get invalid() { return this.status === 422; }
@@ -48,9 +53,17 @@ async function request(method, path, { query, body } = {}) {
   try { data = await response.json(); } catch { /* empty body */ }
   if (!response.ok) {
     if (response.status === 401) window.location.replace('/login');
-    throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+    throw responseError(response, data);
   }
   return data;
+}
+
+function responseError(response, data) {
+  const header = response.headers.get('Retry-After');
+  const seconds = header && /^\d+$/.test(header) ? Number(header) : 0;
+  return new ApiError(response.status, readDetail(data?.detail, response.status), data?.detail,
+    {...data, retry_after: Math.max(seconds, Number(data?.retry_after) || 0),
+      request_id: data?.request_id || response.headers.get('X-Request-ID')});
 }
 
 const tz = { timezone: TIMEZONE };
@@ -99,7 +112,7 @@ export const api = {
     try { data = await response.json(); } catch { /* empty body */ }
     if (!response.ok) {
       if (response.status === 401) window.location.replace('/login');
-      throw new ApiError(response.status, readDetail(data && data.detail, response.status), data && data.detail);
+      throw responseError(response, data);
     }
     return data;
   },

@@ -40,7 +40,8 @@ def respond(store, catalog, model, payload):
     try:
         intent = parse_model_json(model.complete(messages, ChatIntent), ChatIntent)
     except (ValueError, TypeError, AttributeError) as exc:
-        raise ModelError('The assistant returned an invalid intent. No meal plan was changed; retry or use the form.') from exc
+        raise ModelError('The assistant returned an invalid intent. No meal plan was changed; retry or use the form.',
+                         code='model_invalid_output') from exc
     if store.state_token() != token:
         raise Conflict('Plan, logs or settings changed while the assistant was responding. Refresh and retry.')
     date = intent.date or date

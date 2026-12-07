@@ -1,5 +1,13 @@
 # Verification record
 
+## Model rate-limit handling — 2026-12-07
+
+- Reproduced a live `/api/chat` 503 at 16:05:09 America/New_York. The browser's original response reported `BigModel rate limit reached`; the old UI hid it behind a generic unavailable message. A summary and one intervening replacement request succeeded. This establishes intermittent throttling for the captured request, not the cause of every earlier 503.
+- Added categorized errors, generated request references, safe provider-code logging, bounded backoff honoring Retry-After, and a shared text-provider cooldown. The mobile UI preserves concrete failure messages and offers a countdown-gated explicit retry of the original payload. No automatic paid-model fallback or saved-plan changes.
+- Full regression: **228 Python tests and 18 Node tests passed**, with the existing Starlette/AnyIO deprecation warning. JS syntax and Git whitespace checks passed. Independent code review reported no blocking findings.
+- A separate localhost:8003 fixture returned a simulated 429: the browser showed the error reference, disabled Send/Retry with a 15-second countdown, then enabled Retry and successfully displayed the summary response. The fixture uses an isolated database and no API key; it is not production model-reliability evidence.
+- See [model reliability](docs/model-reliability.md) for the response contract and Render troubleshooting procedure. Hosted deployment verification is recorded separately after publication.
+
 ## English submission review — 2026-12-04
 
 - Reorganized the README, quickstart, API contracts and data-review reports in English. Renamed eleven project documents and removed obsolete chat instructions and a private design-canvas link. Historical results remain dated, and AI-assisted development is acknowledged.

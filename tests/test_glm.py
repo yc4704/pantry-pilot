@@ -125,7 +125,7 @@ def test_transient_busy_retries_bounded_without_changing_model(monkeypatch):
     with pytest.raises(models.ModelError):
         glm().complete([], ExtractedPreferences)
     assert calls == ['glm-4.7-flash'] * 3
-    assert waits == [2, 4]
+    assert len(waits) == 2 and 5 <= waits[0] <= 6 and 10 <= waits[1] <= 11
 
 
 def test_daily_quota_is_not_retried(monkeypatch):

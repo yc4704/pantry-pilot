@@ -657,8 +657,7 @@ async function generateWeek(ws) {
     return p;
   } catch (e) {
     closeSheet();
-    if (e.modelDown) toast("Avo's planning model is unavailable right now. Try again in a moment.", { error: true, ms: 7000 });
-    else toastError(e);
+    toastError(e);
   }
 }
 
@@ -1025,7 +1024,13 @@ async function renderAvo() {
       <div class="chat-row"><input id="chat-text" autocomplete="off" ${ctx ? '' : 'placeholder="Ask about today\'s meals or a swap…"'} aria-label="Message Avo" maxlength="1200">
       <button class="pill primary" type="submit">Send</button></div></form>`;
   drawChat();
-  document.getElementById('chat-form').onsubmit = e => { e.preventDefault(); const i = document.getElementById('chat-text'); if (i.value.trim()) sendChat(i.value.trim()); i.value = ''; };
+  document.getElementById('chat-form').onsubmit = e => {
+    e.preventDefault();
+    if (state.chat.pending || Date.now() < (state.chat.cooldownUntil || 0)) return;
+    const i = document.getElementById('chat-text');
+    if (i.value.trim()) sendChat(i.value.trim());
+    i.value = '';
+  };
   const clear = document.getElementById('ctx-clear');
   if (clear) clear.onclick = () => { state.chat.context = null; renderAvo(); };
   if (ctx) document.getElementById('chat-text').focus();
@@ -1120,6 +1125,24 @@ function bindScanCards(box) {
   });
 }
 
+let chatRetryTimer;
+function updateChatControls() {
+  clearTimeout(chatRetryTimer);
+  const form = document.getElementById('chat-form');
+  if (!form) return;
+  const c = state.chat;
+  const seconds = Math.max(0, Math.ceil(((c.cooldownUntil || 0) - Date.now()) / 1000));
+  const send = form.querySelector('button[type="submit"]');
+  send.disabled = !!c.pending || seconds > 0;
+  send.textContent = c.pending ? 'Sending…' : seconds ? `Wait ${seconds}s` : 'Send';
+  const retry = document.getElementById('chat-retry');
+  if (retry) {
+    retry.disabled = !!c.pending || seconds > 0;
+    retry.textContent = seconds ? `Retry message in ${seconds}s` : 'Retry message';
+  }
+  if (seconds) chatRetryTimer = setTimeout(updateChatControls, 1000);
+}
+
 function drawChat(scroll = true) {
   const box = document.getElementById('chat');
   if (!box) return;
@@ -1132,9 +1155,13 @@ function drawChat(scroll = true) {
       ${m.summary ? summaryCard(m.summary) : ''}${m.proposal ? `<div style="margin-top:8px">${proposalBody(m.proposal)}
         ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button><button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
         ${m.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.done)}</p>` : ''}</div>` : ''}</div></div>`;
-  }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted">Avo is thinking…</div></div>` : '')
+  }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted" role="status">Avo is working… Temporary model limits may take a little longer.</div></div>` : '')
+    + (c.retry ? '<div class="actions"><button class="pill" type="button" id="chat-retry">Retry message</button><a class="pill" href="#/today">Use manual swap</a></div>' : '')
     + (!c.messages.length && !c.context ? `<div class="suggest">${["What's on my menu today?", 'Swap my dinner', "Swap tomorrow's lunch"].map(s => `<button class="chip" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '');
   box.querySelectorAll('[data-suggest]').forEach(b => b.onclick = () => sendChat(b.dataset.suggest));
+  const retry = document.getElementById('chat-retry');
+  if (retry) retry.onclick = () => { if (c.retry) sendChat(c.retry.text, c.retry.payload); };
+  updateChatControls();
   box.querySelectorAll('[data-approve]').forEach(b => b.onclick = async () => {
     const m = c.messages[+b.dataset.approve]; b.disabled = true;
     const ok = await approveProposal(m.proposal);
@@ -1153,9 +1180,10 @@ function summaryCard(ctx) {
       <span class="to">${esc(cleanTitle(m.title))} × ${num(m.servings, 2)}</span><span class="small muted">${num(m.planned.kcal)} kcal · ${num(m.planned.protein_g)} g protein</span></div>`).join('')}</div>`;
 }
 
-async function sendChat(text) {
+async function sendChat(text, retryPayload = null) {
   const c = state.chat;
-  if (c.pending) return;
+  if (c.pending || Date.now() < (c.cooldownUntil || 0)) return;
+  c.retry = null;
   c.messages.push({ who: 'me', text });
   // v0: chat cannot edit scan results, so corrections go back to the card.
   const lastAvo = [...c.messages].reverse().find(m => m.who === 'avo');
@@ -1166,15 +1194,21 @@ async function sendChat(text) {
   }
   c.pending = true; drawChat();
   const ctx = c.context;
+  const payload = retryPayload || { text: ctx ? `For my ${ctx.meal} on ${ctx.date} (now ${ctx.title}): ${text}` : text,
+    version: c.version, conversation_id: c.id || undefined, date: ctx?.date };
   try {
     // A swap started from a meal page names that meal and date, so Avo changes the right slot.
-    const r = await api.chat({ text: ctx ? `For my ${ctx.meal} on ${ctx.date} (now ${ctx.title}): ${text}` : text,
-      version: c.version, conversation_id: c.id || undefined, date: ctx?.date });
+    const r = await api.chat(payload);
     c.id = r.conversation_id; c.version = r.version; storeChatId(r.conversation_id);
     c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null });
   } catch (e) {
     let msg = e instanceof ApiError ? e.message : 'Something went wrong.';
-    if (e.modelDown) msg = "My language model is busy or unavailable right now, so I couldn't read that. Try again in a moment — or open a meal on Today and tap “Swap”, which works without me.";
+    if (e.retryable && e.retryAfter > 0) {
+      c.cooldownUntil = Date.now() + e.retryAfter * 1000;
+      c.retry = {text, payload};
+      msg += ` Retry after the countdown, or use Swap on Today without the model.`;
+    }
+    if (e.requestId) msg += ` Reference: ${e.requestId}.`;
     if (e.conflict && c.id) { try { const h = await api.chatHistory(c.id); c.version = h.version; } catch { /* ignore */ } msg += ' Please send it again.'; }
     c.messages.push({ who: 'avo', text: msg, error: true });
   }
