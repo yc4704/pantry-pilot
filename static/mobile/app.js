@@ -803,6 +803,8 @@ async function unbuy(index) {
 
 // ---------- scan & add manually ----------
 function openScanSheet() {
+  if (scanState.pending) return;
+  if (scanState.photo?.error) { showScanFailure(scanState.photo.error); return; }
   openSheet(`<h2>Add to your kitchen</h2><p class="muted small" style="margin:4px 0 14px">Avo suggests items from a photo; you confirm amounts before anything is saved.</p>
     <label class="scan-choice"><input type="file" accept="image/*" id="scan-file" class="sr-only">
       <span class="sc-icon">📷</span><span><b>Scan with camera</b><span class="small muted">Take a photo of your fridge or groceries</span></span></label>
@@ -831,10 +833,49 @@ async function prepareImage(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 
+const scanState = {pending: false, photo: null, cooldownUntil: 0};
+let scanRetryTimer;
+
+function updateScanRetry() {
+  clearTimeout(scanRetryTimer);
+  const button = document.getElementById('scan-retry');
+  if (!button) return;
+  const seconds = Math.max(0, Math.ceil((scanState.cooldownUntil - Date.now()) / 1000));
+  button.disabled = scanState.pending || seconds > 0;
+  button.textContent = seconds ? `Retry photo in ${seconds}s` : 'Retry this photo';
+  if (seconds) scanRetryTimer = setTimeout(updateScanRetry, 1000);
+}
+
+function showScanFailure(error) {
+  const canRetry = scanState.photo && (error.retryable || [0, 502, 504].includes(error.status));
+  const message = error instanceof ApiError ? error.message : 'This photo could not be processed. Try another photo or add ingredients manually.';
+  openSheet(`<h2>Photo recognition unavailable</h2><p>${esc(message)}</p>
+    ${error.requestId ? `<p class="small muted">Reference: ${esc(error.requestId)}</p>` : ''}
+    ${scanState.photo ? '<p class="small muted">Your selected photo is kept in this tab for retry. Nothing was added to your kitchen.</p>' : ''}
+    <div class="actions">${canRetry ? '<button type="button" class="pill primary" id="scan-retry">Retry this photo</button>' : ''}
+    <button type="button" class="pill" id="scan-fallback">Add manually</button>
+    <button type="button" class="pill" id="scan-another">Choose another photo</button>
+    <button type="button" class="pill" id="scan-discard">Discard photo</button></div>`, sheet => {
+    const retry = sheet.querySelector('#scan-retry');
+    if (retry) retry.onclick = () => scanPhoto();
+    sheet.querySelector('#scan-fallback').onclick = () => { scanState.photo = null; openAddManual(); };
+    sheet.querySelector('#scan-another').onclick = () => { scanState.photo = null; openScanSheet(); };
+    sheet.querySelector('#scan-discard').onclick = () => { scanState.photo = null; closeSheet(); };
+  });
+  updateScanRetry();
+}
+
 async function scanPhoto(file) {
-  busy('Avo is looking at your photo…', 'happy');
+  if (scanState.pending) return;
+  scanState.pending = true;
+  busy('Avo is looking at your photo… A busy service may need one retry.', 'happy');
   try {
-    const { blob, thumb } = await prepareImage(file);
+    if (file) { scanState.photo = null; scanState.photo = await prepareImage(file); }
+    if (!scanState.photo) { closeSheet(); return; }
+    const remaining = Math.ceil((scanState.cooldownUntil - Date.now()) / 1000);
+    if (remaining > 0) throw new ApiError(429, 'Photo recognition is cooling down. You can add ingredients manually.', '',
+      {retryable: true, retry_after: remaining});
+    const { blob, thumb } = scanState.photo;
     const res = await api.recognize(blob);
     await ensureCatalog();
     await loadChat();
@@ -847,12 +888,16 @@ async function scanPhoto(file) {
     state.chat.messages.push({ who: 'avo', scan: { rows, saved: null, skipped: false }, text: !rows.length
       ? "I couldn't spot any food in that photo. Try a closer shot, or add items manually."
       : `I spotted ${rows.length} item${rows.length === 1 ? '' : 's'}${matched < rows.length ? ` (${matched} match our recipes)` : ''}. I can't tell amounts from a photo, so add how much you have, then save.` });
+    scanState.photo = null;
     closeSheet();
     if (location.hash === '#/avo') route(); else location.hash = '#/avo';
   } catch (e) {
-    closeSheet();
-    if (e.status === 503) toast(e.message, { error: true, ms: 8000, action: 'Add manually', onAction: openAddManual });
-    else toastError(e);
+    if (e.retryable && e.retryAfter > 0) scanState.cooldownUntil = Math.max(scanState.cooldownUntil, Date.now() + e.retryAfter * 1000);
+    if (scanState.photo) scanState.photo.error = e;
+    showScanFailure(e);
+  } finally {
+    scanState.pending = false;
+    updateScanRetry();
   }
 }
 

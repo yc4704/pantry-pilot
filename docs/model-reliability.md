@@ -35,6 +35,16 @@ Existing 401 login, 409 version conflict and 422 input-validation behavior is un
 
 Code meanings follow the [BigModel error documentation](https://docs.bigmodel.cn/cn/faq/api-code). The provider does not guarantee a fixed recovery time.
 
+## Photo recognition
+
+Photo recognition uses the configured GLM vision model. It makes at most two upstream attempts: one automatic retry for transient 429 codes `1302`, `1303`, or `1305`. The default wait is 5 seconds plus jitter. A valid `Retry-After` takes precedence; waits above 10 seconds are returned to the browser instead of holding the request open. Repeated throttling starts a process-local cooldown of at least 30 seconds. Authentication, quota, billing, unknown rejections and timeouts are not automatically replayed.
+
+The app reuses one vision client with a nonblocking request slot. Its cooldown prevents additional vision calls during the waiting window; the existing shared-demo AI gate remains in effect. These controls cannot guarantee provider availability.
+
+The mobile browser retains one prepared photo in tab memory after failure. It displays the error reference, gates **Retry photo** with a countdown, and offers manual entry, another photo or discard. Retry reuses the same prepared image. Success, manual entry, discard, choosing another photo or reloading clears that retry state. Existing image preparation resizes to a maximum 1600-pixel edge, encodes JPEG and removes metadata. No recognized amount is automatically accepted: users must confirm quantities before saving inventory.
+
+Vision failures use the same structured error fields as text errors, with `vision_*` categories. The safe log events `vision_upstream_error`, `vision_retry` and `vision_request_failed` expose status, numeric provider code, attempt and request reference without photo contents or credentials.
+
 ## Diagnosing a failure on Render
 
 Ask for the error reference displayed in chat, then search the service's application logs for that `request_id`. `model_upstream_error` contains the provider HTTP status, numeric business code and attempt; `model_retry` records the wait; `model_request_failed` contains the final category. `model_request_blocked` identifies the application's own request gate. Timeout and malformed-response events are separate.

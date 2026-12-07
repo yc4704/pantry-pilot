@@ -34,6 +34,7 @@ def create_app(catalog=None, db_path=None, model=None):
     catalog = english_catalog(catalog)
     store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
     model = model or get_model()
+    vision = ZhipuVision()
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
     install_access(app)
     install_diagnostics(app)
@@ -41,7 +42,13 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.exception_handler(VisionError)
     async def vision_error(request, exc):
         from fastapi.responses import JSONResponse
-        return JSONResponse(status_code=exc.status, content={'detail': str(exc)})
+        event('vision_request_failed', path=request.url.path, error_code=exc.code, status=exc.status,
+              upstream_status=exc.upstream_status, provider_code=exc.provider_code,
+              attempts=exc.attempts, retry_after=exc.retry_after)
+        return JSONResponse(status_code=exc.status, content={'detail': str(exc), 'error_code': exc.code,
+                            'retryable': exc.retryable, 'retry_after': exc.retry_after,
+                            'request_id': request.state.request_id},
+                            headers={'Retry-After': str(exc.retry_after)} if exc.retry_after else None)
 
     @app.get('/api/vision-status')
     def vision_status():
@@ -58,7 +65,7 @@ def create_app(catalog=None, db_path=None, model=None):
                 raise HTTPException(413, 'Choose a photo of at most 5 MB.')
             raw.extend(chunk)
         # Recognition never creates a proposal or modifies the saved plan/pantry.
-        return await run_in_threadpool(ZhipuVision().recognize, bytes(raw), catalog['ingredients'])
+        return await run_in_threadpool(vision.recognize, bytes(raw), catalog['ingredients'])
 
     @app.exception_handler(ModelError)
     async def model_error(request, exc):

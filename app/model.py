@@ -3,15 +3,14 @@ import json
 import math
 import os
 import random
-import re
 import time
-from email.utils import parsedate_to_datetime
 from threading import Lock
 
 import httpx
 
 from .vision import api_key, ENDPOINT
 from .diagnostics import event
+from .provider_errors import retry_delay, provider_code
 
 
 class ModelError(RuntimeError):
@@ -21,26 +20,6 @@ class ModelError(RuntimeError):
         self.code, self.status, self.retryable = code, status, retryable
         self.retry_after, self.provider_code = retry_after, provider_code
         self.upstream_status, self.attempts = upstream_status, attempts
-
-
-def retry_delay(response, default):
-    value = response.headers.get('Retry-After', '')
-    try:
-        seconds = float(value)
-    except ValueError:
-        try:
-            seconds = parsedate_to_datetime(value).timestamp() - time.time()
-        except (ValueError, TypeError, OverflowError):
-            return default
-    return max(1, min(86400, math.ceil(seconds))) if math.isfinite(seconds) else default
-
-
-def provider_code(response):
-    try:
-        value = str(response.json().get('error', {}).get('code', ''))
-        return value if re.fullmatch(r'\d{4}', value) else None
-    except (ValueError, AttributeError):
-        return None
 
 
 def parse_model_json(text, schema):

@@ -1,5 +1,13 @@
 # Verification record
 
+## Photo recognition recovery — 2026-12-07
+
+- Added one bounded automatic retry for transient vision throttling, a shared vision-client cooldown, categorized errors and safe request-correlated logs. The mobile UI retains the prepared photo for explicit retry, prevents duplicate requests and offers manual entry or discard.
+- Full regression: **242 Python tests and 25 Node tests passed**, with the existing Starlette/AnyIO deprecation warning. JavaScript syntax and Git whitespace checks passed. Independent review found no blocking or important issues.
+- Backend tests cover transient retry/exhaustion/recovery, Retry-After, cooldown across requests, nontransient failures, safe logs and unchanged inventory after failure. Frontend tests cover retained-photo retry, countdown enforcement, manual fallback and duplicate upload prevention.
+- In an isolated localhost browser fixture, recognition first returned a simulated 429 and then a simulated Egg candidate after explicit retry. Save was disabled until a quantity was entered. Confirming 2 eggs returned a successful inventory update; Kitchen displayed 2 eggs after a page refresh. The fixture uses a separate database and no API key.
+- These checks verify recovery, confirmation and persistence plumbing, not real-model ingredient accuracy or provider availability. Live GLM vision can still be throttled. Deployment verification is recorded separately after publication.
+
 ## Direct chat actions — 2026-12-07
 
 - Added model-independent shortcuts for today's menu, today's dinner replacement and tomorrow's lunch replacement. Free-text messages still use GLM. All shortcuts retain authentication, version checks, recipe assessment and explicit approval before plan changes.
