@@ -1,5 +1,13 @@
 # Verification record
 
+## Direct chat actions — 2026-12-07
+
+- Added model-independent shortcuts for today's menu, today's dinner replacement and tomorrow's lunch replacement. Free-text messages still use GLM. All shortcuts retain authentication, version checks, recipe assessment and explicit approval before plan changes.
+- Backend tests verify no model calls, timezone/date resolution, next-week missing plans, unsupported-input rejection, stale conversation conflicts, and availability while the shared model slot is busy. Frontend tests exercise the real API adapter, cooldown bypass, duplicate-click prevention, retry invalidation, free-text routing and editable-draft retention.
+- Full regression: **235 Python tests and 22 Node tests passed**, with the existing Starlette/AnyIO deprecation warning. JavaScript syntax and Git whitespace checks passed. Independent review found no blocking or important issues.
+- In an isolated browser fixture, free text received a simulated 429 while the direct summary and swap buttons returned 200 during the remaining cooldown. With no approved fixture plan, the swap correctly requested plan creation instead of inventing a meal. This fixture uses no API key.
+- The preceding release `9d0b32a` was also verified live: at 16:19:38 and 16:19:44 America/New_York, GLM returned 429/1305; controlled waits of 5.65s and 10.06s were followed by `/api/chat` 200 at 16:20:11 and the rendered daily menu. This is one observed recovery, not an availability guarantee.
+
 ## Model rate-limit handling — 2026-12-07
 
 - Reproduced a live `/api/chat` 503 at 16:05:09 America/New_York. The browser's original response reported `BigModel rate limit reached`; the old UI hid it behind a generic unavailable message. A summary and one intervening replacement request succeeded. This establishes intermittent throttling for the captured request, not the cause of every earlier 503.

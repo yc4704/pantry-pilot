@@ -125,5 +125,7 @@ export const api = {
   // Ask Avo
   chat: ({ text, version, conversation_id, date }) =>
     request('POST', '/api/chat', { body: { text, version, conversation_id, date, ...tz } }),
+  chatAction: ({ action, version, conversation_id }) =>
+    request('POST', '/api/chat/actions', { body: { action, version, conversation_id, ...tz } }),
   chatHistory: (id) => request('GET', `/api/chat/${encodeURIComponent(id)}`),
 };

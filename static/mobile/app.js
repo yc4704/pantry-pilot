@@ -1024,13 +1024,7 @@ async function renderAvo() {
       <div class="chat-row"><input id="chat-text" autocomplete="off" ${ctx ? '' : 'placeholder="Ask about today\'s meals or a swap…"'} aria-label="Message Avo" maxlength="1200">
       <button class="pill primary" type="submit">Send</button></div></form>`;
   drawChat();
-  document.getElementById('chat-form').onsubmit = e => {
-    e.preventDefault();
-    if (state.chat.pending || Date.now() < (state.chat.cooldownUntil || 0)) return;
-    const i = document.getElementById('chat-text');
-    if (i.value.trim()) sendChat(i.value.trim());
-    i.value = '';
-  };
+  document.getElementById('chat-form').onsubmit = submitChat;
   const clear = document.getElementById('ctx-clear');
   if (clear) clear.onclick = () => { state.chat.context = null; renderAvo(); };
   if (ctx) document.getElementById('chat-text').focus();
@@ -1140,6 +1134,7 @@ function updateChatControls() {
     retry.disabled = !!c.pending || seconds > 0;
     retry.textContent = seconds ? `Retry message in ${seconds}s` : 'Retry message';
   }
+  document.querySelectorAll('[data-chat-action]').forEach(b => { b.disabled = !!c.pending; });
   if (seconds) chatRetryTimer = setTimeout(updateChatControls, 1000);
 }
 
@@ -1155,10 +1150,14 @@ function drawChat(scroll = true) {
       ${m.summary ? summaryCard(m.summary) : ''}${m.proposal ? `<div style="margin-top:8px">${proposalBody(m.proposal)}
         ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button><button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
         ${m.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.done)}</p>` : ''}</div>` : ''}</div></div>`;
-  }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted" role="status">Avo is working… Temporary model limits may take a little longer.</div></div>` : '')
-    + (c.retry ? '<div class="actions"><button class="pill" type="button" id="chat-retry">Retry message</button><a class="pill" href="#/today">Use manual swap</a></div>' : '')
-    + (!c.messages.length && !c.context ? `<div class="suggest">${["What's on my menu today?", 'Swap my dinner', "Swap tomorrow's lunch"].map(s => `<button class="chip" type="button" data-suggest="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : '');
-  box.querySelectorAll('[data-suggest]').forEach(b => b.onclick = () => sendChat(b.dataset.suggest));
+  }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted" role="status">${c.directPending ? 'Checking your saved menu…' : 'Avo is working… Temporary model limits may take a little longer.'}</div></div>` : '')
+    + (c.retry ? '<div class="actions"><button class="pill" type="button" id="chat-retry">Retry message</button></div>' : '')
+    + (c.failed ? '<p class="small muted">You can use the quick actions below or <a href="#/today">choose a meal on Today</a>. Your typed request has not been changed.</p>' : '')
+    + `<p class="small muted">Quick actions · available without AI</p><div class="suggest">
+      <button class="chip" type="button" data-chat-action="summary_today">Today's menu</button>
+      <button class="chip" type="button" data-chat-action="replace_dinner_today">Swap today's dinner</button>
+      <button class="chip" type="button" data-chat-action="replace_lunch_tomorrow">Swap tomorrow's lunch</button></div>`;
+  box.querySelectorAll('[data-chat-action]').forEach(b => b.onclick = () => sendQuickAction(b.dataset.chatAction));
   const retry = document.getElementById('chat-retry');
   if (retry) retry.onclick = () => { if (c.retry) sendChat(c.retry.text, c.retry.payload); };
   updateChatControls();
@@ -1180,39 +1179,58 @@ function summaryCard(ctx) {
       <span class="to">${esc(cleanTitle(m.title))} × ${num(m.servings, 2)}</span><span class="small muted">${num(m.planned.kcal)} kcal · ${num(m.planned.protein_g)} g protein</span></div>`).join('')}</div>`;
 }
 
-async function sendChat(text, retryPayload = null) {
+async function sendChat(text, retryPayload = null, action = null) {
   const c = state.chat;
-  if (c.pending || Date.now() < (c.cooldownUntil || 0)) return;
+  if (c.pending || (!action && Date.now() < (c.cooldownUntil || 0))) return;
   c.retry = null;
   c.messages.push({ who: 'me', text });
   // v0: chat cannot edit scan results, so corrections go back to the card.
   const lastAvo = [...c.messages].reverse().find(m => m.who === 'avo');
-  if (lastAvo?.scan && lastAvo.scan.saved === null && !lastAvo.scan.skipped && lastAvo.scan.rows.some(r => r.ingredient_id)) {
+  if (!action && lastAvo?.scan && lastAvo.scan.saved === null && !lastAvo.scan.skipped && lastAvo.scan.rows.some(r => r.ingredient_id)) {
     c.messages.push({ who: 'avo', text: "I can't change scan results from chat yet. Uncheck an item or set its amount right in the card above, then tap Save — or Skip it to ask me something else." });
     drawChat();
     return;
   }
-  c.pending = true; drawChat();
+  c.pending = true; c.directPending = !!action; c.failed = false; drawChat();
   const ctx = c.context;
-  const payload = retryPayload || { text: ctx ? `For my ${ctx.meal} on ${ctx.date} (now ${ctx.title}): ${text}` : text,
+  const payload = action ? {action, version:c.version, conversation_id:c.id || undefined} : retryPayload || {
+    text: ctx ? `For my ${ctx.meal} on ${ctx.date} (now ${ctx.title}): ${text}` : text,
     version: c.version, conversation_id: c.id || undefined, date: ctx?.date };
   try {
     // A swap started from a meal page names that meal and date, so Avo changes the right slot.
-    const r = await api.chat(payload);
+    const r = await (action ? api.chatAction(payload) : api.chat(payload));
     c.id = r.conversation_id; c.version = r.version; storeChatId(r.conversation_id);
     c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null });
   } catch (e) {
+    c.failed = true;
     let msg = e instanceof ApiError ? e.message : 'Something went wrong.';
-    if (e.retryable && e.retryAfter > 0) {
+    if (!action && e.retryable && e.retryAfter > 0) {
       c.cooldownUntil = Date.now() + e.retryAfter * 1000;
       c.retry = {text, payload};
-      msg += ` Retry after the countdown, or use Swap on Today without the model.`;
+      msg += ' Retry after the countdown.';
     }
+    if (!action) msg += ' Your request was not applied. Use a quick action or choose a meal on Today.';
     if (e.requestId) msg += ` Reference: ${e.requestId}.`;
     if (e.conflict && c.id) { try { const h = await api.chatHistory(c.id); c.version = h.version; } catch { /* ignore */ } msg += ' Please send it again.'; }
     c.messages.push({ who: 'avo', text: msg, error: true });
   }
-  c.pending = false; drawChat();
+  c.pending = false; c.directPending = false; drawChat();
+  return !c.failed;
+}
+
+function sendQuickAction(action) {
+  const labels = {summary_today: "What's on my menu today?", replace_dinner_today: 'Swap my dinner',
+    replace_lunch_tomorrow: "Swap tomorrow's lunch"};
+  if (Object.hasOwn(labels, action)) return sendChat(labels[action], null, action);
+}
+
+async function submitChat(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-text');
+  const draft = input.value;
+  if (!draft.trim()) return;
+  const sent = await sendChat(draft.trim());
+  if (sent && input.value === draft) input.value = '';
 }
 
 // ================= router + nav =================

@@ -23,7 +23,7 @@ def login(client):
 
 def test_all_data_and_model_endpoints_require_access(guarded):
     for method, path in [('GET', '/api/catalog'), ('GET', '/api/profile'),
-                         ('POST', '/api/chat'), ('POST', '/api/proposals'),
+                         ('POST', '/api/chat'), ('POST', '/api/chat/actions'), ('POST', '/api/proposals'),
                          ('PUT', '/api/pantry'), ('POST', '/api/pantry/recognize'),
                          ('GET', '/api/plans/latest')]:
         assert guarded.request(method, path).status_code == 401, path
@@ -112,6 +112,10 @@ def test_model_calls_are_serialized_but_manual_routes_remain_available(tmp_path,
             assert response.json()['retryable'] is True
             assert response.json()['request_id'] == response.headers['X-Request-ID']
             assert client.get('/api/pantry', headers=headers).status_code == 200
+            direct = client.post('/api/chat/actions', json={'action': 'summary_today', 'version': 0}, headers=headers)
+            assert direct.status_code == 200
+            assert direct.json()['action'] == 'summary'
+            assert direct.json()['model'] is None
         finally:
             release.set()
             future.result()

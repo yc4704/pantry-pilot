@@ -224,6 +224,18 @@ class ChatInput(StrictModel):
         return zone_name(value) if value is not None else None
 
 
+class ChatActionInput(StrictModel):
+    action: Literal['summary_today', 'replace_dinner_today', 'replace_lunch_tomorrow']
+    conversation_id: str | None = Field(default=None, min_length=1, max_length=64)
+    version: int = Field(ge=0, strict=True)
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('timezone')
+    @classmethod
+    def valid_zone(cls, value):
+        return zone_name(value) if value is not None else None
+
+
 class ChatIntent(StrictModel):
     action: Literal['summary', 'replace', 'clarify']
     date: str | None

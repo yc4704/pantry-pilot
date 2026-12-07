@@ -114,3 +114,64 @@ def test_rejected_concurrent_chat_turn_leaves_no_draft(chat):
     assert client.post('/api/chat', json={'text': '换晚餐', 'version': 1, 'conversation_id': first['conversation_id']}).status_code == 409
     with closing(store.connect()) as db:
         assert db.execute('SELECT COUNT(*) FROM proposals').fetchone()[0] == count
+
+
+def test_shortcuts_work_without_model_and_require_approval(chat):
+    client, model, _, _ = chat
+    first = client.post('/api/chat/actions', json={'action': 'summary_today', 'version': 0})
+    assert first.status_code == 200
+    summary = first.json()
+    assert summary['model'] is None and summary['execution'] == 'direct'
+    assert summary['context']['date'] == '2026-12-03'
+    assert len(summary['context']['meals']) == 3
+    result = client.post('/api/chat/actions', json={'action': 'replace_dinner_today',
+        'conversation_id': summary['conversation_id'], 'version': 1})
+    assert result.status_code == 200
+    swap = result.json()
+    assert swap['proposal']['replacement_found'] and swap['requires_confirmation']
+    assert swap['version'] == 2
+    assert client.get('/api/plans/latest').json()['version'] == 1
+    assert not model.messages
+    approved = client.post('/api/proposals/' + swap['proposal']['id'] + '/approve', json={'confirm': True})
+    assert approved.status_code == 200
+    assert client.get('/api/plans/latest').json()['version'] == 2
+    stale = client.post('/api/chat/actions', json={'action': 'summary_today',
+        'conversation_id': summary['conversation_id'], 'version': 1})
+    assert stale.status_code == 409
+
+
+def test_shortcut_dates_follow_timezone_and_ignore_previous_selected_date(chat, monkeypatch):
+    client, model, _, _ = chat
+    # Already tomorrow in Tokyo, but still Thursday in New York.
+    monkeypatch.setattr(calendar, 'utc_now', lambda: datetime(2026, 12, 4, 2, tzinfo=timezone.utc))
+    first = client.post('/api/chat/actions', json={'action': 'replace_lunch_tomorrow',
+        'version': 0, 'timezone': 'America/New_York'}).json()
+    assert first['context']['date'] == '2026-12-04'
+    second = client.post('/api/chat/actions', json={'action': 'summary_today',
+        'version': 1, 'conversation_id': first['conversation_id'], 'timezone': 'America/New_York'}).json()
+    assert second['context']['date'] == '2026-12-03'
+    tokyo = client.post('/api/chat/actions', json={'action': 'summary_today',
+        'version': 0, 'timezone': 'Asia/Tokyo'}).json()
+    assert tokyo['context']['date'] == '2026-12-04'
+    assert not model.messages
+
+
+def test_shortcut_missing_next_week_plan_does_not_invent_meals(chat, monkeypatch):
+    client, model, _, _ = chat
+    monkeypatch.setattr(calendar, 'utc_now', lambda: datetime(2026, 12, 6, 17, tzinfo=timezone.utc))
+    response = client.post('/api/chat/actions', json={'action': 'replace_lunch_tomorrow', 'version': 0})
+    assert response.status_code == 200
+    result = response.json()
+    assert result['context']['date'] == '2026-12-07'
+    assert result['action'] == 'clarify' and result['proposal'] is None
+    assert client.get('/api/plans/latest').json()['version'] == 1
+    assert not model.messages
+
+
+@pytest.mark.parametrize('extra', [{'action': 'approve'}, {'text': 'Make it peanut-free'},
+                                  {'recipe_id': 'invented'}, {'timezone': 'Invalid/Zone'}])
+def test_shortcuts_reject_unsupported_actions_and_constraints(chat, extra):
+    client, model, _, _ = chat
+    response = client.post('/api/chat/actions', json={'action': 'summary_today', 'version': 0, **extra})
+    assert response.status_code == 422
+    assert not model.messages

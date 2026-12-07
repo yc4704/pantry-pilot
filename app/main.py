@@ -16,8 +16,8 @@ from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
 from .schemas import ProfileWrite, PantryWrite, CalendarInput
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
-from .schemas import ChatInput
-from .chat import respond
+from .schemas import ChatInput, ChatActionInput
+from .chat import respond, quick_action
 from .replacements import replacement, replacement_options
 from .checkins import post_checkin, assess_saved
 from .calendar import plan_calendar, monday
@@ -147,6 +147,10 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.post('/api/chat')
     def chat(payload: ChatInput):
         return respond(store, catalog, model, payload)
+
+    @app.post('/api/chat/actions')
+    def chat_action(payload: ChatActionInput):
+        return quick_action(store, catalog, payload)
 
     @app.get('/api/chat/{key}')
     def conversation(key: str):

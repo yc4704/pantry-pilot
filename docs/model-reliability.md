@@ -2,6 +2,14 @@
 
 Text requests use the existing GLM model. A provider outage never changes the model, upgrades a plan, or saves a meal automatically.
 
+## Direct chat actions
+
+The **Today's menu**, **Swap today's dinner**, and **Swap tomorrow's lunch** buttons call `POST /api/chat/actions` without GLM. They stay available during model cooldowns, except while another chat turn is pending. The request accepts `action` (`summary_today`, `replace_dinner_today`, or `replace_lunch_tomorrow`), `version`, optional `conversation_id`, and optional IANA `timezone`. Dates are resolved by the server clock in that timezone. Arbitrary text, recipe IDs, and constraints are rejected by this endpoint.
+
+These actions share the existing conversation history, version checks, meal-replacement search and assessment. A replacement remains a proposal until the user confirms it. A missing plan, unavailable alternative or conflict is reported without changing the saved menu. Responses identify `execution: "direct"` and `model: null`.
+
+Typed messages still use `POST /api/chat` and GLM, even if their wording resembles a shortcut. A failed model request is never silently simplified or executed as another action: the UI retains the editable draft and offers explicit quick actions and a link to manual meal selection. A new shortcut clears an older retry action because its conversation version may now be stale. It does not reset the model cooldown.
+
 ## Response contract
 
 Every HTTP response includes a server-generated `X-Request-ID`. Model errors retain the human-readable `detail` and add `error_code`, `retryable`, `retry_after` (seconds or null), and `request_id`.
