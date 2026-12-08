@@ -41,8 +41,9 @@ lands in the demo, which is seeded automatically. "My data" starts empty and ask
 | Local catalog expansion | Eight new plant-based plates use weighed ingredients and archived USDA nutrient data. The deterministic dietary coverage check generated all 15 planned weeks with zero diet violations. |
 
 The §12.8 passing candidate was tested at `3fb72f3`, which includes the English named-dish fix `f181373`.
-§13.2 remains a release gate: the latest run produced calorie estimates for 2 of 6 scheduled cases
-and had 5 invalid estimate responses in measured cases. Record the approved `feature/v1` merge commit
+§13.2 remains a release gate: the latest run produced calorie estimates for 0 of 6 scheduled cases
+and had 8 invalid estimate responses in measured cases. The trailing-marker fix passes an offline
+replay of the saved estimates and awaits a live rerun. Record the approved `feature/v1` merge commit
 here once the release criteria are met, then confirm the actual Live commit in Render Events.
 
 ---

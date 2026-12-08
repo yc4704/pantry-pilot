@@ -37,6 +37,7 @@ RETEST = {
     'S50': ('v1-dish-priority-20261208-plant-expansion.json', '§12.3 新目录的优先菜谱回归'),
     'S51': ('v1-replace-list-20261208-plant-expansion.json', '§12.4–12.6 新目录的换餐回归'),
     'S52': ('v1-adjust-property-20261208-plant-expansion.json', '§13.4 新目录的调整安全回归'),
+    'S53': ('v1-chat-log-extra-20261208-retest-02.json', '§13.2 紧凑估算输出修复后复测'),
 }
 
 
@@ -62,7 +63,7 @@ def retest_results():
     reports = {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
                if (path := ROOT / 'artifacts' / name).exists()}
     return {sid: report for sid, report in reports.items()
-            if sid not in {'S35', 'S36', 'S45', 'S46'} or 'summary' in report}
+            if sid not in {'S35', 'S36', 'S45', 'S46', 'S53'} or 'summary' in report}
 
 
 def live_retest(row, sid, section):
@@ -77,9 +78,27 @@ def live_retest(row, sid, section):
     if section == '13.2':
         invalid_total = sum(c.get('schema') == 'DishEstimate' and c.get('code') == 'model_invalid_output'
                             for run in row['runs'] for c in run['model_requests'])
+        invalid_measured = scores['invalid_estimate_responses']
+        if sid == 'S53':
+            # This run was recorded before Counting checked JSON validity after HTTP success.
+            from app.dishes import DishEstimate
+            from app.model import ESTIMATE_STOP, parse_model_json
+            marker_failures = 0
+            for run in row['runs']:
+                for call in run['model_requests']:
+                    if call['schema'] != 'DishEstimate' or not (raw := call.get('raw')):
+                        continue
+                    try:
+                        parse_model_json(raw, DishEstimate)
+                    except (ValueError, TypeError, IndexError, AttributeError):
+                        invalid_total += 1
+                        invalid_measured += int(run['passed'] is not None)
+                        marker_failures += int(raw.rstrip().endswith((ESTIMATE_STOP, ESTIMATE_STOP[:-1])))
+            if marker_failures:
+                result += f' 逐条校验发现 {marker_failures} 条估算回复附带结束标记，未被当版解析器接受。'
         result += (f" 拿到热量 {scores['got_numbers']}/6，整批无效估算回复 {invalid_total} 次，"
-                   f"其中已测轮次 {scores['invalid_estimate_responses']} 次。")
-        passed = scores['got_numbers'] >= 5 and scores['invalid_estimate_responses'] <= 1
+                   f"其中已测轮次 {invalid_measured} 次。")
+        passed = scores['got_numbers'] >= 5 and invalid_measured <= 1
         expected = '至少 5/6 拿到热量，无效估算回复至多 1 次'
     else:
         passed = scores['measured'] > 0 and scores['passed'] == scores['measured']
@@ -330,7 +349,8 @@ def main():
                        f"{truncated}/{len(calls)} 返回 length", '使用修复前的估算提示词',
                        '缩短提示词，截断或空输出时重试一次。', '待全轮验收', 'S31'],
                        'v1 · ' + estimate_run['code_commit']))
-    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S36', '12.8', s12), ('S46', '12.8', s12)]:
+    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S53', '13.2', s13),
+                                          ('S36', '12.8', s12), ('S46', '12.8', s12)]:
         if run := retest.get(sid):
             rows_for_section.append(live_retest(run, sid, section))
     new_sections = ''.join(f'<section><h2>{title}</h2>{table(rows)}</section>' for title, rows in [
@@ -374,7 +394,8 @@ def main():
         f'§4.2 修复前 {bs["model_requests"]} 次、修复后 {as_["model_requests"]} 次，估算诊断 4 次，§12.8 {cd["summary"]["model_requests"]} 次，§13.2 {le["summary"]["model_requests"]} 次；'
         '它们代码版本不同，不合计。USDA 真实调用 0 次。超时与 429 记为“未测”，不算答错。确定性用例按各节分母报告，人工项目全部“待人工”。</p>')
     current_scores = []
-    for sid, section in [('S35', '13.2'), ('S46' if 'S46' in retest else 'S36', '12.8')]:
+    for sid, section in [('S53' if 'S53' in retest else 'S35', '13.2'),
+                         ('S46' if 'S46' in retest else 'S36', '12.8')]:
         if report := retest.get(sid):
             result = report['summary']
             term = f"§{section} 已测 {result['passed']}/{result['measured']} 通过"
