@@ -5,7 +5,8 @@ from datetime import timedelta
 
 from . import calendar
 from .daily import today_view
-from .model import parse_model_json, ModelError
+from .diagnostics import event
+from .model import parse_model_json
 from .schemas import ChatInput, ChatIntent, ReplaceMealInput
 from .replacements import replacement
 from .custom_meal import close_match
@@ -41,6 +42,7 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
     date = payload.date or selected or today
     view = today_view(store, catalog, date, zone)
     history = (previous or {}).get('messages', [])[-8:]
+    invalid_intent = False
     if intent is None:
         recipes = [{'id': r['id'], 'title': r['title']} for r in catalog['recipes'] if not r.get('archived')]
         messages = [{'role': 'system', 'content':
@@ -68,11 +70,13 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
             + json.dumps({'today': today, 'context_date': date, 'timezone': zone, 'plan_version': view['plan_version'],
                           'current_meals': [{k: m[k] for k in ('meal','recipe_id','title')} for m in view['meals']],
                           'catalog': recipes}, ensure_ascii=False)}] + history + [{'role': 'user', 'content': payload.text}]
+        raw = model.complete(messages, ChatIntent)
         try:
-            intent = parse_model_json(model.complete(messages, ChatIntent), ChatIntent)
-        except (ValueError, TypeError, AttributeError) as exc:
-            raise ModelError('The assistant returned an invalid intent. No meal plan was changed; retry or use the form.',
-                             code='model_invalid_output') from exc
+            intent = parse_model_json(raw, ChatIntent)
+        except (ValueError, TypeError, AttributeError, IndexError):
+            event('chat_invalid_intent', output_length=len(raw) if isinstance(raw, str) else 0)
+            invalid_intent = True
+            intent = ChatIntent(action='clarify', date=None, meal=None, recipe_id=None)
     if store.state_token() != token:
         raise Conflict('Plan, logs or settings changed while the assistant was responding. Refresh and retry.')
     date = intent.date or date
@@ -98,6 +102,8 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
         action, text, custom = custom_reply(store, catalog, view, intent, date, today)
     elif action == 'summary':
         text = 'Here is the saved plan and recorded intake for ' + date + '.' if view['plan_version'] else 'No approved plan exists for this date.'
+    elif invalid_intent:
+        text = 'Could you rephrase that? To log something you ate, tell me the food and about how much.'
     else:
         text = 'I can show a dated meal plan or propose a replacement for one meal. Please specify the date and meal; use the profile form to change targets or restrictions.'
     messages = (history + [{'role': 'user', 'content': payload.text}, {'role': 'assistant', 'content': text}])[-12:]

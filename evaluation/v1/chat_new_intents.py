@@ -28,8 +28,8 @@ from fastapi.testclient import TestClient
 
 from app import calendar
 from app.main import create_app
-from app.model import GlmModel, ModelError
-from evaluation.v1.common import ROOT, TZ, NoUsda, finish, ok, start
+from app.model import GlmModel, ModelError, parse_model_json
+from evaluation.v1.common import ROOT, TZ, NoModel, NoUsda, finish, ok, start
 from scripts.seed_mobile_demo import DEMO_PROFILE
 
 OUT = 'artifacts/v1-chat-new-intents-20261208.json'
@@ -53,9 +53,10 @@ KEPT = ('plans', 'meal_logs', 'checkins', 'settings', 'user_recipes', 'extra_log
 
 class Counting:
     """Wraps the real model: counts requests and times them; never prints content or keys."""
-    def __init__(self, inner):
+    def __init__(self, inner, *, capture_invalid_intent=False):
         self.inner, self.calls, self.errors = inner, [], []
         self.name, self.provider = inner.name, getattr(inner, 'provider', 'glm')
+        self.capture_invalid_intent = capture_invalid_intent
 
     def ready(self):
         return self.inner.ready()
@@ -64,8 +65,15 @@ class Counting:
         t0 = time.perf_counter()
         try:
             out = self.inner.complete(messages, schema)
-            self.calls.append({'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': True,
-                               **({'raw': str(out)[:2000]} if schema.__name__ != 'ChatIntent' else {})})
+            call = {'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': True}
+            if schema.__name__ != 'ChatIntent':
+                call['raw'] = redact_output(out)
+            elif self.capture_invalid_intent:
+                try:
+                    parse_model_json(out, schema)
+                except (ValueError, TypeError, AttributeError, IndexError):
+                    call['invalid_intent_raw'] = redact_output(out)
+            self.calls.append(call)
             return out
         except ModelError as exc:
             self.calls.append({'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': False,
@@ -73,6 +81,23 @@ class Counting:
                                'finish_reason': getattr(exc, 'finish_reason', None),
                                'output_length': getattr(exc, 'output_length', None)})
             raise
+
+
+def redact_output(value):
+    raw = str(value)
+    for name in ('ZHIPU_API_KEY', 'FDC_API_KEY', 'DEMO_PASSCODE'):
+        if secret := os.environ.get(name):
+            raw = raw.replace(secret, '[redacted]')
+    return raw[:2000]
+
+
+class IntentDiagnosticModel(Counting):
+    """Only the intent classifier may call GLM during the synthetic diagnostic."""
+
+    def complete(self, messages, schema):
+        if schema.__name__ != 'ChatIntent':
+            return NoModel().complete(messages, schema)
+        return super().complete(messages, schema)
 
 
 class FakeModel:
@@ -129,11 +154,16 @@ def ranged(low, high):
     return low is not None and high is not None and low < high
 
 
-def one_run(kind, lang, prompt, dry):
+def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False):
     with TemporaryDirectory() as folder:
         db = Path(folder) / 'state.db'
         today = calendar.local_today(TZ)
-        model = FakeModel(kind, today.isoformat()) if dry else Counting(GlmModel())
+        if dry:
+            model = FakeModel(kind, today.isoformat())
+        elif intent_diagnostic:
+            model = IntentDiagnosticModel(GlmModel(max_attempts=1), capture_invalid_intent=True)
+        else:
+            model = Counting(GlmModel())
         c = TestClient(create_app(db_path=db, model=model, nutrition_http=NoUsda(), demo_db=''))
         version = ok(c.get('/api/profile'))['version']
         ok(c.put('/api/profile', json={'version': version, 'profile': DEMO_PROFILE}))
@@ -148,7 +178,7 @@ def one_run(kind, lang, prompt, dry):
         before = snapshot(db)
         turns, conv, questions, final, error = [], {'version': 0, 'timezone': TZ}, 0, None, None
         text = prompt
-        for _ in range(3):
+        for _ in range(1 if intent_diagnostic else 3):
             t0 = time.perf_counter()
             r = c.post('/api/chat', json={**conv, 'text': text})
             body = r.json()

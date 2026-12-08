@@ -57,12 +57,21 @@ def test_chat_clarifies_then_proposes_and_persists(chat):
     assert client.post('/api/chat', json={'text': '再换', 'version': 1, 'conversation_id': first['conversation_id']}).status_code == 409
 
 
-@pytest.mark.parametrize('bad', [intent('replace', 'dinner', 'invented'), {'action': 'approve'}, intent('replace', 'dinner', date='bad-date')])
-def test_chat_model_output_cannot_create_unchecked_changes(chat, bad):
+@pytest.mark.parametrize('bad', [{'action': 'approve'}, intent('replace', 'dinner', date='bad-date')])
+def test_chat_invalid_intent_clarifies_without_a_proposal(chat, bad):
     client, model, _, _ = chat
     model.outputs = [bad]
     response = client.post('/api/chat', json={'text': '换晚餐', 'version': 0})
-    assert response.status_code in (422, 503)
+    assert response.status_code == 200
+    assert response.json()['action'] == 'clarify'
+    assert response.json()['proposal'] is None
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+def test_chat_invented_recipe_cannot_create_unchecked_changes(chat):
+    client, model, _, _ = chat
+    model.outputs = [intent('replace', 'dinner', 'invented')]
+    assert client.post('/api/chat', json={'text': '换晚餐', 'version': 0}).status_code == 422
     assert client.get('/api/plans/latest').json()['version'] == 1
 
 
@@ -74,6 +83,19 @@ def test_chat_summary_and_provider_failure(chat):
     response = client.post('/api/chat', json={'text': '换晚餐', 'version': 1, 'conversation_id': result['conversation_id']})
     assert response.status_code == 503
     assert client.get('/api/chat/' + result['conversation_id']).json()['version'] == 1
+
+
+def test_evaluation_can_capture_invalid_intent_without_logging_valid_intents():
+    from app.schemas import ChatIntent
+    from evaluation.v1.chat_new_intents import Counting
+
+    inner = IntentModel()
+    inner.outputs = [{'action': 'unexpected'}, intent('summary')]
+    model = Counting(inner, capture_invalid_intent=True)
+    assert model.complete([], ChatIntent) == '{"action": "unexpected"}'
+    model.complete([], ChatIntent)
+    assert model.calls[0]['invalid_intent_raw'] == '{"action": "unexpected"}'
+    assert 'invalid_intent_raw' not in model.calls[1]
 
 
 def test_chat_rejects_state_changed_during_model_call(chat):
