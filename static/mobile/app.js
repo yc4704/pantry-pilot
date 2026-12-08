@@ -1470,9 +1470,15 @@ async function proposeCustom(cm, accept) {
 
 function customCard(cm, i) {
   const name = esc(cm.dish_name);
-  if (cm.stage === 'offer') return `<div class="proposal ccard"><div class="actions" style="margin-top:0">
+  if (cm.stage === 'offer') {
+    const meals = cm.meal_choices || [cm.meal];
+    return `<div class="proposal ccard"><label class="small">Add to
+      <select data-cmeal="${i}" aria-label="Meal to add dish to">${meals.map(meal =>
+        `<option value="${esc(meal)}"${meal === cm.meal ? ' selected' : ''}>${esc(cap(meal))}</option>`).join('')}</select>
+      <span class="muted"> · ${esc(customDay(cm))}</span></label><div class="actions">
       <button class="pill" type="button" data-cmine="${i}">No, make mine</button>
       <button class="pill primary" type="button" data-cuse="${i}">Use that</button></div></div>`;
+  }
   if (cm.stage === 'estimating') return `<div class="proposal ccard est"><p style="margin:0">⏳ <b>${name}</b></p>
       <p class="small muted" style="margin:6px 0 0">Avo is drafting the lines and adding up the numbers. This can take a minute.</p></div>`;
   const editLink = cm.draftId && (cm.stage === 'ready' || cm.stage === 'blocked') ? `<a class="small" href="#/dish/d-${esc(cm.draftId)}">Edit lines</a>` : '';
@@ -1507,13 +1513,17 @@ function customCard(cm, i) {
 function bindCustomCards(box) {
   const c = state.chat;
   const at = el => c.messages[+Object.values(el.dataset)[0]].custom;
+  box.querySelectorAll('[data-cmeal]').forEach(select => select.onchange = () => {
+    const cm = at(select);
+    if (cm.meal_choices?.includes(select.value)) cm.meal = select.value;
+  });
   box.querySelectorAll('[data-cmine],[data-cretry]').forEach(b => b.onclick = () => runCustom(at(b)));
   box.querySelectorAll('[data-cuse]').forEach(b => b.onclick = async () => {
     const cm = at(b);
     try {
       const t = await api.today(cm.date);
       const meal = t.meals.find(x => x.meal === cm.meal);
-      if (!meal) throw new ApiError(409, 'That meal is no longer in your plan.');
+      if (!meal || meal.log || !t.changeable) throw new ApiError(409, 'That meal is no longer editable. Choose another meal.');
       await ensureCatalog();
       openSwapSheet(t, meal, { query: cleanTitle(cm.match.title), pick: cm.match.recipe_id });
     } catch (e) { toastError(e); }

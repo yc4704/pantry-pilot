@@ -15,6 +15,21 @@ from .schemas import Profile
 from .store import Conflict
 
 
+MEAL_WORDS = {
+    'breakfast': re.compile(r'\bbreakfast\b|早餐|早饭|早上|今早|明早', re.I),
+    'lunch': re.compile(r'\blunch\b|午餐|午饭|中午|午间', re.I),
+    'dinner': re.compile(r'\b(?:dinner|supper|tonight)\b|晚餐|晚饭|晚上|今晚|明晚', re.I),
+}
+MEAL_CONTEXT = re.compile(r'^For my (?:breakfast|lunch|dinner) on \d{4}-\d{2}-\d{2} \(now .*?\):\s*', re.I)
+
+
+def mentioned_meals(text):
+    # The mobile client prepends the originating meal when Avo was opened from a meal sheet.
+    # A new explicit choice in the actual chat message takes precedence.
+    explicit = MEAL_CONTEXT.sub('', text, count=1)
+    return [meal for meal, pattern in MEAL_WORDS.items() if pattern.search(explicit)]
+
+
 def named_catalog_request(text, recipe_id, catalog):
     """Recognize a direct request for the catalog dish the model identified."""
     if not recipe_id:
@@ -93,6 +108,8 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
             event('chat_invalid_intent', output_length=len(raw) if isinstance(raw, str) else 0)
             invalid_intent = True
             intent = ChatIntent(action='clarify', date=None, meal=None, recipe_id=None)
+        if intent.action in ('custom_dish', 'replace') and (mentions := mentioned_meals(payload.text)):
+            intent = intent.model_copy(update={'meal': mentions[0] if len(mentions) == 1 else None})
     if store.state_token() != token:
         raise Conflict('Plan, logs or settings changed while the assistant was responding. Refresh and retry.')
     date = intent.date or date
@@ -163,6 +180,9 @@ def custom_reply(store, catalog, view, intent, date, today):
     custom = {'dish_name': name, 'details': intent.details, 'date': date, 'meal': intent.meal,
               'plan_version': view['plan_version'], 'match': match}
     if match:
+        offered = next(r for r in catalog['recipes'] if r['id'] == match['recipe_id'])
+        custom['meal_choices'] = [m['meal'] for m in view['meals']
+                                  if not m.get('log') and m['recipe_id'] != offered['id'] and m['meal'] in offered['meal_types']]
         text = f"We have {match['title']}" + (' in your dishes' if match['source'] == 'user' else '') + ' — use that?'
     else:
         text = f'Avo is working out {name}: its lines and numbers. Nothing is saved until you confirm.'

@@ -111,6 +111,9 @@ Then, in a phone-sized browser window at `/mobile`, after entering the passcode:
   alternatives exist and identifies any exception in the draft. This can call GLM.
 - [ ] In Ask Avo, enter “今晚想吃番茄炒蛋”. Verify it offers the matching catalog dish first when it is eligible
   and the meal is still editable. This calls GLM.
+- [ ] In Ask Avo, enter “我中午想吃番茄炒蛋”. Verify that the catalog offer defaults to **Lunch**. Choose a
+  different editable meal before tapping **Use that**, and verify that the review opens for the selected meal.
+  This calls GLM. You can cancel the review without changing the saved plan.
 - [ ] Ask Avo replies. "Avo is busy" means GLM is rate-limited (HTTP 429); wait and retry. This is not a deploy problem.
 - [ ] In demo mode, Me → ⚙️ → **Reset demo data** puts the sample week back.
 

@@ -27,6 +27,7 @@ from tempfile import TemporaryDirectory
 from fastapi.testclient import TestClient
 
 from app import calendar
+from app.chat import mentioned_meals
 from app.main import create_app
 from app.model import GlmModel, ModelError, parse_model_json
 from evaluation.v1.common import ROOT, TZ, NoModel, NoUsda, finish, ok, start
@@ -146,6 +147,9 @@ class FakeModel:
                 dish, meal = ('西兰花炒牛肉' if '西兰花' in prompt else 'beef and broccoli'), 'lunch'
             elif 'mapo' in prompt or '麻婆豆腐' in prompt:
                 dish = '麻婆豆腐' if '麻婆豆腐' in prompt else 'mapo tofu'
+            mentions = mentioned_meals(prompt)
+            if mentions:
+                meal = mentions[0] if len(mentions) == 1 else None
             return json.dumps({'action': 'custom_dish', 'date': self.today, 'meal': meal, 'recipe_id': None,
                                'dish_name': dish, 'details': None})
         estimate = {'kcal_per_100g_low': 120, 'kcal_per_100g_high': 180, 'protein_per_100g': 10,

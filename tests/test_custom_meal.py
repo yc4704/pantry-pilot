@@ -75,7 +75,7 @@ def app5c(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setattr(calendar, 'utc_now', lambda: datetime(2026, 12, 3, 17, tzinfo=timezone.utc))  # Thursday
     catalog = deepcopy(catalog)
     other = deepcopy(catalog['recipes'][0])
-    other.update(id='tomato-egg-rice', title='HowToCook tomato egg rice')
+    other.update(id='tomato-egg-rice', title='HowToCook tomato egg rice', title_aliases=['番茄炒蛋饭'])
     catalog['recipes'].append(other)
     model = ChatModel()
     client = TestClient(create_app(catalog=catalog, db_path=tmp_path / 'state.db', model=model, nutrition_http=NoUsda()))
@@ -136,6 +136,30 @@ def test_named_catalog_request_offers_the_dish_even_if_model_chooses_replace(app
     explicit_swap = chat(client, 'Replace my dinner with HowToCook tomato egg rice')
     assert explicit_swap['action'] == 'replace'
     assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+@pytest.mark.parametrize('text', [
+    '我中午想吃番茄炒蛋',
+    '今天午饭想吃番茄炒蛋',
+    'I want tomato egg stir-fry for lunch',
+    'For my dinner on 2026-12-03 (now Rice Egg): 我中午想吃番茄炒蛋',
+])
+def test_explicit_lunch_wins_over_wrong_model_slot_and_offer_can_be_adjusted(app5c, text):
+    client, model, _ = app5c
+    model.intents = [intent('番茄炒蛋', meal='dinner')]
+    response = chat(client, text)
+    assert response['custom']['meal'] == 'lunch'
+    assert response['custom']['match']['recipe_id'] == 'tomato-egg-rice'
+    assert {'lunch', 'dinner'} <= set(response['custom']['meal_choices'])
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+def test_two_explicit_meals_ask_for_a_choice_instead_of_guessing(app5c):
+    client, model, _ = app5c
+    model.intents = [intent('番茄炒蛋', meal='dinner')]
+    response = chat(client, '我中午或者晚上想吃番茄炒蛋')
+    assert response['action'] == 'clarify' and 'Which meal' in response['text']
+    assert response['custom'] is None and response['proposal'] is None
 
 
 def test_chat_asks_for_the_meal_and_refuses_past_days(app5c):
