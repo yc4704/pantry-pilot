@@ -36,6 +36,8 @@ MEASURE_UNITS = {'毫升': 'ml', '升': 'l', '克': 'g', '千克': 'kg', '公斤
 WORD_NUMBERS = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'half': .5, 'half a': .5}
 SIZES = r'(?:small|medium|large|regular|tall|grande|venti|小杯|中杯|大杯|超大杯)'
 CONTAINERS = r'(?:cups?|glass(?:es)?|bottles?|cans?|bowls?|pieces?|slices?|bars?|servings?|portions?)'
+BAG_AMOUNT = re.compile(rf'^(\d+(?:\.\d+)?|half a|half|an?|one|two|three|four)\s+'
+                        rf'(?:({SIZES})\s+)?bags?\b\s+(?:(?:of|bags?\s+of)\s+)?(.+)$', re.I)
 ZH_NUMBERS = {'一': 1, '两': 2, '二': 2, '三': 3, '四': 4, '五': 5, '半': .5}
 ZH_MEASURE = r'([一两二三四五半])\s*(杯|碗|个|块|片|包|瓶|罐|根|份|盒|袋|勺|支)'
 
@@ -51,6 +53,10 @@ def parse_extra_amount(text):
     ("…, about 500 ml"), word counts ("one medium cup", "a medium"), a size alone ("medium boba tea" = 1),
     and Chinese counts ("一杯", "中杯"). Size words stay in the name: they change the estimate."""
     text = re.sub(r'\s+', ' ', str(text)).strip()
+    if bag := BAG_AMOUNT.match(text):
+        count, size, name = bag.groups()
+        quantity = WORD_NUMBERS.get(count.lower())
+        return float(count) if quantity is None else float(quantity), 'count', _tidy(' '.join(filter(None, (size, name))))
     quantity, unit, name = parse_text(text)
     if quantity is not None:
         size = re.match(rf'^\S+\s+({SIZES})\s', text, re.I)  # "1 medium boba tea": recipe parsing drops the size
