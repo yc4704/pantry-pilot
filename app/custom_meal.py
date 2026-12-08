@@ -51,7 +51,8 @@ def close_match(name, catalog, profile, slot, model_pick=None, exclude=None):
         title = _core(r['title'])
         if chinese:
             query = chinese.group()
-            names = [part for text in [r['title'], *r.get('title_aliases', [])] for part in HAN.findall(text)]
+            titles = [r['title'], r.get('source_text', {}).get('title', ''), *r.get('title_aliases', [])]
+            names = [part for text in titles for part in HAN.findall(text)]
             matches = [len(part) - len(query) for part in names if part == query or (len(query) >= 4 and query in part)]
             if not matches:
                 continue

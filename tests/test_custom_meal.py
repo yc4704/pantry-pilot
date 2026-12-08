@@ -12,6 +12,7 @@ from app.core import load_catalog
 from app.custom_meal import close_match
 from app.main import create_app
 from app.model import ModelError
+from app.presentation import english_catalog
 from app.schemas import Profile
 
 # 4 eggs (≈280 kcal), 200 g tomato (36), 1 tbsp oil (≈124): one dinner of about 440 kcal.
@@ -31,7 +32,7 @@ EGG_DINNER = [
     ('牛肉西兰花', 'beef-and-broccoli'),
 ])
 def test_chinese_dish_names_match_reviewed_catalog_titles(name, expected):
-    catalog = load_catalog()
+    catalog = english_catalog(load_catalog())
     match = close_match(name, catalog, Profile(), 'dinner')
     assert match and match['recipe_id'] == expected
 
