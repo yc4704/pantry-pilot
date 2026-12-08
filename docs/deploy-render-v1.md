@@ -1,8 +1,8 @@
 # Deploy PantryPilot v1 to the existing Render service
 
 **Audience:** the owner of the Render service `pantry-pilot-demo` and the AI assistant helping them.
-**Goal:** keep the same link (`https://pantry-pilot-demo.onrender.com/mobile`) but serve branch **`feature/v1`**
-instead of `feature/mobile-cloud-integration`.
+**Goal:** release the approved update from **`feature/v1`** on the existing service at
+`https://pantry-pilot-demo.onrender.com/mobile`.
 
 Secrets (`ZHIPU_API_KEY`, `FDC_API_KEY`) are sent to the owner separately, not in this file.
 
@@ -21,7 +21,7 @@ Secrets (`ZHIPU_API_KEY`, `FDC_API_KEY`) are sent to the owner separately, not i
 
 ---
 
-## What changes from the old deployment
+## Release changes
 
 | | Before | After |
 |---|---|---|
@@ -39,31 +39,33 @@ lands in the demo, which is seeded automatically. "My data" starts empty and ask
 | Existing local fixes awaiting deployment | Auto targets for large profiles no longer return 422. A day outside its targets leaves future meal swaps available. The planner avoids disliked foods when alternatives exist and flags any exception. Off-plan chat reads quantities spoken in words and asks at most twice. |
 | New local fixes | Estimate allergen aliases use the nine supported labels. Truncated or empty estimates get one retry. Invalid chat intents ask for clarification. Chinese dish names can match the catalog. Named swaps explain rejected constraints. Point estimates display ranges. Static assets revalidate. Rest targets respect the BMR floor and new manual targets cap at 5,000 kcal. Profile dialogs close on version conflicts. Bag amounts and follow-up wording are handled. |
 | Local catalog expansion | Eight new plant-based plates use weighed ingredients and archived USDA nutrient data. The deterministic dietary coverage check generated all 15 planned weeks with zero diet violations. |
+| Avo meal selection | Explicit lunch or dinner wording sets the initial meal. The catalog offer lets the user change that selection. If the requested dish conflicts with another meal, the review shows the requested dish and the conflicting meal, with a button to change that meal when it is editable. |
 
-The recommended application code for the next deployment is `3e37689`, which includes the
-trailing-marker fix `216b9f3` and the plant catalog expansion. Its §13.2 final run showed calorie
-ranges in 5 of 6 scheduled cases, with zero invalid estimates and one provider timeout.
-The §12.8 passing run used `3fb72f3`, which includes the English named-dish fix `f181373`.
-After the owner reviews the local candidate, record the approved `feature/v1` merge commit and
-confirm the actual Live commit in Render Events.
+The owner approved application commit `78d5bda` after local review. Its Chrome regression used a
+temporary demo database and saved tomato egg rice to lunch after changing the conflicting dinner.
+The earlier §13.2 run on `3e37689` returned calorie ranges in 5 of 6 scheduled cases, with zero invalid
+estimates and one provider timeout. The §12.8 run on `3fb72f3` passed all 6 cases.
+
+For this rollout, record the full SHA pushed to `feature/v1` using
+`git ls-remote origin refs/heads/feature/v1`. Compare it with the **Live** event in Render.
 
 ---
 
 ## Steps
 
 1. **Open the service.** Render dashboard → `pantry-pilot-demo`.
-2. **Change the branch.** Settings → **Build & Deploy** → Branch → `feature/v1` → Save.
-   If the service was created from a Blueprint, `render.yaml` on `feature/v1` already says `branch: feature/v1`.
-   The dashboard setting is still what counts, so check it.
-3. **Add environment variables.** Environment → Add:
-   - `DEMO_DB` = `/app/state/demo.db` (plain value, not secret)
-   - `FDC_API_KEY` = *the human pastes the USDA key here*
+2. **Check the branch.** Settings → **Build & Deploy** should show `feature/v1`, matching `render.yaml`.
+3. **Check environment variables.** This release requires no new variables. If either of these is
+   missing, the owner sets it on the Environment page:
+   - `DEMO_DB` = `/app/state/demo.db`
+   - `FDC_API_KEY` = the owner's USDA key
 
    Check that these already exist, and leave them unchanged: `ZHIPU_API_KEY`, `DEMO_PASSCODE`, `APP_ENV=cloud`,
    `MODEL_PROVIDER=glm`, `SEED_DEMO=1`, `APP_TIMEZONE`, `PORT=8000`, `STATE_DB=/app/state/planner.db`.
    Optional: `GLM_TEXT_MODEL` may be `glm-4.7-flash` (default) or `glm-4.7-flashx`; any other value stops the app.
-4. **Deploy.** After the human confirms, choose Manual Deploy → **Deploy latest commit**. Saving env vars may
-   start a deploy on its own; one deploy is enough.
+4. **Deploy.** An approved push to `feature/v1` starts an automatic deploy. Check **Events** for the
+   new commit. If no deploy starts, the owner can check **Auto-Deploy** in Settings or use
+   **Manual Deploy → Deploy latest commit**. [Render deploy documentation](https://render.com/docs/deploys)
 5. **Wait for Live.** The build takes a few minutes. The health check path is `/health`. The Events tab should
    show the newest `feature/v1` commit as **Live**.
 
@@ -95,7 +97,8 @@ Expect `{"mode":"demo","available":["personal","demo"]}`. If `available` is only
 ```bash
 curl -s -H "Authorization: Bearer $PASS" https://pantry-pilot-demo.onrender.com/api/model-status
 ```
-Expect `"ready": true`. If it says `false`, `ZHIPU_API_KEY` is missing or wrong.
+Expect `"ready": true`. This checks that the app has a model key configured. The chat checks below
+verify that the provider accepts requests.
 
 Then, in a phone-sized browser window at `/mobile`, after entering the passcode:
 
@@ -114,6 +117,9 @@ Then, in a phone-sized browser window at `/mobile`, after entering the passcode:
 - [ ] In Ask Avo, enter “我中午想吃番茄炒蛋”. Verify that the catalog offer defaults to **Lunch**. Choose a
   different editable meal before tapping **Use that**, and verify that the review opens for the selected meal.
   This calls GLM. You can cancel the review without changing the saved plan.
+- [ ] On a demo day with **Tomato egg rice with chicken** at dinner, use the catalog offer for lunch.
+  The lunch review should show **Tomato egg with ready-cooked rice**, explain the dinner conflict, and offer
+  **Change dinner**. Opening that review leaves both meals as planned until you confirm a change.
 - [ ] Ask Avo replies. "Avo is busy" means GLM is rate-limited (HTTP 429); wait and retry. This is not a deploy problem.
 - [ ] In demo mode, Me → ⚙️ → **Reset demo data** puts the sample week back.
 
@@ -121,8 +127,10 @@ Then, in a phone-sized browser window at `/mobile`, after entering the passcode:
 
 ## Roll back
 
-Settings → Build & Deploy → Branch → `feature/mobile-cloud-integration` → Save → Manual Deploy. The extra env
-vars can stay; the old code ignores them.
+In Render **Deploys**, the owner can select the previous successful deploy and choose **Rollback**.
+Verify that the previous commit shows as **Live** before running the health check again. A dashboard
+rollback disables auto-deploy. After the issue is fixed, the owner can reenable it in Settings.
+[Render rollback documentation](https://render.com/docs/rollbacks)
 
 ## Troubleshooting
 
