@@ -14,7 +14,8 @@ from .presentation import english_catalog
 from .access import install_access
 from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
-from .schemas import ProfileWrite, PantryWrite, CalendarInput
+from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput
+from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput, ChatActionInput
 from .chat import respond, quick_action
@@ -104,14 +105,27 @@ def create_app(catalog=None, db_path=None, model=None):
     def get_catalog():
         return {**catalog, 'shared_demo': bool(os.getenv('DEMO_PASSCODE'))}
 
+    def with_suggestion(state):
+        # Older saved profiles gain the v1 defaults on read; nothing is written back.
+        profile = Profile(**state['profile'])
+        return {**state, 'profile': profile.model_dump(), 'suggested_targets': suggested(profile)}
+
     @app.get('/api/profile')
     def get_profile():
-        return store.settings()
+        return with_suggestion(store.settings())
+
+    @app.post('/api/targets/preview')
+    def preview_targets(payload: TargetsPreviewInput):
+        return compute_targets(payload.profile)
 
     @app.put('/api/profile')
     def save_profile(payload: ProfileWrite):
-        validate_profile(payload.profile, catalog)
-        return store.write_settings(payload.version, lambda _: payload.profile.model_dump())
+        profile = payload.profile
+        if profile.targets_mode == 'auto':
+            # Auto mode recomputes targets on the server and ignores the client's numbers.
+            profile, _ = apply_auto(profile)
+        validate_profile(profile, catalog)
+        return with_suggestion(store.write_settings(payload.version, lambda _: profile.model_dump()))
 
     @app.get('/api/pantry')
     def get_pantry():

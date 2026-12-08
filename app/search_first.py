@@ -5,6 +5,7 @@ import time
 from pydantic import Field
 from .schemas import StrictModel
 from .core import assess, retrieve
+from .diet import dislike_matches
 from .quality import portion_options
 from .practical import repair_week
 from .model import ModelError, parse_model_json
@@ -40,6 +41,9 @@ def plan_week(profile, catalog, model):
             'Return only {"choice":0} with the chosen integer.'},
             {'role': 'user', 'content': json.dumps({'preferences': profile.preferences,
                 'cuisine_preference': profile.cuisine_preference,
+                'liked_foods': profile.liked_foods, 'liked_proteins': profile.liked_proteins,
+                # Dislikes are soft: matched ones already lower the ranking; unmatched ones are notes only.
+                'dislikes_not_in_catalog': [d for d, ids in dislike_matches(profile, catalog).items() if not ids],
                 'options': [[{'day': m.day, 'meal': m.meal, 'title': titles.get(m.recipe_id, m.recipe_id)}
                              for m in option] for option in options]}, ensure_ascii=False)}]
         try:

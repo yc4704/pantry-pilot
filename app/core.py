@@ -4,6 +4,7 @@ import math
 import re
 from pathlib import Path
 
+from .diet import DIET_LABELS, diet_violations, dislike_matches, taste_score
 from .schemas import Meal, Profile
 
 SLOTS = ('breakfast', 'lunch', 'dinner')
@@ -100,6 +101,10 @@ def restriction_errors(recipe, profile, catalog):
     excluded = {i['ingredient_id'] for i in recipe['ingredients'] if identity(i['ingredient_id']) in blocked_foods}
     if excluded:
         errors.append(('excluded_ingredient', 'Contains excluded ingredient: ' + ', '.join(sorted(excluded))))
+    style = getattr(profile, 'diet_style', 'none')
+    blocked = diet_violations(recipe, style)
+    if blocked:
+        errors.append(('diet_style', f'Not {DIET_LABELS[style]}: contains ' + ', '.join(blocked)))
     if profile.max_minutes is not None and (recipe.get('minutes') is None or recipe['minutes'] > profile.max_minutes):
         errors.append(('cooking_time', 'Cooking time exceeds limit or is unknown'))
     return errors
@@ -110,11 +115,13 @@ def retrieve(profile, catalog):
     validate_profile(profile, catalog)
     tokens = set(re.findall(r'\w+', (profile.preferences + ' ' + profile.cuisine_preference).lower()))
     pantry = {p.ingredient_id for p in profile.pantry if p.quantity > 0}
+    dislikes = dislike_matches(profile, catalog)
 
     def score(recipe):
         text = (recipe['title'] + ' ' + recipe.get('cuisine', '')).lower()
         names = {i['ingredient_id'] for i in recipe['ingredients']}
-        return sum(t in text for t in tokens) * 2 + len(names & pantry) / max(1, len(names))
+        return (sum(t in text for t in tokens) * 2 + len(names & pantry) / max(1, len(names))
+                + taste_score(recipe, profile, catalog, dislikes))
 
     return sorted([r for r in catalog['recipes'] if r.get('meal_types', SLOTS) and not restriction_errors(r, profile, catalog)],
                   key=lambda r: (-score(r), r['id']))

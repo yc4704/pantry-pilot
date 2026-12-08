@@ -31,6 +31,11 @@ class DayTargets(StrictModel):
         return self
 
 
+ProteinTag = Literal['chicken', 'beef', 'fish', 'eggs', 'shrimp', 'pork', 'tofu_beans']
+DietStyle = Literal['none', 'vegetarian', 'vegan', 'pescatarian', 'no_pork', 'halal']
+HealthFlag = Literal['pregnant_or_breastfeeding', 'chronic_condition', 'diet_treatment']
+TasteItem = Annotated[str, Field(min_length=1, max_length=60)]
+
 DayType = Literal['training', 'rest']
 DayOverrides = dict[Literal['1', '2', '3', '4', '5', '6', '7'], DayType]
 
@@ -50,6 +55,23 @@ class Profile(StrictModel):
     training_days: list[Annotated[int, Field(ge=1, le=7, strict=True)]] = Field(default_factory=list, max_length=7)
     training_targets: DayTargets | None = None
     rest_targets: DayTargets | None = None
+    # v1 profile layer. All optional with defaults, so profiles saved before v1 still load.
+    name: str = Field(default='', max_length=40)
+    height_cm: float | None = Field(default=None, ge=120, le=230)
+    weight_kg: float | None = Field(default=None, ge=30, le=250)
+    age: int | None = Field(default=None, ge=13, le=100)
+    sex: Literal['female', 'male'] | None = None
+    goal: Literal['lose_fat', 'build_muscle', 'maintain', 'tone_up'] = 'maintain'
+    pace: Literal['gentle', 'standard'] = 'standard'
+    training_intensity: Literal['light', 'moderate', 'hard'] = 'moderate'
+    units: Literal['us', 'metric'] = 'us'
+    liked_proteins: list[ProteinTag] = Field(default_factory=list, max_length=7)
+    diet_style: DietStyle = 'none'
+    liked_foods: list[TasteItem] = Field(default_factory=list, max_length=30)
+    dislikes: list[TasteItem] = Field(default_factory=list, max_length=30)
+    health_flags: list[HealthFlag] = Field(default_factory=list, max_length=3)
+    targets_mode: Literal['auto', 'manual'] = 'manual'
+    onboarded_at: str | None = Field(default=None, max_length=40)
 
     def day_type(self, day, overrides=None):
         return (overrides or {}).get(str(day), 'training' if day in self.training_days else 'rest')
@@ -67,6 +89,9 @@ class Profile(StrictModel):
             raise ValueError('Minimum calories cannot exceed maximum calories')
         if len(self.training_days) != len(set(self.training_days)):
             raise ValueError('Duplicate training day')
+        for field in ('liked_proteins', 'health_flags'):
+            if len(getattr(self, field)) != len(set(getattr(self, field))):
+                raise ValueError(f'Duplicate value in {field}')
         ids = [p.ingredient_id for p in self.pantry]
         if len(ids) != len(set(ids)):
             raise ValueError('Duplicate pantry ingredient; combine quantities first')
@@ -110,6 +135,10 @@ class AgentInput(CalendarInput):
 
 class ProfileWrite(StrictModel):
     version: int = Field(ge=0, strict=True)
+    profile: Profile
+
+
+class TargetsPreviewInput(StrictModel):
     profile: Profile
 
 
