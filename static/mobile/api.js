@@ -66,6 +66,24 @@ function responseError(response, data) {
       request_id: data?.request_id || response.headers.get('X-Request-ID')});
 }
 
+
+// Raw image body (photo recognition, nutrition labels).
+async function postImage(path, blob) {
+  let response;
+  try {
+    response = await fetch(path, { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
+  } catch {
+    throw new ApiError(0, 'Cannot reach the PantryPilot server. Is it running?');
+  }
+  let data = null;
+  try { data = await response.json(); } catch { /* empty body */ }
+  if (!response.ok) {
+    if (response.status === 401) window.location.replace('/login');
+    throw responseError(response, data);
+  }
+  return data;
+}
+
 const tz = { timezone: TIMEZONE };
 
 export const api = {
@@ -104,21 +122,11 @@ export const api = {
   // Deterministic catalog suggestions for typed or scanned names; writes nothing.
   suggestIngredients: (names) => request('POST', '/api/pantry/suggest', { body: { names } }),
   // Photo recognition: raw image body; returns suggestions only and never changes the pantry.
-  recognize: async (blob) => {
-    let response;
-    try {
-      response = await fetch('/api/pantry/recognize', { method: 'POST', headers: { 'Content-Type': blob.type }, body: blob });
-    } catch {
-      throw new ApiError(0, 'Cannot reach the PantryPilot server. Is it running?');
-    }
-    let data = null;
-    try { data = await response.json(); } catch { /* empty body */ }
-    if (!response.ok) {
-      if (response.status === 401) window.location.replace('/login');
-      throw responseError(response, data);
-    }
-    return data;
-  },
+  recognize: (blob) => postImage('/api/pantry/recognize', blob),
+  // USDA FoodData Central matches ([] without a key or on failure); writes nothing but the lookup cache.
+  lookupNutrition: ({ query, amount, unit }) => request('POST', '/api/nutrition/lookup', { body: { query, amount, unit } }),
+  // Reads a nutrition label photo into numbers for the user to confirm; saves nothing.
+  readLabel: (blob) => postImage('/api/nutrition/label', blob),
 
   // Me
   profile: () => request('GET', '/api/profile'),

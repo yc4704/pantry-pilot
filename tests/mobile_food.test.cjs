@@ -87,3 +87,17 @@ test('other food amounts read naturally and merge by name and unit', async () =>
     [{ name: ' beer', quantity: 1, unit: 'bottle' }, { name: 'Beer', quantity: 1, unit: 'pack' }, { name: 'Kimchi', quantity: 0, unit: 'box' }]);
   assert.deepEqual(merged, [{ id: 'a', name: 'Beer', quantity: 3, unit: 'bottle' }, { name: 'Beer', quantity: 1, unit: 'pack' }]);
 });
+
+test('other food nutrition converts per unit from 100 g, labels and fixed units', async () => {
+  const { perUnit, per100FromLabel, otherKcalText, FIXED_GRAMS } = await import('../static/mobile/food.js');
+  const beer = { kcal: 29, protein_g: 0.2, carbs_g: 1.6, fat_g: 0 };
+  assert.deepEqual(perUnit(beer, 355), { kcal: 102.95, protein_g: 0.71, carbs_g: 5.68, fat_g: 0 });
+  assert.deepEqual(perUnit(beer, FIXED_GRAMS.g), { kcal: 0.29, protein_g: 0, carbs_g: 0.02, fat_g: 0 });
+  assert.equal(perUnit(beer, 0), null);
+  assert.deepEqual(per100FromLabel({ serving_size: 240, kcal: 120, protein_g: 3, carbs_g: 16, fat_g: 5 }), { kcal: 50, protein_g: 1.25, carbs_g: 6.67, fat_g: 2.08 });
+  assert.equal(per100FromLabel({ serving_size: null, kcal: 120 }), null);
+  assert.equal(otherKcalText({ unit: 'bottle', nutrition_per_unit: { kcal: 102.95 } }), '103 kcal each');
+  assert.equal(otherKcalText({ unit: 'ml', nutrition_per_unit: { kcal: 0.29 } }), '29 kcal / 100 ml');
+  assert.equal(otherKcalText({ unit: 'oz', nutrition_per_unit: { kcal: 28.3 } }), '28 kcal / oz');
+  assert.equal(otherKcalText({ unit: 'box', nutrition_per_unit: null }), 'kcal unknown');
+});

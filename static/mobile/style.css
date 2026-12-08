@@ -539,3 +539,19 @@ body:has(.draft-bar) .phone { padding-bottom: 260px; }
 #of-name { width: 100%; }
 .basket.other { font-family: inherit; color: inherit; cursor: pointer; background: #FCF2C9; }
 .basket .bkcal { font-size: 10px; font-weight: 700; color: var(--muted); }
+
+/* ---------- Stage 4: nutrition for other food ---------- */
+.of-nutrition { margin-top: 14px; background: #fff; border-radius: 16px; padding: 10px 12px; }
+.of-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.of-ways .pill { min-height: 34px; font-size: 12px; padding: 5px 10px; }
+.of-search { display: flex; gap: 8px; margin-top: 10px; }
+.of-search input { flex: 1; min-width: 0; }
+.of-results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 44dvh; overflow-y: auto; }
+.of-result { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; text-align: left; background: #fff; border: 2px solid var(--track); border-radius: 14px; padding: 8px 10px; font-size: 13px; }
+.of-result:hover, .of-result:focus-visible { border-color: var(--outline); }
+.of-type { flex-shrink: 0; font-size: 10px; font-weight: 800; background: var(--mint); color: var(--green-dark); border-radius: 999px; padding: 2px 8px; }
+.of-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.of-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.of-grid input, .of-grid select { border: 2px solid var(--outline); border-radius: 10px; padding: 7px 8px; font: inherit; font-weight: 800; font-size: 15px; background: #fff; color: var(--ink); }
+.of-file { margin-top: 12px; cursor: pointer; }
+#of-grams { flex: 1; min-width: 0; border: 2px solid var(--outline); border-radius: 12px; padding: 9px 10px; font: inherit; font-weight: 800; font-size: 17px; }

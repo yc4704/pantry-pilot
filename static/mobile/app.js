@@ -5,8 +5,9 @@ import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
 import { renderWelcome } from './onboarding.js';
 import { renderMe as renderProfile } from './me.js';
+import { openOtherSheet, setOtherFoodDeps } from './otherfood.js';
 import {
-  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, OTHER_UNITS,
+  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
 } from './food.js';
 
@@ -726,7 +727,7 @@ async function renderKitchen(view) {
     const others = (pantry.pantry_other || []).filter(o => o.quantity > 0).sort((a, b) => a.name.localeCompare(b.name));
     const otherTile = o => `<button type="button" class="basket other" data-other="${esc(o.id)}" aria-label="Edit ${esc(o.name)}">
         <span class="fill" aria-hidden="true">🍽️</span><span class="bname">${esc(o.name)}</span><span class="bamt">${esc(otherAmount(o.quantity, o.unit))}</span>
-        <span class="bkcal">${o.nutrition_per_unit ? `${num(o.nutrition_per_unit.kcal)} kcal each` : 'kcal unknown'}</span></button>`;
+        <span class="bkcal">${esc(otherKcalText(o))}</span></button>`;
     // "Other food" sits under the Pantry shelf: not in our recipes, so never planned or bought.
     const otherZone = others.length ? `<section class="card zone"><h2>Other food</h2><p class="small muted" style="margin:2px 0 8px">Not in our recipes · Avo doesn't plan with these yet. Tap to edit.</p>
       <div class="baskets">${others.map(otherTile).join('')}</div></section>` : '';
@@ -735,10 +736,9 @@ async function renderKitchen(view) {
       const html = list.length ? `<section class="card zone"><h2>${title}</h2><div class="baskets">${list.map(basket).join('')}</div></section>` : '';
       return zone === 'shelf' ? html + otherZone : html;
     }).join('');
-    $view.innerHTML = `${head}${banner}${foods.length || others.length ? `
+    $view.innerHTML = `${head}<section class="card"><h2>Add to your kitchen</h2>${addButtons}</section>${banner}${foods.length || others.length ? `
       <p class="small muted" style="margin:10px 20px 0">Full basket: enough for the rest of this week's meals · one: running low · empty: buy it.</p>${zones}`
-      : `<div class="empty">${avo('happy', { width: 120 })}<p>Your kitchen is empty. Scan your fridge or add what you have, and Avo will track it as you cook.</p></div>`}
-      <section class="card"><h2>Add to your kitchen</h2>${addButtons}</section>`;
+      : `<div class="empty">${avo('happy', { width: 120 })}<p>Your kitchen is empty. Scan your fridge or add what you have, and Avo will track it as you cook.</p></div>`}`;
     $view.querySelectorAll('[data-other]').forEach(b => b.onclick = () => openOtherSheet({ item: others.find(o => o.id === b.dataset.other) }));
     const undo = document.getElementById('undo-log');
     if (undo) undo.onclick = async () => {
@@ -921,47 +921,6 @@ async function scanPhoto(file) {
   }
 }
 
-// Other food: not in the verified catalog. Shown in Kitchen; never planned, bought or deducted by planned meals.
-function openOtherSheet({ item = null, name = '', back = null }) {
-  const d = item ? { name: item.name, quantity: item.quantity, unit: item.unit } : { name, quantity: 1, unit: 'count' };
-  const draw = () => openSheet(`<h2>${item ? 'Edit other food' : 'Add as other food'}</h2>
-    <p class="small muted" style="margin:4px 0 10px">Not in our recipes, so Avo shows it in Kitchen but doesn't plan with it.${item?.nutrition_per_unit ? '' : ' Nutrition: kcal unknown for now.'}</p>
-    <label class="flabel" for="of-name">Name</label>
-    <input id="of-name" type="text" maxlength="80" autocomplete="off" value="${esc(d.name)}" placeholder="e.g. Beer, kimchi, oat drink">
-    <div class="of-amount"><div class="stepper qty"><button type="button" data-d="-1" aria-label="Less">−</button>
-      <input type="number" id="of-qty" min="0" step="any" value="${d.quantity}" aria-label="Amount"><button type="button" data-d="1" aria-label="More">+</button></div>
-      <select id="of-unit" class="sunit" aria-label="Unit">${OTHER_UNITS.map(u => `<option value="${u}" ${u === d.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
-    <p class="ob-error" id="of-err" role="alert"></p>
-    <div class="actions">${item ? '<button class="pill of-remove" type="button" id="of-del">Remove</button>' : `<button class="pill" type="button" id="of-back">${back ? 'Back' : 'Cancel'}</button>`}
-      <button class="pill primary" type="button" id="of-save">${item ? 'Save' : 'Add to kitchen'}</button></div>`, sheet => {
-    const read = () => { d.name = sheet.querySelector('#of-name').value; d.quantity = Math.max(0, +sheet.querySelector('#of-qty').value || 0); d.unit = sheet.querySelector('#of-unit').value; };
-    sheet.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { read(); d.quantity = Math.max(0, Math.round((d.quantity + stepFor(d.unit, d.quantity) * +b.dataset.d) * 100) / 100); draw(); });
-    const done = message => { closeSheet(); toast(message); if (location.hash.startsWith('#/kitchen')) route(); };
-    const backBtn = sheet.querySelector('#of-back');
-    if (backBtn) backBtn.onclick = () => (back ? back() : closeSheet());
-    sheet.querySelector('#of-save').onclick = async e => {
-      read();
-      const clean = { name: d.name.trim(), quantity: d.quantity, unit: d.unit };
-      if (!clean.name) { sheet.querySelector('#of-err').textContent = 'Give it a name.'; return; }
-      if (!(clean.quantity > 0)) { sheet.querySelector('#of-err').textContent = 'Enter an amount above 0.'; return; }
-      e.currentTarget.disabled = true;
-      try {
-        await changePantry(items => items, other => item
-          ? other.map(o => (o.id === item.id ? { ...o, ...clean } : o))
-          : mergeOther(other, [clean]));
-        done(`🍽️ ${item ? 'Saved' : 'Added'} ${otherAmount(clean.quantity, clean.unit)}${clean.unit === 'count' ? ' ×' : ' of'} ${clean.name}`);
-      } catch (err) { toastError(err); sheet.querySelector('#of-save').disabled = false; }
-    };
-    const del = sheet.querySelector('#of-del');
-    if (del) del.onclick = async () => {
-      del.disabled = true;
-      try { await changePantry(items => items, other => other.filter(o => o.id !== item.id)); done(`Removed ${item.name} from your kitchen`); }
-      catch (err) { toastError(err); del.disabled = false; }
-    };
-  });
-  draw();
-}
-
 async function openAddManual() {
   await ensureCatalog();
   let pantry;
@@ -1033,6 +992,7 @@ async function openAddManual() {
 }
 
 // ================= ME =================
+setOtherFoodDeps({ openSheet, closeSheet, toast, toastError, changePantry, route: () => route(), prepareImage });
 const renderMe = () => renderProfile({ toast, toastError, catalog: async () => { await ensureCatalog(); return state; } });
 
 // ================= ASK AVO =================

@@ -223,6 +223,31 @@ export function mergeOther(items, adds) {
   return out;
 }
 
+// Nutrition per 1 unit of other food. Weight and volume units convert directly (ml counted as g);
+// count, bottle, pack, box and cup need "how many g or ml is one" from the user or a label.
+export const FIXED_GRAMS = { g: 1, ml: 1, oz: 28.3495 };
+const NUTRITION_KEYS = ['kcal', 'protein_g', 'carbs_g', 'fat_g'];
+
+export function perUnit(per100, gramsPerUnit) {
+  if (!(gramsPerUnit > 0)) return null;
+  return Object.fromEntries(NUTRITION_KEYS.map(k => [k, round((Number(per100[k]) || 0) * gramsPerUnit / 100, 2)]));
+}
+
+// A label's per-serving numbers -> per 100 g (or ml); null without a serving size.
+export function per100FromLabel(label) {
+  if (!(label.serving_size > 0)) return null;
+  return Object.fromEntries(NUTRITION_KEYS.map(k => [k, round((Number(label[k]) || 0) * 100 / label.serving_size, 2)]));
+}
+
+// Short text for a Kitchen tile: per piece for count-like units, per 100 g/ml or per oz otherwise.
+export function otherKcalText(item) {
+  const n = item.nutrition_per_unit;
+  if (!n) return 'kcal unknown';
+  if (item.unit === 'g' || item.unit === 'ml') return `${Math.round(n.kcal * 100)} kcal / 100 ${item.unit}`;
+  if (item.unit === 'oz') return `${Math.round(n.kcal)} kcal / oz`;
+  return `${Math.round(n.kcal)} kcal each`;
+}
+
 // ---------- recipe steps ----------
 const NOTE_PREFIX = /^(amounts listed|use this ingredient list|for this explicitly)/i;
 const VERBS = /\b(add|bake|beat|blend|boil|bring|broil|brown|chop|coat|combine|cook|cool|cover|crack|cut|dice|divide|drain|drizzle|fill|flip|fold|fry|garnish|grate|grill|heat|layer|let|marinate|mash|measure|melt|microwave|mince|mix|place|pour|preheat|prepare|reduce|refrigerate|remove|rinse|roast|roll|saute|sauté|scramble|season|serve|set|simmer|slice|soak|spoon|spread|sprinkle|steam|stir|stuff|top|toss|transfer|turn|wash|whisk|wrap|assemble|arrange|warm|peel|split|squeeze|shred|spray|pat|put|keep|thaw|toast|enjoy|eat|use|portion|weigh|pack|line)\b/i;

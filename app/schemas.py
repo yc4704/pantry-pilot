@@ -190,6 +190,12 @@ class PantryWrite(StrictModel):
     pantry_other: list[PantryOtherWrite] | None = Field(default=None, max_length=100)
 
 
+class NutritionLookupInput(StrictModel):
+    query: str = Field(min_length=1, max_length=120)
+    amount: float | None = Field(default=None, gt=0, le=100000)
+    unit: str | None = Field(default=None, max_length=12)
+
+
 class SuggestInput(StrictModel):
     names: list[Annotated[str, Field(min_length=1, max_length=120)]] = Field(min_length=1, max_length=30)
 

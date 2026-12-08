@@ -15,9 +15,10 @@ from .presentation import english_catalog
 from .access import install_access
 from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
-from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput, FoodMatchInput, SuggestInput
+from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput, FoodMatchInput, SuggestInput, NutritionLookupInput
 from .diet import match_texts
 from .suggest import suggest
+from .nutrition_lookup import NutritionLookup
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput, ChatActionInput
@@ -48,13 +49,14 @@ def merge_other(items):
     return list(merged.values())
 
 
-def create_app(catalog=None, db_path=None, model=None):
+def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     catalog = load_catalog() if catalog is None else catalog
     validate_catalog(catalog)
     catalog = english_catalog(catalog)
     store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
     model = model or get_model()
     vision = ZhipuVision()
+    nutrition = NutritionLookup(store.path, http_get=nutrition_http)
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
     install_access(app)
     install_diagnostics(app)
@@ -91,6 +93,28 @@ def create_app(catalog=None, db_path=None, model=None):
             if item.get('ingredient_id') is None:
                 item['suggestions'] = suggest(item['name'], catalog['ingredients'])
         return result
+
+    async def read_photo(request):
+        if request.headers.get('content-type', '').split(';')[0].lower() not in {'image/jpeg', 'image/png', 'image/webp'}:
+            raise HTTPException(415, 'Use a JPEG, PNG or WebP photo.')
+        raw = bytearray()
+        async for chunk in request.stream():
+            if len(raw) + len(chunk) > MAX_IMAGE_BYTES:
+                raise HTTPException(413, 'Choose a photo of at most 5 MB.')
+            raw.extend(chunk)
+        return bytes(raw)
+
+    @app.post('/api/nutrition/label')
+    async def read_label(request: Request):
+        # Numbers for the user to confirm; nothing is saved here.
+        return await run_in_threadpool(vision.read_label, await read_photo(request))
+
+    @app.post('/api/nutrition/lookup')
+    def nutrition_lookup(payload: NutritionLookupInput):
+        # USDA FoodData Central; [] without a key or on any failure, so the caller falls back to an estimate.
+        hint = {'amount': payload.amount, 'unit': payload.unit} if payload.amount and payload.unit else None
+        matches = nutrition.lookup(payload.query, hint)
+        return {'configured': nutrition.configured, 'matches': matches, 'attribution': 'USDA FoodData Central'}
 
     @app.post('/api/pantry/suggest')
     def suggest_ingredients(payload: SuggestInput):
