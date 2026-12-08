@@ -143,6 +143,33 @@ def test_single_attempt_budget_prevents_hidden_provider_retries(monkeypatch):
     assert len(calls) == 1
 
 
+def test_estimate_requests_use_a_compact_schema_and_bounded_output(monkeypatch):
+    from app.dishes import DishEstimate, estimate_messages
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    requests = []
+    output = {'lines': [{'i': 0, 'lo': 300, 'hi': 400, 'p': 5, 'c': 60, 'f': 20, 'g': 50, 'a': ['Milk', 'tea']}]}
+
+    def post(url, **kwargs):
+        requests.append(kwargs['json'])
+        return httpx.Response(200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(output)}}]})
+
+    monkeypatch.setattr(httpx, 'post', post)
+    rows = [{'index': 0, 'text': '1 bag of chips'}]
+    raw = glm().complete(estimate_messages(rows), DishEstimate)
+    result = models.parse_model_json(raw, DishEstimate).lines[0]
+    assert (result.kcal_per_100g_low, result.kcal_per_100g_high, result.typical_grams) == (300, 400, 50)
+    assert result.allergens == ['milk']
+    one_row = requests[-1]
+    assert one_row['max_tokens'] <= 512
+    assert one_row['stop'] == ['<END_ESTIMATE>']
+    assert '"kcal_per_100g_low"' not in one_row['messages'][0]['content']
+
+    glm().complete(estimate_messages(rows * 25), DishEstimate)
+    assert one_row['max_tokens'] < requests[-1]['max_tokens'] <= 4096
+
+
 def test_glm_generation_and_tool_feedback_revision(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
     bad = [dict(m) for m in meals]

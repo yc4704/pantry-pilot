@@ -12,6 +12,8 @@ from .vision import api_key, ENDPOINT
 from .diagnostics import event
 from .provider_errors import retry_delay, provider_code
 
+ESTIMATE_STOP = '<END_ESTIMATE>'
+
 
 class ModelError(RuntimeError):
     def __init__(self, message, *, code='model_unavailable', status=503, retryable=False,
@@ -102,6 +104,14 @@ class GlmModel:
         payload = {'model': self.name, 'stream': False, 'temperature': 0,
                    'max_tokens': 4096, 'thinking': {'type': 'disabled'},
                    'messages': [{'role': 'system', 'content': instruction}] + messages}
+        if schema.__name__ == 'DishEstimate':
+            try:
+                count = len(json.loads(messages[-1]['content'])['lines'])
+            except (ValueError, TypeError, IndexError, KeyError):
+                count = 40
+            payload.update(max_tokens=min(4096, 192 + 88 * max(1, count)),
+                           temperature=0.2, stop=[ESTIMATE_STOP])
+            payload['messages'][0]['content'] += f' After the closing JSON brace, write {ESTIMATE_STOP}.'
         attempt = 0
         start = time.perf_counter()
         try:
