@@ -150,7 +150,8 @@ def test_lines_parse_amount_unit_and_name(text, expected):
     ('1/2 tsp salt', 'salt'),                  # teaspoon seasoning, not salt in grams
     ('3 cloves garlic', 'garlic_clove'),
     ('3 eggs', 'egg'),
-    ('2 tbsp peanut butter', None),            # nothing contains every word: offered, not applied
+    ('2 tbsp peanut butter', 'plant_peanut_butter_g'),  # identity is known; measuring the serving is separate
+    ('2 tbsp sunflower seed butter', None),    # partial matches are only offered
 ])
 def test_catalog_match_prefers_full_name_fit_unit_and_review(text, expected):
     quantity, unit, name = parse_text(text)

@@ -79,6 +79,8 @@ def test_avoidable_dislike_is_left_out_of_the_week(word):
 
 def test_unavoidable_dislikes_are_kept_few_and_disclosed():
     catalog = load_catalog()
+    # In the pre-expansion catalog these preferences require a disclosed fallback.
+    catalog['recipes'] = [r for r in catalog['recipes'] if not r['id'].startswith('plant:')]
     words = ['rice', 'chicken', 'egg']
     base = _meals_with(run_agent(Profile(**DEMO_PROFILE), catalog, _ModelOff()), words, catalog)
     result = run_agent(Profile(**{**DEMO_PROFILE, 'dislikes': words}), catalog, _ModelOff())

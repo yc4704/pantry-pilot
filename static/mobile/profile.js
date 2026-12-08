@@ -20,7 +20,6 @@ export const PROTEINS = [['chicken', '🍗', 'Chicken'], ['beef', '🥩', 'Beef'
 export const DIET_STYLES = [['none', 'No restrictions'], ['vegetarian', 'Vegetarian'], ['vegan', 'Vegan'],
   ['pescatarian', 'Pescatarian'], ['no_pork', 'No pork'], ['halal', 'Halal']];
 export const DIET_NOTES = {
-  vegan: "Our verified recipes can't cover a full vegan week yet.",
   halal: 'Avo plans with no pork or alcohol. This is not certified halal.',
 };
 export const CUISINES = [['Chinese home cooking', '🥢'], ['Mexican', '🌮'], ['Italian', '🍝'], ['Korean', '🍜']];

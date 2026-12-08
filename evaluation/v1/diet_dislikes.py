@@ -11,6 +11,7 @@ is still used, the user to be told. The change list's "You dislike …" tag is c
 
 Run: python -m evaluation.v1.diet_dislikes
 """
+import argparse
 import json
 import re
 import time
@@ -19,7 +20,7 @@ from tempfile import TemporaryDirectory
 
 from app.diet import DIET_BLOCKS, dislike_matches, ingredient_group
 from app.schemas import Profile
-from evaluation.v1.common import TZ, WEEK, client, finish, fixed_clock, ok, plan_and_approve, save_profile, start
+from evaluation.v1.common import ROOT, TZ, WEEK, client, finish, fixed_clock, ok, plan_and_approve, save_profile, start
 from scripts.seed_mobile_demo import DEMO_PROFILE
 
 OUT = 'artifacts/v1-diet-dislikes-20261208.json'
@@ -56,6 +57,11 @@ def keyword_hits(recipe, catalog, kinds):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', default=OUT)
+    args = parser.parse_args()
+    if (ROOT / args.output).exists():
+        parser.error('Output already exists. Choose a new path.')
     report = start('v1 diet style and dislikes', 'deterministic', '§8.5–8.6')
     styles, dislikes = [], []
     with TemporaryDirectory() as folder, fixed_clock():
@@ -148,7 +154,7 @@ def main():
                       'still_used_although_avoidable': [r['dislike'] for r in dislikes if r.get('plan_possible_without_it')],
                       'still_used_and_disclosed_in_plan': sum(bool(r.get('disclosed_in_plan_response')) for r in dislikes)}})
     print(json.dumps(report['s8_5']['summary']), json.dumps(report['s8_6']['summary']), len(disagreements))
-    print(finish(report, OUT))
+    print(finish(report, args.output))
 
 
 if __name__ == '__main__':

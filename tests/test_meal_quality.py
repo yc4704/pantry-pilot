@@ -64,7 +64,8 @@ def test_weekly_repair_reports_narrow_catalog_and_never_relaxes_targets():
     from app.practical import repair_week
     c = load_catalog(); old = baseline('changed_requirements')
     # Preserve the original narrow-catalog regression after adding quick meals.
-    new_ids = {r['id'] for name in ('quick_supplement.json','internal_batch2.json','fitness_supplement.json')
+    new_ids = {r['id'] for name in ('quick_supplement.json', 'internal_batch2.json', 'fitness_supplement.json',
+                                   'plant_supplement.json')
                for r in json.loads((Path(__file__).parents[1]/'data'/name).read_text(encoding='utf-8'))['recipes']}
     c['recipes'] = [r for r in c['recipes'] if r['id'] not in new_ids]
     p = Profile(**old['profile'])
@@ -114,7 +115,7 @@ def test_independent_quality_audit_agrees_on_old_failures_and_repaired_week():
     c = load_catalog(); old = baseline(); p = Profile(**old['profile'])
     # This regression checks the original rice/egg plates and their original caps.
     # New complete plates have independently reviewed additions and their own tests.
-    c['recipes'] = [r for r in c['recipes'] if not r['id'].startswith('fitness:')]
+    c['recipes'] = [r for r in c['recipes'] if not r['id'].startswith(('fitness:', 'plant:'))]
     before = practical_score(p.model_dump(), old['meals'], c)
     assert not before['practical_checks_met']
     assert before['max_hardboiled_eggs_per_meal'] == 5.5
