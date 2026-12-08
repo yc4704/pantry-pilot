@@ -3,6 +3,7 @@
 import { api, ApiError } from './api.js';
 import { avo } from './avo.js';
 import { foodInfo } from './food.js';
+import { dishCards } from './dishes.js';
 import { openModal, clearOnboarding, SECTIONS, bindAbout, bindGoal, bindIntensity, bindLikes, bindAvoid } from './onboarding.js';
 import {
   PROTEINS, DIET_STYLES, CUISINES, ALLERGEN_CHIPS, HEALTH_FLAGS, INTENSITIES,
@@ -131,10 +132,9 @@ function limits(p) {
         <p class="me-big">${p.max_minutes == null ? 'Any' : `≤ ${p.max_minutes}<small> min</small>`}</p>${tag ? `<span class="me-tag rest">${tag}</span>` : ''}</div></div></section>`;
 }
 
-const dishes = () => `<section class="card me-dishes"><div class="row-between"><div class="me-dishhead"><span class="me-dishicon" aria-hidden="true">🍳</span>
+const dishes = (list, p, drafts) => `<section class="card me-dishes"><div class="row-between"><div class="me-dishhead"><span class="me-dishicon" aria-hidden="true">🍳</span>
     <div><h2>My dishes</h2><p class="small muted">Avo plans these first when they fit</p></div></div>
-    <button type="button" class="pill me-add" disabled aria-disabled="true">+ Add <small>Soon</small></button></div>
-  <p class="small muted center me-empty">No dishes yet. Adding your own dishes is coming soon.</p></section>`;
+    <a class="pill me-add" href="#/dish/new">+ Add</a></div><div id="dish-cards">${dishCards(list, p, drafts)}</div></section>`;
 
 // ---------- popups ----------
 function editor({ title, wide = false, body, bind, collect, message, saveLabel = 'Save' }) {
@@ -269,7 +269,7 @@ function openSettings(state) {
   openModal(`<div class="row-between me-mhead"><div><p class="me-kicker">Settings</p><h2>PantryPilot</h2></div>
       <button type="button" class="modal-x" data-close aria-label="Close">✕</button></div>
     <button type="button" class="me-row" id="redo"><span>🔁 Redo setup</span><span class="muted">Walk through the questions again ›</span></button>
-    <div class="me-row"><span>📚 Recipe library</span><span class="muted">${state.catalog ? `${state.catalog.recipes.length} reviewed meals` : 'Reviewed meals'}</span></div>
+    <div class="me-row"><span>📚 Recipe library</span><span class="muted">${state.catalog ? `${state.catalog.recipes.filter(r => r.source !== 'user').length} reviewed meals` : 'Reviewed meals'}</span></div>
     ${demo ? `<p class="small muted">Shared team demo: everyone sees these changes. Free hosting may reset saved records after inactivity or a restart.</p>
       <button type="button" class="pill block" id="sign-out">Sign out</button>` : ''}`,
   (modal, close) => {
@@ -294,11 +294,33 @@ async function foodEmojis(foods, ingredients) {
   return out;
 }
 
+// Background dish estimates: refresh the cards every 3 s while one is working, only while Me is open.
+let draftTimer = null;
+function watchDrafts(mine, p) {
+  clearTimeout(draftTimer);
+  const working = new Set((mine.drafts || []).filter(x => x.status === 'estimating').map(x => x.id));
+  if (!working.size) return;
+  draftTimer = setTimeout(async () => {
+    if (!location.hash.startsWith('#/me')) return;
+    try {
+      const next = await api.dishes();
+      const box = document.getElementById('dish-cards');
+      if (!box) return;
+      box.innerHTML = dishCards(next.dishes, p, next.drafts || []);
+      for (const x of next.drafts || []) {
+        if (working.has(x.id) && x.status === 'ready') ctx.toast(`${x.name}: numbers are ready to check.`);
+        if (working.has(x.id) && x.status === 'failed') ctx.toast(`${x.name}: Avo couldn't finish. Tap it to retry.`, { error: true });
+      }
+      watchDrafts(next, p);
+    } catch { /* try again on the next visit */ }
+  }, 3000);
+}
+
 // ---------- render ----------
 export async function renderMe(context) {
   ctx = context;
   const view = document.getElementById('view');
-  const [res, state] = await Promise.all([api.profile(), ctx.catalog()]);
+  const [res, state, mine] = await Promise.all([api.profile(), ctx.catalog(), api.dishes()]);
   const p = res.profile, suggested = res.suggested_targets;
   const names = Object.fromEntries(p.excluded_ingredients.map(id => [id, foodInfo(id, state.ingredients[id]).name]));
   const emojis = await foodEmojis(p.liked_foods, state.ingredients);
@@ -308,8 +330,9 @@ export async function renderMe(context) {
         <button type="button" role="radio" data-units="us" aria-checked="${p.units !== 'metric'}">ft · lb</button>
         <button type="button" role="radio" data-units="metric" aria-checked="${p.units === 'metric'}">cm · kg</button></div>
         <button type="button" class="me-gear" id="settings" aria-label="Settings">⚙️</button></div></header>
-    ${hero(p)}${targets(p, suggested)}${rhythm(p)}${likesAvoid(p, names, emojis)}${limits(p)}${dishes()}`;
+    ${hero(p)}${targets(p, suggested)}${rhythm(p)}${likesAvoid(p, names, emojis)}${limits(p)}${dishes(mine.dishes, p, mine.drafts || [])}`;
 
+  watchDrafts(mine, p);
   const run = async fn => { try { await fn(); } catch (e) { ctx.toastError(e); } };
   view.querySelectorAll('[data-units]').forEach(b => b.onclick = () => {
     if (b.dataset.units !== p.units) run(() => patch({ units: b.dataset.units }));

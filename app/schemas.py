@@ -330,3 +330,87 @@ class ChatIntent(StrictModel):
         if value is not None:
             parse_date(value)
         return value
+
+
+# ---------- My dishes (v1 stage 5) ----------
+MealSlot = Literal['breakfast', 'lunch', 'dinner']
+LineSource = Literal['catalog', 'usda', 'estimate', 'manual', 'none']
+
+
+class NutritionValues(StrictModel):
+    kcal: float = Field(ge=0, le=20000)
+    protein_g: float = Field(ge=0, le=2000)
+    carbs_g: float = Field(ge=0, le=4000)
+    fat_g: float = Field(ge=0, le=2000)
+
+
+class EstimatePer100(StrictModel):
+    """Avo's earlier per-100 g guess for a line, sent back so a weight change doesn't ask the model again."""
+    kcal_low: float = Field(ge=0, le=900)
+    kcal_high: float = Field(ge=0, le=900)
+    protein_g: float = Field(ge=0, le=100)
+    carbs_g: float = Field(ge=0, le=100)
+    fat_g: float = Field(ge=0, le=100)
+    typical_grams: float = Field(gt=0, le=5000)
+
+
+class DishLineIn(StrictModel):
+    """A line as typed: either a whole phrase in `name`, or name + quantity + unit."""
+    name: str = Field(min_length=1, max_length=120)
+    quantity: float | None = Field(default=None, gt=0, le=100000)
+    unit: str | None = Field(default=None, max_length=20)
+    ingredient_id: str | None = Field(default=None, max_length=120)   # the user's pick; None = match automatically
+    no_match: bool = False                                              # the user said "not in the catalog"
+    grams: float | None = Field(default=None, gt=0, le=100000)
+    manual: NutritionValues | None = None
+    prior_estimate: EstimatePer100 | None = None
+
+
+class DishPreviewInput(StrictModel):
+    servings: float = Field(default=1, gt=0, le=50)
+    lines: list[DishLineIn] = Field(min_length=1, max_length=40)
+
+
+class DishLine(StrictModel):
+    """A line as the preview resolved it; the server re-derives sources, allergens and sums on save."""
+    name: str = Field(min_length=1, max_length=120)
+    quantity: float | None = Field(default=None, gt=0, le=100000)
+    unit: str | None = Field(default=None, max_length=20)
+    ingredient_id: str | None = Field(default=None, max_length=120)
+    grams: float | None = Field(default=None, gt=0, le=100000)
+    grams_basis: str | None = Field(default=None, max_length=160)
+    source: LineSource
+    ref: str | None = Field(default=None, max_length=240)
+    per_100g: NutritionValues | None = None
+    nutrition: NutritionValues | None = None
+    kcal_low: float | None = Field(default=None, ge=0, le=20000)
+    kcal_high: float | None = Field(default=None, ge=0, le=20000)
+    estimate_100g: EstimatePer100 | None = None
+    allergens: list[Allergen] = Field(default_factory=list)
+
+
+class DishSave(StrictModel):
+    name: str = Field(min_length=1, max_length=80)
+    servings: float = Field(gt=0, le=50)
+    meal_types: list[MealSlot] = Field(min_length=1, max_length=3)
+    minutes: int | None = Field(default=None, ge=1, le=480)
+    steps: str = Field(default='', max_length=2000)
+    emoji: str | None = Field(default=None, max_length=8)
+    lines: list[DishLine] = Field(min_length=1, max_length=40)
+    confirmed_allergens: list[Allergen] = Field(default_factory=list)  # "possible" allergens the user kept
+    prioritized: bool = True
+    draft_id: str | None = Field(default=None, max_length=40)            # the background estimate this came from
+
+
+class DishDraftInput(StrictModel):
+    """The form as typed. Avo estimates it in the background; nothing is planned until it's checked and saved."""
+    name: str = Field(min_length=1, max_length=80)
+    servings: float = Field(gt=0, le=50)
+    meal_types: list[MealSlot] = Field(min_length=1, max_length=3)
+    minutes: int | None = Field(default=None, ge=1, le=480)
+    steps: str = Field(default='', max_length=2000)
+    emoji: str | None = Field(default=None, max_length=8)
+    prioritized: bool = True
+    lines: list[DishLineIn] = Field(min_length=1, max_length=40)
+    edit_of: str | None = Field(default=None, max_length=40)              # a saved dish being changed
+    replaces: str | None = Field(default=None, max_length=40)             # an older draft this one supersedes

@@ -30,6 +30,8 @@ class Store:
                 INSERT OR IGNORE INTO activity_state VALUES (1,0);
                 CREATE TABLE IF NOT EXISTS settings (id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL, payload TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY, version INTEGER NOT NULL, payload TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS user_recipes (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS dish_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
             ''')
             db.commit()
 
@@ -289,3 +291,66 @@ class Store:
             payload = {**payload, 'activity_revision': revision}
             db.execute('INSERT INTO proposals VALUES (?,?,?)', (key, json.dumps(payload, allow_nan=False), base))
             return {**payload, 'id': key, 'base_version': base}
+
+    # ---------- My dishes ----------
+    def user_recipes(self, include_archived=False):
+        with closing(self.connect()) as db:
+            rows = [json.loads(r['payload']) for r in db.execute('SELECT payload FROM user_recipes ORDER BY created_at, id')]
+        return rows if include_archived else [r for r in rows if not r.get('archived')]
+
+    def user_recipe(self, key):
+        with closing(self.connect()) as db:
+            row = db.execute('SELECT payload FROM user_recipes WHERE id=?', (key,)).fetchone()
+        if row is None:
+            raise KeyError(key)
+        return json.loads(row['payload'])
+
+    def put_user_recipe(self, record, archive=None):
+        """Insert or replace one dish; `archive` (an older id) is hidden in the same transaction."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            if archive is not None:
+                row = db.execute('SELECT payload FROM user_recipes WHERE id=?', (archive,)).fetchone()
+                if row is None:
+                    raise KeyError(archive)
+                old = {**json.loads(row['payload']), 'archived': True, 'replaced_by': record['id']}
+                db.execute('UPDATE user_recipes SET payload=? WHERE id=?', (json.dumps(old, allow_nan=False), archive))
+            db.execute('INSERT INTO user_recipes VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+                       (record['id'], json.dumps(record, allow_nan=False), record['created_at']))
+        return record
+
+    # Drafts: a dish whose numbers Avo is still working out. Never planned; saving one is a separate step.
+    def dish_drafts(self):
+        with closing(self.connect()) as db:
+            return [json.loads(r['payload']) for r in db.execute('SELECT payload FROM dish_drafts ORDER BY created_at, id')]
+
+    def dish_draft(self, key):
+        with closing(self.connect()) as db:
+            row = db.execute('SELECT payload FROM dish_drafts WHERE id=?', (key,)).fetchone()
+        if row is None:
+            raise KeyError(key)
+        return json.loads(row['payload'])
+
+    def put_dish_draft(self, record, limit=None):
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            if limit is not None and db.execute('SELECT COUNT(*) FROM dish_drafts WHERE id<>?', (record['id'],)).fetchone()[0] >= limit:
+                raise Conflict(f'You have {limit} dishes waiting for a check. Save or discard one first.')
+            db.execute('INSERT INTO dish_drafts VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload',
+                       (record['id'], json.dumps(record, allow_nan=False), record['created_at']))
+        return record
+
+    def update_dish_draft(self, key, fields):
+        """Merge fields into a draft if it still exists (the user may have discarded it meanwhile)."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT payload FROM dish_drafts WHERE id=?', (key,)).fetchone()
+            if row is None:
+                return None
+            record = {**json.loads(row['payload']), **fields}
+            db.execute('UPDATE dish_drafts SET payload=? WHERE id=?', (json.dumps(record, allow_nan=False), key))
+            return record
+
+    def delete_dish_draft(self, key):
+        with closing(self.connect()) as db, db:
+            db.execute('DELETE FROM dish_drafts WHERE id=?', (key,))

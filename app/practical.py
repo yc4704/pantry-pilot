@@ -10,6 +10,8 @@ from .core import SLOTS, assess, restriction_errors, retrieve
 from .quality import family, meal_energy_ok, portion_options, portion_rule
 from .schemas import Meal
 
+PRIORITY_BONUS = 0.75  # per meal: a prioritized user dish outranks portion fine-tuning, never the checks
+
 
 def _day_options(profile, catalog, candidates):
     stock = {p.ingredient_id: p.quantity for p in profile.pantry}
@@ -30,7 +32,7 @@ def _day_options(profile, catalog, candidates):
                 options[slot].append({'id': recipe['id'], 'portion': portion, 'needs': needs,
                     'family': family(recipe, catalog), 'kcal': recipe['nutrition_per_serving']['kcal'] * portion,
                     'protein': recipe['nutrition_per_serving']['protein_g'] * portion,
-                    'deviation': abs(portion - rule['preferred'])})
+                    'deviation': abs(portion - rule['preferred']) - (PRIORITY_BONUS if recipe.get('prioritized') else 0)})
     eligible = {s: len({o['id'] for o in opts}) for s, opts in options.items()}
     if any(not opts for opts in options.values()):
         return [], eligible

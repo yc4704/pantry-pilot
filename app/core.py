@@ -10,6 +10,7 @@ from .schemas import Meal, Profile
 SLOTS = ('breakfast', 'lunch', 'dinner')
 NUTRIENTS = ('kcal', 'protein_g', 'carbs_g', 'fat_g')
 DATA_DIR = Path(__file__).resolve().parents[1] / 'data'
+PRIORITY_BOOST = 5  # "⭐ Prioritize in my meal plans": strong, but never forced past the checks
 
 
 def load_catalog(directory=DATA_DIR):
@@ -121,9 +122,12 @@ def retrieve(profile, catalog):
         text = (recipe['title'] + ' ' + recipe.get('cuisine', '')).lower()
         names = {i['ingredient_id'] for i in recipe['ingredients']}
         return (sum(t in text for t in tokens) * 2 + len(names & pantry) / max(1, len(names))
-                + taste_score(recipe, profile, catalog, dislikes))
+                + taste_score(recipe, profile, catalog, dislikes)
+                + (PRIORITY_BOOST if recipe.get('prioritized') else 0))
 
-    return sorted([r for r in catalog['recipes'] if r.get('meal_types', SLOTS) and not restriction_errors(r, profile, catalog)],
+    # Archived user dishes stay resolvable for older plans but are never offered again.
+    return sorted([r for r in catalog['recipes'] if r.get('meal_types', SLOTS) and not r.get('archived')
+                   and not restriction_errors(r, profile, catalog)],
                   key=lambda r: (-score(r), r['id']))
 
 

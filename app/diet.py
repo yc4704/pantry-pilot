@@ -36,7 +36,10 @@ def ingredient_group(ingredient_id):
 
 def diet_violations(recipe, diet_style):
     blocked = DIET_BLOCKS.get(diet_style or 'none', set())
-    return sorted({row['ingredient_id'] for row in recipe['ingredients'] if ingredient_group(row['ingredient_id']) in blocked})
+    found = {row['ingredient_id'] for row in recipe['ingredients'] if ingredient_group(row['ingredient_id']) in blocked}
+    # User dishes: free-text lines carry keyword groups (e.g. "bacon" -> pork) found when the dish was saved.
+    found |= {row['name'] for row in recipe.get('free_groups', []) if set(row['groups']) & blocked}
+    return sorted(found)
 
 
 def _words(text):

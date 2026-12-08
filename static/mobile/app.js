@@ -5,6 +5,7 @@ import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
 import { renderWelcome } from './onboarding.js';
 import { renderMe as renderProfile } from './me.js';
+import { renderDish as renderDishPage } from './dishes.js';
 import { openOtherSheet, setOtherFoodDeps } from './otherfood.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
@@ -405,7 +406,8 @@ async function renderMeal(slot) {
     ${spices.length ? `<div class="jars">${spices.map(i => `<span class="jar${!log && !i.onShelf ? ' missing' : ''}" title="${esc(formatAmount(i.need, i.unit))}">${i.emoji} ${esc(i.label)}${log ? '' : (i.onShelf ? ' ✓' : ' 🛒')}</span>`).join('')}</div>` : ''}
     ${log ? '<p class="small muted" style="margin:10px 0 0">Logged — what you used has come off your shelf.</p>'
       : toBuy ? `<p style="margin:10px 0 0"><a class="small" style="font-weight:800" href="#/kitchen/buy">🛒 ${toBuy} item${toBuy === 1 ? ' is' : 's are'} on your To buy list ›</a></p>`
-      : '<p class="small muted" style="margin:10px 0 0">Everything is on your shelf.</p>'}</section>`;
+      : '<p class="small muted" style="margin:10px 0 0">Everything is on your shelf.</p>'}
+    ${r.off_list?.length ? `<p class="small muted" style="margin:8px 0 0">Also in this dish, not tracked on your shelf or grocery list: ${esc(r.off_list.join(', '))}.</p>` : ''}</section>`;
 
   const stepHtml = (text, i) => {
     const parts = stepParts(text, items);
@@ -418,7 +420,8 @@ async function renderMeal(slot) {
   const recipeCard = () => `<section class="recipe-card"><header><span>📖 Recipe</span><span class="small">${servingsLabel(m.servings)}${r.minutes ? ` · ${r.minutes} min` : ''}</span></header>
     <div class="paper">${note ? `<p class="rnote">${esc(note)}</p>` : ''}
       ${steps.length ? `<ol class="rsteps">${steps.map(stepHtml).join('')}</ol>` : '<p class="small muted">No steps listed for this recipe.</p>'}
-      <p class="small muted" style="margin:12px 0 0">${source ? `Source: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(source)}</a> · ` : ''}nutrition from source labels and USDA estimates, not lab-measured.</p></div></section>`;
+      <p class="small muted" style="margin:12px 0 0">${r.source === 'user' ? `⭐ Your dish · nutrition added up from your lines (catalog and USDA data${r.has_estimate ? ', plus Avo estimates' : ''}).`
+        : `${source ? `Source: <a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(source)}</a> · ` : ''}nutrition from source labels and USDA estimates, not lab-measured.`}</p></div></section>`;
 
   const popover = () => {
     if (pop === 'log') return `<div class="popover" role="dialog" aria-label="How much did you eat?"><p class="ptitle">How much did you eat?</p>
@@ -600,6 +603,7 @@ async function renderWeek() {
   const mood = badDays.size || otherIssues.length ? 'worried' : 'happy';
   const firstBad = [...badDays.values()][0] || otherIssues[0]?.message;
   const budget = shown.profile?.budget;
+  const estimated = (shown.meals || []).filter(x => state.recipes[x.recipe_id]?.has_estimate).length;
 
   const daysStrip = Array.from({ length: 7 }, (_, i) => {
     const iso = addDays(ws, i);
@@ -615,7 +619,7 @@ async function renderWeek() {
       <span class="dname">${DAY_SHORT[i]}</span>${d.day_type ? `<span class="tag${d.day_type === 'rest' ? ' rest' : ''}">${d.day_type === 'rest' ? 'Rest' : 'Train'}</span>` : ''}
       <span class="dval${bad ? ' bad' : ''}">${num(d.kcal)} / ${num(d.kcal_min)}–${num(d.kcal_max)} kcal<br><span class="small muted">${num(d.protein_g)} / ${num(d.protein_min)} g protein</span></span>
       ${bad ? ICONS.badSmall : ICONS.okSmall}</button>
-      <div class="daymeals" hidden>${meals.map(x => `<p><b>${cap(x.meal)}</b> · ${esc(recipeTitle(x.recipe_id))} × ${num(x.servings, 2)}</p>`).join('')}
+      <div class="daymeals" hidden>${meals.map(x => `<p><b>${cap(x.meal)}</b> · ${state.recipes[x.recipe_id]?.source === 'user' ? '⭐ ' : ''}${esc(recipeTitle(x.recipe_id))} × ${num(x.servings, 2)}${state.recipes[x.recipe_id]?.has_estimate ? ' <span class="badge est">≈ estimate</span>' : ''}</p>`).join('')}
       ${bad ? `<p style="color:var(--coral)">${esc(tidy(badDays.get(day)))}</p>` : ''}</div></div>`;
   }).join('');
 
@@ -626,6 +630,7 @@ async function renderWeek() {
       <span style="font-weight:800">${money(a.estimated_purchase_cost)}${budget ? ` <span class="muted small">of ${money(budget)}</span>` : ''}</span></div>
       <p class="sub" style="margin-bottom:0">After using your pantry · scenario prices, not store totals ›</p></a>
     <section class="card">${rows}</section>
+    ${estimated ? `<p class="small muted" style="margin:8px 20px 0">≈ ${estimated} meal${estimated === 1 ? ' uses' : 's use'} estimated nutrition (your dishes with Avo-estimated lines).</p>` : ''}
     ${draft && !draft.assessment?.passed ? '<div class="notice warn" style="margin:0 16px">Avo couldn\'t meet every target with the current recipes. Try regenerating or adjust targets in Me.</div>' : ''}
     ${draft ? `<div class="draft-bar">
       <button class="pill" type="button" id="regen">Regenerate</button>
@@ -707,7 +712,8 @@ async function renderKitchen(view) {
   const head = `<header class="top"><div><p class="kicker">${g.plan_version ? `Remaining meals · ${esc(shortDate(g.week_start))} week` : 'No saved plan this week'}</p><h1>Kitchen</h1></div></header>
     <div class="seg" role="tablist"><a role="tab" href="#/kitchen" aria-selected="${tab === 'shelves'}">Shelves</a>
       <a role="tab" href="#/kitchen/buy" aria-selected="${tab === 'buy'}">To buy${buy.length ? ` · ${buy.length}` : ''}</a></div>`;
-  const addButtons = `<div class="choices" style="margin-top:12px"><button class="pill primary" type="button" data-scan>📷 Scan with camera</button><button class="pill" type="button" data-manual>✍️ Add manually</button></div>`;
+  const addButtons = `<div class="choices" style="margin-top:12px"><button class="pill primary" type="button" data-scan>📷 Scan with camera</button><button class="pill" type="button" data-manual>✍️ Add manually</button></div>
+    <p class="center small" style="margin:10px 0 0"><a class="link-btn" href="#/dish/new">🍳 Add a dish I cook</a></p>`;
 
   if (tab === 'shelves') {
     // Banner: what the most recent meal log took off the shelf, with Undo.
@@ -993,7 +999,11 @@ async function openAddManual() {
 
 // ================= ME =================
 setOtherFoodDeps({ openSheet, closeSheet, toast, toastError, changePantry, route: () => route(), prepareImage });
-const renderMe = () => renderProfile({ toast, toastError, catalog: async () => { await ensureCatalog(); return state; } });
+async function refreshCatalog() { state.catalog = null; state.recipes = {}; await ensureCatalog(); }
+const pageCtx = () => ({ toast, toastError, catalog: async () => { await ensureCatalog(); return state; }, refreshCatalog,
+  ingredients: () => state.ingredients });
+const renderMe = () => renderProfile(pageCtx());
+const renderDish = async arg => { await ensureCatalog(); return renderDishPage(arg, pageCtx()); };
 
 // ================= ASK AVO =================
 function storedChatId() { try { return localStorage.getItem('pp-chat-id'); } catch { return null; } }
@@ -1317,7 +1327,7 @@ $fab.setAttribute('aria-label', 'Ask Avo');
 $fab.innerHTML = avoAvatar(64);
 document.body.appendChild($fab);
 
-const ROUTES = { today: renderToday, week: renderWeek, kitchen: renderKitchen, me: renderMe, avo: renderAvo, meal: renderMeal,
+const ROUTES = { today: renderToday, week: renderWeek, kitchen: renderKitchen, me: renderMe, avo: renderAvo, meal: renderMeal, dish: renderDish,
   welcome: renderWelcome };
 
 // First open: no profile set up and no plan yet -> onboarding. Checked once per page load.
@@ -1338,7 +1348,7 @@ async function route() {
   if (name !== 'welcome' && await firstOpenRedirect()) return;
   const page = ROUTES[name] ? name : 'today';
   document.body.classList.toggle('onboarding', page === 'welcome');
-  drawNav(page === 'meal' ? 'today' : page === 'avo' ? '' : page);
+  drawNav(page === 'meal' ? 'today' : page === 'dish' ? 'me' : page === 'avo' ? '' : page);
   $fab.hidden = page === 'avo' || page === 'welcome';
   try { await ROUTES[page](arg); }
   catch (e) { console.error(e); errorCard(e, route); }

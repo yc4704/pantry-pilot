@@ -128,6 +128,18 @@ export const api = {
   // Reads a nutrition label photo into numbers for the user to confirm; saves nothing.
   readLabel: (blob) => postImage('/api/nutrition/label', blob),
 
+  // My dishes: preview writes nothing; delete hides the dish (saved weeks still show it).
+  previewDish: ({ servings, lines }) => request('POST', '/api/user-recipes/preview', { body: { servings, lines } }),
+  dishes: () => request('GET', '/api/user-recipes'),
+  dish: (id) => request('GET', `/api/user-recipes/${encodeURIComponent(id)}`),
+  createDish: (body) => request('POST', '/api/user-recipes', { body }),
+  updateDish: (id, body) => request('PUT', `/api/user-recipes/${encodeURIComponent(id)}`, { body }),
+  deleteDish: (id) => request('DELETE', `/api/user-recipes/${encodeURIComponent(id)}`),
+  // Background estimate: returns at once; GET dishes() lists drafts with status estimating / ready / failed.
+  createDishDraft: (body) => request('POST', '/api/user-recipes/drafts', { body }),
+  dishDraft: (id) => request('GET', `/api/user-recipes/drafts/${encodeURIComponent(id)}`),
+  discardDishDraft: (id) => request('DELETE', `/api/user-recipes/drafts/${encodeURIComponent(id)}`),
+
   // Me
   profile: () => request('GET', '/api/profile'),
   logout: () => request('POST', '/auth/logout'),

@@ -1,8 +1,9 @@
 import uuid
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Query
+from fastapi import FastAPI, HTTPException, Request, Query, BackgroundTasks
 from typing import Literal
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -21,7 +22,8 @@ from .suggest import suggest
 from .nutrition_lookup import NutritionLookup
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
-from .schemas import ChatInput, ChatActionInput
+from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput
+from .dishes import now as dish_now, preview as preview_dish, build_record, changes_planning, catalog_view, reviewed_nutrition, USER_PREFIX
 from .chat import respond, quick_action
 from .replacements import replacement, replacement_options
 from .checkins import post_checkin, assess_saved
@@ -57,6 +59,11 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     model = model or get_model()
     vision = ZhipuVision()
     nutrition = NutritionLookup(store.path, http_get=nutrition_http)
+    reviewed_nutrition(catalog)  # computed once on the base catalog; views share it
+
+    def cat():
+        # The verified catalog plus the user's dishes, read fresh so every check sees the same dishes.
+        return catalog_view(catalog, store.user_recipes(include_archived=True))
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
     install_access(app)
     install_diagnostics(app)
@@ -156,7 +163,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.get('/api/catalog')
     def get_catalog():
-        return {**catalog, 'shared_demo': bool(os.getenv('DEMO_PASSCODE'))}
+        return {**{k: v for k, v in cat().items() if not k.startswith('_')}, 'shared_demo': bool(os.getenv('DEMO_PASSCODE'))}
 
     def with_suggestion(state):
         # Older saved profiles gain the v1 defaults on read; nothing is written back.
@@ -212,7 +219,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         snapshot = store.day_snapshot(week_start, dates.week_start)
         plan = snapshot['plan']
         if plan:
-            plan['assessment'] = assess_saved(plan, catalog, snapshot['week_logs'])
+            plan['assessment'] = assess_saved(plan, cat(), snapshot['week_logs'])
         return {'week_start': week_start, 'plan': plan, 'logs': snapshot['week_logs'],
                 'status': 'approved' if plan else ('draft' if snapshot['draft_id'] else 'none'),
                 'draft_id': snapshot['draft_id']}
@@ -220,11 +227,11 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     @app.get('/api/groceries')
     def groceries(week_start: str | None = None, timezone: str | None = None):
         # Remaining unlogged meals from today on, against the current pantry (not the plan snapshot).
-        return remaining_groceries(store, catalog, week_start, timezone)
+        return remaining_groceries(store, cat(), week_start, timezone)
 
     @app.post('/api/assess')
     def check(payload: PlanInput):
-        return assess(payload.profile, payload.meals, catalog, payload.day_types)
+        return assess(payload.profile, payload.meals, cat(), payload.day_types)
 
     @app.post('/api/interpret')
     def interpret_input(payload: InterpretationInput):
@@ -232,11 +239,11 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.post('/api/chat')
     def chat(payload: ChatInput):
-        return respond(store, catalog, model, payload)
+        return respond(store, cat(), model, payload)
 
     @app.post('/api/chat/actions')
     def chat_action(payload: ChatActionInput):
-        return quick_action(store, catalog, payload)
+        return quick_action(store, cat(), payload)
 
     @app.get('/api/chat/{key}')
     def conversation(key: str):
@@ -244,22 +251,22 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.post('/api/proposals/manual')
     def manual(payload: PlanInput):
-        result = assess(payload.profile, payload.meals, catalog, payload.day_types)
+        result = assess(payload.profile, payload.meals, cat(), payload.day_types)
         return store.create({**payload.model_dump(), **plan_calendar(payload.week_start, payload.timezone), 'assessment': result, 'mode': 'manual',
             'model': None, 'trace': [], 'status': 'ready_for_review' if result['passed'] else 'needs_changes'})
 
     @app.post('/api/proposals')
     def propose(payload: AgentInput):
         dates = plan_calendar(payload.week_start, payload.timezone)
-        return store.create({**run_agent(payload.profile, catalog, model, mode=payload.mode), **dates})
+        return store.create({**run_agent(payload.profile, cat(), model, mode=payload.mode), **dates})
 
     @app.post('/api/proposals/replace-meal')
     def replace_meal(payload: ReplaceMealInput):
-        return replacement(store, catalog, payload)
+        return replacement(store, cat(), payload)
 
     @app.post('/api/proposals/replace-options')
     def replace_options(payload: ReplaceOptionsInput):
-        return replacement_options(store, catalog, payload)
+        return replacement_options(store, cat(), payload)
 
     @app.get('/api/proposals/{key}')
     def get_proposal(key: str):
@@ -277,7 +284,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
                 from .calendar import local_today
                 if date < local_today(proposal['adjustment_timezone']):
                     raise Conflict('This replacement is now in the past. Request a fresh proposal.')
-            return assess_saved(proposal, catalog, logs)
+            return assess_saved(proposal, cat(), logs)
         # Validate inside the same write transaction as version checks and saving.
         return store.approve(key, validate)
 
@@ -286,7 +293,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         saved, week_logs = store.latest_snapshot()
         if saved is not None:
             # Return a fresh view; never rewrite the historical approved payload.
-            saved['assessment'] = assess_saved(saved, catalog, week_logs)
+            saved['assessment'] = assess_saved(saved, cat(), week_logs)
             saved['assessment_basis'] = 'Approved day targets with current logged consumption'
             if saved.get('kind') == 'day_adjust':
                 saved['approval_snapshot'] = {'projected': saved['projected'], 'eaten': saved['eaten']}
@@ -294,6 +301,104 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
                 saved['eaten'] = {k: round(sum(row['eaten'][k] for row in week_logs if row['date'] == saved['adjustment_date']), 4) for k in NUTRIENTS}
             saved['status'] = 'ready_for_review' if saved['assessment']['passed'] else 'needs_changes'
         return saved
+
+    # ---------- My dishes (stage 5a) ----------
+    def dish_view(record):
+        return {**record, 'recipe_id': USER_PREFIX + record['id']}
+
+    def run_preview(payload):
+        profile = Profile(**store.settings()['profile'])
+        return {**preview_dish(payload, catalog, profile, lambda q: nutrition.lookup(q), model if model.ready() else None),
+                'usda_configured': nutrition.configured, 'attribution': 'USDA FoodData Central'}
+
+    @app.post('/api/user-recipes/preview')
+    def dish_preview(payload: DishPreviewInput):
+        # No writes. Lookups are cached; at most one model call for lines still without numbers.
+        return run_preview(payload)
+
+    # Background estimate: the form is kept as a draft, Avo works it out, the user checks it later.
+    DRAFT_LIMIT, DRAFT_STALE_SECONDS = 10, 420  # GLM may retry 3 x 90 s
+
+    def estimate_draft(key):
+        draft = store.dish_draft(key)
+        try:
+            result = run_preview(DishPreviewInput(servings=draft['servings'], lines=draft['lines']))
+            store.update_dish_draft(key, {'status': 'ready', 'preview': result, 'error': None, 'finished_at': dish_now()})
+        except Exception as exc:  # any failure leaves a retryable draft, never a half-saved dish
+            event('dish_estimate_failed', error=type(exc).__name__)
+            store.update_dish_draft(key, {'status': 'failed', 'error': str(exc)[:200] if isinstance(exc, ValueError) else
+                                          'Avo couldn\'t finish the estimate.', 'finished_at': dish_now()})
+
+    def draft_view(draft):
+        if draft['status'] == 'estimating':
+            started = datetime.fromisoformat(draft['started_at'])
+            if (datetime.now(timezone.utc) - started).total_seconds() > DRAFT_STALE_SECONDS:
+                draft = {**draft, 'status': 'failed', 'error': 'The estimate was interrupted. Try again.'}
+        return draft
+
+    @app.post('/api/user-recipes/drafts')
+    def create_draft(payload: DishDraftInput, background: BackgroundTasks):
+        if payload.edit_of is not None:
+            store.user_recipe(payload.edit_of)
+        stamp = dish_now()
+        record = {**payload.model_dump(exclude={'replaces'}), 'lines': [l.model_dump() for l in payload.lines],
+                  'id': uuid.uuid4().hex[:12], 'status': 'estimating', 'preview': None, 'error': None,
+                  'created_at': stamp, 'started_at': stamp}
+        if payload.replaces:
+            store.delete_dish_draft(payload.replaces)
+        store.put_dish_draft(record, limit=DRAFT_LIMIT)
+        background.add_task(estimate_draft, record['id'])
+        return record
+
+    @app.get('/api/user-recipes/drafts/{key}')
+    def get_draft(key: str):
+        return draft_view(store.dish_draft(key))
+
+    @app.delete('/api/user-recipes/drafts/{key}')
+    def discard_draft(key: str):
+        store.delete_dish_draft(key)
+        return {'discarded': True, 'id': key}
+
+    @app.get('/api/user-recipes')
+    def list_dishes():
+        return {'dishes': [dish_view(r) for r in store.user_recipes()],
+                'drafts': [draft_view(d) for d in store.dish_drafts()]}
+
+    @app.get('/api/user-recipes/{key}')
+    def get_dish(key: str):
+        return dish_view(store.user_recipe(key))
+
+    @app.post('/api/user-recipes')
+    def create_dish(payload: DishSave):
+        profile = Profile(**store.settings()['profile'])
+        saved = dish_view(store.put_user_recipe(build_record(payload, catalog, profile)))
+        if payload.draft_id:
+            store.delete_dish_draft(payload.draft_id)
+        return saved
+
+    @app.put('/api/user-recipes/{key}')
+    def update_dish(key: str, payload: DishSave):
+        old = store.user_recipe(key)
+        if old.get('archived'):
+            raise Conflict('This dish was replaced or removed. Reload My dishes.')
+        profile = Profile(**store.settings()['profile'])
+        record = build_record(payload, catalog, profile, existing=old)
+        if changes_planning(old, record):
+            # Saved plans keep pointing at the old version; new plans use the new one.
+            record = {**record, 'id': uuid.uuid4().hex[:12], 'created_at': old['created_at']}
+            saved = dish_view(store.put_user_recipe(record, archive=key))
+        else:
+            saved = dish_view(store.put_user_recipe(record))
+        if payload.draft_id:
+            store.delete_dish_draft(payload.draft_id)
+        return saved
+
+    @app.delete('/api/user-recipes/{key}')
+    def delete_dish(key: str):
+        # Hidden, not erased: a saved week may still show this dish.
+        old = store.user_recipe(key)
+        store.put_user_recipe({**old, 'archived': True})
+        return {'archived': True, 'id': key}
 
     @app.get('/')
     def index():
@@ -306,11 +411,11 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.get('/api/today')
     def today(date: str | None = None, timezone: str | None = None):
-        return today_view(store, catalog, date, timezone)
+        return today_view(store, cat(), date, timezone)
 
     @app.post('/api/checkins')
     def checkin(payload: CheckinInput):
-        return post_checkin(store, catalog, payload)
+        return post_checkin(store, cat(), payload)
 
     @app.get('/api/checkins')
     def get_checkin(date: str | None = None, timezone: str | None = None):
@@ -324,7 +429,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.put('/api/meal-logs')
     def record_meal(payload: MealLogInput):
-        return put_log(store, catalog, payload)
+        return put_log(store, cat(), payload)
 
     @app.delete('/api/meal-logs')
     def undo_meal(date: str, meal: Literal['breakfast', 'lunch', 'dinner'],

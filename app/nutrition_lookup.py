@@ -23,6 +23,7 @@ from .diagnostics import event
 ENDPOINT = 'https://api.nal.usda.gov/fdc/v1/foods/search'
 ENV_FILE = Path(__file__).resolve().parents[1] / '.env'
 CACHE_SECONDS = 30 * 24 * 3600
+CACHE_FORMAT = 'v2:'  # bump when the stored match shape changes, so old rows are refetched
 LIMIT = 5
 TIMEOUT = 8
 FAILURE_PAUSE = 60          # after a network or server error
@@ -87,6 +88,11 @@ def parse(food):
         'serving': serving,
         'basis': '100 ml (counted as 100 g)' if liquid else '100 g',
         'source': 'usda',
+        # Household measures with gram weights ("1 cup" = 30 g); survey foods have them, others often don't.
+        'measures': [{'label': str(m.get('disseminationText')).strip()[:60], 'grams': round(float(m['gramWeight']), 1)}
+                     for m in food.get('foodMeasures') or []
+                     if isinstance(m, dict) and m.get('disseminationText') and isinstance(m.get('gramWeight'), (int, float))
+                     and m['gramWeight'] > 0 and 'not specified' not in str(m['disseminationText']).lower()][:8],
     }
 
 
@@ -140,14 +146,14 @@ class NutritionLookup:
 
     def _cached(self, query):
         with closing(sqlite3.connect(self.db_path, timeout=10)) as db:
-            row = db.execute('SELECT payload, fetched_at FROM nutrition_cache WHERE query = ?', (query,)).fetchone()
+            row = db.execute('SELECT payload, fetched_at FROM nutrition_cache WHERE query = ?', (CACHE_FORMAT + query,)).fetchone()
         if row and self._clock() - row[1] < CACHE_SECONDS:
             return json.loads(row[0])
         return None
 
     def _store(self, query, matches):
         with closing(sqlite3.connect(self.db_path, timeout=10)) as db:
-            db.execute('INSERT OR REPLACE INTO nutrition_cache VALUES (?, ?, ?)', (query, json.dumps(matches), self._clock()))
+            db.execute('INSERT OR REPLACE INTO nutrition_cache VALUES (?, ?, ?)', (CACHE_FORMAT + query, json.dumps(matches), self._clock()))
             db.commit()
 
     def _pause(self, seconds):
