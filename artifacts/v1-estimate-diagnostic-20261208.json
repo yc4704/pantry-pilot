@@ -1,0 +1,73 @@
+{
+  "study": "estimate diagnostic for off-plan milk tea",
+  "section": "§4.2 follow-up",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "f101111+dirty",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:27:56.274950+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "calls": [
+    {
+      "language": "en",
+      "attempt": 1,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count medium boba milk tea, 30% sugar"
+        }
+      ],
+      "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 45, \"kcal_per_100g_high\": 55, \"protein_per_100g\": 1.5, \"carbs_per_100g\": 8, \"fat_per_100g\": 1, \"typical_grams\": 500, \"allergens\": [\"milk\", \"tea\"]}]}",
+      "seconds": 39.36,
+      "parse_error": "1 validation error for DishEstimate\nlines.0.allergens.1\n  Input should be 'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy' or 'sesame' [type=literal_error, input_value='tea', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    },
+    {
+      "language": "en",
+      "attempt": 2,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count medium boba milk tea, 30% sugar"
+        }
+      ],
+      "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 45, \"kcal_per_100g_high\": 55, \"protein_per_100g\": 0.5, \"carbs_per_100g\": 8.0, \"fat_per_100g\": 1.5, \"typical_grams\": 480, \"allergens\": [\"milk\", \"tea\"]}]}",
+      "seconds": 2.97,
+      "parse_error": "1 validation error for DishEstimate\nlines.0.allergens.1\n  Input should be 'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy' or 'sesame' [type=literal_error, input_value='tea', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    },
+    {
+      "language": "zh",
+      "attempt": 1,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count 中杯三分糖奶茶"
+        }
+      ],
+      "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 45, \"kcal_per_100g_high\": 55, \"protein_per_100g\": 0.5, \"carbs_per_100g\": 10.5, \"fat_per_100g\": 0.8, \"typical_grams\": 350, \"allergens\": [\"milk\", \"tea\", \"sugar\"]}]}",
+      "seconds": 9.57,
+      "parse_error": "2 validation errors for DishEstimate\nlines.0.allergens.1\n  Input should be 'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy' or 'sesame' [type=literal_error, input_value='tea', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error\nlines.0.allergens.2\n  Input should be 'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy' or 'sesame' [type=literal_error, input_value='sugar', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    },
+    {
+      "language": "zh",
+      "attempt": 2,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count 中杯三分糖奶茶"
+        }
+      ],
+      "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 45, \"kcal_per_100g_high\": 65, \"protein_per_100g\": 0.5, \"carbs_per_100g\": 10, \"fat_per_100g\": 1.5, \"typical_grams\": 450, \"allergens\": [\"milk\", \"tea\"]}]}",
+      "seconds": 3.42,
+      "parse_error": "1 validation error for DishEstimate\nlines.0.allergens.1\n  Input should be 'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy' or 'sesame' [type=literal_error, input_value='tea', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error"
+    }
+  ],
+  "finished_utc": "2026-12-08T17:28:51.607335+00:00",
+  "summary": {
+    "calls": 4,
+    "answered": 4,
+    "parse_failed": 4,
+    "cause_all_4": "allergens contained non-allergen words (\"tea\" 4/4, \"sugar\" 1/4); the strict allergen list rejects the whole reply, so the numbers are thrown away",
+    "numbers_in_replies": "kcal 45–55 to 45–65 per 100 g, typical 350–500 g (about 160–325 kcal for the cup)"
+  }
+}

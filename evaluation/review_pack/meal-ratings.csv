@@ -1,10 +1,10 @@
 reviewer_id,plan_id,portions_1_to_5,combinations_1_to_5,repetition_1_to_5,cooking_practicality_1_to_5,would_follow_yes_no_unsure,problem_day_meal,reason,suggested_change
 R1,standard,,,,,,,,
 R1,quick_fitness,,,,,,,,
-R1,uncovered_cuisine,,,,,,,,
+R1,v1_day,,,,,,,,
 R2,standard,,,,,,,,
 R2,quick_fitness,,,,,,,,
-R2,uncovered_cuisine,,,,,,,,
+R2,v1_day,,,,,,,,
 R3,standard,,,,,,,,
 R3,quick_fitness,,,,,,,,
-R3,uncovered_cuisine,,,,,,,,
+R3,v1_day,,,,,,,,

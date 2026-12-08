@@ -1,0 +1,73 @@
+{
+  "study": "v1 browser pass (local server)",
+  "section": "§8.3, §8.4, §9.1, §9.2, §10.2, §14.2 rendered, §14.3",
+  "evidence_type": "线上浏览器",
+  "model": "none; photo recognition mocked in the page (模拟供应商 for §10.2 recognition only)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08 (browser session; see transcript)",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "localhost:8765 uvicorn from eval/v1, temporary STATE_DB/DEMO_DB in the session scratchpad, ZHIPU/FDC keys empty (no model, no USDA). Not Render.",
+  "results": {
+    "§8.3 unit toggle in onboarding": {
+      "toggles": 10,
+      "fields_stable": true,
+      "stored": "175.3 cm / 72.1 kg",
+      "met": true,
+      "note": "auto targets 2170–2470 / 1740–2040 / 145 g; 10 kcal off the cm/kg entry because 159 lb = 72.1 kg"
+    },
+    "§8.4 manual targets survive a weight change": {
+      "met": true,
+      "detail": "manual 2200–2500/150 and 1800–2100/140 unchanged after 180 lb; the Auto suggests line updated to 2,300–2,600 / 1,840–2,140"
+    },
+    "§9.1 profile editors": {
+      "met": true,
+      "editors_saved": 5,
+      "cancel_changes_nothing": true,
+      "two_devices_different_fields": "both kept (client re-reads and merges only edited fields)",
+      "same_field": "last writer wins",
+      "forced_409": "toast \"Your profile changed elsewhere. Reloaded the latest — please try again.\"; value unchanged",
+      "observation": "after the forced 409 the edit dialog stays open (P3 polish)"
+    },
+    "§9.2 training-day toggle": {
+      "met": true,
+      "manual": "Tue toggled on: targets unchanged (2260–2500/150, 1800–2100/140)",
+      "auto": "Tue toggled off: saved targets equal the formula (2290–2590/165, 1840–2140/165)",
+      "message": "New targets apply to your next plan; this week's saved menu stays as it is."
+    },
+    "§10.2 mixed scan save": {
+      "met": true,
+      "recognition": "mocked: eggs (egg), tomatoes (unmatched), kimchi (unmatched)",
+      "actions": "egg qty 6, tomatoes ignored, kimchi kept as other food ×2",
+      "pantry_version": "19 → 20 (one save)",
+      "after_reload": "Fridge: Egg 6; Other food: kimchi 2 · kcal unknown",
+      "real_vision_calls": 0
+    },
+    "§14.3 demo / my data isolation": {
+      "met": true,
+      "reset_while_personal": "409 \"Switch to demo data before resetting it.\"",
+      "demo_edit": "pantry v2 → v3 (+3 eggs)",
+      "demo_reset_via_settings": "pantry back to v2, identical to before the edit",
+      "my_data_before_after": "identical (profile v20, pantry v20, egg 6, kimchi 2, 81.6 kg)"
+    },
+    "§14.2 rendered copy": {
+      "pages": 16,
+      "hits": 0,
+      "method": "same regex as copy_scan.py run on main.innerText in the page",
+      "pages_list": [
+        "welcome 2–6",
+        "week (no plan)",
+        "me",
+        "personal today/kitchen/avo/me",
+        "demo today/week/kitchen/avo/me"
+      ]
+    }
+  },
+  "not_covered": [
+    "Render (live site) — not visited; all browser evidence is localhost",
+    "real vision recognition (batch 4)",
+    "live model replies for copy (batch 4)"
+  ],
+  "finished_utc": "2026-12-08T16:58:25.297101+00:00"
+}

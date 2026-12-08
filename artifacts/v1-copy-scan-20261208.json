@@ -1,0 +1,145 @@
+{
+  "study": "v1 judgmental copy scan",
+  "section": "§14.2",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T16:51:07.612977+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§14.2 No judgmental copy: scan the front end (static/), the server's templated replies (app/*.py) and\ndata files for: cheat, bad, guilty, punish, ruin, earn, burn it off, 罪恶, 作弊.\n\nEach hit is classified: `code` when the word is an identifier, a CSS class or a source comment (never\nshown), `visible` otherwise. Rendered screen text is scanned separately in the browser pass, and the\nlive replies collected in §4.2/§12.8/§13.2 are added when those runs happen (待真实模型).\n\nRun: python -m evaluation.v1.copy_scan [rendered_text.json]",
+  "words": "\\bcheat|\\bbad\\b|guilt|punish|\\bruin|\\bearn|burn it off|罪恶|作弊",
+  "files_scanned": 65,
+  "hits": [
+    {
+      "file": "static/mobile/onboarding.js",
+      "line": 292,
+      "word": "bad",
+      "context": "const bad = ['training_targets', 'rest_targets'].find(k => !(targets[k].kcal_min >= 500 && targets[k].kcal_max <= 6000",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/onboarding.js",
+      "line": 294,
+      "word": "bad",
+      "context": "if (bad) { modal.querySelector('#modal-err').textContent = 'Check the numbers: min must be at most max, 500–6,000 kcal.'; return; }",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/style.css",
+      "line": 124,
+      "word": "bad",
+      "context": ".days button.bad b { color: var(--coral); }",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/style.css",
+      "line": 132,
+      "word": "bad",
+      "context": ".dayrow .dval.bad { color: var(--coral); }",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/style.css",
+      "line": 140,
+      "word": "bad",
+      "context": ".steps .n.bad { background: var(--coral-bg); color: var(--coral); }",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/style.css",
+      "line": 191,
+      "word": "bad",
+      "context": ".verdict.bad { background: var(--coral-bg); color: var(--coral); }",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 147,
+      "word": "bad",
+      "context": "const bad = new Set((a.violations || []).filter(v => v.day).map(v => v.day));",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 148,
+      "word": "bad",
+      "context": "impact = `<p class=\"small\" style=\"margin:10px 0 0\">${7 - bad.size} of 7 days on target · groceries ${money(a.estimated_purchase_cost)}</p>`;",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 153,
+      "word": "bad",
+      "context": "<span class=\"verdict ${passed ? 'ok' : 'bad'}\">${passed ? ICONS.check + ' Checks passed' : 'Needs changes'}</span>",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 775,
+      "word": "bad",
+      "context": "return `<button type=\"button\" class=\"${iso === todayIso ? 'today' : ''}${badDays.has(i + 1) ? ' bad' : ''}\" data-jump=\"${i + 1}\">${DAY_SHORT[i]}<b>${parseDate(i",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 782,
+      "word": "bad",
+      "context": "const bad = badDays.has(day);",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 789,
+      "word": "bad",
+      "context": "<span class=\"dval${bad ? ' bad' : ''}\">${num(d.kcal)} / ${num(d.kcal_min)}–${num(d.kcal_max)} kcal<br><span class=\"small muted\">${num(d.protein_g)} / ${num(d.pr",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 789,
+      "word": "bad",
+      "context": "<span class=\"dval${bad ? ' bad' : ''}\">${num(d.kcal)} / ${num(d.kcal_min)}–${num(d.kcal_max)} kcal<br><span class=\"small muted\">${num(d.protein_g)} / ${num(d.pr",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 790,
+      "word": "bad",
+      "context": "${chosen.has(day) ? '<span class=\"ctag under\" title=\"Off target by your choice\">by choice</span>' : bad ? ICONS.badSmall : ICONS.okSmall}</button>",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 792,
+      "word": "bad",
+      "context": "${bad ? `<p style=\"color:var(--coral)\">${esc(tidy(badDays.get(day)))}</p>` : ''}",
+      "kind": "code"
+    },
+    {
+      "file": "static/mobile/app.js",
+      "line": 949,
+      "word": "bad",
+      "context": "${budget ? `<span class=\"verdict ${over ? 'bad' : 'ok'}\">of ${money(budget)} weekly budget</span>` : ''}</div>",
+      "kind": "code"
+    },
+    {
+      "file": "app/nutrition_lookup.py",
+      "line": 8,
+      "word": "bad",
+      "context": "- No key, a network error or a bad response returns [] and the caller falls back to an estimate.",
+      "kind": "code"
+    }
+  ],
+  "rendered_pages": null,
+  "summary": {
+    "source_hits": 17,
+    "visible_source_hits": 0,
+    "rendered_pages": 0,
+    "rendered_hits": null,
+    "live_model_replies": "待真实模型 (§4.2, §12.8, §13.2)",
+    "human_read": "待人工"
+  },
+  "finished_utc": "2026-12-08T16:51:07.665386+00:00"
+}

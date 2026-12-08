@@ -1,0 +1,444 @@
+{
+  "study": "v1 chat: log_extra and custom_dish",
+  "section": "§4.2",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "f101111+dirty",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:22:58.455488+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had a medium boba milk tea, 30% sugar",
+      "turns": [
+        {
+          "user": "I had a medium boba milk tea, 30% sugar",
+          "status": 200,
+          "seconds": 35.94,
+          "action": "log_extra",
+          "reply": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 25.9,
+          "action": "log_extra",
+          "reply": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 4.32,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": false
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.72,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 33.19,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 24.07,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 1.78,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.37,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 1.92,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "got_numbers": false,
+      "outcome": "measured"
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我喝了一杯中杯三分糖奶茶",
+      "turns": [
+        {
+          "user": "我喝了一杯中杯三分糖奶茶",
+          "status": 200,
+          "seconds": 35.51,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 中杯三分糖奶茶. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "中杯三分糖奶茶",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 中杯三分糖奶茶. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 24.46,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 中杯三分糖奶茶. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "中杯三分糖奶茶",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 中杯三分糖奶茶. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 3.86,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "中杯三分糖奶茶",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 中杯三分糖奶茶. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.51,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 33.97,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 6.06,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 18.37,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.54,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.28,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "got_numbers": false,
+      "outcome": "measured"
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had a medium boba milk tea, 30% sugar",
+      "turns": [
+        {
+          "user": "I had a medium boba milk tea, 30% sugar",
+          "status": 200,
+          "seconds": 3.57,
+          "action": "log_extra",
+          "reply": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 43.04,
+          "action": "log_extra",
+          "reply": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 3.64,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "medium boba milk tea, 30% sugar",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium boba milk tea, 30% sugar. Do you know roughly how many calories it had?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.29,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.25,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.49,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 41.52,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.37,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.24,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "got_numbers": false,
+      "outcome": "measured"
+    }
+  ],
+  "only": "log_extra",
+  "finished_utc": "2026-12-08T17:26:00.061942+00:00",
+  "summary": {
+    "log_extra": {
+      "passed": 3,
+      "measured": 3,
+      "not_measured_429": 0,
+      "not_measured_provider_timeout": 0,
+      "got_numbers": 0
+    },
+    "model_requests": 18,
+    "usda_calls": 0,
+    "estimate_calls": 9,
+    "estimate_calls_invalid_output": 2,
+    "estimate_calls_answered_but_unused": 7
+  },
+  "scoring_note": "Re-run after the amount-parsing and two-question fixes; the pre-fix run is v1-chat-new-intents-20261208-before-fix.json. A question is a reply that asks something; the capped third reply points to the card. got_numbers is reported separately: the handoff criteria can pass while the user still has to type the calories.",
+  "findings": [
+    "Amounts are now read: \"a medium …\" -> 1 count with the size kept in the name; \"一杯中杯三分糖奶茶\" -> 1, \"中杯三分糖奶茶\".",
+    "Avo asked at most 2 questions, then pointed to Edit on the card (3/3 runs).",
+    "No run produced numbers: 9 estimate calls, 2 invalid output, 7 answered but no usable line came back. Raw estimate output was not recorded in this run, so the reason is not known yet.",
+    "The second question repeats the first word for word after \"I don't know\"."
+  ]
+}

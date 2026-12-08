@@ -1,0 +1,1192 @@
+{
+  "study": "v1 off-plan deduct and undo",
+  "section": "§13.3",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T16:50:40.756478+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§13.3 Deduct and undo restores the exact amounts.\n\nA. Off-plan food taken from \"Other food\": 40 random sequences (fixed seed) of 1–4 logs that take random\n   amounts (fractions, whole items, more than is left) from 4 items in different units, then undo in a\n   random order. After every undo the kitchen must equal the state before that log, and at the end the\n   starting kitchen exactly (quantities, units, nutrition, notes; order ignored).\nB. Planned meals (catalog pantry): log today's meals at random portions, change a portion, undo; the\n   pantry must return to its starting amounts.\n\nRun: python -m evaluation.v1.offplan_undo",
+  "other_food": [
+    {
+      "seq": 0,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 2.1,
+          "left": 0.9,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 1,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 0.9,
+          "left": 1.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 43.2,
+          "left": 706.8,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 2,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 13.9,
+          "left": 136.6,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.0,
+          "left": 2.0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 136.6,
+          "amount": 136.6,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 3,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 0.2,
+          "left": 2.8,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 4,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 1125.0,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 112.0,
+          "left": 38.5,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 5,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 3.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 6,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 62.4,
+          "left": 88.1,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 7,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 554.6,
+          "left": 195.4,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 51.9,
+          "left": 98.6,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 8,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 376.9,
+          "left": 373.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 373.1,
+          "amount": 184.5,
+          "left": 188.6,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.1,
+          "left": 0.9,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 21.0,
+          "left": 129.5,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        3,
+        2,
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 9,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 1125.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 10,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 11,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 0.1,
+          "left": 1.9,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 12,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.6,
+          "left": 1.4,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 225.75,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 431.6,
+          "left": 318.4,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 13,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 72.7,
+          "left": 77.8,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 77.8,
+          "amount": 8.7,
+          "left": 69.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        2,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 14,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 131.4,
+          "left": 19.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 3.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 15,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 0.9,
+          "left": 1.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 225.75,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 724.1,
+          "left": 25.9,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 16,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 17,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 96.3,
+          "left": 54.2,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.8,
+          "left": 0.2,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 1125.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 18,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 284.8,
+          "left": 465.2,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 465.2,
+          "amount": 465.2,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 19,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.0,
+          "left": 2.0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 20,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 37.3,
+          "left": 113.2,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 443.2,
+          "left": 306.8,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 21,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.5,
+          "left": 0.5,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 0.5,
+          "amount": 0.2,
+          "left": 0.3,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 22,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.4,
+          "left": 1.6,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 1.6,
+          "amount": 0.9,
+          "left": 0.7,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 23,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.8,
+          "left": 1.2,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 24,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 4.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.7,
+          "left": 0.3,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 25,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 3.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 26,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 1.4,
+          "left": 1.6,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 27,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 28,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 3.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 29,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 11.6,
+          "left": 138.9,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 138.9,
+          "amount": 26.4,
+          "left": 112.5,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 30,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.5,
+          "left": 0.5,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 750.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 31,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 4.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 737.5,
+          "left": 12.5,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        2,
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 32,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 5.4,
+          "left": 744.6,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 0.9,
+          "left": 2.1,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 0.2,
+          "left": 1.8,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0,
+        2
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 33,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 150.5,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 2.0,
+          "left": 0,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        1,
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 34,
+      "steps": [
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 2.6,
+          "left": 0.4,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 35,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 6.0,
+          "left": 744.0,
+          "deducted_ok": true
+        },
+        {
+          "take": "juice",
+          "had": 744.0,
+          "amount": 415.7,
+          "left": 328.3,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 36,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.6,
+          "left": 0.4,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 2.4,
+          "left": 0.6,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0,
+        1
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 37,
+      "steps": [
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 12.1,
+          "left": 138.4,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 38,
+      "steps": [
+        {
+          "take": "tea",
+          "had": 2.0,
+          "amount": 1.9,
+          "left": 0.1,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        0
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    },
+    {
+      "seq": 39,
+      "steps": [
+        {
+          "take": "juice",
+          "had": 750.0,
+          "amount": 750.0,
+          "left": 0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 150.5,
+          "amount": 87.9,
+          "left": 62.6,
+          "deducted_ok": true
+        },
+        {
+          "take": "bar",
+          "had": 3.0,
+          "amount": 2.0,
+          "left": 1.0,
+          "deducted_ok": true
+        },
+        {
+          "take": "chips",
+          "had": 62.6,
+          "amount": 29.7,
+          "left": 32.9,
+          "deducted_ok": true
+        }
+      ],
+      "undo_order": [
+        2,
+        0,
+        1,
+        3
+      ],
+      "final_equals_start": true,
+      "deductions_ok": true,
+      "diff": null
+    }
+  ],
+  "meal_logs": [
+    {
+      "seq": 0,
+      "slots": [
+        "breakfast"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 1,
+      "slots": [
+        "breakfast"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 2,
+      "slots": [
+        "breakfast"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 3,
+      "slots": [
+        "lunch",
+        "breakfast",
+        "dinner"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 4,
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 5,
+      "slots": [
+        "dinner",
+        "breakfast"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 6,
+      "slots": [
+        "dinner",
+        "breakfast",
+        "lunch"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 7,
+      "slots": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 8,
+      "slots": [
+        "breakfast",
+        "lunch"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    },
+    {
+      "seq": 9,
+      "slots": [
+        "breakfast",
+        "dinner"
+      ],
+      "pantry_changed_by_logs": true,
+      "restored": true,
+      "diff": null
+    }
+  ],
+  "summary": {
+    "other_food_sequences": 40,
+    "other_food_logs": 83,
+    "deductions_exact": 40,
+    "restored_exactly": 40,
+    "whole_item_taken_cases": 31,
+    "meal_log_sequences": 10,
+    "meal_pantry_restored": 10,
+    "meal_logs_changed_pantry": 10
+  },
+  "finished_utc": "2026-12-08T16:50:42.562978+00:00"
+}

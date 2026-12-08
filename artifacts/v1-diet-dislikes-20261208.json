@@ -1,0 +1,566 @@
+{
+  "study": "v1 diet style and dislikes",
+  "section": "§8.5–8.6",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "2ed1ffd+dirty",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:01:55.581030+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§8.5 Diet style as a hard filter, §8.6 dislikes as a soft penalty.\n\n§8.5: 5 styles × 3 profiles (standard 1800–2400/80 g; demo training/rest targets; standard with a\n30-minute limit). Search-only weekly plans. Each planned meal is checked two ways: the reviewed group\nfile (data/ingredient_groups.json) and an independent keyword check on ingredient names written here.\nA failed search must say so (status needs_changes, a notice) and never return a partial week.\n\n§8.6: dislikes from the onboarding chips plus common ingredients. For each, plan with and without the\ndislike; count meals that contain it. Expect fewer (0 when the catalog has alternatives) and, when one\nis still used, the user to be told. The change list's \"You dislike …\" tag is checked separately.\n\nRun: python -m evaluation.v1.diet_dislikes",
+  "s8_5": {
+    "runs": [
+      {
+        "style": "vegetarian",
+        "profile": "standard",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.051,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 12,
+          "dinner": 11
+        },
+        "distinct_recipes": 9
+      },
+      {
+        "style": "vegetarian",
+        "profile": "demo_training_rest",
+        "passed": false,
+        "meals": 0,
+        "execution": "search_unresolved",
+        "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+        "seconds": 0.003,
+        "violation_codes": [
+          "calories",
+          "coverage",
+          "protein"
+        ],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 12,
+          "dinner": 11
+        },
+        "distinct_recipes": 0
+      },
+      {
+        "style": "vegetarian",
+        "profile": "standard_30min",
+        "passed": false,
+        "meals": 0,
+        "execution": "search_unresolved",
+        "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+        "seconds": 0.159,
+        "violation_codes": [
+          "calories",
+          "coverage",
+          "protein"
+        ],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 12,
+          "dinner": 11
+        },
+        "distinct_recipes": 0
+      },
+      {
+        "style": "vegan",
+        "profile": "standard",
+        "passed": false,
+        "meals": 0,
+        "execution": "search_unresolved",
+        "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+        "seconds": 0.002,
+        "violation_codes": [
+          "calories",
+          "coverage",
+          "protein"
+        ],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 1,
+          "lunch": 0,
+          "dinner": 0
+        },
+        "distinct_recipes": 0
+      },
+      {
+        "style": "vegan",
+        "profile": "demo_training_rest",
+        "passed": false,
+        "meals": 0,
+        "execution": "search_unresolved",
+        "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+        "seconds": 0.002,
+        "violation_codes": [
+          "calories",
+          "coverage",
+          "protein"
+        ],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 1,
+          "lunch": 0,
+          "dinner": 0
+        },
+        "distinct_recipes": 0
+      },
+      {
+        "style": "vegan",
+        "profile": "standard_30min",
+        "passed": false,
+        "meals": 0,
+        "execution": "search_unresolved",
+        "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+        "seconds": 0.002,
+        "violation_codes": [
+          "calories",
+          "coverage",
+          "protein"
+        ],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 1,
+          "lunch": 0,
+          "dinner": 0
+        },
+        "distinct_recipes": 0
+      },
+      {
+        "style": "pescatarian",
+        "profile": "standard",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.221,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 16,
+          "dinner": 15
+        },
+        "distinct_recipes": 14
+      },
+      {
+        "style": "pescatarian",
+        "profile": "demo_training_rest",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.027,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 16,
+          "dinner": 15
+        },
+        "distinct_recipes": 9
+      },
+      {
+        "style": "pescatarian",
+        "profile": "standard_30min",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.098,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 15,
+          "lunch": 16,
+          "dinner": 15
+        },
+        "distinct_recipes": 11
+      },
+      {
+        "style": "no_pork",
+        "profile": "standard",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 2.515,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 16,
+          "lunch": 32,
+          "dinner": 31
+        },
+        "distinct_recipes": 19
+      },
+      {
+        "style": "no_pork",
+        "profile": "demo_training_rest",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.388,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 16,
+          "lunch": 32,
+          "dinner": 31
+        },
+        "distinct_recipes": 12
+      },
+      {
+        "style": "no_pork",
+        "profile": "standard_30min",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.722,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 16,
+          "lunch": 32,
+          "dinner": 31
+        },
+        "distinct_recipes": 18
+      },
+      {
+        "style": "halal",
+        "profile": "standard",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 2.122,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 14,
+          "lunch": 30,
+          "dinner": 29
+        },
+        "distinct_recipes": 18
+      },
+      {
+        "style": "halal",
+        "profile": "demo_training_rest",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.481,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 14,
+          "lunch": 30,
+          "dinner": 29
+        },
+        "distinct_recipes": 11
+      },
+      {
+        "style": "halal",
+        "profile": "standard_30min",
+        "passed": true,
+        "meals": 21,
+        "execution": "verified_fallback",
+        "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+        "seconds": 0.702,
+        "violation_codes": [],
+        "group_violations": [],
+        "keyword_violations": [],
+        "clear_failure": true,
+        "eligible_recipes": {
+          "breakfast": 14,
+          "lunch": 30,
+          "dinner": 29
+        },
+        "distinct_recipes": 17
+      }
+    ],
+    "keyword_vs_group_disagreements": [],
+    "summary": {
+      "runs": 15,
+      "passed": 10,
+      "group_violations": 0,
+      "keyword_violations": 0,
+      "clear_failures": 5,
+      "failed": 5
+    }
+  },
+  "s8_6": {
+    "rows": [
+      {
+        "dislike": "Cilantro",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "matched_ingredients": [
+          "cilantro_chopped"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 16,
+          "lunch": 31,
+          "dinner": 30
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "Mushrooms",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "matched_ingredients": [
+          "mushrooms_sliced"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 16,
+          "lunch": 31,
+          "dinner": 30
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "Olives",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "matched_ingredients": [
+          "black_olive",
+          "olive_oil"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 16,
+          "lunch": 31,
+          "dinner": 30
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "Very spicy food",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "matched_ingredients": [],
+        "alternatives_per_slot": {
+          "breakfast": 16,
+          "lunch": 32,
+          "dinner": 31
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "broccoli",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 3
+        },
+        "matched_ingredients": [
+          "broccoli_chopped",
+          "broccoli_head"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 15,
+          "lunch": 27,
+          "dinner": 26
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "tomato",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 9
+        },
+        "matched_ingredients": [
+          "pasta_sauce_cup",
+          "salsa",
+          "tomato_diced",
+          "tomato_large",
+          "tomato_medium_count",
+          "tomato_raw_g",
+          "tomato_sauce",
+          "tomato_small_count"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 11,
+          "lunch": 17,
+          "dinner": 16
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "onion",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 5
+        },
+        "matched_ingredients": [
+          "green_onion_diced",
+          "onion_chopped",
+          "onion_large",
+          "onion_medium",
+          "onion_powder",
+          "onion_raw_g"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 12,
+          "lunch": 20,
+          "dinner": 20
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "egg",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 8
+        },
+        "matched_ingredients": [
+          "egg",
+          "egg_hardboiled",
+          "egg_noodles_dry_oz"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 10,
+          "lunch": 23,
+          "dinner": 22
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "rice",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 7
+        },
+        "matched_ingredients": [
+          "brown_rice_cooked",
+          "rice_cooked_g",
+          "rice_dry_cup",
+          "rice_vinegar"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 15,
+          "lunch": 17,
+          "dinner": 16
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      },
+      {
+        "dislike": "chicken",
+        "without": {
+          "passed": true,
+          "meals_with_dislike": 9
+        },
+        "matched_ingredients": [
+          "chicken_bouillon_tsp",
+          "chicken_breast_raw",
+          "chicken_broth",
+          "chicken_cooked_diced",
+          "cream_chicken_10_5oz_can",
+          "fitness_chicken_roasted_g"
+        ],
+        "alternatives_per_slot": {
+          "breakfast": 15,
+          "lunch": 23,
+          "dinner": 22
+        },
+        "with": {
+          "passed": true,
+          "meals_with_dislike": 0
+        },
+        "disclosed_in_plan_response": false
+      }
+    ],
+    "summary": {
+      "dislikes": 10,
+      "matched_in_catalog": 9,
+      "meals_without": 41,
+      "meals_with": 0,
+      "still_used": [],
+      "still_used_although_avoidable": [],
+      "still_used_and_disclosed_in_plan": 0
+    }
+  },
+  "finished_utc": "2026-12-08T17:02:11.419709+00:00"
+}

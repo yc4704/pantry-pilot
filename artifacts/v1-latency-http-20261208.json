@@ -1,0 +1,38 @@
+{
+  "study": "replace-options latency over local HTTP",
+  "section": "§12.7",
+  "evidence_type": "本地真实API",
+  "model": "none (deterministic)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T16:56:35.835173+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "localhost uvicorn, temporary database, real clock (not the fixed clock)",
+  "week_start": "2026-12-07",
+  "editable_days": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+  ],
+  "rounds": 5,
+  "calls": 90,
+  "status_counts": {
+    "200": 90
+  },
+  "options_per_call": {
+    "min": 9,
+    "max": 28
+  },
+  "latency_ms": {
+    "p50": 10.7,
+    "p95": 11.3,
+    "max": 17.7,
+    "mean": 9.3
+  },
+  "note": "Local machine only; Render latency is not measured here (needs the live site).",
+  "finished_utc": "2026-12-08T16:56:37.538791+00:00"
+}

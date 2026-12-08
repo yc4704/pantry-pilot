@@ -1,0 +1,1071 @@
+{
+  "study": "v1 change-meal list, meal window, save anyway",
+  "section": "§12.4–12.6 (+ §12.7 local latency)",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T16:44:57.607137+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§12.4–12.6 The ranked change-meal list, the meal window and \"Save anyway\". Latency is recorded too (§12.7).\n\nSet-up (one temp DB, model and USDA off, clock Wednesday 2026-12-09 07:00 New York):\n- profile: the demo targets (training Mon/Wed/Fri/Sat 2300–2900 kcal ≥110 g, rest 2000–2600 ≥100 g, budget 90),\n  then sesame avoided, diet style no_pork, and a price override that makes marinara $1/g;\n- 7 user dishes from reviewed catalog lines (plus one typed line): two that fit, one too small, one too\n  big, one with sesame (saved before sesame was avoided), one with pork (diet conflict; saving only warns),\n  one that busts the weekly budget.\nThen a search-only week is planned and approved, and replace-options is called for every editable meal.\n\nRun: python -m evaluation.v1.replace_list",
+  "dishes": {
+    "fits_a": {
+      "name": "Scallion egg fried rice",
+      "status": 200,
+      "id": "user:d4281abcb926",
+      "per_serving": {
+        "kcal": 560.1,
+        "protein_g": 19.8,
+        "carbs_g": 73.3,
+        "fat_g": 19.6
+      },
+      "sources": [
+        "catalog",
+        "catalog",
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": [
+        "egg"
+      ]
+    },
+    "fits_b": {
+      "name": "Beef and onion rice",
+      "status": 200,
+      "id": "user:f595c66fde64",
+      "per_serving": {
+        "kcal": 813.0,
+        "protein_g": 39.4,
+        "carbs_g": 79.7,
+        "fat_g": 35.6
+      },
+      "sources": [
+        "catalog",
+        "catalog",
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": []
+    },
+    "too_small": {
+      "name": "Plain tomato salad",
+      "status": 200,
+      "id": "user:0080a6dd4aba",
+      "per_serving": {
+        "kcal": 27.0,
+        "protein_g": 1.3,
+        "carbs_g": 5.8,
+        "fat_g": 0.3
+      },
+      "sources": [
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": []
+    },
+    "too_big": {
+      "name": "Huge egg fried rice",
+      "status": 200,
+      "id": "user:6aff3d84d012",
+      "per_serving": {
+        "kcal": 3933.8,
+        "protein_g": 116.6,
+        "carbs_g": 567.0,
+        "fat_g": 123.1
+      },
+      "sources": [
+        "catalog",
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": [
+        "egg"
+      ]
+    },
+    "allergen": {
+      "name": "Sesame egg noodles",
+      "status": 200,
+      "id": "user:85469ed6d180",
+      "per_serving": {
+        "kcal": 708.4,
+        "protein_g": 28.2,
+        "carbs_g": 90.3,
+        "fat_g": 24.9
+      },
+      "sources": [
+        "catalog",
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": [
+        "egg",
+        "sesame",
+        "wheat"
+      ]
+    },
+    "diet": {
+      "name": "Pork belly rice",
+      "status": 200,
+      "id": "user:e39e3e327e64",
+      "per_serving": {
+        "kcal": 880.0,
+        "protein_g": 16.4,
+        "carbs_g": 56.3,
+        "fat_g": 64.6
+      },
+      "sources": [
+        "manual",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": []
+    },
+    "budget": {
+      "name": "Egg rice with marinara",
+      "status": 200,
+      "id": "user:377d0431ab98",
+      "per_serving": {
+        "kcal": 534.5,
+        "protein_g": 25.9,
+        "carbs_g": 66.3,
+        "fat_g": 16.8
+      },
+      "sources": [
+        "catalog",
+        "catalog",
+        "catalog"
+      ],
+      "diet_warning_on_save": null,
+      "allergens": [
+        "egg",
+        "milk",
+        "soy"
+      ]
+    },
+    "diet_after": {
+      "name": "Pork belly rice (saved under no_pork)",
+      "status": 200,
+      "id": "user:feabc23889a1",
+      "diet_warning_on_save": {
+        "style": "no pork",
+        "lines": [
+          "pork belly"
+        ]
+      },
+      "sources": [
+        "manual",
+        "catalog"
+      ]
+    }
+  },
+  "plan": {
+    "execution": "verified_fallback",
+    "version": 1
+  },
+  "s12_4": {
+    "summary": {
+      "calls": 15,
+      "order_ok": 15,
+      "allergen_listings": 0,
+      "diet_listings": 0,
+      "forbidden_user_dish_listings": 0,
+      "budget_dish_listings": 0,
+      "fits_groups_that_do_not_fit": 0,
+      "mine_first_when_present": 12,
+      "calls_with_mine": 12,
+      "off_listings": 222
+    },
+    "calls": [
+      {
+        "day": 3,
+        "meal": "breakfast",
+        "current": "fitness:banana-protein-bowl",
+        "n": 13,
+        "groups": {
+          "mine": 1,
+          "other": 1,
+          "off": 11
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ]
+        ],
+        "ms": 7.2
+      },
+      {
+        "day": 3,
+        "meal": "lunch",
+        "current": "fitness:stuffed-potato-chicken",
+        "n": 27,
+        "groups": {
+          "mine": 2,
+          "other": 3,
+          "off": 22
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:f595c66fde64",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ]
+        ],
+        "ms": 12.1
+      },
+      {
+        "day": 3,
+        "meal": "dinner",
+        "current": "fitness:tuna-bean-melt",
+        "n": 26,
+        "groups": {
+          "mine": 2,
+          "other": 3,
+          "off": 21
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:f595c66fde64",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ]
+        ],
+        "ms": 12.0
+      },
+      {
+        "day": 4,
+        "meal": "breakfast",
+        "current": "fitness:burrito-breakfast",
+        "n": 10,
+        "groups": {
+          "mine": 1,
+          "other": 0,
+          "off": 9
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ]
+        ],
+        "ms": 6.6
+      },
+      {
+        "day": 4,
+        "meal": "lunch",
+        "current": "zucchini-rice-egg",
+        "n": 26,
+        "groups": {
+          "mine": 2,
+          "other": 15,
+          "off": 9
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:f595c66fde64",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ]
+        ],
+        "ms": 12.1
+      },
+      {
+        "day": 4,
+        "meal": "dinner",
+        "current": "cn-chicken-broccoli-quick-rice",
+        "n": 23,
+        "groups": {
+          "mine": 2,
+          "other": 7,
+          "off": 14
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:f595c66fde64",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ]
+        ],
+        "ms": 11.5
+      },
+      {
+        "day": 5,
+        "meal": "breakfast",
+        "current": "fitness:banana-protein-bowl",
+        "n": 13,
+        "groups": {
+          "mine": 1,
+          "other": 3,
+          "off": 9
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ]
+        ],
+        "ms": 6.9
+      },
+      {
+        "day": 5,
+        "meal": "lunch",
+        "current": "fitness:stuffed-potato-chicken",
+        "n": 27,
+        "groups": {
+          "mine": 2,
+          "other": 6,
+          "off": 19
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ]
+        ],
+        "ms": 12.1
+      },
+      {
+        "day": 5,
+        "meal": "dinner",
+        "current": "fitness:tuna-bean-casserole",
+        "n": 26,
+        "groups": {
+          "mine": 2,
+          "other": 3,
+          "off": 21
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:f595c66fde64",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ]
+        ],
+        "ms": 11.7
+      },
+      {
+        "day": 6,
+        "meal": "breakfast",
+        "current": "user:d4281abcb926",
+        "n": 13,
+        "groups": {
+          "mine": 0,
+          "other": 10,
+          "off": 3
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "fitness:banana-protein-bowl",
+        "first_recommended": false,
+        "user_dishes": [],
+        "ms": 6.5
+      },
+      {
+        "day": 6,
+        "meal": "lunch",
+        "current": "fitness:turkey-chicken-bowl",
+        "n": 27,
+        "groups": {
+          "mine": 0,
+          "other": 4,
+          "off": 23
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "fitness:tuna-bean-casserole",
+        "first_recommended": false,
+        "user_dishes": [
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ]
+        ],
+        "ms": 12.1
+      },
+      {
+        "day": 6,
+        "meal": "dinner",
+        "current": "user:f595c66fde64",
+        "n": 25,
+        "groups": {
+          "mine": 0,
+          "other": 0,
+          "off": 25
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "fitness:tuna-bean-casserole",
+        "first_recommended": false,
+        "user_dishes": [
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ]
+        ],
+        "ms": 11.6
+      },
+      {
+        "day": 7,
+        "meal": "breakfast",
+        "current": "medlineplus:breakfast-burritos",
+        "n": 12,
+        "groups": {
+          "mine": 1,
+          "other": 8,
+          "off": 3
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ]
+        ],
+        "ms": 6.6
+      },
+      {
+        "day": 7,
+        "meal": "lunch",
+        "current": "fitness:tomato-egg-chicken-rice",
+        "n": 27,
+        "groups": {
+          "mine": 2,
+          "other": 7,
+          "off": 18
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ]
+        ],
+        "ms": 12.6
+      },
+      {
+        "day": 7,
+        "meal": "dinner",
+        "current": "fitness:tuna-bean-melt",
+        "n": 23,
+        "groups": {
+          "mine": 2,
+          "other": 6,
+          "off": 15
+        },
+        "order_ok": true,
+        "allergen_hits": [],
+        "diet_hits": [],
+        "forbidden_dish_hits": [],
+        "budget_dish_listed": false,
+        "wrong_group": [],
+        "first": "user:d4281abcb926",
+        "first_recommended": true,
+        "user_dishes": [
+          [
+            "user:d4281abcb926",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:f595c66fde64",
+            "mine",
+            "fits"
+          ],
+          [
+            "user:0080a6dd4aba",
+            "off",
+            "under"
+          ],
+          [
+            "user:6aff3d84d012",
+            "off",
+            "over"
+          ]
+        ],
+        "ms": 12.0
+      }
+    ]
+  },
+  "s12_5": {
+    "rows": [
+      {
+        "logged": {},
+        "hand": {
+          "kcal_min": 729.6,
+          "kcal_max": 1329.6,
+          "protein_min": 13.9
+        },
+        "app": {
+          "kcal_min": 729.6,
+          "kcal_max": 1329.6,
+          "protein_min": 13.9
+        },
+        "equal": true
+      },
+      {
+        "logged": {
+          "breakfast": 0.5
+        },
+        "hand": {
+          "kcal_min": 1105.5,
+          "kcal_max": 1705.5,
+          "protein_min": 33.3
+        },
+        "app": {
+          "kcal_min": 1105.4,
+          "kcal_max": 1705.4,
+          "protein_min": 33.2
+        },
+        "equal": true
+      },
+      {
+        "logged": {
+          "breakfast": 0.5,
+          "lunch": 1.25
+        },
+        "hand": {
+          "kcal_min": 900.8,
+          "kcal_max": 1500.8,
+          "protein_min": 18.9
+        },
+        "app": {
+          "kcal_min": 900.8,
+          "kcal_max": 1500.8,
+          "protein_min": 18.9
+        },
+        "equal": true
+      }
+    ],
+    "equal": 3,
+    "cases": 3
+  },
+  "s12_6": {
+    "summary": {
+      "kcal_deviation_allowed_with_accept": 2,
+      "kcal_deviation_cases": 2,
+      "blocked_without_accept": 6,
+      "without_accept_cases": 6,
+      "allergen_diet_budget_blocked_with_accept": 4,
+      "allergen_diet_budget_cases": 4,
+      "plain_swap_off_target": false,
+      "plain_swap_found": true,
+      "approved_plan_unchanged": true
+    },
+    "rows": [
+      {
+        "dish": "too_small",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "calories",
+          "meal_energy",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "This dish is outside today's target. Choose \"Save anyway\" to keep it.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "too_small",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": true,
+        "assess_codes_at_1_serving": [
+          "calories",
+          "meal_energy",
+          "protein"
+        ],
+        "user_accepted": true,
+        "proposal_status": "ready_for_review",
+        "off_target_days": {
+          "4": {
+            "date": "2026-12-10",
+            "meal": "dinner",
+            "reason": "505 kcal under",
+            "meals": [
+              [
+                "breakfast",
+                "fitness:burrito-breakfast",
+                1.0
+              ],
+              [
+                "dinner",
+                "user:0080a6dd4aba",
+                2.0
+              ],
+              [
+                "lunch",
+                "zucchini-rice-egg",
+                1.0
+              ]
+            ]
+          }
+        },
+        "reason": "Off target by your choice; review before saving.",
+        "approve_when_not_found": "not tried"
+      },
+      {
+        "dish": "too_big",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "calories",
+          "meal_energy"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "This dish is outside today's target. Choose \"Save anyway\" to keep it.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "too_big",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": true,
+        "assess_codes_at_1_serving": [
+          "calories",
+          "meal_energy"
+        ],
+        "user_accepted": true,
+        "proposal_status": "ready_for_review",
+        "off_target_days": {
+          "4": {
+            "date": "2026-12-10",
+            "meal": "dinner",
+            "reason": "808 kcal over",
+            "meals": [
+              [
+                "breakfast",
+                "fitness:burrito-breakfast",
+                1.0
+              ],
+              [
+                "dinner",
+                "user:6aff3d84d012",
+                0.5
+              ],
+              [
+                "lunch",
+                "zucchini-rice-egg",
+                1.0
+              ]
+            ]
+          }
+        },
+        "reason": "Off target by your choice; review before saving.",
+        "approve_when_not_found": "not tried"
+      },
+      {
+        "dish": "allergen",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "allergen",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "allergen",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "allergen",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "diet",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "diet_style",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "diet",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "diet_style",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "diet_after",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "diet_style",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "diet_after",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "diet_style",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "budget",
+        "accept_off_target": false,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "budget",
+          "calories",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      },
+      {
+        "dish": "budget",
+        "accept_off_target": true,
+        "status": 200,
+        "replacement_found": false,
+        "assess_codes_at_1_serving": [
+          "budget",
+          "calories",
+          "protein"
+        ],
+        "user_accepted": false,
+        "proposal_status": "needs_changes",
+        "off_target_days": {},
+        "reason": "No passing replacement found. Original plan is unchanged.",
+        "approve_when_not_found": 422
+      }
+    ],
+    "plain_swap": {
+      "replacement_found": true,
+      "status": "ready_for_review",
+      "user_accepted": false,
+      "changes": [
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "new_recipe_id": "user:f595c66fde64",
+          "before": 1.0,
+          "after": 1.0
+        }
+      ]
+    }
+  },
+  "finding_cross_day": {
+    "rows": [
+      {
+        "state": "after the 12.5 logs (today under target)",
+        "day": 4,
+        "meal": "dinner",
+        "options_before_logs": 23,
+        "options_after_logs": 23
+      },
+      {
+        "state": "after the 12.5 logs (today under target)",
+        "day": 5,
+        "meal": "lunch",
+        "options_before_logs": 27,
+        "options_after_logs": 27
+      },
+      {
+        "state": "after the 12.5 logs (today under target)",
+        "day": 7,
+        "meal": "dinner",
+        "options_before_logs": 23,
+        "options_after_logs": 23
+      }
+    ],
+    "today": {
+      "projected_kcal": 2197.2,
+      "target": {
+        "kcal_min": 2300.0,
+        "kcal_max": 2900.0,
+        "protein_min": 110.0
+      }
+    },
+    "cause": "app/replacements.py ranked_options drops an option when any violation is outside the edited day"
+  },
+  "s12_7_local": {
+    "evidence_note": "in-process TestClient on a laptop, not the deployed site",
+    "calls": 15,
+    "p50_ms": 11.7,
+    "p95_ms": 12.1,
+    "max_ms": 12.6
+  },
+  "finished_utc": "2026-12-08T16:44:59.348647+00:00"
+}

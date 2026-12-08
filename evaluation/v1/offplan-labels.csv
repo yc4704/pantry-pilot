@@ -1,0 +1,11 @@
+item_id,typed_en,typed_zh,amount_as_typed,brand_or_shop,label_amount,label_kcal,label_protein_g,label_carbs_g,label_fat_g,label_source_photo_or_web,checked_by,date,notes
+X01,"medium boba milk tea, 30% sugar",中杯三分糖珍珠奶茶,16 oz / 500 ml,,,,,,,,,,
+X02,vanilla ice cream,香草冰淇淋,1 cup,,,,,,,,,,
+X03,potato chips,薯片,1 oz bag,,,,,,,,,,
+X04,chocolate chip cookie,巧克力曲奇,1 large,,,,,,,,,,
+X05,glazed donut,糖霜甜甜圈,1,,,,,,,,,,
+X06,cola,可乐,12 oz can,,,,,,,,,,
+X07,chocolate bar with peanuts and caramel,花生焦糖巧克力棒,1 regular bar,,,,,,,,,,
+X08,grande latte with 2% milk,大杯拿铁（2%牛奶）,16 oz,,,,,,,,,,
+X09,butter croissant,黄油可颂,1,,,,,,,,,,
+X10,protein bar,蛋白棒,1 bar,,,,,,,,,,
