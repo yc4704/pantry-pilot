@@ -265,4 +265,21 @@ def test_chat_amount_follow_up_is_read_and_never_asks_a_third_time(day):
         conv.update(version=r['version'])
         texts.append(r['text'])
     assert sum(t.endswith('?') for t in texts) == 2 and 'Tap Edit on the card' in texts[2]
+    assert texts[0] != texts[1]
     assert today(client)['extras'] == []
+
+
+def test_second_calorie_question_offers_a_different_way_to_answer(day):
+    client, model, _ = day
+    intent = {'action': 'log_extra', 'date': TODAY, 'meal': None, 'recipe_id': None,
+              'food_name': 'latte', 'amount': 'a large cup'}
+    model.intents = [intent] * 3
+    model.estimates = [ModelError('temporarily unavailable', code='model_timeout')] * 3
+    conversation = {'version': 0, 'timezone': TZ}
+    turns = []
+    for text in ('I had a large latte', "I don't know", "I don't know"):
+        body = client.post('/api/chat', json={**conversation, 'text': text}).json()
+        turns.append(body['text'])
+        conversation.update(version=body['version'], conversation_id=body['conversation_id'])
+    assert turns[0].endswith('?') and 'package or menu' in turns[1]
+    assert 'Tap Edit on the card' in turns[2]

@@ -143,7 +143,7 @@ def topic(question):
     q = question.lower()
     if any(w in q for w in ('breakfast', 'lunch', 'dinner', 'which meal', '哪一餐', '早餐', '午餐', '晚餐')):
         return 'meal'
-    if any(w in q for w in ('how much', 'how many', 'amount', 'size', '多少', '多大')) and 'calorie' not in q:
+    if any(w in q for w in ('how much', 'how many', 'amount', 'size', 'portion', '多少', '多大')) and 'calorie' not in q:
         return 'amount'
     if 'calorie' in q or '热量' in q or '卡' in q:
         return 'kcal'

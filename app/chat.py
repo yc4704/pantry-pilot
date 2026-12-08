@@ -147,6 +147,10 @@ def custom_reply(store, catalog, view, intent, date, today):
 
 
 MAX_EXTRA_QUESTIONS = 2
+EXTRA_FOLLOWUP = {
+    'amount': 'Can you estimate the portion, such as a handful, half a cup, or one piece?',
+    'kcal': 'Is there a calorie count on the package or menu?',
+}
 
 
 def extra_reply(intent, date, today, zone, preview_extra, asked=0):
@@ -166,5 +170,7 @@ def extra_reply(intent, date, today, zone, preview_extra, asked=0):
     if draft['needs'] and asked >= MAX_EXTRA_QUESTIONS:
         return 'log_extra', f"I still can't tell that from here. Tap Edit on the card to add it, then log it.", {**draft, 'asking': False}
     if draft['needs']:
+        if asked:
+            draft['needs'] = [{**q, 'question': EXTRA_FOLLOWUP.get(q['field'], q['question'])} for q in draft['needs']]
         return 'log_extra', ' '.join(q['question'] for q in draft['needs'][:2]), {**draft, 'asking': True}
     return 'log_extra', 'Here it is. Check it, then log it to today — nothing is saved until you do.', draft
