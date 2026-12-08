@@ -162,6 +162,26 @@ def test_two_explicit_meals_ask_for_a_choice_instead_of_guessing(app5c):
     assert response['custom'] is None and response['proposal'] is None
 
 
+def test_named_option_explains_same_day_family_conflict(tmp_path):
+    from evaluation.v1.common import fixed_clock
+    from scripts.seed_mobile_demo import demo_client, ensure_demo_week
+
+    path = tmp_path / 'demo.db'
+    with fixed_clock(datetime(2026, 12, 8, 17, tzinfo=timezone.utc)):
+        ensure_demo_week(path, 'America/New_York')
+        client = demo_client(path)
+        params = {'date': '2026-12-08', 'meal': 'lunch', 'plan_version': 1,
+                  'timezone': 'America/New_York', 'requested_recipe_id': 'cn-tomato-egg-quick-rice'}
+        response = client.post('/api/proposals/replace-options', json=params)
+        assert response.status_code == 200
+        blocked = response.json()['blocked_request']
+        assert blocked['title'] == 'Tomato egg with ready-cooked rice'
+        assert blocked['conflicts'][0]['meal'] == 'dinner'
+        assert blocked['conflicts'][0]['title'] == 'Tomato egg rice with chicken'
+        assert 'already has' in blocked['reason']
+        assert client.get('/api/plans/latest').json()['version'] == 1
+
+
 def test_chat_asks_for_the_meal_and_refuses_past_days(app5c):
     client, model, _ = app5c
     model.intents = [intent('mapo tofu', meal=None), intent('mapo tofu', date='2026-12-01')]

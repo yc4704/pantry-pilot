@@ -2,7 +2,7 @@
 from . import calendar
 from .schemas import Meal, Profile
 from .core import restriction_errors, retrieve
-from .quality import portion_options, meal_energy_ok
+from .quality import family, portion_options, meal_energy_ok
 from .checkins import projected_assessment, past_days, ACCEPTABLE, day_signature
 from .diet import dislike_matches, disliked_in
 from .store import Conflict
@@ -159,6 +159,7 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
     dislikes = dislike_matches(profile, catalog)
     out = []
     rejected = []
+    rejected_codes = set()
     for recipe in retrieve(profile, catalog):
         if old.meal not in recipe['meal_types'] or recipe['id'] == old.recipe_id or (recipe_id and recipe['id'] != recipe_id):
             continue
@@ -171,6 +172,7 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
         if blocked:
             if recipe_id:
                 rejected = [v['message'] for v in blocked]
+                rejected_codes = {v['code'] for v in blocked}
             continue
         meal = _meal_nutrition(recipe, servings)
         fit = option_fit(target, assessment, meal['kcal'], old.meal, catalog)
@@ -201,11 +203,39 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
         out = [o for o in out if o['pantry_coverage']['total'] and o['pantry_coverage']['have'] / o['pantry_coverage']['total'] >= .75]
     if out and out[0]['group'] == 'mine':
         out[0]['recommended'] = True
-    return out, {'target': target, 'window': window, 'eaten': eaten, 'other': other, 'rejected': rejected}
+    return out, {'target': target, 'window': window, 'eaten': eaten, 'other': other,
+                 'rejected': rejected, 'rejected_codes': rejected_codes}
 
 
 def _public(option):
     return {k: v for k, v in option.items() if not k.startswith('_')}
+
+
+def _explain_missing_option(ctx, catalog, settings, recipe, recipes):
+    if recipe is None:
+        return None
+    rid, title = recipe['id'], recipe['title']
+    targeted, info = ranked_options(ctx, catalog, settings, recipe_id=rid)
+    if targeted:
+        return None  # The option is eligible but excluded by this search or filter.
+    conflicts = []
+    if 'same_day_repeat' in info['rejected_codes']:
+        requested_family = family(recipe, catalog)
+        logged = {row['meal'] for row in ctx['current_logs']}
+        for m in ctx['original']:
+            other = recipes.get(m.recipe_id)
+            if m is not ctx['old'] and m.day == ctx['old'].day and other and family(other, catalog) == requested_family:
+                conflicts.append({'meal': m.meal, 'title': other['title'], 'changeable': m.meal not in logged})
+    restrictions = [msg for _, msg in restriction_errors(recipe, ctx['profile'], catalog)]
+    reasons = restrictions or info['rejected']
+    if conflicts:
+        reasons = [f"{c['meal'].capitalize()} already has {c['title']}. Choose a different dish for that meal first."
+                   if c['changeable'] else f"{c['meal'].capitalize()} already has {c['title']} and is logged."
+                   for c in conflicts]
+    if rid == ctx['old'].recipe_id:
+        reasons = ['This dish is already planned for this meal.']
+    return {'recipe_id': rid, 'title': title, 'conflicts': conflicts,
+            'reason': ' '.join(reasons) or 'This dish is unavailable for the selected meal.'}
 
 
 def replacement_options(store, catalog, payload, limit=None):
@@ -214,7 +244,12 @@ def replacement_options(store, catalog, payload, limit=None):
     recipes = {r['id']: r for r in catalog['recipes']}
     old = ctx['old']
     current = recipes.get(old.recipe_id)
-    options, info = ranked_options(ctx, catalog, store.settings()['profile'], payload.query, payload.filter)
+    settings = store.settings()['profile']
+    options, info = ranked_options(ctx, catalog, settings, payload.query, payload.filter)
+    requested_id = payload.requested_recipe_id
+    blocked_request = None
+    if requested_id and not any(o['recipe_id'] == requested_id for o in options):
+        blocked_request = _explain_missing_option(ctx, catalog, settings, recipes.get(requested_id), recipes)
     if limit is not None:
         options = options[:limit]
     target = info['target']
@@ -225,7 +260,7 @@ def replacement_options(store, catalog, payload, limit=None):
         'day_target': {'kcal_min': target.kcal_min, 'kcal_max': target.kcal_max, 'protein_min': target.protein_min},
         'window': info['window'], 'eaten': info['eaten'], 'other_meals': info['other'],
         'groups': {g: [_public(o) for o in options if o['group'] == g] for g in GROUPS},
-        'options': [_public(o) for o in options]}
+        'options': [_public(o) for o in options], 'blocked_request': blocked_request}
 
 
 def off_target_reason(option, meal):

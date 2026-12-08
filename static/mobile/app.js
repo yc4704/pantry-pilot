@@ -539,13 +539,14 @@ async function openSwapSheet(t, m, preset = {}) {
   const more = { mine: false, other: false, off: false };
   const load = async () => {
     const mine = ++seq;
-    const r = await api.replaceOptions({ date: t.date, meal: slot, plan_version: t.plan_version, query, filter });
+    const requested_recipe_id = query === preset.query && !filter ? preset.pick : undefined;
+    const r = await api.replaceOptions({ date: t.date, meal: slot, plan_version: t.plan_version, query, filter, requested_recipe_id });
     if (mine !== seq) return false;
     res = r;
     if (!open) open = initialOpen(r.groups);
     else if (!r.groups.mine.length && !r.groups.other.length) open.off = true;  // nothing fits this search: show the rest
     const all = r.options.map(o => o.recipe_id);
-    if (!picked || !all.includes(picked)) picked = defaultPick(r.groups);
+    if (!picked || !all.includes(picked)) picked = r.blocked_request ? null : defaultPick(r.groups);
     return true;
   };
   busy('Avo is checking every dish against the day…');
@@ -563,8 +564,13 @@ async function openSwapSheet(t, m, preset = {}) {
         ${open[g] ? shown.map(o => cardHtml(o, { picked: o.recipe_id === picked, dim: g === 'off', emoji: recipeEmoji(state.recipes[o.recipe_id], state.ingredients), mealName: slot, money })).join('')
           + (rows.length > shown.length ? `<button type="button" class="ghost cmore" data-more="${g}">Show ${rows.length - shown.length} more ▾</button>` : '') : ''}</section>`;
     }).join('');
-    const empty = res.options.length ? '' : `<div class="notice warn" style="margin:0">${query || filter ? 'No dishes match this search.' : `No other dish works for this ${slot}.`}</div>`;
-    return `${empty}${body}<p class="center" style="margin:14px 0 6px"><button class="ghost" type="button" id="to-avo">💬 None of these? Tell Avo what you feel like ›</button></p>`;
+    const blocked = res.blocked_request;
+    const warning = blocked ? `<div class="notice warn" style="margin:0"><strong>${esc(cleanTitle(blocked.title))}</strong>
+      <p style="margin:6px 0">${esc(blocked.reason)}</p>
+      ${blocked.conflicts.filter(c => c.changeable).map(c => `<button class="pill" type="button"
+        data-change-conflict="${esc(c.meal)}">Change ${esc(c.meal)}</button>`).join('')}</div>` : '';
+    const empty = res.options.length || blocked ? '' : `<div class="notice warn" style="margin:0">${query || filter ? 'No dishes match this search.' : `No other dish works for this ${slot}.`}</div>`;
+    return `${warning}${empty}${body}<p class="center" style="margin:14px 0 6px"><button class="ghost" type="button" id="to-avo">💬 None of these? Tell Avo what you feel like ›</button></p>`;
   };
 
   openSheet(`<div class="cwrap">
@@ -585,6 +591,10 @@ async function openSwapSheet(t, m, preset = {}) {
       list.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { picked = b.dataset.pick; drawList(); drawFoot(); });
       list.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { open[b.dataset.group] = !open[b.dataset.group]; drawList(); });
       list.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { more[b.dataset.more] = true; drawList(); });
+      list.querySelectorAll('[data-change-conflict]').forEach(b => b.onclick = () => {
+        const conflicting = t.meals.find(meal => meal.meal === b.dataset.changeConflict);
+        if (conflicting && !conflicting.log) openSwapSheet(t, conflicting);
+      });
       list.querySelector('#to-avo').onclick = () => {
         state.chat.context = { date: t.date, meal: slot, label: `${DAY_SHORT[t.day - 1]} ${slot}`, title: cleanTitle(m.title) };
         closeSheet();
