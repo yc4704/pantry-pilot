@@ -34,6 +34,21 @@ New in v1: onboarding, My dishes, a ranked change-meal list, custom dishes from 
 USDA nutrition lookup, usage metrics, and a **Demo data / My data** switch (Me → ⚙️ Settings). A new browser
 lands in the demo, which is seeded automatically. "My data" starts empty and asks the setup questions.
 
+**Stage 6 notes** (commit `b6a6023`, whose commit message has a title only):
+
+- **Off-plan food logging.** On Today, "＋ Log something off-plan" opens a log sheet. In chat, "I had a latte"
+  opens the same card. Nothing is written until the user confirms the card.
+- **Where the numbers come from**, in this order: one of your dishes, labelled "Other food" in your kitchen,
+  catalog or USDA data, then an Avo estimate shown as a range. Range checks use the middle value.
+- **At most two questions.** If the amount or food is unclear, the card asks, but never more than twice.
+- **Kitchen and undo.** Logging an "Other food" item deducts it from the kitchen. **Undo** removes the log and
+  restores the quantity exactly.
+- **Remaining-meal adjustment.** If the log pushes the day out of range, a proposal resizes the remaining meals.
+  It never goes below the calorie or protein minimum and never changes meals already logged. If the minimum
+  can't be kept, the menu stays as it is and the reason is shown. Saying not to change meals skips the proposal.
+- **API.** `POST /api/extra-logs/preview` (no writes), `POST /api/extra-logs`, and `DELETE /api/extra-logs/{key}`
+  (undo). Logged items count in every day total and projection.
+
 | Follow-up release | Changes to verify |
 |---|---|
 | Existing local fixes awaiting deployment | Auto targets for large profiles no longer return 422. A day outside its targets leaves future meal swaps available. The planner avoids disliked foods when alternatives exist and flags any exception. Off-plan chat reads quantities spoken in words and asks at most twice. |
