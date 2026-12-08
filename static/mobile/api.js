@@ -110,6 +110,10 @@ export const api = {
     request('POST', '/api/proposals/replace-meal', { body: { date, meal, plan_version, recipe_id, accept_off_target, ...tz } }),
   proposal: (id) => request('GET', `/api/proposals/${encodeURIComponent(id)}`),
   approve: (id, extra = {}) => request('POST', `/api/proposals/${encodeURIComponent(id)}/approve`, { body: { confirm: true, ...extra } }),
+  // Off-plan food (stage 6)
+  previewExtra: (body) => request('POST', '/api/extra-logs/preview', { body: { ...body, ...tz } }),
+  logExtra: (body) => request('POST', '/api/extra-logs', { body: { ...body, ...tz } }),
+  undoExtra: (id) => request('DELETE', `/api/extra-logs/${encodeURIComponent(id)}`, { query: tz }),
   // Custom dish via chat (5c): a hidden background draft, then a custom_meal proposal for one meal.
   createCustomDish: ({ dish_name, details = null, date, meal }) =>
     request('POST', '/api/custom-dishes', { body: { dish_name, details, date, meal, ...tz } }),

@@ -40,6 +40,11 @@ def projected_assessment(profile, meals, catalog, day, day_types, logs, week_log
                 continue  # assess retains unknown_recipe; never invent a replacement.
             for key in NUTRIENTS:
                 totals[key] += values[key]
+        # Off-plan food (stage 6) logged that day counts as eaten.
+        for row in recorded.values():
+            if row.get('extra'):
+                for key in NUTRIENTS:
+                    totals[key] += row['eaten'][key]
         totals = {k: round(v, 4) for k, v in totals.items()}
         target = profile.targets_for(checked_day, day_types)
         if not target.kcal_min - 1e-6 <= totals['kcal'] <= target.kcal_max + 1e-6:
@@ -87,7 +92,9 @@ def apply_accepted(result, meals, accepted):
     return result
 
 
-def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacement=True, search_budget=None):
+def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacement=True, search_budget=None, trigger=None):
+    """Re-fit today's unlogged meals. `record` is a check-in (day type may change); `trigger={'date'}` is off-plan
+    food (stage 6): the day type stays and the proposal kind is `extra_adjust`."""
     search_budget = [12000] if search_budget is None else search_budget
     profile = Profile(**plan['profile'])
     original = [Meal(**m) for m in plan['meals']]
@@ -95,7 +102,7 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
     editable = [m for m in original if m.day == day and m.meal not in logged_slots]
     if not editable:
         return None
-    overrides = {**plan.get('day_types', {}), str(day): effective_type(profile, day, record)}
+    overrides = dict(plan.get('day_types', {})) if trigger else {**plan.get('day_types', {}), str(day): effective_type(profile, day, record)}
     target = profile.for_day(day, overrides)
     recipes = {r['id']: r for r in catalog['recipes']}
     eaten = {k: round(sum(r['eaten'][k] for r in logs), 4) for k in NUTRIENTS}
@@ -163,11 +170,12 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
         changes = [{'meal': old.meal, 'recipe_id': old.recipe_id, 'before': old.servings, 'after': new.servings}
                    for old, new in zip(original, best) if old != new]
     replaced = any(old.recipe_id != new.recipe_id for old, new in zip(original, best))
-    return {'kind': 'day_adjust', 'mode': 'deterministic', 'model': None, 'trace': [],
+    return {'kind': 'extra_adjust' if trigger else 'day_adjust', 'trigger': 'extra' if trigger else 'checkin',
+            'mode': 'deterministic', 'model': None, 'trace': [],
             'profile': profile.model_dump(), 'meals': [m.model_dump() for m in best],
             'week_start': plan['week_start'], 'timezone': plan.get('timezone', zone),
-            'day_types': overrides, 'adjustment_date': record['date'], 'adjustment_timezone': zone,
-            'source_plan_version': plan['version'], 'checkin_id': record['id'], 'logs_snapshot': logs, 'week_logs_snapshot': week_logs,
+            'day_types': overrides, 'adjustment_date': trigger['date'] if trigger else record['date'], 'adjustment_timezone': zone,
+            'source_plan_version': plan['version'], 'checkin_id': None if trigger else record['id'], 'logs_snapshot': logs, 'week_logs_snapshot': week_logs,
             'eaten': eaten, 'projected': checked['projected'], 'assessment': checked, 'off_target_days': plan.get('off_target_days', {}),
             'before_assessment': before, 'status': 'ready_for_review' if passed else 'needs_changes',
             'changes': changes,
@@ -199,7 +207,7 @@ def post_checkin(store, catalog, payload):
 def assess_saved(payload, catalog, week_logs=None):
     profile = Profile(**payload['profile'])
     meals = [Meal(**m) for m in payload['meals']]
-    if payload.get('kind') in ('day_adjust', 'meal_replace') or week_logs:
+    if payload.get('kind') in ('day_adjust', 'meal_replace', 'extra_adjust', 'custom_meal') or week_logs:
         day = calendar.parse_date(payload['adjustment_date']).isoweekday() if payload.get('adjustment_date') else 1
         observed = week_logs if week_logs is not None else payload.get('week_logs_snapshot', payload.get('logs_snapshot', []))
         logs = [r for r in observed if calendar.parse_date(r['date']).isoweekday() == day]

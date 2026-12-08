@@ -329,13 +329,17 @@ class ChatActionInput(StrictModel):
 
 
 class ChatIntent(StrictModel):
-    action: Literal['summary', 'replace', 'clarify', 'custom_dish']
+    action: Literal['summary', 'replace', 'clarify', 'custom_dish', 'log_extra']
     date: str | None
     meal: Literal['breakfast', 'lunch', 'dinner'] | None
     recipe_id: str | None = Field(max_length=120)
     # custom_dish (5c): a dish the user wants to eat that isn't a plain catalog swap.
     dish_name: str | None = Field(default=None, max_length=80)
     details: str | None = Field(default=None, max_length=300)
+    # log_extra (stage 6): food eaten (or about to be eaten) that isn't a planned meal.
+    food_name: str | None = Field(default=None, max_length=80)
+    amount: str | None = Field(default=None, max_length=40)
+    wants_adjust: bool | None = None
 
     @field_validator('date')
     @classmethod
@@ -454,6 +458,50 @@ class CustomMealInput(StrictModel):
     timezone: str | None = Field(default=None, max_length=100)
     week_start: str | None = None
     accept_off_target: bool = False
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+
+# ---------- Off-plan food (v1 stage 6) ----------
+class ExtraPreviewInput(StrictModel):
+    """Free text ("2 slices of pizza") or fields; typed numbers (kcal...) are used as given. Writes nothing."""
+    text: str | None = Field(default=None, max_length=200)
+    name: str | None = Field(default=None, max_length=80)
+    amount: float | None = Field(default=None, gt=0, le=10000)
+    unit: str | None = Field(default=None, max_length=20)
+    kcal: float | None = Field(default=None, gt=0, le=10000)
+    protein_g: float | None = Field(default=None, ge=0, le=1000)
+    carbs_g: float | None = Field(default=None, ge=0, le=2000)
+    fat_g: float | None = Field(default=None, ge=0, le=1000)
+    date: str
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+
+class ExtraSave(StrictModel):
+    date: str
+    timezone: str | None = Field(default=None, max_length=100)
+    plan_version: int | None = Field(default=None, ge=1)
+    name: str = Field(min_length=1, max_length=80)
+    amount: float = Field(gt=0, le=10000)
+    unit: str = Field(min_length=1, max_length=20)
+    nutrition: NutritionValues
+    kcal_low: float | None = Field(default=None, ge=0, le=20000)
+    kcal_high: float | None = Field(default=None, ge=0, le=20000)
+    source: Literal['database', 'label', 'estimate', 'user_recipe']
+    source_ref: str | None = Field(default=None, max_length=240)
+    take_other_id: str | None = Field(default=None, max_length=40)
+    take_amount: float | None = Field(default=None, gt=0, le=10000)
+    wants_adjust: bool = True
 
     @field_validator('date')
     @classmethod

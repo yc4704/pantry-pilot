@@ -7,6 +7,7 @@ import { renderWelcome } from './onboarding.js';
 import { renderMe as renderProfile } from './me.js';
 import { renderDish as renderDishPage } from './dishes.js';
 import { openOtherSheet, setOtherFoodDeps } from './otherfood.js';
+import { kcalText, amountText, offPlanSummary, segmentDash, draftHtml, saveBody, OFFPLAN_COLOR } from './extras.js';
 import { FILTERS, GROUP_TITLES, PAGE, initialOpen, defaultPick, recipeEmoji, cardHtml, footerHtml } from './change.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
@@ -226,7 +227,7 @@ async function renderToday() {
     ${issues.length ? `<div class="notice warn"><b>Heads up</b><ul>${issues.slice(0, 3).map(v => `<li>${esc(tidy(v.message))}</li>`).join('')}</ul></div>` : ''}
     <section class="card"><div class="row-between"><h2>Today's meals</h2><a href="#/week" class="small" style="font-weight:700;text-decoration:none">See week</a></div>
       <p class="sub">${t.editable ? 'Log what you ate. Tap a meal to change it or see the recipe.' : 'Logging is only open for today.'}</p>
-      ${t.meals.map(m => mealRow(m, t)).join('')}</section>
+      ${t.meals.map(m => mealRow(m, t)).join('')}${offPlanList(t)}</section>
     <section class="quick">
       <a href="#/avo"><span class="q-icon" style="background:var(--mint)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3F7D1C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><strong>Ask Avo</strong><span class="d">Swap a meal, check today</span></a>
       <a href="#/kitchen/buy"><span class="q-icon" style="background:#FCEFD6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5731A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><strong>To buy</strong><span class="d">What's left to shop this week</span></a>
@@ -284,20 +285,39 @@ function macroCell(name, color, eaten, planned, target) {
     <p class="num">${label}</p><p class="hint">${hint}</p></div>`;
 }
 
+function arcSeg(start, len, color, dashed = false) {
+  const dash = segmentDash(start * 100, len * 100, dashed);
+  return dash ? `<path d="M20,130 A110,110 0 0 1 240,130" fill="none" stroke="${color}" stroke-width="18" pathLength="100" stroke-dasharray="${dash}"/>` : '';
+}
+
 function nutritionCard(t) {
   const tg = t.targets, e = t.eaten, p = t.projected || t.planned;
   const scale = Math.max(tg.kcal_max, p.kcal, e.kcal, 1);
+  // Off-plan food (stage 6) is part of eaten; drawn after the meals in its own colour, dashed when estimated.
+  const off = offPlanSummary(t.extras);
+  const meals = Math.max(0, e.kcal - off.kcal);
   return `<section class="card" style="padding:18px 18px 20px" aria-label="Nutrition today">
     <div class="gauge"><svg width="250" height="138" viewBox="0 0 260 140" aria-hidden="true">
       <path d="M20,130 A110,110 0 0 1 240,130" fill="none" stroke="#ECE8DA" stroke-width="18" stroke-linecap="round"/>
-      ${arc(p.kcal / scale, '#C9DFA1')}${arc(e.kcal / scale, '#3F7D1C')}</svg>
+      ${arc(p.kcal / scale, '#C9DFA1')}${arc(meals / scale, '#3F7D1C')}${arcSeg(meals / scale, off.kcal / scale, OFFPLAN_COLOR, off.estimated)}</svg>
       <div class="readout"><p class="label">Eaten today</p><p class="value">${num(e.kcal)}</p>
       <p class="of">of ${num(tg.kcal_display)} kcal ${t.day_type ? t.day_type + '-day ' : ''}target</p></div></div>
-    <div class="legend"><span><i style="background:#3F7D1C"></i>Eaten ${num(e.kcal)}</span>
+    <div class="legend"><span><i style="background:#3F7D1C"></i>Eaten ${num(meals)}</span>
+      ${off.count ? `<span><i class="${off.estimated ? 'dash' : ''}" style="background:${OFFPLAN_COLOR}"></i>Off-plan ${off.estimated ? '≈ ' : ''}${num(off.kcal)}</span>` : ''}
       <span><i style="background:#C9DFA1"></i>Planned ${num(p.kcal)}</span>
       <span><i style="background:#ECE8DA"></i>Target ${num(tg.kcal_min)}–${num(tg.kcal_max)}</span></div>
     <div class="macros">${macroCell('Carbs', '#E0A23A', e.carbs_g, p.carbs_g)}${macroCell('Protein', '#3F7D1C', e.protein_g, p.protein_g, tg.protein_min)}${macroCell('Fat', '#8B5A2B', e.fat_g, p.fat_g)}</div>
   </section>`;
+}
+
+function offPlanList(t) {
+  const list = t.extras || [];
+  return `${list.length ? `<div class="offplan"><p class="small" style="font-weight:800;margin:12px 0 4px">Off-plan</p>
+      ${list.map(x => `<div class="xrow"><span class="xdot${x.source === 'estimate' ? ' dash' : ''}" aria-hidden="true"></span>
+        <span class="xname">${esc(x.name)} <span class="muted small">${esc(amountText(x))}</span></span>
+        <span class="small">${esc(kcalText(x).split(' · ')[0])}</span>
+        ${t.editable ? `<button type="button" class="ghost" data-xundo="${esc(x.id)}" aria-label="Undo ${esc(x.name)}">Undo</button>` : ''}</div>`).join('')}</div>` : ''}
+    ${t.editable ? '<p style="margin:10px 0 0"><button type="button" class="ghost" id="log-extra" style="font-weight:800;color:var(--green)">＋ Log something off-plan</button></p>' : ''}`;
 }
 
 function mealRow(m, t) {
@@ -318,6 +338,13 @@ function mealRow(m, t) {
 }
 
 function bindToday(t) {
+  const extraBtn = document.getElementById('log-extra');
+  if (extraBtn) extraBtn.onclick = () => openExtraSheet(t);
+  $view.querySelectorAll('[data-xundo]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { const r = await api.undoExtra(b.dataset.xundo); toast(`Removed${r.pantry_restored ? ' · put back in your kitchen' : ''}`); route(); }
+    catch (e) { toastError(e); route(); }
+  });
   const later = document.getElementById('setup-later');
   if (later) later.onclick = () => { try { localStorage.setItem(SETUP_DISMISSED, '1'); } catch { /* ignore */ } later.closest('.setup-card').remove(); };
   $view.querySelectorAll('[data-checkin]').forEach(b => b.onclick = () => doCheckin(t, b.dataset.checkin));
@@ -614,6 +641,92 @@ async function proposeServings(t, m, servings, back = m.meal) {
     const p = await api.manualPlan({ profile: plan.profile, meals, week_start: plan.week_start, day_types: plan.day_types || undefined });
     p.changes = [{ day: t.day, meal: m.meal, recipe_id: m.recipe_id, before: m.servings, after: servings }];
     showProposal(p, { title: `Resize ${t.editable ? m.meal : `${DAY_LONG[t.day - 1]} ${m.meal}`}`, onDone: ok => { if (ok) renderMeal(back); } });
+  } catch (e) { closeSheet(); toastError(e); }
+}
+
+// ================= OFF-PLAN FOOD (stage 6) =================
+// Today's "Log something off-plan" and chat's Edit both use this sheet. Preview writes nothing; Log saves.
+const EXTRA_UNITS = ['count', 'serving', 'slice', 'cup', 'g', 'ml', 'oz', 'tbsp', 'piece', 'bar', 'can', 'bottle'];
+async function openExtraSheet(t, start = null) {
+  let typed = '', draft = start, take = true, fields = start ? { name: start.name, amount: start.amount ?? '', unit: start.unit || 'count', kcal: '' } : null;
+  const form = () => fields ? `<div class="xform">
+      <label>Food<input id="x-name" maxlength="80" value="${esc(fields.name)}"></label>
+      <div class="xrow2"><label>Amount<input id="x-amount" type="number" min="0" step="any" value="${esc(fields.amount)}"></label>
+        <label>Unit<select id="x-unit">${[...new Set([fields.unit, ...EXTRA_UNITS])].map(u => `<option ${u === fields.unit ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+        <label>kcal <span class="muted">(optional)</span><input id="x-kcal" type="number" min="0" step="any" value="${esc(fields.kcal)}" placeholder="from label"></label></div></div>`
+    : `<label class="xform">What did you have?<input id="x-text" maxlength="200" placeholder="2 slices of pizza, a latte…" autocomplete="off" value="${esc(typed)}"></label>`;
+  const draw = (busyText = '') => openSheet(`<h2>Log something off-plan</h2>
+      <p class="muted small" style="margin:4px 0 10px">It counts toward today. Your targets don't change.</p>
+      ${form()}
+      <p style="margin:10px 0 0"><button class="pill" type="button" id="x-check" ${busyText ? 'disabled' : ''}>${busyText || 'Check'}</button></p>
+      ${draft ? draftHtml(draft, { take, idx: 's' }) : ''}
+      <div class="actions"><button class="pill" type="button" id="x-cancel">Cancel</button></div>`, sheet => {
+    sheet.querySelector('#x-cancel').onclick = closeSheet;
+    const text = sheet.querySelector('#x-text');
+    if (text) { text.focus(); text.onkeydown = e => { if (e.key === 'Enter') sheet.querySelector('#x-check').click(); }; }
+    sheet.querySelector('#x-check').onclick = async () => {
+      const body = fields ? { name: sheet.querySelector('#x-name').value.trim(), amount: +sheet.querySelector('#x-amount').value || null,
+        unit: sheet.querySelector('#x-unit').value, kcal: +sheet.querySelector('#x-kcal').value || null } : { text: (typed = text.value).trim() };
+      if (fields) Object.assign(fields, { name: body.name, amount: body.amount ?? '', unit: body.unit, kcal: body.kcal ?? '' });
+      if (!(body.text || body.name)) return;
+      draw('Checking…');
+      try { draft = await api.previewExtra({ ...body, date: t.date }); }
+      catch (e) { toastError(e); }
+      if (draft && !fields && (draft.needs || []).length) fields = { name: draft.name, amount: draft.amount ?? '', unit: draft.unit || 'count', kcal: '' };
+      draw();
+    };
+    const box = sheet.querySelector('[data-xtake]');
+    if (box) box.onchange = () => { take = box.checked; };
+    const edit = sheet.querySelector('[data-xedit]');
+    if (edit) edit.onclick = () => { fields = { name: draft.name, amount: draft.amount ?? '', unit: draft.unit || 'count', kcal: '' }; draw(); };
+    const log = sheet.querySelector('[data-xlog]');
+    if (log) log.onclick = async () => {
+      log.disabled = true; log.textContent = 'Logging…';
+      try { const res = await api.logExtra(saveBody(draft, { date: t.date, plan_version: t.plan_version, take })); closeSheet(); afterExtra(res, t); }
+      catch (e) { toastError(e); if (e.conflict) { closeSheet(); route(); } else draw(); }
+    };
+  });
+  draw();
+}
+
+// "Logged. You have about N kcal left today." then the adjustment card, the strict note, or nothing.
+function extraMessage(res) {
+  return `Logged. You have about ${num(res.left_kcal ?? 0)} kcal left today.`;
+}
+function afterExtra(res, t) {
+  if (res.adjustment) return showAdjustment(res, t);
+  toast(extraMessage(res) + (res.note ? ` ${res.note}` : ''), { ms: res.note ? 8000 : 4000 });
+  route();
+}
+function showAdjustment(res, t) {
+  const p = res.adjustment;
+  openSheet(`<div class="avo-head" style="margin-bottom:10px">${avoAvatar(44)}<div><h2>${esc(extraMessage(res))}</h2>
+      <p class="muted small" style="margin:2px 0 0">To stay in range, Avo suggests resizing what's left today. Nothing changes until you confirm.</p></div></div>
+    ${proposalBody(p)}
+    <div class="actions"><button class="pill" type="button" data-adj="no">Not now</button>
+      ${res.next_meal ? `<button class="pill" type="button" data-adj="pick">Pick ${esc(res.next_meal)} myself</button>` : ''}
+      <button class="pill primary" type="button" data-adj="yes">Confirm &amp; save</button></div>`, sheet => {
+    sheet.querySelector('[data-adj=no]').onclick = () => { closeSheet(); route(); };
+    const pick = sheet.querySelector('[data-adj=pick]');
+    if (pick) pick.onclick = () => pickMealMyself(res.next_meal, t?.date);
+    const yes = sheet.querySelector('[data-adj=yes]');
+    yes.onclick = async () => {
+      yes.disabled = true; yes.textContent = 'Saving…';
+      const ok = await approveProposal(p);
+      closeSheet();
+      if (ok) toast('Saved. The rest of today is resized.');
+      route();
+    };
+  });
+}
+// The 5d change-meal list for the next unlogged meal, with off-plan food already counted as eaten.
+async function pickMealMyself(slot, date) {
+  try {
+    const t = await api.today(date || undefined);
+    const m = t.meals.find(x => x.meal === slot);
+    if (!m) { closeSheet(); return; }
+    closeSheet();
+    openSwapSheet(t, m);
   } catch (e) { closeSheet(); toastError(e); }
 }
 
@@ -1275,8 +1388,9 @@ function drawChat(scroll = true) {
     return `<div class="msg${m.error ? ' err' : ''}">${avoAvatar(32)}<div style="min-width:0;flex:1"><div class="text">${esc(m.text)}</div>
       ${m.scan ? scanCard(m, i) : ''}
       ${m.custom ? customCard(m.custom, i) : ''}
+      ${m.extra && !m.extra.done ? draftHtml(m.extra.draft, { take: m.extra.take, idx: i }) : ''}${m.extra?.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.extra.done)}</p>` : ''}
       ${m.summary ? summaryCard(m.summary) : ''}${m.proposal ? `<div style="margin-top:8px">${proposalBody(m.proposal)}
-        ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button><button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
+        ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button>${m.pickMeal ? `<button class="pill" type="button" data-pick-meal="${i}">Pick ${esc(m.pickMeal)} myself</button>` : ''}<button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
         ${m.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.done)}</p>` : ''}</div>` : ''}</div></div>`;
   }).join('') + (c.pending ? `<div class="msg">${avoAvatar(32)}<div class="text muted" role="status">${c.directPending ? 'Checking your saved menu…' : 'Avo is working… Temporary model limits may take a little longer.'}</div></div>` : '')
     + (c.retry ? '<div class="actions"><button class="pill" type="button" id="chat-retry">Retry message</button></div>' : '')
@@ -1284,8 +1398,11 @@ function drawChat(scroll = true) {
     + `<p class="small muted">Quick actions · available without AI</p><div class="suggest">
       <button class="chip" type="button" data-chat-action="summary_today">Today's menu</button>
       <button class="chip" type="button" data-chat-action="replace_dinner_today">Swap today's dinner</button>
-      <button class="chip" type="button" data-chat-action="replace_lunch_tomorrow">Swap tomorrow's lunch</button></div>`;
+      <button class="chip" type="button" data-chat-action="replace_lunch_tomorrow">Swap tomorrow's lunch</button>
+      <button class="chip" type="button" id="chip-offplan">I had something off-plan</button></div>`;
   box.querySelectorAll('[data-chat-action]').forEach(b => b.onclick = () => sendQuickAction(b.dataset.chatAction));
+  const offplan = document.getElementById('chip-offplan');
+  if (offplan) offplan.onclick = () => { const input = document.getElementById('chat-text'); input.value = 'I had '; input.focus(); };
   const retry = document.getElementById('chat-retry');
   if (retry) retry.onclick = () => { if (c.retry) sendChat(c.retry.text, c.retry.payload); };
   updateChatControls();
@@ -1298,6 +1415,7 @@ function drawChat(scroll = true) {
   });
   box.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { c.messages[+b.dataset.skip].done = 'Kept your current menu.'; drawChat(); });
   bindCustomCards(box);
+  bindExtraCards(box);
   if (scroll) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
 }
 
@@ -1416,6 +1534,36 @@ function bindCustomCards(box) {
   box.querySelectorAll('[data-canyway]').forEach(b => b.onclick = () => put(b, true));
 }
 
+// Off-plan log card in chat (stage 6): chat never writes; Log to today does, then Avo answers with the result.
+function bindExtraCards(box) {
+  const c = state.chat;
+  box.querySelectorAll('[data-xtake]').forEach(b => b.onchange = () => { c.messages[+b.dataset.xtake].extra.take = b.checked; });
+  box.querySelectorAll('[data-xedit]').forEach(b => b.onclick = async () => {
+    const x = c.messages[+b.dataset.xedit].extra;
+    const t = await api.today(x.date).catch(() => null);
+    if (t) { x.done = 'Opened in the log sheet.'; drawChat(false); openExtraSheet(t, x.draft); }
+  });
+  box.querySelectorAll('[data-xlog]').forEach(b => b.onclick = async () => {
+    const x = c.messages[+b.dataset.xlog].extra;
+    b.disabled = true; b.textContent = 'Logging…';
+    try {
+      const plan_version = x.plan_version ?? (await api.today(x.date)).plan_version;
+      const res = await api.logExtra(saveBody(x.draft, { date: x.date, plan_version, take: x.take }));
+      x.done = `Logged ${x.draft.name} · ${kcalText(x.draft)}.`;
+      state.today = null;
+      c.messages.push({ who: 'avo', text: extraMessage(res) + (res.note ? ` ${res.note}` : ''), proposal: res.adjustment || null,
+        pickMeal: res.adjustment ? res.next_meal : null, pickDate: x.date });
+    } catch (e) { toastError(e); }
+    drawChat();
+  });
+  box.querySelectorAll('[data-pick-meal]').forEach(b => b.onclick = () => {
+    const m = c.messages[+b.dataset.pickMeal];
+    m.done = 'Picking it yourself instead.';
+    drawChat(false);
+    pickMealMyself(m.pickMeal, m.pickDate);
+  });
+}
+
 function summaryCard(ctx) {
   if (!ctx?.meals?.length) return '';
   return `<div class="proposal" style="margin-top:8px"><p class="small muted" style="margin:0 0 4px;font-weight:800">${esc(longDate(ctx.date))}</p>
@@ -1445,7 +1593,8 @@ async function sendChat(text, retryPayload = null, action = null) {
     const r = await (action ? api.chatAction(payload) : api.chat(payload));
     c.id = r.conversation_id; c.version = r.version; storeChatId(r.conversation_id);
     const custom = r.action === 'custom_dish' && r.custom ? { ...r.custom, stage: r.custom.match ? 'offer' : 'estimating', save: false } : null;
-    c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null, custom });
+    const extra = r.action === 'log_extra' && r.extra ? { draft: r.extra, take: true, date: r.extra.date, plan_version: r.context?.plan_version ?? null } : null;
+    c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null, custom, extra });
     if (custom && custom.stage === 'estimating') runCustom(custom);
   } catch (e) {
     c.failed = true;

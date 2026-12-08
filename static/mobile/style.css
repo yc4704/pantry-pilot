@@ -696,3 +696,16 @@ a.me-add { text-decoration: none; color: var(--ink); }
 .ccard .cstat { white-space: nowrap; flex: none; }
 .cacts .pill:first-child { flex: none; }
 .cacts .pill:last-child { flex: 1; }
+
+/* ---------- Off-plan food (stage 6) ---------- */
+.legend i.dash { background: repeating-linear-gradient(90deg, #8E6CC9 0 3px, transparent 3px 5px) !important; }
+.offplan { border-top: 1.5px solid var(--line); margin-top: 8px; }
+.xrow { display: flex; align-items: center; gap: 8px; padding: 6px 0; }
+.xdot { width: 10px; height: 10px; border-radius: 50%; background: #8E6CC9; flex: none; }
+.xdot.dash { background: none; border: 2px dashed #8E6CC9; }
+.xname { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+.xcard { margin-top: 10px; }
+.xform { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 800; }
+.xform input, .xform select { font: inherit; font-weight: 600; font-size: 15px; border: 2px solid var(--outline); border-radius: 14px; padding: 9px 12px; background: #fff; width: 100%; }
+.xform label { display: flex; flex-direction: column; gap: 4px; }
+.xrow2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }

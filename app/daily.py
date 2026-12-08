@@ -152,7 +152,10 @@ def today_view(store, catalog, date=None, timezone=None):
               'plan_status': 'none', 'plan_version': None, 'proposal_id': None,
               'day_type': None, 'day_type_source': None, 'targets': None, 'planned': None,
               'eaten': None, 'projected': None, 'meals': [], 'violations': [], 'plan_violations': [], 'checkin': None,
-              'editable': False, 'changeable': False}
+              'editable': False, 'changeable': False, 'extras': [], 'eaten_extras': None}
+    extras = [row['extra'] for row in snapshot['logs'] if row.get('extra')]
+    result['extras'] = extras
+    result['eaten_extras'] = {key: round(sum(x['nutrition'][key] for x in extras), 4) for key in NUTRIENTS}
     if plan is None:
         result['plan_status'] = 'draft' if snapshot['draft_id'] else ('undated' if snapshot['undated'] else 'none')
         result['proposal_id'] = snapshot['draft_id']

@@ -28,7 +28,7 @@ def quick_action(store, catalog, payload):
     return respond(store, catalog, None, request, intent=intent)
 
 
-def respond(store, catalog, model, payload, *, intent=None):
+def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
     token = store.state_token()
     previous = store.conversation(payload.conversation_id) if payload.conversation_id else None
     if payload.version != (previous['version'] if previous else 0):
@@ -47,7 +47,11 @@ def respond(store, catalog, model, payload, *, intent=None):
             'Interpret the latest user message in this meal-planning conversation. Return a structured intent only. '
             'Supported actions: summary of a dated meal plan; replace ONE meal in an existing approved plan; '
             'custom_dish when the user wants to eat a particular dish (by name, e.g. "I want tomato egg stir-fry tonight") '
-            'that may not be in the catalog; clarify. '
+            'that may not be in the catalog; '
+            'log_extra for food the user ate, or will eat today, that is not a planned meal (a snack, a coffee, a slice of cake): '
+            'set food_name, amount as the user said it (e.g. "2 slices", else null), and wants_adjust false only if they say '
+            'not to change their meals (else null). log_extra never changes targets; '
+            'clarify. '
             'For custom_dish set dish_name to the dish as the user named it, details to any amounts or notes they gave '
             '(else null), the meal slot if stated (tonight = dinner), and recipe_id to a catalog ID only if one is clearly '
             'the same dish, else null. '
@@ -72,6 +76,7 @@ def respond(store, catalog, model, payload, *, intent=None):
     view = today_view(store, catalog, date, zone)
     proposal = None
     custom = None
+    extra = None
     action = intent.action
     if action == 'replace' and view['plan_version'] is None:
         action, text = 'clarify', 'There is no approved plan for this date. Generate and confirm a weekly plan first.'
@@ -82,6 +87,8 @@ def respond(store, catalog, model, payload, *, intent=None):
                                recipe_id=intent.recipe_id, plan_version=view['plan_version']), persist=False)
         text = ('A verified replacement is ready for your review. It has not been saved.' if proposal['replacement_found'] else
                 'No verified replacement was found in the bounded catalog search. Your saved plan is unchanged.')
+    elif action == 'log_extra':
+        action, text, extra = extra_reply(intent, date, today, payload.timezone or zone, preview_extra)
     elif action == 'custom_dish':
         action, text, custom = custom_reply(store, catalog, view, intent, date, today)
     elif action == 'summary':
@@ -94,7 +101,7 @@ def respond(store, catalog, model, payload, *, intent=None):
     saved = store.save_conversation(payload.conversation_id or uuid.uuid4().hex, payload.version, state, token, proposal)
     proposal = saved.pop('proposal', None)
     return {**saved, 'action': action, 'text': text, 'context': view, 'proposal': proposal,
-            'requires_confirmation': proposal is not None, 'custom': custom, 'model': model.name if model else None,
+            'requires_confirmation': proposal is not None, 'custom': custom, 'extra': extra, 'model': model.name if model else None,
             'execution': 'model' if model else 'direct'}
 
 
@@ -123,3 +130,21 @@ def custom_reply(store, catalog, view, intent, date, today):
     else:
         text = f'Avo is working out {name}: its lines and numbers. Nothing is saved until you confirm.'
     return 'custom_dish', text, custom
+
+
+def extra_reply(intent, date, today, zone, preview_extra):
+    """log_extra: never writes. Returns a draft for the log card, or at most two questions."""
+    from .schemas import ExtraPreviewInput
+    name = (intent.food_name or '').strip()
+    if date != today:
+        return 'clarify', 'I can log off-plan food for today only.', None
+    if not name:
+        return 'clarify', 'What did you have, and about how much?', None
+    if preview_extra is None:
+        return 'clarify', 'Use the Today page to log off-plan food.', None
+    text = f'{intent.amount} {name}' if intent.amount else name
+    draft = preview_extra(ExtraPreviewInput(text=text, date=today, timezone=zone))
+    draft = {**draft, 'date': today, 'wants_adjust': intent.wants_adjust is not False}
+    if draft['needs']:
+        return 'log_extra', ' '.join(q['question'] for q in draft['needs'][:2]), draft
+    return 'log_extra', 'Here it is. Check it, then log it to today — nothing is saved until you do.', draft

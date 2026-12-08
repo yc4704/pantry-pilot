@@ -7,6 +7,9 @@ import uuid
 from datetime import date, timedelta
 
 
+EXTRA_PREFIX = 'extra:'
+
+
 class Conflict(ValueError):
     pass
 
@@ -32,6 +35,7 @@ class Store:
                 CREATE TABLE IF NOT EXISTS conversations (id TEXT PRIMARY KEY, version INTEGER NOT NULL, payload TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS user_recipes (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS dish_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS extra_logs (id TEXT PRIMARY KEY, date TEXT NOT NULL, payload TEXT NOT NULL);
             ''')
             db.commit()
 
@@ -144,7 +148,7 @@ class Store:
             if row is None:
                 raise KeyError(key)
             payload = json.loads(row['payload'])
-            if payload.get('kind') in ('day_adjust', 'meal_replace', 'custom_meal'):
+            if payload.get('kind') in ('day_adjust', 'meal_replace', 'custom_meal', 'extra_adjust'):
                 revision = db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0]
                 current = self._week_plan(db, payload['week_start'])
                 if revision != payload['activity_revision'] or current is None or current['version'] != payload['source_plan_version']:
@@ -179,9 +183,18 @@ class Store:
         return None if row is None else {**json.loads(row['payload']), 'version': row['version'], 'id': row['proposal_id']}
 
     @staticmethod
+    def _extra_rows(db, start, end):
+        # Off-plan food (stage 6) joins the day's logs as tagged rows, so every projection that adds up
+        # "eaten + remaining" counts it from the same locked read. `meal` never matches a plan slot.
+        return [{'date': r['date'], 'meal': EXTRA_PREFIX + r['id'], 'eaten': r['nutrition'], 'extra': r}
+                for r in (json.loads(row['payload']) for row in db.execute(
+                    'SELECT payload FROM extra_logs WHERE date>=? AND date<? ORDER BY date, id', (start, end)))]
+
+    @staticmethod
     def _logs(db, day):
+        end = (date.fromisoformat(day) + timedelta(days=1)).isoformat()
         return [json.loads(row['payload']) for row in db.execute(
-            'SELECT payload FROM meal_logs WHERE date=? ORDER BY meal', (day,))]
+            'SELECT payload FROM meal_logs WHERE date=? ORDER BY meal', (day,))] + Store._extra_rows(db, day, end)
 
     @staticmethod
     def _checkin(db, day):
@@ -191,8 +204,9 @@ class Store:
     @staticmethod
     def _week_logs(db, week_start):
         end = (date.fromisoformat(week_start) + timedelta(days=7)).isoformat()
-        return [json.loads(row['payload']) for row in db.execute(
+        rows = [json.loads(row['payload']) for row in db.execute(
             'SELECT payload FROM meal_logs WHERE date>=? AND date<? ORDER BY date,meal', (week_start, end))]
+        return rows + Store._extra_rows(db, week_start, end)
 
     def day_snapshot(self, day, week_start):
         with closing(self.connect()) as db, db:
@@ -299,6 +313,62 @@ class Store:
             payload = {**payload, 'activity_revision': revision}
             db.execute('INSERT INTO proposals VALUES (?,?,?)', (key, json.dumps(payload, allow_nan=False), base))
             return {**payload, 'id': key, 'base_version': base}
+
+    # ---------- Off-plan food (stage 6) ----------
+    def write_extra(self, record, week_start, plan_version=None, take_other=None):
+        """Save one off-plan item; `take_other` = (pantry_other id, amount) comes off the kitchen in the same transaction."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            plan = self._week_plan(db, week_start)
+            if plan_version is not None and (plan is None or plan['version'] != plan_version):
+                raise Conflict('The plan changed. Refresh Today before logging.')
+            record = {**record, 'pantry_used': None}
+            if take_other is not None:
+                key, amount = take_other
+                settings = self._settings(db)
+                others = [dict(o) for o in settings['profile'].get('pantry_other', [])]
+                item = next((o for o in others if o['id'] == key), None)
+                if item is None:
+                    raise Conflict('That food is no longer in your kitchen. Refresh and try again.')
+                taken = round(min(item['quantity'], amount), 4)
+                left = round(item['quantity'] - taken, 4)
+                record['pantry_used'] = {'id': key, 'amount': taken, 'item': item}
+                others = [o for o in others if o['id'] != key] if left <= 0 else [{**o, 'quantity': left} if o['id'] == key else o for o in others]
+                self._put_settings(db, settings['version'] + 1, {**settings['profile'], 'pantry_other': others})
+            db.execute('INSERT INTO extra_logs VALUES (?,?,?)', (record['id'], record['date'], json.dumps(record, allow_nan=False)))
+            db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
+            return record
+
+    def extra(self, key):
+        with closing(self.connect()) as db:
+            row = db.execute('SELECT payload FROM extra_logs WHERE id=?', (key,)).fetchone()
+        if row is None:
+            raise KeyError(key)
+        return json.loads(row['payload'])
+
+    def delete_extra(self, key, today):
+        """Undo an off-plan item (today only) and give back exactly what it took from the kitchen."""
+        with closing(self.connect()) as db, db:
+            db.execute('BEGIN IMMEDIATE')
+            row = db.execute('SELECT payload FROM extra_logs WHERE id=?', (key,)).fetchone()
+            if row is None:
+                raise KeyError(key)
+            record = json.loads(row['payload'])
+            if record['date'] != today:
+                raise Conflict('Off-plan food can only be changed on the day it was logged.')
+            used = record.get('pantry_used')
+            if used:
+                settings = self._settings(db)
+                others = [dict(o) for o in settings['profile'].get('pantry_other', [])]
+                item = next((o for o in others if o['id'] == used['id']), None)
+                if item is None:
+                    others.append({**used['item'], 'quantity': used['amount']})
+                else:
+                    item['quantity'] = round(item['quantity'] + used['amount'], 4)
+                self._put_settings(db, settings['version'] + 1, {**settings['profile'], 'pantry_other': others})
+            db.execute('DELETE FROM extra_logs WHERE id=?', (key,))
+            db.execute('UPDATE activity_state SET revision=revision+1 WHERE id=1')
+        return {'deleted': True, 'id': key, 'pantry_restored': used}
 
     # ---------- My dishes ----------
     def user_recipes(self, include_archived=False):

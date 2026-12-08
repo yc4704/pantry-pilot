@@ -22,8 +22,9 @@ from .suggest import suggest
 from .nutrition_lookup import NutritionLookup
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
-from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput
+from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput, ExtraPreviewInput, ExtraSave
 from .custom_meal import draft_lines, custom_meal
+from .extras import preview_extra, build_extra, after_extra
 from .dishes import now as dish_now, preview as preview_dish, build_record, changes_planning, catalog_view, reviewed_nutrition, USER_PREFIX
 from .chat import respond, quick_action
 from .replacements import replacement, replacement_options
@@ -240,7 +241,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.post('/api/chat')
     def chat(payload: ChatInput):
-        return respond(store, cat(), model, payload)
+        return respond(store, cat(), model, payload, preview_extra=extra_preview)
 
     @app.post('/api/chat/actions')
     def chat_action(payload: ChatActionInput):
@@ -281,7 +282,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     @app.post('/api/proposals/{key}/approve')
     def approve(key: str, payload: Approval):
         def validate(proposal, logs):
-            if proposal.get('kind') == 'day_adjust':
+            if proposal.get('kind') in ('day_adjust', 'extra_adjust'):
                 daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'], writing=True)
             if proposal.get('kind') in ('meal_replace', 'custom_meal'):
                 if not proposal['replacement_found']:
@@ -479,10 +480,35 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         day, _, _ = daily_context(date, timezone)
         return store.day_snapshot(day.isoformat(), monday(day).isoformat())['checkin']
 
+    # ---------- Off-plan food (stage 6) ----------
+    def extra_preview(payload):
+        settings = store.settings()
+        return preview_extra(payload, cat(), settings, store.user_recipes(), lambda q: nutrition.lookup(q),
+                             model if model.ready() else None)
+
+    @app.post('/api/extra-logs/preview')
+    def preview_extra_log(payload: ExtraPreviewInput):
+        daily_context(payload.date, payload.timezone)
+        return extra_preview(payload)
+
+    @app.post('/api/extra-logs')
+    def save_extra_log(payload: ExtraSave):
+        day, zone, _ = daily_context(payload.date, payload.timezone, writing=True)
+        record = build_extra(payload, zone)
+        take = (payload.take_other_id, payload.take_amount or 1) if payload.take_other_id else None
+        saved = store.write_extra(record, monday(day).isoformat(), payload.plan_version, take)
+        return {'extra': saved, **after_extra(store, cat(), payload.date, zone, payload.wants_adjust)}
+
+    @app.delete('/api/extra-logs/{key}')
+    def delete_extra_log(key: str, timezone: str | None = None):
+        record = store.extra(key)
+        today, _, _ = daily_context(None, timezone or record.get('timezone'))
+        return store.delete_extra(key, today.isoformat())
+
     @app.get('/api/meal-logs')
     def meal_logs(date: str | None = None, timezone: str | None = None):
         day, _, _ = daily_context(date, timezone)
-        return store.day_snapshot(day.isoformat(), monday(day).isoformat())['logs']
+        return [r for r in store.day_snapshot(day.isoformat(), monday(day).isoformat())['logs'] if not r.get('extra')]
 
     @app.put('/api/meal-logs')
     def record_meal(payload: MealLogInput):
