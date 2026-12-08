@@ -1,14 +1,17 @@
 """Stage 5a/5b: My dishes. Fake USDA and fake model only; nothing live is called."""
 import json
 import sqlite3
+from pathlib import Path
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app.core import load_catalog, retrieve
-from app.dishes import catalog_view, match_catalog, measure_grams, parse_text, possible_allergens, reviewed_nutrition
-from app.model import ModelError
+from app.dishes import (DishEstimate, LineEstimate, catalog_view, match_catalog, measure_grams, parse_text,
+                        possible_allergens, reviewed_nutrition)
+from app.model import ModelError, parse_model_json
 from app.schemas import Profile
 
 REAL = load_catalog()
@@ -16,6 +19,8 @@ SAVE_FIELDS = ['name', 'quantity', 'unit', 'ingredient_id', 'grams', 'grams_basi
                'nutrition', 'kcal_low', 'kcal_high', 'estimate_100g', 'allergens']
 FRIED_RICE = [{'name': '400 g cooked rice'}, {'name': '4 eggs'}, {'name': '200 g tomato'},
               {'name': '1 tbsp sesame oil'}, {'name': '1/2 tsp salt'}]
+DIAGNOSTIC = Path(__file__).resolve().parents[1] / 'artifacts' / 'v1-estimate-diagnostic-20261208.json'
+VALID_ALLERGENS = {'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy', 'sesame'}
 
 
 class NoModel:
@@ -60,6 +65,30 @@ def make(tmp_path, monkeypatch):
         return TestClient(create_app(catalog=REAL, db_path=tmp_path / 'test.db', model=model or NoModel(),
                                      nutrition_http=usda or EmptyUsda()))
     return build
+
+
+def test_diagnostic_estimates_ignore_non_allergens_without_losing_the_numbers():
+    calls = json.loads(DIAGNOSTIC.read_text(encoding='utf-8'))['calls']
+    parsed = [parse_model_json(call['raw'], DishEstimate) for call in calls]
+
+    assert len(parsed) == 4
+    assert all(result.lines and set(result.lines[0].allergens) <= VALID_ALLERGENS for result in parsed)
+    assert [result.lines[0].allergens for result in parsed] == [['milk'], ['milk'], ['milk'], ['milk']]
+
+
+def test_estimate_allergen_aliases_are_normalized_deduplicated_and_stay_strict():
+    estimate = LineEstimate.model_validate({
+        'index': 0, 'kcal_per_100g_low': 10, 'kcal_per_100g_high': 20,
+        'protein_per_100g': 1, 'carbs_per_100g': 2, 'fat_per_100g': 3, 'typical_grams': 100,
+        'allergens': [' DAIRY ', 'cheese', 'butter', 'cream', 'nuts', 'almond', 'walnut', 'cashew',
+                      'gluten', 'flour', 'bread', 'shrimp', 'crab', 'prawn', 'lobster', 'soybean', 'tofu',
+                      'peanuts', 'eggs', 'fish', 'sesame', 'tea', 'sugar'],
+    })
+
+    assert estimate.allergens == ['milk', 'tree_nut', 'wheat', 'shellfish', 'soy', 'peanut', 'egg', 'fish', 'sesame']
+    assert set(estimate.allergens) <= VALID_ALLERGENS
+    with pytest.raises(ValidationError):
+        LineEstimate.model_validate({**estimate.model_dump(), 'allergens': [123]})
 
 
 def save_body(preview, **extra):

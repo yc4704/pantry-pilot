@@ -16,8 +16,9 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
+from typing import get_args
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from .core import NUTRIENTS
 from .diet import DIET_BLOCKS, DIET_LABELS
@@ -265,6 +266,16 @@ def _scale(per_100g, grams):
 
 # ---------- the pipeline ----------
 
+ESTIMATE_ALLERGEN_ALIASES = {
+    'dairy': 'milk', 'cheese': 'milk', 'butter': 'milk', 'cream': 'milk',
+    'nuts': 'tree_nut', 'almond': 'tree_nut', 'walnut': 'tree_nut', 'cashew': 'tree_nut',
+    'gluten': 'wheat', 'flour': 'wheat', 'bread': 'wheat',
+    'shrimp': 'shellfish', 'crab': 'shellfish', 'prawn': 'shellfish', 'lobster': 'shellfish',
+    'soybean': 'soy', 'tofu': 'soy', 'peanuts': 'peanut', 'eggs': 'egg',
+}
+ESTIMATE_ALLERGENS = set(get_args(Allergen))
+
+
 class LineEstimate(StrictModel):
     """The model's guess for one line, per 100 g, plus the usual weight of the stated amount.
 
@@ -279,6 +290,22 @@ class LineEstimate(StrictModel):
     fat_per_100g: float = Field(ge=0, le=100)
     typical_grams: float = Field(gt=0, le=5000)
     allergens: list[Allergen] = Field(default_factory=list)
+
+    @field_validator('allergens', mode='before')
+    @classmethod
+    def normalize_allergens(cls, value):
+        if not isinstance(value, list):
+            return value
+        normalized = []
+        for item in value:
+            if not isinstance(item, str):
+                normalized.append(item)
+                continue
+            name = item.strip().lower()
+            name = ESTIMATE_ALLERGEN_ALIASES.get(name, name)
+            if name in ESTIMATE_ALLERGENS and name not in normalized:
+                normalized.append(name)
+        return normalized
 
 
 class DishEstimate(StrictModel):
