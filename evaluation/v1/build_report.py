@@ -31,6 +31,12 @@ RETEST = {
     'S44': ('v1-offplan-undo-20261208-retest-01.json', '§13.3 撤销回归'),
     'S45': ('v1-chat-intent-diagnostic-20261208-retest-01.json', 'P1-C 历史故障轮次真实意图验收'),
     'S46': ('v1-chat-custom-dish-20261208-retest-02.json', '§12.8 英文点菜分流修复后复测'),
+    'S47': ('v1-diet-dislikes-20261208-plant-expansion.json', '§8.5–8.6 新目录的饮食覆盖与忌口回归'),
+    'S48': ('v1-scan-suggest-20261208-plant-expansion.json', '§10.1 新目录的英文名称建议回归'),
+    'S49': ('v1-dairy-gap-20261208-plant-expansion.json', '§4.1 新目录下的无奶早餐缺口复测'),
+    'S50': ('v1-dish-priority-20261208-plant-expansion.json', '§12.3 新目录的优先菜谱回归'),
+    'S51': ('v1-replace-list-20261208-plant-expansion.json', '§12.4–12.6 新目录的换餐回归'),
+    'S52': ('v1-adjust-property-20261208-plant-expansion.json', '§13.4 新目录的调整安全回归'),
 }
 
 
@@ -245,31 +251,57 @@ def main():
                       f"{stats['passed']}/{stats['cases']} 通过", '沿用原网格及独立公式对照',
                       '保留取整后的最低值约束。', '通过' if not stats['failed'] else '未达标', 'S33'],
                      'v1 · ' + bmr['code_commit']))
-    if scan_run := retest.get('S34'):
+    for sid in ('S34', 'S48'):
+        if not (scan_run := retest.get(sid)):
+            continue
         stats = scan_run['summary']
         s10.append(td(['§10.1 英文扫描名称回归（确定性算法）', '保持前三命中',
                        f"前三 {stats['top3_hits']}/{stats['cases']}，首位 {stats['top1_hits']}/{stats['cases']}",
-                       '沿用原有 20 条固定输入', '保持。', '通过', 'S34'], 'v1 · ' + scan_run['code_commit']))
-    if plan_run := retest.get('S42'):
+                       '沿用原有 20 条固定输入', '保持。', '通过', sid], 'v1 · ' + scan_run['code_commit']))
+    for sid in ('S42', 'S47'):
+        if not (plan_run := retest.get(sid)):
+            continue
         stats = plan_run['s8_5']['summary']
+        covered = stats['passed'] == stats['runs'] and not stats['group_violations'] and not stats['keyword_violations']
         s8.append(td(['§8.5 饮食类型回归（确定性算法）', '无违规；无解时明确失败',
                       f"{stats['passed']}/{stats['runs']} 生成计划，违规 {stats['group_violations']}，"
-                      f"明确失败 {stats['clear_failures']} 次", '素食与纯素仍有目录覆盖缺口',
-                      '补充经核验的高蛋白菜谱后重测。', '待内容／P2', 'S42'],
+                      f"明确失败 {stats['clear_failures']} 次",
+                      '覆盖 5 类饮食 × 3 个资料。' if covered else '素食与纯素仍有目录覆盖缺口',
+                      '维持现有硬限制。' if covered else '补充经核验的高蛋白菜谱后重测。',
+                      '通过' if covered else '待内容／P2', sid],
                      'v1 · ' + plan_run['code_commit']))
-    if swaps := retest.get('S38'):
+    if dairy_run := retest.get('S49'):
+        cases = {r['case']: r for r in dairy_run['cases']}
+        blocked = cases['D4a']['dishes'][0]['save_status'] == 422
+        milk = sum(c['milk_in_plan'] for c in cases.values())
+        planned = sum(c['plan_passed'] for c in cases.values())
+        d_rows.append(td(['§4.1 扩充无奶早餐后复测（确定性算法）', '新目录补齐覆盖，含奶菜仍受限',
+                          f"周计划 {planned}/{len(cases)}；D4a 保存 {'被拒' if blocked else '未被拒'}；含奶餐 {milk}。",
+                          '沿用原资料与分组。旧 D0/D4 的“计划失败”预期记录在历史结果中。',
+                          '继续核验过敏原与计划范围。', '通过' if blocked and milk == 0 else '未通过', 'S49'],
+                         'v1 · ' + dairy_run['code_commit']))
+    if priority_run := retest.get('S50'):
+        stats = priority_run['summary']
+        s12.append(td(['§12.3 新目录优先菜谱回归（确定性算法）', '合适时排入，超限时排除',
+                       f"{stats['met']}/{stats['scenarios']} 满足预期。合适 {stats['planned_when_fits']}，超限 {stats['dropped_when_breaks']}。",
+                       '扩充目录后的独立结果。', '保持。', '通过', 'S50'], 'v1 · ' + priority_run['code_commit']))
+    for sid in ('S38', 'S51'):
+        if not (swaps := retest.get(sid)):
+            continue
         stats = swaps['s12_4']['summary']
         s12.append(td(['§12.4 换餐排序回归（确定性算法）', '排序正确，过敏／饮食／预算违规为 0',
                        f"排序 {stats['order_ok']}/{stats['calls']}，"
                        f"违规 {stats['allergen_listings']}/{stats['diet_listings']}/{stats['budget_dish_listings']}",
-                       '沿用原脚本和测试资料', '保持。', '通过', 'S38'], 'v1 · ' + swaps['code_commit']))
-    if adjustment := retest.get('S37'):
+                       '沿用原脚本和测试资料', '保持。', '通过', sid], 'v1 · ' + swaps['code_commit']))
+    for sid in ('S37', 'S52'):
+        if not (adjustment := retest.get(sid)):
+            continue
         stats = adjustment['summary']
         s13.append(td(['§13.4 调整安全回归（确定性算法）', '下限守不住或要跳餐时不建议',
                        f"{stats['cases']} 个组合，{stats['proposals']} 个建议，"
                        f"低于热量／蛋白下限 {stats['proposal_below_kcal_min']}/{stats['proposal_below_protein_min']}，"
                        f"跳餐 {stats['proposal_skipped_meal']}，不可行仍建议 {stats['proposal_when_minimums_cannot_hold']}",
-                       '沿用原种子和构造方式', '保持。', '通过', 'S37'], 'v1 · ' + adjustment['code_commit']))
+                       '沿用原种子和构造方式', '保持。', '通过', sid], 'v1 · ' + adjustment['code_commit']))
     if intent_run := retest.get('S32'):
         runs = intent_run['runs']
         parsed = sum(r['turns'][0].get('action') == 'log_extra' for r in runs)
