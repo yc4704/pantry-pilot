@@ -264,6 +264,14 @@ def _scale(per_100g, grams):
     return {k: round(per_100g[k] * grams / 100, 1) for k in NUTRIENTS}
 
 
+def estimate_kcal_range(low, high, digits=1):
+    if round(low, digits) == round(high, digits):
+        midpoint = (low + high) / 2
+        padding = max(midpoint * .1, 10 ** -(digits or 0))
+        low, high = max(0, midpoint - padding), midpoint + padding
+    return round(low, digits), round(high, digits)
+
+
 # ---------- the pipeline ----------
 
 ESTIMATE_ALLERGEN_ALIASES = {
@@ -456,15 +464,17 @@ def apply_estimate(line, per_100g_range, typical_grams, allergens=()):
     if line['per_100g']:
         # Real data, weight unknown: only the weight is a guess, so the range reflects the weight.
         kcal = round(line['per_100g']['kcal'] * grams / 100, 1)
+        low, high = estimate_kcal_range(kcal * .85, kcal * 1.15)
         line.update(source='estimate', nutrition=_scale(line['per_100g'], grams), estimate_100g=None,
-                    kcal_low=round(kcal * .85, 1), kcal_high=round(kcal * 1.15, 1),
+                    kcal_low=low, kcal_high=high,
                     ref=f"{line['ref']} · weight guessed by Avo")
     else:
         r = per_100g_range
         mid = {'kcal': (r['kcal_low'] + r['kcal_high']) / 2, 'protein_g': r['protein_g'], 'carbs_g': r['carbs_g'], 'fat_g': r['fat_g']}
+        low, high = estimate_kcal_range(r['kcal_low'] * grams / 100, r['kcal_high'] * grams / 100)
         line.update(source='estimate', ref='Avo estimate (AI)', nutrition=_scale(mid, grams),
                     estimate_100g={**{k: round(v, 1) for k, v in r.items()}, 'typical_grams': round(typical_grams, 1)},
-                    kcal_low=round(r['kcal_low'] * grams / 100, 1), kcal_high=round(r['kcal_high'] * grams / 100, 1))
+                    kcal_low=low, kcal_high=high)
     if line['allergen_basis'] == 'possible':
         line['allergens'] = sorted(set(line['allergens']) | set(allergens))
 
@@ -528,7 +538,7 @@ def summarize(lines, servings, profile, confirmed=None):
             + (f"; {sum(l['source'] == 'estimate' for l in lines)} {'is' if sum(l['source'] == 'estimate' for l in lines) == 1 else 'are'} Avo's estimate" if has_estimate else '')
             + (f"; {len(missing)} still need{'s' if len(missing) == 1 else ''} numbers" if missing else '') + '.')
     return {'total': {k: round(v, 1) for k, v in total.items()}, 'per_serving': per,
-            'kcal_range_per_serving': [round(low / servings), round(high / servings)] if has_estimate else None,
+            'kcal_range_per_serving': list(estimate_kcal_range(low / servings, high / servings, None)) if has_estimate else None,
             'has_estimate': has_estimate, 'reviewed_lines': reviewed, 'total_lines': len(lines),
             'allergens': allergens, 'possible_allergens': possible_list, 'blocked': blocked,
             'diet_conflicts': {'style': DIET_LABELS.get(style, style), 'lines': diet} if diet else None,
@@ -602,10 +612,11 @@ def build_record(payload, catalog, profile, existing=None):
             if est:
                 mid = {'kcal': (est['kcal_low'] + est['kcal_high']) / 2, **{k: est[k] for k in ('protein_g', 'carbs_g', 'fat_g')}}
                 line['nutrition'] = _scale(mid, line['grams'])
-                line['kcal_low'], line['kcal_high'] = round(est['kcal_low'] * line['grams'] / 100, 1), round(est['kcal_high'] * line['grams'] / 100, 1)
+                line['kcal_low'], line['kcal_high'] = estimate_kcal_range(est['kcal_low'] * line['grams'] / 100, est['kcal_high'] * line['grams'] / 100)
             else:
                 line['nutrition'] = _scale(line['per_100g'], line['grams'])
-                line['kcal_low'], line['kcal_high'] = round(line['nutrition']['kcal'] * .85, 1), round(line['nutrition']['kcal'] * 1.15, 1)
+                kcal = line['nutrition']['kcal']
+                line['kcal_low'], line['kcal_high'] = estimate_kcal_range(kcal * .85, kcal * 1.15)
         elif line['source'] == 'manual':
             if not line['nutrition']:
                 raise ValueError(f'Enter numbers for "{line["name"]}".')

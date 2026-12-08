@@ -131,6 +131,18 @@ def test_estimate_stores_its_range_and_checks_use_the_middle(day):
     assert today(client)['eaten_extras']['kcal'] == 350
 
 
+def test_point_estimate_becomes_a_range_without_changing_logged_calories(day):
+    client, model, _ = day
+    model.estimates = [{'lines': [{'index': 0, 'kcal_per_100g_low': 536, 'kcal_per_100g_high': 536,
+                                 'protein_per_100g': 5, 'carbs_per_100g': 52, 'fat_per_100g': 30,
+                                 'typical_grams': 100, 'allergens': []}]}]
+    draft = preview(client, text='一包薯片')
+    assert draft['source'] == 'estimate'
+    assert (draft['kcal_low'], draft['nutrition']['kcal'], draft['kcal_high']) == (482.4, 536, 589.6)
+    extra = save(client, draft, wants_adjust=False).json()['extra']
+    assert (extra['kcal_low'], extra['nutrition']['kcal'], extra['kcal_high']) == (482.4, 536, 589.6)
+
+
 def test_vague_input_asks_at_most_two_questions(day):
     client, model, _ = day
     assert [n['field'] for n in preview(client, text='pizza')['needs']] == ['amount']
