@@ -2,6 +2,8 @@
 
 ## Current entry point
 
+The [multi-turn and photo follow-up](workflow-and-photo-evaluation-20261208.md) records six real text requests, two rate-limited vision requests, persistence checks and the remaining human-evaluation work. The [review packet](../evaluation/review_pack/README.md) contains blank forms, not completed ratings.
+
 `python -m evaluation.run` regenerates the saved December 8 report and CSV without calling a model. See [the pilot report](evaluation-current-pilot-20261208.md) for 48 recorded trials and their limitations.
 
 For an intentional new study, run `python -m evaluation.run --live --output artifacts/my-new-study.json`. This uses real Flash and FlashX calls and may incur charges. Use an incomplete output file to resume; completed studies are preserved. Compare search-only planning, model selection, and final qualified output separately. The current pilot has 12 search scenarios and 36 application-level model calls, plus any adapter retries.
