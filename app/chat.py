@@ -1,5 +1,6 @@
 """Bounded intent interpretation over reusable tools. No model-controlled writes."""
 import json
+import re
 import uuid
 from datetime import timedelta
 
@@ -12,6 +13,20 @@ from .replacements import replacement
 from .custom_meal import close_match
 from .schemas import Profile
 from .store import Conflict
+
+
+def named_catalog_request(text, recipe_id, catalog):
+    """Recognize a direct request for the catalog dish the model identified."""
+    if not recipe_id:
+        return None
+    recipe = next((r for r in catalog['recipes'] if r['id'] == recipe_id and not r.get('archived')), None)
+    if recipe is None:
+        return None
+    title = recipe['title']
+    prefix = r"(?:can (?:i|we) have|i(?:['’]d| would) like(?: to eat)?|i want(?: to eat)?)"
+    if re.match(rf'^\s*{prefix}\s+(?:(?:the|some)\s+)?{re.escape(title)}(?!\w)', text, re.I):
+        return title
+    return None
 
 
 def quick_action(store, catalog, payload):
@@ -48,8 +63,9 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
         messages = [{'role': 'system', 'content':
             'Interpret the latest user message in this meal-planning conversation. Return a structured intent only. '
             'Supported actions: summary of a dated meal plan; replace ONE meal in an existing approved plan; '
-            'custom_dish when the user wants to eat a particular dish (by name, e.g. "I want tomato egg stir-fry tonight") '
-            'that may not be in the catalog; '
+            'custom_dish when the user asks to eat a dish by name, even if the catalog has it '
+            '(e.g. "Can I have beef and broccoli for lunch?"); replace when they explicitly request a swap '
+            '(e.g. "Swap my lunch with beef and broccoli"); '
             'log_extra for food the user ate, or will eat today, that is not a planned meal (a snack, a coffee, a slice of cake): '
             'set food_name to the food only, keeping words that change its nutrition (size, sugar level, flavour; e.g. '
             '"medium boba milk tea, 30% sugar"), amount to how much as the user said it, including count words and sizes '
@@ -91,11 +107,18 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
     elif action == 'replace' and intent.meal is None:
         action, text = 'clarify', 'Which meal would you like to replace: breakfast, lunch or dinner?'
     elif action == 'replace':
-        proposal = replacement(store, catalog, ReplaceMealInput(date=date, timezone=zone, meal=intent.meal,
-                               recipe_id=intent.recipe_id, plan_version=view['plan_version']), persist=False)
-        text = ('A verified replacement is ready for your review. It has not been saved.' if proposal['replacement_found'] else
-                proposal['search']['reason'] if intent.recipe_id else
-                'No verified replacement was found in the bounded catalog search. Your saved plan is unchanged.')
+        title = named_catalog_request(payload.text, intent.recipe_id, catalog)
+        if title:
+            named_intent = intent.model_copy(update={'action': 'custom_dish', 'dish_name': title})
+            offer_action, offer_text, offer = custom_reply(store, catalog, view, named_intent, date, today)
+            if offer and offer['match']:
+                action, text, custom = offer_action, offer_text, offer
+        if custom is None:
+            proposal = replacement(store, catalog, ReplaceMealInput(date=date, timezone=zone, meal=intent.meal,
+                                   recipe_id=intent.recipe_id, plan_version=view['plan_version']), persist=False)
+            text = ('A verified replacement is ready for your review. It has not been saved.' if proposal['replacement_found'] else
+                    proposal['search']['reason'] if intent.recipe_id else
+                    'No verified replacement was found in the bounded catalog search. Your saved plan is unchanged.')
     elif action == 'log_extra':
         asked = (previous or {}).get('extra_questions', 0) if (previous or {}).get('last_action') == 'log_extra' else 0
         action, text, extra = extra_reply(intent, date, today, payload.timezone or zone, preview_extra, asked)

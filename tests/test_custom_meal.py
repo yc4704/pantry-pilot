@@ -125,6 +125,19 @@ def test_close_existing_dish_is_offered_first(app5c):
     assert model.calls == ['ChatIntent']  # nothing drafted until the user says no
 
 
+def test_named_catalog_request_offers_the_dish_even_if_model_chooses_replace(app5c):
+    client, model, _ = app5c
+    model.intents = [{**intent(None, recipe_id='tomato-egg-rice'), 'action': 'replace'}] * 2
+    offered = chat(client, 'Can I have HowToCook tomato egg rice for dinner?')
+    assert offered['action'] == 'custom_dish'
+    assert offered['custom']['match']['recipe_id'] == 'tomato-egg-rice'
+    assert offered['proposal'] is None
+
+    explicit_swap = chat(client, 'Replace my dinner with HowToCook tomato egg rice')
+    assert explicit_swap['action'] == 'replace'
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
 def test_chat_asks_for_the_meal_and_refuses_past_days(app5c):
     client, model, _ = app5c
     model.intents = [intent('mapo tofu', meal=None), intent('mapo tofu', date='2026-12-01')]
