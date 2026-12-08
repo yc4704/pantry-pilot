@@ -139,4 +139,8 @@ For a live run, get approval for that batch and its request budget. Use the appr
 `--request-budget` and a new `--output` filename. The script pauses between requests, uses temporary
 databases, and disables USDA. The dry-run scores use a mock and are not live acceptance evidence.
 
+For the focused latte intent check, use `python -m evaluation.v1.chat_intent_diagnostic --dry-run`
+first. The live run requires an unused `--output` path and approval for at most four intent requests.
+Estimation stays simulated, so this check does not depend on estimate generation or USDA.
+
 §11.1, §12.1 and §13.1 require the reference CSVs above. §11.3 requires label photos.

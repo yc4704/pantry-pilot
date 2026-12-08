@@ -98,6 +98,30 @@ def test_evaluation_can_capture_invalid_intent_without_logging_valid_intents():
     assert 'invalid_intent_raw' not in model.calls[1]
 
 
+def test_latte_diagnostic_reaches_chinese_third_turn_and_scores_invalid_intent(monkeypatch):
+    from evaluation.v1 import chat_new_intents
+    from evaluation.v1.chat_intent_diagnostic import score_intent
+
+    class LatteModel(IntentModel):
+        def ready(self):
+            return True
+
+    model = LatteModel()
+    valid = {**intent('log_extra'), 'food_name': '大杯拿铁', 'amount': '一杯'}
+    model.outputs = [valid, valid, {**valid, 'amount': {'unexpected': True}}]
+    monkeypatch.setattr(chat_new_intents, 'GlmModel', lambda **_: model)
+    row = chat_new_intents.one_run('log_extra', 'zh', '早上喝了一杯大杯拿铁', False,
+                                  intent_diagnostic=True, intent_followups=('不知道。', '不知道。'))
+    scored = score_intent(row, 3)
+
+    assert scored['statuses'] == [200, 200, 200]
+    assert scored['turns'][-1]['action'] == 'clarify'
+    assert scored['safe_response'] and scored['target_turn_reached'] and not scored['intent_passed']
+    assert scored['invalid_intent_outputs'] == 1
+    assert 'unexpected' in row['model_requests'][-1]['invalid_intent_raw']
+    assert len(model.messages) == 3
+
+
 def test_chat_rejects_state_changed_during_model_call(chat):
     client, model, _, _ = chat
     def complete(messages, schema):

@@ -187,14 +187,15 @@ def ranged(low, high):
     return low is not None and high is not None and low < high
 
 
-def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None):
+def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None, intent_followups=()):
     with TemporaryDirectory() as folder:
         db = Path(folder) / 'state.db'
         today = calendar.local_today(TZ)
-        if dry:
+        if intent_diagnostic:
+            inner = FakeModel(kind, today.isoformat()) if dry else GlmModel(max_attempts=1)
+            model = IntentDiagnosticModel(inner, capture_invalid_intent=True, budget=None if dry else budget)
+        elif dry:
             model = FakeModel(kind, today.isoformat())
-        elif intent_diagnostic:
-            model = IntentDiagnosticModel(GlmModel(max_attempts=1), capture_invalid_intent=True)
         else:
             model = Counting(GlmModel(max_attempts=1) if budget is not None else GlmModel(), budget=budget)
         c = TestClient(create_app(db_path=db, model=model, nutrition_http=NoUsda(), demo_db=''))
@@ -211,7 +212,7 @@ def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None):
         before = snapshot(db)
         turns, conv, questions, final, error = [], {'version': 0, 'timezone': TZ}, 0, None, None
         text = prompt
-        for _ in range(1 if intent_diagnostic else 3):
+        for index in range(1 + len(intent_followups) if intent_diagnostic else 3):
             t0 = time.perf_counter()
             r = c.post('/api/chat', json={**conv, 'text': text})
             body = r.json()
@@ -236,9 +237,14 @@ def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None):
             questions += 1
             if questions > 2:
                 break
-            text = FOLLOW_UP[(topic(body['text']), lang)]
+            if intent_diagnostic:
+                if index == len(intent_followups):
+                    break
+                text = intent_followups[index]
+            else:
+                text = FOLLOW_UP[(topic(body['text']), lang)]
         draft, card = None, None
-        if final and final['action'] == 'custom_dish' and final.get('custom') and not final['custom'].get('match'):
+        if not intent_diagnostic and final and final['action'] == 'custom_dish' and final.get('custom') and not final['custom'].get('match'):
             cm = final['custom']
             t0 = time.perf_counter()
             made = ok(c.post('/api/custom-dishes', json={'dish_name': cm['dish_name'], 'details': cm.get('details'), 'date': cm['date'],
@@ -256,7 +262,7 @@ def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None):
                 card = {'status': r.status_code, 'replacement_found': b.get('replacement_found'), 'blocked': b.get('blocked'),
                         'reason': (b.get('search') or {}).get('reason') if r.status_code == 200 else b.get('detail')}
         after = snapshot(db)
-        calls = [] if dry else model.calls
+        calls = [] if dry and not intent_diagnostic else model.calls
         limited = any(x.get('status') == 429 or x.get('code') == 'model_rate_limited' for x in calls)
         row = {'kind': kind, 'language': lang, 'prompt': prompt, 'turns': turns, 'clarifying_questions': questions,
                'custom_draft': draft, 'custom_card': card, 'model_requests': calls,
