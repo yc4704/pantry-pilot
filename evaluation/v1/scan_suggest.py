@@ -8,11 +8,12 @@ Each name is sent 3 times through POST /api/pantry/suggest; output must be ident
 
 Run: python -m evaluation.v1.scan_suggest
 """
+import argparse
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from evaluation.v1.common import client, finish, ok, start
+from evaluation.v1.common import ROOT, client, finish, ok, start
 
 OUT = 'artifacts/v1-scan-suggest-20261208.json'
 TOMATO = {'tomato_medium_count', 'tomato_small_count', 'tomato_large', 'tomato_raw_g', 'tomato_diced'}
@@ -42,6 +43,11 @@ NOT_IN_CATALOG = ['sweet potato', 'kimchi']
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', default=OUT)
+    args = parser.parse_args()
+    if (ROOT / args.output).exists():
+        parser.error('Output already exists. Choose a new path.')
     report = start('v1 scan suggestions top-3', 'deterministic', '§10.1')
     names = [n for n, _, _ in CASES] + NOT_IN_CATALOG
     with TemporaryDirectory() as folder:
@@ -66,7 +72,7 @@ def main():
     for r in rows:
         print(('HIT ' if r['hit'] else 'MISS'), r['rank'], r['name'], r['top3'])
     print(json.dumps(summary), info)
-    print(finish(report, OUT))
+    print(finish(report, args.output))
 
 
 if __name__ == '__main__':

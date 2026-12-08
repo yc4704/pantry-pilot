@@ -8,8 +8,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import calendar
+from app.core import load_catalog
+from app.custom_meal import close_match
 from app.main import create_app
 from app.model import ModelError
+from app.schemas import Profile
 
 # 4 eggs (≈280 kcal), 200 g tomato (36), 1 tbsp oil (≈124): one dinner of about 440 kcal.
 EGG_DINNER = [
@@ -20,6 +23,25 @@ EGG_DINNER = [
     {'name': 'vegetable oil', 'quantity': 1, 'unit': 'tbsp', 'kcal_per_100g_low': 880, 'kcal_per_100g_high': 888, 'protein_per_100g': 0,
      'carbs_per_100g': 0, 'fat_per_100g': 100, 'typical_grams': 14, 'allergens': []},
 ]
+
+
+@pytest.mark.parametrize(('name', 'expected'), [
+    ('番茄炒蛋', 'cn-tomato-egg-quick-rice'),
+    ('西兰花炒牛肉', 'beef-and-broccoli'),
+    ('牛肉西兰花', 'beef-and-broccoli'),
+])
+def test_chinese_dish_names_match_reviewed_catalog_titles(name, expected):
+    catalog = load_catalog()
+    match = close_match(name, catalog, Profile(), 'dinner')
+    assert match and match['recipe_id'] == expected
+
+
+def test_chinese_partial_names_respect_recipe_filters():
+    catalog = load_catalog()
+    assert close_match('番茄炒蛋', catalog, Profile(allergens=['egg']), 'dinner') is None
+    assert close_match('西兰花炒牛肉', catalog, Profile(diet_style='vegan'), 'dinner') is None
+    assert close_match('麻婆豆腐', catalog, Profile(), 'dinner') is None
+    assert close_match('番茄', catalog, Profile(), 'dinner') is None
 
 
 class ChatModel:

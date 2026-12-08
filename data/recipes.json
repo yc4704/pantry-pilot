@@ -346,6 +346,7 @@
   {
     "id": "beef-and-broccoli",
     "title": "Beef and Broccoli",
+    "title_aliases": ["牛肉西兰花", "西兰花炒牛肉"],
     "source_url": "https://medlineplus.gov/recipes/beef-and-broccoli/",
     "source_servings": 7,
     "minutes": 45,
