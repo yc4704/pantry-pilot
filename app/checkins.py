@@ -15,7 +15,7 @@ def effective_type(profile, day, record):
     return 'rest' if record['result'] == 'rest' else 'training'
 
 
-def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None, past_days=()):
+def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None, past_days=(), accepted=None):
     result = assess(profile, meals, catalog, day_types)
     recorded_days = {}
     for row in week_logs if week_logs is not None else logs:
@@ -55,6 +55,35 @@ def projected_assessment(profile, meals, catalog, day, day_types, logs, week_log
         quality = result['meal_quality']
         quality['violations'] = [v for v in quality['violations'] if keep(v)]
         quality['passed'] = not quality['violations']
+    return apply_accepted(result, meals, accepted)
+
+
+# "Save anyway" (stage 5d): the user may keep a day over or under target. Only these checks, only on that
+# day, and only while that day's meals are exactly what the user accepted; any change re-checks the day.
+ACCEPTABLE = ('calories', 'protein', 'meal_energy')
+
+
+def day_signature(meals, day):
+    rows = [m.model_dump() if hasattr(m, 'model_dump') else m for m in meals]
+    return sorted([r['meal'], r['recipe_id'], r['servings']] for r in rows if r['day'] == day)
+
+
+def accepted_days(meals, accepted):
+    return {int(d) for d, record in (accepted or {}).items() if record.get('meals') == day_signature(meals, int(d))}
+
+
+def apply_accepted(result, meals, accepted):
+    days = accepted_days(meals, accepted)
+    moved = [v for v in result['violations'] if v.get('day') in days and v['code'] in ACCEPTABLE]
+    if moved:
+        result['violations'] = [v for v in result['violations'] if v not in moved]
+        result['passed'] = not result['violations']
+        if result.get('meal_quality'):
+            quality = result['meal_quality']
+            quality['violations'] = [v for v in quality['violations'] if not (v.get('day') in days and v['code'] in ACCEPTABLE)]
+            quality['passed'] = not quality['violations']
+    result['accepted_deviations'] = moved
+    result['off_target_days'] = sorted(days)
     return result
 
 
@@ -75,7 +104,7 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
         recipe = recipes.get(meal.recipe_id)
         domains.append(tuple(p for p in portion_options(recipe, catalog)
                              if 'meal_quality_policy' not in catalog or meal_energy_ok(target, recipe, p, meal.meal)) if recipe else ())
-    before = projected_assessment(profile, original, catalog, day, overrides, logs, week_logs, past_days(plan))
+    before = projected_assessment(profile, original, catalog, day, overrides, logs, week_logs, past_days(plan), plan.get('off_target_days'))
     best, checked, score = original, before, None
     searched = 0
     for portions in product(*domains):
@@ -88,7 +117,7 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
             continue
         replacements = {m.meal: p for m, p in zip(editable, portions)}
         candidate = [m.model_copy(update={'servings': replacements[m.meal]}) if m.day == day and m.meal in replacements else m for m in original]
-        verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan))
+        verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan), plan.get('off_target_days'))
         if not verification['passed']:
             continue
         rank = (sum(m.servings != p for m, p in zip(editable, portions)),
@@ -122,7 +151,7 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
             replacements = {m.meal: (r['id'], p) for m, (r, p) in zip(editable, combination)}
             candidate = [m.model_copy(update={'recipe_id': replacements[m.meal][0], 'servings': replacements[m.meal][1]})
                          if m.day == day and m.meal in replacements else m for m in original]
-            verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan))
+            verification = projected_assessment(profile, candidate, catalog, day, overrides, logs, week_logs, past_days(plan), plan.get('off_target_days'))
             if verification['passed']:
                 best, checked, passed = candidate, verification, True
                 break
@@ -139,7 +168,7 @@ def adjustment(plan, logs, catalog, record, day, zone, week_logs, allow_replacem
             'week_start': plan['week_start'], 'timezone': plan.get('timezone', zone),
             'day_types': overrides, 'adjustment_date': record['date'], 'adjustment_timezone': zone,
             'source_plan_version': plan['version'], 'checkin_id': record['id'], 'logs_snapshot': logs, 'week_logs_snapshot': week_logs,
-            'eaten': eaten, 'projected': checked['projected'], 'assessment': checked,
+            'eaten': eaten, 'projected': checked['projected'], 'assessment': checked, 'off_target_days': plan.get('off_target_days', {}),
             'before_assessment': before, 'status': 'ready_for_review' if passed else 'needs_changes',
             'changes': changes,
             'search': {'combinations': 12000-search_budget[0] if allow_replacement else searched,
@@ -174,8 +203,9 @@ def assess_saved(payload, catalog, week_logs=None):
         day = calendar.parse_date(payload['adjustment_date']).isoweekday() if payload.get('adjustment_date') else 1
         observed = week_logs if week_logs is not None else payload.get('week_logs_snapshot', payload.get('logs_snapshot', []))
         logs = [r for r in observed if calendar.parse_date(r['date']).isoweekday() == day]
-        return projected_assessment(profile, meals, catalog, day, payload.get('day_types'), logs, observed, past_days(payload))
-    return assess(profile, meals, catalog, payload.get('day_types'))
+        return projected_assessment(profile, meals, catalog, day, payload.get('day_types'), logs, observed, past_days(payload),
+                                    payload.get('off_target_days'))
+    return apply_accepted(assess(profile, meals, catalog, payload.get('day_types')), meals, payload.get('off_target_days'))
 
 
 def past_days(plan):

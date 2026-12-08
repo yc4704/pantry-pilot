@@ -113,7 +113,7 @@ def test_snapshot_survives_plan_and_catalog_changes(daily, profile, meals, catal
     assert client.delete('/api/meal-logs?date=2026-12-03&meal=breakfast&plan_version=1').status_code == 409
 
 
-@pytest.mark.parametrize('portion', [0, 0.3, 2, True])
+@pytest.mark.parametrize('portion', [0, 0.3, 1.1, 2.5, 4, True])
 def test_invalid_portions(daily, profile, meals, portion):
     client, _ = daily
     approve(client, profile, meals)

@@ -98,10 +98,12 @@ def test_replace_options_returns_three_distinct_verified(many):
     assert body['current'] == {'recipe_id': 'rice-egg', 'title': 'Test rice and eggs', 'servings': 1,
                                'kcal': 500, 'protein_g': 20}
     ids = [o['recipe_id'] for o in body['options']]
-    assert len(ids) == 3 and len(set(ids)) == 3 and 'rice-egg' not in ids
+    # Stage 5d: every eligible option, not just three.
+    assert len(ids) >= 3 and len(set(ids)) == len(ids) and 'rice-egg' not in ids
     option = body['options'][0]
-    assert set(option) == {'recipe_id', 'title', 'servings', 'kcal', 'protein_g', 'minutes',
-                           'day_kcal', 'day_protein_g', 'estimated_purchase_cost'}
+    assert {'recipe_id', 'title', 'source', 'servings', 'kcal', 'protein_g', 'day_kcal', 'day_protein_g', 'status',
+            'over_kcal', 'under_kcal', 'protein_short', 'disliked', 'minutes', 'pantry_coverage',
+            'estimated_purchase_cost', 'has_estimate'} <= set(option)
     assert option['day_kcal'] == 1500
     # Nothing is persisted.
     assert many.get('/api/plans/latest').json()['version'] == 1
@@ -123,4 +125,4 @@ def test_replace_options_agree_with_replace_meal(many):
         assert proposal['changes'] == [{'day': 4, 'meal': 'dinner', 'recipe_id': 'rice-egg',
                                         'new_recipe_id': option['recipe_id'], 'before': 1, 'after': option['servings']}]
         assert proposal['assessment']['projected']['kcal'] == option['day_kcal']
-        assert proposal['assessment']['estimated_purchase_cost'] == option['estimated_purchase_cost']
+        # Stage 5d: the option's cost is this meal's shortfall against the shelf, not the week's total.

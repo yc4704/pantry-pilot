@@ -7,6 +7,7 @@ import { renderWelcome } from './onboarding.js';
 import { renderMe as renderProfile } from './me.js';
 import { renderDish as renderDishPage } from './dishes.js';
 import { openOtherSheet, setOtherFoodDeps } from './otherfood.js';
+import { FILTERS, GROUP_TITLES, PAGE, initialOpen, defaultPick, recipeEmoji, cardHtml, footerHtml } from './change.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
@@ -20,6 +21,8 @@ const SLOTS = ['breakfast', 'lunch', 'dinner'];
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const DAY_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const PORTIONS = [[1, 'Full'], [0.75, '3/4'], [0.5, '1/2'], [0.25, '1/4']];
+// Ate more than planned (stage 5d follow-up): logged as the real amount, even over target.
+const MORE_PORTIONS = [[1.25, '1¼×'], [1.5, '1½×'], [2, '2×'], [3, '3×']];
 
 const state = {
   catalog: null, recipes: {}, ingredients: {}, policy: {},
@@ -34,7 +37,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const num = (n, d = 0) => (n === null || n === undefined || Number.isNaN(+n)) ? '–'
   : (+n).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const money = n => `$${(+n || 0).toFixed(2)}`;
-const portionLabel = p => (PORTIONS.find(([v]) => v === +p) || [0, `${p}×`])[1];
+const portionLabel = p => ([...PORTIONS, ...MORE_PORTIONS].find(([v]) => v === +p) || [0, `${p}×`])[1];
 const servingsLabel = s => `${num(s, 2)} serving${+s === 1 ? '' : 's'}`;
 const parseDate = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const isoDate = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -370,12 +373,16 @@ const shelfNote = saved => {
 const pantryMap = items => Object.fromEntries((items || []).map(i => [i.ingredient_id, i.quantity]));
 const ateLabel = p => (+p === 1 ? 'Ate it all' : `Ate ${portionLabel(p)}`);
 
-async function renderMeal(slot) {
+// arg is "dinner" for today or "dinner@YYYY-MM-DD" for another day of a saved week (opened from Week).
+async function renderMeal(arg) {
   await ensureCatalog();
-  const [t, pantry] = await Promise.all([api.today(), api.pantry().catch(() => null)]);
-  state.today = t;
+  const [slot, date] = String(arg || '').split('@');
+  const [t, pantry] = await Promise.all([api.today(date || undefined), api.pantry().catch(() => null)]);
+  if (!date) state.today = t;
+  const self = date ? `${slot}@${t.date}` : slot;
+  const backTo = date && !t.editable ? '#/week' : '#/today';
   const m = t.meals?.find(x => x.meal === slot);
-  if (!m) { location.hash = '#/today'; return; }
+  if (!m) { location.hash = backTo; return; }
   const r = state.recipes[m.recipe_id] || {};
   const log = m.log;
   const rule = state.policy[m.recipe_id] || { min: 0.25, max: 4 };
@@ -426,16 +433,19 @@ async function renderMeal(slot) {
   const popover = () => {
     if (pop === 'log') return `<div class="popover" role="dialog" aria-label="How much did you eat?"><p class="ptitle">How much did you eat?</p>
       <div class="portions">${PORTIONS.map(([v, l]) => `<button type="button" data-portion="${v}" aria-pressed="${log?.portion === v}">${l}</button>`).join('')}</div>
+      <p class="small muted" style="margin:10px 0 6px;font-weight:800">More than planned</p>
+      <div class="portions">${MORE_PORTIONS.map(([v, l]) => `<button type="button" data-portion="${v}" aria-pressed="${log?.portion === v}" aria-label="${l} the planned ${servingsLabel(m.servings)}: ${servingsLabel(m.servings * v)}">${l}</button>`).join('')}</div>
+      <p class="small muted" style="margin:6px 0 0">${MORE_PORTIONS.map(([v, l]) => `${l} = ${servingsLabel(m.servings * v)}`).join(' · ')}. Logged as eaten, even if the day goes over.</p>
       ${log ? '<p class="center" style="margin:10px 0 0"><button class="ghost" type="button" id="unlog" style="color:var(--coral)">Remove log</button></p>' : ''}</div>`;
     if (pop === 'servings') return `<div class="popover" role="dialog" aria-label="Planned servings"><p class="ptitle">Planned servings</p>
       <div class="row-between"><div class="stepper"><button type="button" id="minus" aria-label="Fewer servings">−</button><output id="serv">${num(servings, 2)}</output><button type="button" id="plus" aria-label="More servings">+</button></div>
       <button class="pill primary" type="button" id="check-serv" ${servings === m.servings ? 'disabled' : ''}>Check</button></div>
-      <p class="small muted" style="margin:8px 0 0">Reviewed range ${num(rule.min, 2)}–${num(rule.max, 2)}. Avo re-checks today's targets before saving.</p></div>`;
+      <p class="small muted" style="margin:8px 0 0">Reviewed range ${num(rule.min, 2)}–${num(rule.max, 2)}. Avo re-checks the day's targets before saving.</p></div>`;
     return '';
   };
 
   const draw = () => {
-    $view.innerHTML = `<header class="top"><div><button class="back" type="button" id="back">${ICONS.back}Today</button>
+    $view.innerHTML = `<header class="top"><div><button class="back" type="button" id="back">${ICONS.back}${backTo === '#/week' ? 'Week' : 'Today'}</button>
         <p class="kicker" style="margin-top:6px">${esc(longDate(t.date))}${t.day_type ? ' · ' + cap(t.day_type) + ' day' : ''}</p></div></header>
       <section class="card hero"><span class="slot small muted" style="font-weight:800">${cap(slot)}</span>
         <h2 style="font-size:22px;margin-top:2px">${esc(cleanTitle(m.title))}</h2>
@@ -443,18 +453,20 @@ async function renderMeal(slot) {
         <div class="stats"><div><b>${num(m.planned.kcal)}</b><span>kcal</span></div><div><b>${num(m.planned.protein_g)} g</b><span>protein</span></div>
           <div><b>${num(m.planned.carbs_g)} g</b><span>carbs</span></div><div><b>${num(m.planned.fat_g)} g</b><span>fat</span></div></div>
         ${log ? `<p class="small" style="margin:10px 0 0"><b>Eaten:</b> ${portionLabel(log.portion)} · ${num(log.eaten.kcal)} kcal · ${num(log.eaten.protein_g)} g protein</p>` : ''}
-        ${t.editable ? `<div class="actrow">
-          <button type="button" class="act${log ? ' on' : ''}" id="act-log" aria-expanded="${pop === 'log'}">✓ ${log ? ateLabel(log.portion) : 'Log meal'}</button>
+        ${t.off_target && t.off_target.meal === slot ? `<p class="small" style="margin:10px 0 0"><span class="ctag under">Off target by your choice</span> ${esc(t.off_target.reason || '')}</p>` : ''}
+        ${t.changeable ? `<div class="actrow">
+          ${t.editable ? `<button type="button" class="act${log ? ' on' : ''}" id="act-log" aria-expanded="${pop === 'log'}">✓ ${log ? ateLabel(log.portion) : 'Log meal'}</button>` : ''}
           <button type="button" class="act" id="act-serv" aria-expanded="${pop === 'servings'}" ${log ? 'disabled' : ''}>× ${servingsLabel(m.servings)} ▾</button>
           <button type="button" class="act" id="act-swap" ${log ? 'disabled' : ''}>🔄 Swap</button></div>
           ${log ? '<p class="small muted" style="margin:8px 0 0">Already eaten — remove the log to change it.</p>' : ''}${popover()}`
-          : '<p class="small muted" style="margin:10px 0 0">Logging and changes are only open for today.</p>'}
+          : '<p class="small muted" style="margin:10px 0 0">Past days are read-only.</p>'}
+        ${t.changeable && !t.editable ? `<p class="small muted" style="margin:8px 0 0">You can log this meal on ${esc(DAY_LONG[t.day - 1])}. Swapping and servings are open now.</p>` : ''}
       </section>${shelf()}${recipeCard()}`;
     bind();
   };
 
   const bind = () => {
-    document.getElementById('back').onclick = () => { location.hash = '#/today'; };
+    document.getElementById('back').onclick = () => { location.hash = backTo; };
     const toggle = (id, name) => { const b = document.getElementById(id); if (b) b.onclick = () => { pop = pop === name ? null : name; servings = m.servings; draw(); }; };
     toggle('act-log', 'log'); toggle('act-serv', 'servings');
     const swap = document.getElementById('act-swap');
@@ -465,7 +477,7 @@ async function renderMeal(slot) {
       try {
         const saved = await api.logMeal({ date: t.date, meal: slot, portion, plan_version: t.plan_version });
         await renderMeal(slot);
-        toast(`Logged ${slot} · ${portionLabel(portion)}${shelfNote(saved)}`);
+        toast(`Logged ${slot} · ${portionLabel(portion)}${portion > 1 ? ` (${servingsLabel(m.servings * portion)})` : ''}${shelfNote(saved)}`);
       } catch (e) { toastError(e); renderMeal(slot); }
     });
     const unlog = document.getElementById('unlog');
@@ -477,7 +489,7 @@ async function renderMeal(slot) {
     const minus = document.getElementById('minus'); if (minus) minus.onclick = () => step(-0.25);
     const plus = document.getElementById('plus'); if (plus) plus.onclick = () => step(0.25);
     const check = document.getElementById('check-serv');
-    if (check) check.onclick = () => proposeServings(t, m, servings);
+    if (check) check.onclick = () => proposeServings(t, m, servings, self);
     $view.querySelectorAll('[data-step]').forEach(box => box.onchange = () => {
       const i = +box.dataset.step;
       if (box.checked) done.add(i); else done.delete(i);
@@ -487,77 +499,112 @@ async function renderMeal(slot) {
   draw();
 }
 
-// Swap: 3 verified options from the backend; shelf/buy badges use the current pantry and catalog prices.
+// Change meal (stage 5d, PNG 12/13): every eligible dish, ranked into three groups, with a live day footer.
+// t is the day view (today or a future day), m the planned meal. Nothing is saved until Confirm / Save anyway.
 async function openSwapSheet(t, m) {
-  busy('Avo is finding verified swaps…');
-  let res, pantry, profile;
-  try {
-    [res, pantry, profile] = await Promise.all([
-      api.replaceOptions({ date: t.date, meal: m.meal, plan_version: t.plan_version }), api.pantry(), api.profile()]);
-  } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); return; }
-  const have = pantryMap(pantry.items);
-  const prices = profile.profile?.prices || {};
-  const shelfInfo = (recipeId, servings) => {
-    const recipe = state.recipes[recipeId];
-    if (!recipe) return '';
-    const mains = recipe.ingredients.filter(row => !isSpice(state.ingredients[row.ingredient_id]));
-    let short = 0, cost = 0, priced = true;
-    for (const row of mains) {
-      const gap = ingredientAmount(row, servings, recipe) - (have[row.ingredient_id] || 0);
-      if (gap <= 1e-6) continue;
-      short += 1;
-      const price = prices[row.ingredient_id] ?? state.ingredients[row.ingredient_id]?.price_per_unit;
-      if (price === undefined || price === null) priced = false; else cost += gap * price;
-    }
-    return short ? `🛒 Buy ${short}${priced ? ` · ${money(cost)}` : ''}` : `🧺 ${mains.length}/${mains.length} on shelf`;
+  const slot = m.meal;
+  const isToday = t.editable;
+  const dayLabel = isToday ? 'Today' : DAY_LONG[t.day - 1];
+  let query = '', filter = null, res = null, picked = null, seq = 0, timer = null;
+  let open = null;
+  const more = { mine: false, other: false, off: false };
+  const load = async () => {
+    const mine = ++seq;
+    const r = await api.replaceOptions({ date: t.date, meal: slot, plan_version: t.plan_version, query, filter });
+    if (mine !== seq) return false;
+    res = r;
+    if (!open) open = initialOpen(r.groups);
+    else if (!r.groups.mine.length && !r.groups.other.length) open.off = true;  // nothing fits this search: show the rest
+    const all = r.options.map(o => o.recipe_id);
+    if (!picked || !all.includes(picked)) picked = defaultPick(r.groups);
+    return true;
   };
-  const cur = res.current;
-  let picked = null;
-  const label = `${DAY_SHORT[t.day - 1]} ${m.meal}`;
-  const card = o => {
-    const diff = o.kcal - cur.kcal;
-    return `<button type="button" class="swap-opt" data-pick="${esc(o.recipe_id)}" aria-pressed="${picked === o.recipe_id}">
-      <span class="stitle">${esc(cleanTitle(o.title))}</span>
-      <span class="sline"><b>${num(o.kcal)} kcal</b> · ${num(o.protein_g)} g protein <span class="sdiff ${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '+' : diff < 0 ? '−' : '±'}${num(Math.abs(diff))} kcal vs now</span></span>
-      <span class="sline muted">× ${servingsLabel(o.servings)}${o.minutes ? ` · ${num(o.minutes)} min` : ''} · ${shelfInfo(o.recipe_id, o.servings)}</span></button>`;
+  busy('Avo is checking every dish against the day…');
+  try { await load(); } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); return; }
+  const option = () => res.options.find(o => o.recipe_id === picked) || null;
+
+  const listHtml = () => {
+    const body = ['mine', 'other', 'off'].map(g => {
+      const rows = res.groups[g];
+      if (!rows.length) return '';
+      const [icon, title] = GROUP_TITLES[g];
+      const shown = more[g] ? rows : rows.slice(0, PAGE);
+      return `<section class="cgroup${g === 'off' ? ' off' : ''}">
+        <button type="button" class="chead-row" data-group="${g}" aria-expanded="${open[g]}"><span>${icon} ${esc(title)} <span class="muted">(${rows.length})</span></span><span aria-hidden="true">${open[g] ? '▾' : '▸'}</span></button>
+        ${open[g] ? shown.map(o => cardHtml(o, { picked: o.recipe_id === picked, dim: g === 'off', emoji: recipeEmoji(state.recipes[o.recipe_id], state.ingredients), mealName: slot, money })).join('')
+          + (rows.length > shown.length ? `<button type="button" class="ghost cmore" data-more="${g}">Show ${rows.length - shown.length} more ▾</button>` : '') : ''}</section>`;
+    }).join('');
+    const empty = res.options.length ? '' : `<div class="notice warn" style="margin:0">${query || filter ? 'No dishes match this search.' : `No other dish works for this ${slot}.`}</div>`;
+    return `${empty}${body}<p class="center" style="margin:14px 0 6px"><button class="ghost" type="button" id="to-avo">💬 None of these? Tell Avo what you feel like ›</button></p>`;
   };
-  const draw = () => {
-    openSheet(`<h2>Swap ${esc(label)}</h2>
-      <p class="muted small" style="margin:4px 0 12px">Now: ${esc(cleanTitle(cur.title))} · ${num(cur.kcal)} kcal · ${num(cur.protein_g)} g protein. Each option is re-checked against today's targets.</p>
-      ${res.options.length ? `<div class="swap-list">${res.options.map(card).join('')}</div>`
-        : '<div class="notice warn" style="margin:0">No verified swap fits today\'s targets with the current recipes.</div>'}
-      <p class="center" style="margin:14px 0 0"><button class="ghost" type="button" id="to-avo">None of these? Tell Avo what you feel like ›</button></p>
-      <div class="actions"><button class="pill" type="button" id="swap-cancel">Keep my meal</button>
-        ${res.options.length ? `<button class="pill primary" type="button" id="swap-save" ${picked ? '' : 'disabled'}>Confirm &amp; save</button>` : ''}</div>`, sheet => {
-      sheet.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { picked = b.dataset.pick; draw(); });
-      sheet.querySelector('#swap-cancel').onclick = closeSheet;
-      sheet.querySelector('#to-avo').onclick = () => {
-        state.chat.context = { date: t.date, meal: m.meal, label, title: cleanTitle(m.title) };
+
+  openSheet(`<div class="cwrap">
+      <div class="ctop"><div class="row-between"><h2>Change ${esc(isToday ? slot : `${DAY_LONG[t.day - 1]} ${slot}`)}</h2><button class="ghost" type="button" id="change-cancel">Cancel</button></div>
+        <label class="csearch"><span aria-hidden="true">🔍</span><input id="change-q" type="search" placeholder="Search dishes or ingredients" maxlength="80" autocomplete="off"></label>
+        <div class="cfilters">${FILTERS.map(([v, l]) => `<button type="button" class="cfilter" data-filter="${v ?? ''}" aria-pressed="${v === filter}">${esc(l)}</button>`).join('')}</div>
+        <p class="small muted" style="margin:6px 0 0">Now: ${esc(cleanTitle(res.current.title))} · ${num(res.current.kcal)} kcal · ${num(res.current.protein_g)} g protein</p></div>
+      <div class="clist" id="clist"></div>
+      <div id="cfoot-slot"></div></div>`, sheet => {
+    sheet.classList.add('change');
+    const list = sheet.querySelector('#clist'), foot = sheet.querySelector('#cfoot-slot');
+    const drawFoot = () => {
+      foot.innerHTML = footerHtml(res, option(), { dayLabel, mealName: slot });
+      foot.querySelector('#change-save').onclick = save;
+    };
+    const drawList = () => {
+      list.innerHTML = listHtml();
+      list.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { picked = b.dataset.pick; drawList(); drawFoot(); });
+      list.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { open[b.dataset.group] = !open[b.dataset.group]; drawList(); });
+      list.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { more[b.dataset.more] = true; drawList(); });
+      list.querySelector('#to-avo').onclick = () => {
+        state.chat.context = { date: t.date, meal: slot, label: `${DAY_SHORT[t.day - 1]} ${slot}`, title: cleanTitle(m.title) };
         closeSheet();
         location.hash = '#/avo';
       };
-      const save = sheet.querySelector('#swap-save');
-      if (save) save.onclick = async () => {
-        save.disabled = true; save.textContent = 'Saving…';
-        try {
-          const p = await api.replaceMeal({ date: t.date, meal: m.meal, plan_version: t.plan_version, recipe_id: picked });
-          if (!p.replacement_found || !p.assessment?.passed) {
-            closeSheet(); toast('That swap no longer fits today. Your meal is unchanged — try again.', { error: true, ms: 6000 }); return;
-          }
-          const ok = await approveProposal(p);
-          closeSheet();
-          if (ok) { toast(`Saved. ${cap(m.meal)} is now ${cleanTitle(state.recipes[picked]?.title || '')}.`); location.hash = '#/today'; }
-          else route();
-        } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); }
-      };
+    };
+    const refresh = async () => {
+      list.classList.add('loading');
+      try { if (await load()) { drawList(); drawFoot(); } }
+      catch (e) { toastError(e); if (e.conflict) { closeSheet(); route(); } }
+      finally { list.classList.remove('loading'); }
+    };
+    sheet.querySelector('#change-cancel').onclick = closeSheet;
+    sheet.querySelector('#change-q').oninput = e => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { query = e.target.value.trim(); refresh(); }, 250);
+    };
+    sheet.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {
+      filter = b.dataset.filter || null;
+      sheet.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.filter || null) === filter)));
+      refresh();
     });
-  };
-  draw();
+    async function save() {
+      const o = option();
+      if (!o) return;
+      const btn = foot.querySelector('#change-save');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      const anyway = o.status !== 'fits';
+      try {
+        const p = await api.replaceMeal({ date: t.date, meal: slot, plan_version: t.plan_version, recipe_id: o.recipe_id, accept_off_target: anyway });
+        if (!p.replacement_found || !p.assessment?.passed) {
+          toast('That dish no longer works for this day. Your meal is unchanged — pick again.', { error: true, ms: 6000 });
+          await refresh(); return;
+        }
+        const ok = await approveProposal(p);
+        closeSheet();
+        if (ok) {
+          toast(`Saved. ${isToday ? cap(slot) : `${DAY_LONG[t.day - 1]} ${slot}`} is now ${cleanTitle(o.title)}${anyway ? ' · off target by your choice' : ''}.`);
+          renderMeal(isToday ? slot : `${slot}@${t.date}`);
+        } else route();
+      } catch (e) { closeSheet(); toastError(e); if (e.conflict) route(); }
+    }
+    drawList(); drawFoot();
+  });
 }
 
 // Changing servings: rebuild this week's menu with one meal resized, then check it as a manual proposal.
-async function proposeServings(t, m, servings) {
-  busy('Avo is re-checking today…', 'happy');
+async function proposeServings(t, m, servings, back = m.meal) {
+  busy('Avo is re-checking the day…', 'happy');
   try {
     const week = await api.week(t.week_start);
     const plan = week.plan;
@@ -565,7 +612,7 @@ async function proposeServings(t, m, servings) {
     const meals = plan.meals.map(x => (x.day === t.day && x.meal === m.meal) ? { ...x, servings } : x);
     const p = await api.manualPlan({ profile: plan.profile, meals, week_start: plan.week_start, day_types: plan.day_types || undefined });
     p.changes = [{ day: t.day, meal: m.meal, recipe_id: m.recipe_id, before: m.servings, after: servings }];
-    showProposal(p, { title: `Resize ${m.meal}`, onDone: ok => { if (ok) location.hash = '#/today'; } });
+    showProposal(p, { title: `Resize ${t.editable ? m.meal : `${DAY_LONG[t.day - 1]} ${m.meal}`}`, onDone: ok => { if (ok) renderMeal(back); } });
   } catch (e) { closeSheet(); toastError(e); }
 }
 
@@ -604,6 +651,9 @@ async function renderWeek() {
   const firstBad = [...badDays.values()][0] || otherIssues[0]?.message;
   const budget = shown.profile?.budget;
   const estimated = (shown.meals || []).filter(x => state.recipes[x.recipe_id]?.has_estimate).length;
+  // Days the user chose to keep over/under target (5d): not marked red, labelled instead.
+  const chosen = new Set(plan ? (a.off_target_days || []) : []);
+  const chosenNote = day => (plan?.off_target_days || {})[String(day)];
 
   const daysStrip = Array.from({ length: 7 }, (_, i) => {
     const iso = addDays(ws, i);
@@ -615,12 +665,17 @@ async function renderWeek() {
     const d = dayEntry(a, day) || {};
     const meals = (shown.meals || []).filter(x => x.day === day).sort((x, y) => SLOTS.indexOf(x.meal) - SLOTS.indexOf(y.meal));
     const bad = badDays.has(day);
+    const iso = addDays(ws, i);
+    // A saved week's meals open the meal page from today on (swap / servings); past days stay plain text.
+    const link = x => plan && iso >= todayIso ? `#/meal/${x.meal}${iso === todayIso ? '' : `@${iso}`}` : null;
+    const mealText = x => `<b>${cap(x.meal)}</b> · ${state.recipes[x.recipe_id]?.source === 'user' ? '⭐ ' : ''}${esc(recipeTitle(x.recipe_id))} × ${num(x.servings, 2)}${state.recipes[x.recipe_id]?.has_estimate ? ' <span class="badge est">≈ estimate</span>' : ''}`;
     return `<div class="dayrow" id="day-${day}"><button type="button" data-toggle="${day}" aria-expanded="false">
       <span class="dname">${DAY_SHORT[i]}</span>${d.day_type ? `<span class="tag${d.day_type === 'rest' ? ' rest' : ''}">${d.day_type === 'rest' ? 'Rest' : 'Train'}</span>` : ''}
       <span class="dval${bad ? ' bad' : ''}">${num(d.kcal)} / ${num(d.kcal_min)}–${num(d.kcal_max)} kcal<br><span class="small muted">${num(d.protein_g)} / ${num(d.protein_min)} g protein</span></span>
-      ${bad ? ICONS.badSmall : ICONS.okSmall}</button>
-      <div class="daymeals" hidden>${meals.map(x => `<p><b>${cap(x.meal)}</b> · ${state.recipes[x.recipe_id]?.source === 'user' ? '⭐ ' : ''}${esc(recipeTitle(x.recipe_id))} × ${num(x.servings, 2)}${state.recipes[x.recipe_id]?.has_estimate ? ' <span class="badge est">≈ estimate</span>' : ''}</p>`).join('')}
-      ${bad ? `<p style="color:var(--coral)">${esc(tidy(badDays.get(day)))}</p>` : ''}</div></div>`;
+      ${chosen.has(day) ? '<span class="ctag under" title="Off target by your choice">by choice</span>' : bad ? ICONS.badSmall : ICONS.okSmall}</button>
+      <div class="daymeals" hidden>${meals.map(x => link(x) ? `<a class="wmeal" href="${link(x)}">${mealText(x)}<span aria-hidden="true">›</span></a>` : `<p>${mealText(x)}</p>`).join('')}
+      ${bad ? `<p style="color:var(--coral)">${esc(tidy(badDays.get(day)))}</p>` : ''}
+      ${chosen.has(day) ? `<p class="small"><span class="ctag under">Off target by your choice</span> ${esc(chosenNote(day)?.reason || '')}</p>` : ''}</div></div>`;
   }).join('');
 
   $view.innerHTML = `${head}<div class="days" role="list">${daysStrip}</div>
@@ -1348,7 +1403,7 @@ async function route() {
   if (name !== 'welcome' && await firstOpenRedirect()) return;
   const page = ROUTES[name] ? name : 'today';
   document.body.classList.toggle('onboarding', page === 'welcome');
-  drawNav(page === 'meal' ? 'today' : page === 'dish' ? 'me' : page === 'avo' ? '' : page);
+  drawNav(page === 'meal' ? (String(arg || '').includes('@') ? 'week' : 'today') : page === 'dish' ? 'me' : page === 'avo' ? '' : page);
   $fab.hidden = page === 'avo' || page === 'welcome';
   try { await ROUTES[page](arg); }
   catch (e) { console.error(e); errorCard(e, route); }

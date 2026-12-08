@@ -26,7 +26,7 @@ from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, Dis
 from .dishes import now as dish_now, preview as preview_dish, build_record, changes_planning, catalog_view, reviewed_nutrition, USER_PREFIX
 from .chat import respond, quick_action
 from .replacements import replacement, replacement_options
-from .checkins import post_checkin, assess_saved
+from .checkins import post_checkin, assess_saved, apply_accepted
 from .calendar import plan_calendar, monday
 from .daily import today_view, put_log, remaining_groceries, context as daily_context
 from .store import Store, Conflict
@@ -251,8 +251,13 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.post('/api/proposals/manual')
     def manual(payload: PlanInput):
-        result = assess(payload.profile, payload.meals, cat(), payload.day_types)
-        return store.create({**payload.model_dump(), **plan_calendar(payload.week_start, payload.timezone), 'assessment': result, 'mode': 'manual',
+        dates = plan_calendar(payload.week_start, payload.timezone)
+        current = store.day_snapshot(dates['week_start'], dates['week_start'])['plan'] if dates.get('week_start') else None
+        accepted = (current or {}).get('off_target_days') or {}
+        # Days the user chose to keep off target stay accepted only while that day's meals are unchanged.
+        result = apply_accepted(assess(payload.profile, payload.meals, cat(), payload.day_types), payload.meals, accepted)
+        kept = {d: r for d, r in accepted.items() if int(d) in result['off_target_days']}
+        return store.create({**payload.model_dump(), **dates, 'assessment': result, 'mode': 'manual', 'off_target_days': kept,
             'model': None, 'trace': [], 'status': 'ready_for_review' if result['passed'] else 'needs_changes'})
 
     @app.post('/api/proposals')

@@ -154,6 +154,8 @@ class Store:
             if current:
                 from .replacements import protect_slots
                 protect_slots(current, payload, logs)
+                # "Save anyway" days travel with every later change; a day whose meals change is re-checked.
+                payload.setdefault('off_target_days', current.get('off_target_days', {}))
             if validate is not None:
                 payload['assessment'] = validate(payload, logs)
             if not payload['assessment']['passed']:

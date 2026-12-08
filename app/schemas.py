@@ -221,6 +221,11 @@ class Approval(StrictModel):
     confirm: Literal[True]
 
 
+# Share of the planned meal actually eaten. Above 1 records eating more than planned: the log is the
+# real record, so it may push the day over target (shown, never blocked). Planning ranges are unchanged.
+LOG_PORTIONS = (0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3)
+
+
 class MealLogInput(StrictModel):
     date: str
     meal: Literal['breakfast', 'lunch', 'dinner']
@@ -231,8 +236,8 @@ class MealLogInput(StrictModel):
     @field_validator('portion', mode='before')
     @classmethod
     def portion_choice(cls, value):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or value not in (0.25, 0.5, 0.75, 1):
-            raise ValueError('portion must be 0.25, 0.5, 0.75 or 1 of the planned meal.')
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value not in LOG_PORTIONS:
+            raise ValueError('portion must be 0.25, 0.5, 0.75 or 1 of the planned meal, or 1.25, 1.5, 2 or 3 when you ate more.')
         return value
 
     @field_validator('date')
@@ -273,6 +278,7 @@ class ReplaceMealInput(CalendarInput):
     meal: Literal['breakfast', 'lunch', 'dinner']
     plan_version: int = Field(ge=1, strict=True)
     recipe_id: str | None = Field(default=None, min_length=1, max_length=120)
+    accept_off_target: bool = False   # "Save anyway": the user chose a dish over or under this day's target
 
     @field_validator('date')
     @classmethod
@@ -282,8 +288,11 @@ class ReplaceMealInput(CalendarInput):
 
 
 class ReplaceOptionsInput(ReplaceMealInput):
-    """Same request as replace-meal, without choosing a recipe."""
+    """Same request as replace-meal, without choosing a recipe; optional search and filter."""
     recipe_id: None = None
+    accept_off_target: Literal[False] = False
+    query: str | None = Field(default=None, max_length=80)
+    filter: Literal['mine', 'quick', 'on_shelf'] | None = None
 
 
 class ChatInput(StrictModel):

@@ -152,7 +152,7 @@ def today_view(store, catalog, date=None, timezone=None):
               'plan_status': 'none', 'plan_version': None, 'proposal_id': None,
               'day_type': None, 'day_type_source': None, 'targets': None, 'planned': None,
               'eaten': None, 'projected': None, 'meals': [], 'violations': [], 'plan_violations': [], 'checkin': None,
-              'editable': False}
+              'editable': False, 'changeable': False}
     if plan is None:
         result['plan_status'] = 'draft' if snapshot['draft_id'] else ('undated' if snapshot['undated'] else 'none')
         result['proposal_id'] = snapshot['draft_id']
@@ -166,7 +166,8 @@ def today_view(store, catalog, date=None, timezone=None):
     targets = profile.targets_for(day.isoweekday(), overrides)
     parsed = [Meal(**m) for m in plan['meals']]
     planned_assessment = assess(profile, parsed, catalog, overrides)
-    assessment = projected_assessment(profile, parsed, catalog, day.isoweekday(), overrides, snapshot['logs'], snapshot['week_logs'])
+    assessment = projected_assessment(profile, parsed, catalog, day.isoweekday(), overrides, snapshot['logs'], snapshot['week_logs'],
+                                     accepted=plan.get('off_target_days'))
     recipes = {r['id']: r for r in catalog['recipes']}
     logs = {row['meal']: row for row in snapshot['logs']}
     meals = []
@@ -180,6 +181,7 @@ def today_view(store, catalog, date=None, timezone=None):
                       'planned': nutrition(recipe, meal['servings']) if recipe else None,
                       'log': recorded, 'eaten': recorded['eaten'] if recorded else None})
     result.update(plan_status='approved', plan_version=plan['version'], editable=editable,
+                  changeable=day >= calendar.local_today(zone),
                   day_type=profile.day_type(day.isoweekday(), overrides),
                   day_type_source='checkin' if checkin else ('approved_override' if str(day.isoweekday()) in overrides else 'profile'),
                   checkin=checkin, projected=assessment['projected'],
@@ -188,5 +190,6 @@ def today_view(store, catalog, date=None, timezone=None):
                   eaten={key: round(sum(row['eaten'][key] for row in logs.values()), 4) for key in NUTRIENTS},
                   meals=meals,
                   violations=[v for v in assessment['violations'] if v.get('day') == day.isoweekday()],
+                  off_target=(plan.get('off_target_days') or {}).get(str(day.isoweekday())) if day.isoweekday() in assessment['off_target_days'] else None,
                   plan_violations=[v for v in assessment['violations'] if 'day' not in v])
     return result

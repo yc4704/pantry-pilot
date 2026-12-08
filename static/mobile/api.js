@@ -106,13 +106,13 @@ export const api = {
     request('POST', '/api/proposals', { body: { profile, week_start, ...tz } }),
   manualPlan: ({ profile, meals, week_start, day_types }) =>
     request('POST', '/api/proposals/manual', { body: { profile, meals, week_start, day_types, ...tz } }),
-  replaceMeal: ({ date, meal, plan_version, recipe_id }) =>
-    request('POST', '/api/proposals/replace-meal', { body: { date, meal, plan_version, recipe_id, ...tz } }),
+  replaceMeal: ({ date, meal, plan_version, recipe_id, accept_off_target = false }) =>
+    request('POST', '/api/proposals/replace-meal', { body: { date, meal, plan_version, recipe_id, accept_off_target, ...tz } }),
   proposal: (id) => request('GET', `/api/proposals/${encodeURIComponent(id)}`),
   approve: (id) => request('POST', `/api/proposals/${encodeURIComponent(id)}/approve`, { body: { confirm: true } }),
 
-  replaceOptions: ({ date, meal, plan_version }) =>
-    request('POST', '/api/proposals/replace-options', { body: { date, meal, plan_version, ...tz } }),
+  replaceOptions: ({ date, meal, plan_version, query = '', filter = null }) =>
+    request('POST', '/api/proposals/replace-options', { body: { date, meal, plan_version, query, filter, ...tz } }),
 
   // Kitchen: remaining-week groceries against the current pantry, and the pantry itself.
   groceries: (week_start) => request('GET', '/api/groceries', { query: { week_start, ...tz } }),
