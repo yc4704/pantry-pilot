@@ -50,10 +50,9 @@ def _day(base, factor, profile, deficit_allowed):
     midpoint = tdee + adjustment
     # Never below basal needs: the bottom of the range (midpoint - 150) stays at or above BMR.
     floor = base + HALF_RANGE
-    floored = midpoint < floor
-    midpoint = max(midpoint, floor)
-    if floored:  # round up, so rounding to 10 can't pull the bottom of the range under BMR
-        midpoint = math.ceil(midpoint / 10) * 10
+    floor_midpoint = math.ceil(base / 10) * 10 + HALF_RANGE
+    floored = _round(midpoint - HALF_RANGE, 10) < base
+    midpoint = floor_midpoint if floored else max(midpoint, floor)
     low = max(_round(midpoint - HALF_RANGE, 10), KCAL_LIMITS[0])
     high = min(_round(midpoint + HALF_RANGE, 10), KCAL_LIMITS[1])
     limit_capped = low > KCAL_MIN_CAP

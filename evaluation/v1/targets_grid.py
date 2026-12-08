@@ -6,6 +6,7 @@ app.targets.compute_targets directly (same code path, 1 HTTP spot check per 500 
 
 Run: python -m evaluation.v1.targets_grid
 """
+import argparse
 import itertools
 import json
 from pathlib import Path
@@ -13,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 from app.schemas import Profile
 from app.targets import compute_targets
-from evaluation.v1.common import client, finish, ok, start
+from evaluation.v1.common import ROOT, client, finish, ok, start
 
 OUT = 'artifacts/v1-targets-grid-20261208.json'
 REFERENCE = {'height_cm': 175, 'weight_kg': 72, 'age': 23, 'sex': 'male', 'goal': 'lose_fat', 'pace': 'standard',
@@ -74,6 +75,11 @@ def check(inputs, result):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', default=OUT)
+    args = parser.parse_args()
+    if (ROOT / args.output).exists():
+        parser.error('Output already exists. Choose a new path.')
     report = start('v1 auto targets: reference and edge grid', 'deterministic', '§8.1–8.2')
     with TemporaryDirectory() as folder:
         c = client(Path(folder) / 'eval.db')
@@ -133,7 +139,7 @@ def main():
     print(json.dumps({k: v for k, v in report['grid'].items() if k not in ('axes', 'failures')}, ensure_ascii=False))
     if failures:
         print(json.dumps(failures[:3], ensure_ascii=False))
-    print(finish(report, OUT))
+    print(finish(report, args.output))
 
 
 if __name__ == '__main__':

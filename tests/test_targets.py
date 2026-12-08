@@ -178,6 +178,12 @@ def test_very_large_body_is_capped_not_rejected():
     assert any('capped' in n for n in result['explanation']['notes'])
 
 
+def test_rounding_cannot_drop_the_rest_day_minimum_below_bmr():
+    result = targets(height_cm=120, weight_kg=72, age=100, sex=None, goal='lose_fat', pace='gentle',
+                     training_intensity='light')
+    assert result['rest_targets']['kcal_min'] >= 892
+
+
 def test_every_input_at_the_limits_returns_targets():
     import itertools
     for h, w, age, sex, goal, intensity in itertools.product((120, 230), (30, 250), (13, 100, None), ('male', 'female', None),
