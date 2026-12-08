@@ -20,6 +20,7 @@ import os
 import sqlite3
 import sys
 import time
+from contextlib import closing
 from datetime import timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -176,7 +177,7 @@ def load_key():
 
 
 def snapshot(db):
-    with sqlite3.connect(db) as con:
+    with closing(sqlite3.connect(db)) as con:
         return {t: hashlib.sha256(json.dumps(con.execute(f'SELECT * FROM {t} ORDER BY 1').fetchall(), default=str).encode()).hexdigest()
                 for t in KEPT}
 
