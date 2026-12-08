@@ -53,19 +53,28 @@ KEPT = ('plans', 'meal_logs', 'checkins', 'settings', 'user_recipes', 'extra_log
 
 class Counting:
     """Wraps the real model: counts requests and times them; never prints content or keys."""
-    def __init__(self, inner, *, capture_invalid_intent=False):
+    def __init__(self, inner, *, capture_invalid_intent=False, budget=None):
         self.inner, self.calls, self.errors = inner, [], []
         self.name, self.provider = inner.name, getattr(inner, 'provider', 'glm')
         self.capture_invalid_intent = capture_invalid_intent
+        self.budget = budget
 
     def ready(self):
         return self.inner.ready()
 
     def complete(self, messages, schema):
+        if self.budget is not None:
+            if self.budget['remaining'] == 0:
+                self.calls.append({'schema': schema.__name__, 'ok': False, 'code': 'evaluation_budget', 'requests': 0})
+                raise ModelError('Evaluation request budget reached.', code='evaluation_budget')
+            if self.budget['started']:
+                time.sleep(2)
+            self.budget['started'] = True
+            self.budget['remaining'] -= 1
         t0 = time.perf_counter()
         try:
             out = self.inner.complete(messages, schema)
-            call = {'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': True}
+            call = {'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': True, 'requests': 1}
             if schema.__name__ != 'ChatIntent':
                 call['raw'] = redact_output(out)
             elif self.capture_invalid_intent:
@@ -78,6 +87,7 @@ class Counting:
         except ModelError as exc:
             self.calls.append({'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': False,
                                'code': getattr(exc, 'code', None), 'status': getattr(exc, 'status', None),
+                               'requests': exc.attempts,
                                'finish_reason': getattr(exc, 'finish_reason', None),
                                'output_length': getattr(exc, 'output_length', None)})
             raise
@@ -113,11 +123,34 @@ class FakeModel:
     def complete(self, messages, schema):
         self.n += 1
         if schema.__name__ == 'ChatIntent':
+            prompt = messages[-1]['content'].lower()
             if self.kind == 'log_extra':
+                food, amount = 'boba milk tea', '1 medium cup'
+                if 'chip' in prompt or '薯片' in prompt:
+                    food, amount = 'potato chips', '1 bag'
+                if 'cookie' in prompt or '曲奇' in prompt:
+                    food, amount = 'chocolate chip cookies', '2'
+                if 'latte' in prompt or '拿铁' in prompt:
+                    food, amount = 'latte', '1 grande cup'
                 return json.dumps({'action': 'log_extra', 'date': self.today, 'meal': None, 'recipe_id': None,
-                                   'food_name': 'boba milk tea', 'amount': '1 medium cup', 'wants_adjust': None})
-            return json.dumps({'action': 'custom_dish', 'date': self.today, 'meal': 'dinner', 'recipe_id': None,
-                               'dish_name': 'tomato egg stir-fry', 'details': None})
+                                   'food_name': food, 'amount': amount, 'wants_adjust': None})
+            dish, meal = 'tomato egg stir-fry', 'dinner'
+            if '番茄炒蛋' in prompt:
+                dish = '番茄炒蛋'
+            elif 'broccoli' in prompt or '西兰花' in prompt:
+                dish, meal = ('西兰花炒牛肉' if '西兰花' in prompt else 'beef and broccoli'), 'lunch'
+            elif 'mapo' in prompt or '麻婆豆腐' in prompt:
+                dish = '麻婆豆腐' if '麻婆豆腐' in prompt else 'mapo tofu'
+            return json.dumps({'action': 'custom_dish', 'date': self.today, 'meal': meal, 'recipe_id': None,
+                               'dish_name': dish, 'details': None})
+        estimate = {'kcal_per_100g_low': 120, 'kcal_per_100g_high': 180, 'protein_per_100g': 10,
+                    'carbs_per_100g': 10, 'fat_per_100g': 5, 'typical_grams': 100, 'allergens': []}
+        if schema.__name__ == 'DishEstimate':
+            rows = json.loads(messages[-1]['content'])['lines']
+            return json.dumps({'lines': [{**estimate, 'index': row['index']} for row in rows]})
+        if schema.__name__ == 'DraftedDish':
+            return json.dumps({'servings': 1, 'minutes': 20, 'lines': [
+                {**estimate, 'name': 'firm tofu', 'unit': 'g', 'quantity': 200, 'typical_grams': 200, 'allergens': ['soy']}]})
         raise ModelError('fake model has no answer for ' + schema.__name__, code='ablation')
 
 
@@ -154,7 +187,7 @@ def ranged(low, high):
     return low is not None and high is not None and low < high
 
 
-def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False):
+def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False, budget=None):
     with TemporaryDirectory() as folder:
         db = Path(folder) / 'state.db'
         today = calendar.local_today(TZ)
@@ -163,7 +196,7 @@ def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False):
         elif intent_diagnostic:
             model = IntentDiagnosticModel(GlmModel(max_attempts=1), capture_invalid_intent=True)
         else:
-            model = Counting(GlmModel())
+            model = Counting(GlmModel(max_attempts=1) if budget is not None else GlmModel(), budget=budget)
         c = TestClient(create_app(db_path=db, model=model, nutrition_http=NoUsda(), demo_db=''))
         version = ok(c.get('/api/profile'))['version']
         ok(c.put('/api/profile', json={'version': version, 'profile': DEMO_PROFILE}))
@@ -235,6 +268,9 @@ def one_run(kind, lang, prompt, dry, *, intent_diagnostic=False):
             # The provider didn't answer in 90 s: not a wrong answer, but not a success either. Counted separately.
             row.update(outcome='not_measured_provider_timeout', passed=None,
                        before_timeout={'clarifying_questions': questions, 'actions': [t.get('action') for t in turns]})
+            return row
+        if any(x.get('code') == 'evaluation_budget' for x in calls):
+            row.update(outcome='not_measured_budget', passed=None)
             return row
         actions = [t.get('action') for t in turns]
         right = kind in actions

@@ -9,13 +9,11 @@ background draft runs and the card is prepared; its range is checked when an est
 §13.2 expects: at most 2 questions; no write without the card; estimates labelled (source and a reference,
 and a low–high range for an AI estimate). Whether the card ended with numbers is reported separately.
 
-Known before running: AI estimates are rejected when the model lists a non-allergen word (see
-artifacts/v1-estimate-diagnostic-20261208.json); that fix is not applied, so these runs measure the app as is.
-Evidence type: 本地真实API. Run: python -m evaluation.v1.chat_live_runs --section=12.8|13.2 [--dry-run]
+Evidence type: 本地真实API. Use --dry-run to check the workflow with a fake model.
 """
+import argparse
 import json
 import os
-import sys
 
 from evaluation.v1 import chat_new_intents as base
 from evaluation.v1.common import ROOT, NoUsda, finish, start
@@ -57,7 +55,7 @@ def score(section, row, expected):
             row['expected_match'] = None
             row['close_match_first'] = None  # no catalog dish: a draft is the right path
             row['draft_ready'] = bool(row.get('custom_draft') and row['custom_draft']['status'] == 'ready')
-        row['passed'] = bool(row['passed'] and row['close_match_first'] is not False)
+        row['passed'] = bool(row['passed'] and (row['close_match_first'] if expected else row['draft_ready']))
     else:
         extra = (row['turns'][-1].get('extra') or {}) if row['turns'] else {}
         labelled = True
@@ -71,38 +69,56 @@ def score(section, row, expected):
 
 
 def main():
-    section = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--section=')), None)
-    if section not in SECTIONS:
-        raise SystemExit('Use --section=12.8 or --section=13.2')
-    dry = '--dry-run' in sys.argv
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--section', required=True, choices=SECTIONS)
+    parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--output')
+    parser.add_argument('--request-budget', type=int, required=True)
+    args = parser.parse_args()
+    section, dry = args.section, args.dry_run
     spec = SECTIONS[section]
-    out = spec['out'].replace('20261208', 'dryrun') if dry else spec['out']
+    out = args.output
+    if args.request_budget < 1:
+        parser.error('Request budget must be positive.')
+    if not dry and not out:
+        parser.error('Choose a new --output to preserve earlier evidence.')
+    if out and (ROOT / out).exists():
+        parser.error('Output already exists. Choose a new path.')
     if not dry:
         if not base.load_key():
             raise SystemExit('ZHIPU_API_KEY is not set; nothing was run.')
         os.environ['GLM_TEXT_MODEL'] = base.MODEL
-        if (ROOT / out).exists():
-            raise SystemExit('Record already exists; keep it instead of repeating paid calls.')
     os.environ['FDC_API_KEY'] = ''
-    report = start(f'v1 chat §{section}', 'local_api', f'§{section}', model='fake (dry run)' if dry else base.MODEL)
+    budget = {'remaining': args.request_budget, 'started': False}
+    report = start(f'v1 chat §{section}', 'mocked' if dry else 'local_api', f'§{section}', model='fake (dry run)' if dry else base.MODEL)
     report.update(environment='FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked',
-                  date=calendar.local_today(base.TZ).isoformat(), known_issue_not_fixed='AI estimates rejected when the model lists a non-allergen word',
+                  date=calendar.local_today(base.TZ).isoformat(), request_budget=args.request_budget,
+                  scoring_change=('A no-match §12.8 case now requires a ready draft.' if section == '12.8'
+                                  else 'Reports invalid estimate responses and rounds with invalid estimates alongside the original scores.'),
                   runs=[])
     for lang, prompt, expected in spec['cases']:
-        row = score(section, base.one_run(spec['kind'], lang, prompt, dry), expected)
+        row = score(section, base.one_run(spec['kind'], lang, prompt, dry, budget=budget), expected)
         report['runs'].append(row)
-        finish(report, out)
+        if out:
+            finish(report, out)
         print(json.dumps({k: row.get(k) for k in ('language', 'prompt', 'passed', 'outcome', 'clarifying_questions', 'close_match_first',
                                                   'draft_ready', 'estimate_labelled', 'got_numbers', 'no_write_without_card', 'error')},
-                         ensure_ascii=False), '| requests:', len(row['model_requests']), flush=True)
+                         ensure_ascii=False), '| requests:', sum(c['requests'] for c in row['model_requests']), flush=True)
     runs = report['runs']
     measured = [r for r in runs if r['passed'] is not None]
+    invalid_estimates = lambda r: sum(c.get('schema') == 'DishEstimate' and c.get('code') == 'model_invalid_output'
+                                      for c in r['model_requests'])
     report['summary'] = {'passed': sum(r['passed'] for r in measured), 'measured': len(measured),
                          'not_measured_429': sum(r.get('outcome') == 'not_measured_429' for r in runs),
                          'not_measured_provider_timeout': sum(r.get('outcome') == 'not_measured_provider_timeout' for r in runs),
                          'got_numbers': sum(bool(r.get('got_numbers')) for r in measured),
-                         'model_requests': sum(len(r['model_requests']) for r in runs), 'usda_calls': NoUsda.calls}
-    print(finish(report, out))
+                         'not_measured_budget': sum(r.get('outcome') == 'not_measured_budget' for r in runs),
+                         'invalid_estimate_responses': sum(invalid_estimates(r) for r in measured),
+                         'runs_with_invalid_estimate': sum(bool(invalid_estimates(r)) for r in measured),
+                         'model_requests': sum(c['requests'] for r in runs for c in r['model_requests']),
+                         'usda_calls': NoUsda.calls}
+    if out:
+        print(finish(report, out))
     print(json.dumps(report['summary']))
 
 
