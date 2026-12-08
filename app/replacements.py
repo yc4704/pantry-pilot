@@ -53,8 +53,9 @@ def _context(store, catalog, payload):
     current_logs = [r for r in logs if r['date'] == payload.date]
 
     def verify(meals, accepted=None):
+        # One meal on old.day changes: other logged days' totals (today, when old.day is later) are carried, not re-judged.
         return projected_assessment(profile, meals, catalog, old.day, plan.get('day_types'), current_logs, logs, past_days(plan),
-                                    plan.get('off_target_days') if accepted is None else accepted)
+                                    plan.get('off_target_days') if accepted is None else accepted, carry_other_days=True)
     return {'week': week, 'zone': zone, 'snapshot': snapshot, 'plan': plan, 'logs': logs, 'original': original,
             'old': old, 'profile': profile, 'verify': verify, 'current_logs': current_logs, 'date': payload.date}
 

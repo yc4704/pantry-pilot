@@ -17,7 +17,9 @@ DEFICIT_CAP = 500
 HALF_RANGE = 150
 PROTEIN_PER_KG = {'lose_fat': 2.0, 'build_muscle': 1.8, 'maintain': 1.6, 'tone_up': 2.0}
 PROTEIN_LIMITS = (60, 220)
-KCAL_LIMITS = (500, 6000)  # DayTargets bounds
+KCAL_LIMITS = (500, 6000)  # DayTargets bounds for kcal_max
+KCAL_MIN_CAP = 5000        # DayTargets bound for kcal_min (always above any BMR the input limits allow)
+CAP_NOTE = 'Your estimate is above what this app plans for, so it was capped. Please check targets with a doctor or dietitian.'
 NOTE = 'A starting estimate, not medical advice.'
 CHECK_NOTE = 'Please check calorie goals with a doctor or dietitian.'
 
@@ -54,9 +56,11 @@ def _day(base, factor, profile, deficit_allowed):
         midpoint = math.ceil(midpoint / 10) * 10
     low = max(_round(midpoint - HALF_RANGE, 10), KCAL_LIMITS[0])
     high = min(_round(midpoint + HALF_RANGE, 10), KCAL_LIMITS[1])
-    low = min(low, high)
+    limit_capped = low > KCAL_MIN_CAP
+    low = min(low, KCAL_MIN_CAP, high)
     return (low, high), {'factor': factor, 'tdee': round(tdee), 'adjustment_kcal': round(adjustment),
-                         'adjustment_capped': capped, 'bmr_floor_applied': floored, 'midpoint': round(midpoint)}
+                         'adjustment_capped': capped, 'bmr_floor_applied': floored, 'midpoint': round(midpoint),
+                         'limit_capped': limit_capped}
 
 
 def compute_targets(profile):
@@ -88,6 +92,8 @@ def compute_targets(profile):
                      'Fat-loss pacing is not offered under 18.'))
     elif 'health_flags' in no_deficit:
         notes.append(CHECK_NOTE)
+    if training_info['limit_capped'] or rest_info['limit_capped']:
+        notes.append(CAP_NOTE)
     return {
         'training_targets': DayTargets(kcal_min=training[0], kcal_max=training[1], protein_min=protein).model_dump(),
         'rest_targets': DayTargets(kcal_min=rest[0], kcal_max=rest[1], protein_min=protein).model_dump(),

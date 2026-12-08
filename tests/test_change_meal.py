@@ -221,3 +221,22 @@ def test_log_more_than_planned_is_recorded_even_over_target(app5d):
     assert p['replacement_found'] and p['assessment']['passed']
     # Back to the planned amount.
     assert client.put('/api/meal-logs', json=req(meal='breakfast', portion=1, plan_version=1)).json()['eaten']['kcal'] == 500
+
+
+def test_off_target_today_does_not_lock_later_days(app5d):
+    client, _ = app5d
+    # Today (Thursday) ends under target: dinner logged at a quarter, 1125 kcal < 1400.
+    assert client.put('/api/meal-logs', json=req(meal='dinner', portion=0.25)).status_code == 200
+    later = options(client, date='2026-12-05')
+    assert later['options'] and any(o['status'] == 'fits' for o in later['options'])
+    r = client.post('/api/proposals/replace-meal', json=req(date='2026-12-05', recipe_id='fit-a'))
+    assert r.status_code == 200, r.text
+    p = r.json()
+    assert p['replacement_found'] and p['status'] == 'ready_for_review'
+    # Today's shortfall is reported as carried, never hidden or counted against Saturday.
+    carried = p['assessment']['carried_deviations']
+    assert {v['day'] for v in carried} == {4} and {v['code'] for v in carried} == {'calories', 'protein'}
+    assert approve(client, p).status_code == 200
+    # A change to today itself is still judged on today.
+    r = client.post('/api/proposals/replace-meal', json=req(meal='lunch', recipe_id='fit-b', plan_version=2))
+    assert r.status_code == 200 and not r.json()['assessment']['carried_deviations']
