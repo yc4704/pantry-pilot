@@ -38,6 +38,7 @@ RETEST = {
     'S51': ('v1-replace-list-20261208-plant-expansion.json', '§12.4–12.6 新目录的换餐回归'),
     'S52': ('v1-adjust-property-20261208-plant-expansion.json', '§13.4 新目录的调整安全回归'),
     'S53': ('v1-chat-log-extra-20261208-retest-02.json', '§13.2 紧凑估算输出修复后复测'),
+    'S54': ('v1-chat-log-extra-20261208-retest-03.json', '§13.2 清理结束标记后最终复测'),
 }
 
 
@@ -63,7 +64,7 @@ def retest_results():
     reports = {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
                if (path := ROOT / 'artifacts' / name).exists()}
     return {sid: report for sid, report in reports.items()
-            if sid not in {'S35', 'S36', 'S45', 'S46', 'S53'} or 'summary' in report}
+            if sid not in {'S35', 'S36', 'S45', 'S46', 'S53', 'S54'} or 'summary' in report}
 
 
 def live_retest(row, sid, section):
@@ -76,7 +77,8 @@ def live_retest(row, sid, section):
     if requests != scores['model_requests']:
         result += ' 请求次数按逐条响应核对，补入原摘要漏计的无效输出响应。'
     if section == '13.2':
-        invalid_total = sum(c.get('schema') == 'DishEstimate' and c.get('code') == 'model_invalid_output'
+        invalid_total = sum(c.get('schema') == 'DishEstimate' and
+                            (c.get('code') == 'model_invalid_output' or bool(c.get('invalid_estimate_payload')))
                             for run in row['runs'] for c in run['model_requests'])
         invalid_measured = scores['invalid_estimate_responses']
         if sid == 'S53':
@@ -349,7 +351,7 @@ def main():
                        f"{truncated}/{len(calls)} 返回 length", '使用修复前的估算提示词',
                        '缩短提示词，截断或空输出时重试一次。', '待全轮验收', 'S31'],
                        'v1 · ' + estimate_run['code_commit']))
-    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S53', '13.2', s13),
+    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S53', '13.2', s13), ('S54', '13.2', s13),
                                           ('S36', '12.8', s12), ('S46', '12.8', s12)]:
         if run := retest.get(sid):
             rows_for_section.append(live_retest(run, sid, section))
@@ -394,7 +396,8 @@ def main():
         f'§4.2 修复前 {bs["model_requests"]} 次、修复后 {as_["model_requests"]} 次，估算诊断 4 次，§12.8 {cd["summary"]["model_requests"]} 次，§13.2 {le["summary"]["model_requests"]} 次；'
         '它们代码版本不同，不合计。USDA 真实调用 0 次。超时与 429 记为“未测”，不算答错。确定性用例按各节分母报告，人工项目全部“待人工”。</p>')
     current_scores = []
-    for sid, section in [('S53' if 'S53' in retest else 'S35', '13.2'),
+    latest_extra = next((sid for sid in ('S54', 'S53', 'S35') if sid in retest), 'S35')
+    for sid, section in [(latest_extra, '13.2'),
                          ('S46' if 'S46' in retest else 'S36', '12.8')]:
         if report := retest.get(sid):
             result = report['summary']

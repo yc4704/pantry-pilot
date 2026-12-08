@@ -40,11 +40,12 @@ lands in the demo, which is seeded automatically. "My data" starts empty and ask
 | New local fixes | Estimate allergen aliases use the nine supported labels. Truncated or empty estimates get one retry. Invalid chat intents ask for clarification. Chinese dish names can match the catalog. Named swaps explain rejected constraints. Point estimates display ranges. Static assets revalidate. Rest targets respect the BMR floor and new manual targets cap at 5,000 kcal. Profile dialogs close on version conflicts. Bag amounts and follow-up wording are handled. |
 | Local catalog expansion | Eight new plant-based plates use weighed ingredients and archived USDA nutrient data. The deterministic dietary coverage check generated all 15 planned weeks with zero diet violations. |
 
-The §12.8 passing candidate was tested at `3fb72f3`, which includes the English named-dish fix `f181373`.
-§13.2 remains a release gate: the latest run produced calorie estimates for 0 of 6 scheduled cases
-and had 8 invalid estimate responses in measured cases. The trailing-marker fix passes an offline
-replay of the saved estimates and awaits a live rerun. Record the approved `feature/v1` merge commit
-here once the release criteria are met, then confirm the actual Live commit in Render Events.
+The recommended application code for the next deployment is `3e37689`, which includes the
+trailing-marker fix `216b9f3` and the plant catalog expansion. Its §13.2 final run showed calorie
+ranges in 5 of 6 scheduled cases, with zero invalid estimates and one provider timeout.
+The §12.8 passing run used `3fb72f3`, which includes the English named-dish fix `f181373`.
+After the owner reviews the local candidate, record the approved `feature/v1` merge commit and
+confirm the actual Live commit in Render Events.
 
 ---
 

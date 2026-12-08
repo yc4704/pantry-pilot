@@ -26,14 +26,14 @@
 ## 2. 待修清单
 
 ### P1-A 估算因过敏原字段被整条丢弃（最高优先）
-- 状态：已提交本地修复 · `e921619`。历史回复离线重放 4/4 解析通过，§13.2 批次只在 2/6 用例拿到热量，综合验收未达标（S35）。
+- 状态：已修 · `e921619`。历史回复离线重放 4/4 解析通过，最终 §13.2 在 5/6 个用例给出热量，达到交接门槛（S54）。
 - 证据：`artifacts/v1-estimate-diagnostic-20261208.json`，4/4 被拒；`v1-chat-new-intents-20261208.json` 中 7 次估算被丢弃。
 - 原因：`app/dishes.py:281` `LineEstimate.allergens: list[Allergen]`，`Allergen` 为严格 Literal（`app/schemas.py:8`）。模型常写 “tea”“sugar”“dairy”“nuts” 等，整条 JSON 校验失败。模型给的热量本身合理（45–65 kcal/100 g，350–500 g）。
 - 修法：给 `allergens` 加 `field_validator(mode='before')`：小写、同义词映射（dairy/cheese/butter/cream→milk，nuts/almond/walnut/cashew→tree_nut，gluten/flour/bread→wheat，shrimp/crab/prawn/lobster→shellfish，soybean/tofu→soy，peanuts→peanut，eggs→egg），无法映射的词丢弃，去重。不要放宽到任意字符串。
 - 验收：新增单元测试，用诊断文件里的 4 条原始回复构造输入，全部解析成功且 allergens 只含九类；`pytest` 全绿；（经同意后）重跑 §13.2 的 6 轮，拿到热量 ≥5/6。
 
 ### P1-B 估算回复截断或为空（model_invalid_output）
-- 状态：真实验收未通过，尾部解析补丁待真实复测。紧凑请求提交 `18d7269` 在 S53 消除了本批次的长度截断，但 11 条估算响应都附带完整或不完整的结束标记，全部被当版拒收。补丁 `216b9f3` 只清理已知尾部标记，历史响应离线重放 11/11 可解析。S53 的热量仍是 0/6，旧证据保留。第一次缓解 `795aaf5` 与计数修复 `5c89fe0` 可追溯。
+- 状态：已修 · `18d7269`、`216b9f3`。S53 的 11 条估算响应因残余结束标记被拒，补丁后离线重放 11/11 可解析。最终真实验收 S54：热量 5/6，无效估算 0，超时 1 轮未测，GLM 14 次、USDA 0 次。该验收覆盖估算可用性，准确度仍待 §13.1 的标签对照。
 - 证据：`v1-chat-log-extra-20261208.json`（cookies 3 次、latte 1 次），`v1-chat-new-intents-20261208.json` 2 次；每次 34–65 秒。
 - 可能原因：输出 token 上限不够或模型思考占满。先在 `GlmModel` 出错时把 `finish_reason` 与输出长度（不含内容中的个人数据）记到结果文件里确认。
 - 修法候选：提高估算调用的 max_tokens；缩短 schema（只要求 per_100g_range、typical_grams、allergens）；失败重试 1 次。
