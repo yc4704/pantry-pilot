@@ -57,9 +57,13 @@ def retest_results():
 
 def live_retest(row, sid, section):
     scores = row['summary']
-    result = (f"已测 {scores['passed']}/{scores['measured']} 通过，发出 {scores['model_requests']} 次 GLM 请求。"
+    requests = sum(c['requests'] or int(c.get('code') == 'model_invalid_output')
+                   for run in row['runs'] for c in run['model_requests'])
+    result = (f"已测 {scores['passed']}/{scores['measured']} 通过，发出 {requests} 次 GLM 请求。"
               f" 429 未测 {scores['not_measured_429']}，超时未测 {scores['not_measured_provider_timeout']}，"
               f"超出请求预算未测 {scores['not_measured_budget']}。")
+    if requests != scores['model_requests']:
+        result += ' 请求次数按逐条响应核对，补入原摘要漏计的无效输出响应。'
     if section == '13.2':
         result += f" 拿到热量 {scores['got_numbers']}/6，无效估算回复 {scores['invalid_estimate_responses']} 次。"
         passed = scores['got_numbers'] >= 5 and scores['invalid_estimate_responses'] <= 1

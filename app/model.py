@@ -145,12 +145,12 @@ class GlmModel:
                 event('model_invalid_output', model=self.name, operation=schema.__name__,
                       finish_reason=finish_reason, output_length=output_length)
                 raise ModelError('GLM output reached its token limit. No complete plan was returned.',
-                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length)
+                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length, **metadata)
             if not isinstance(content, str) or not content.strip():
                 event('model_invalid_output', model=self.name, operation=schema.__name__,
                       finish_reason=finish_reason, output_length=output_length)
                 raise ModelError('GLM returned no usable text. Try again or use manual planning.',
-                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length)
+                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length, **metadata)
             return content
         except httpx.TimeoutException:
             event('model_timeout', model=self.name, operation=schema.__name__, attempt=attempt + 1,

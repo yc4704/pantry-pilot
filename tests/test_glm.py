@@ -122,6 +122,8 @@ def test_invalid_output_error_records_only_safe_response_metadata(monkeypatch, c
     assert error.value.code == 'model_invalid_output'
     assert error.value.finish_reason == finish_reason
     assert error.value.output_length == output_length
+    assert error.value.attempts == 1
+    assert error.value.upstream_status == 200
     assert '{"private":"text"}' not in repr(vars(error.value))
 
 
