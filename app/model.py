@@ -161,6 +161,9 @@ class GlmModel:
                       finish_reason=finish_reason, output_length=output_length)
                 raise ModelError('GLM returned no usable text. Try again or use manual planning.',
                                  code='model_invalid_output', finish_reason=finish_reason, output_length=output_length, **metadata)
+            if schema.__name__ == 'DishEstimate' and finish_reason == 'stop':
+                # FlashX can return the marker without its closing bracket. The caller still validates the JSON.
+                content = content.rstrip().removesuffix(ESTIMATE_STOP).removesuffix(ESTIMATE_STOP[:-1]).rstrip()
             return content
         except httpx.TimeoutException:
             event('model_timeout', model=self.name, operation=schema.__name__, attempt=attempt + 1,

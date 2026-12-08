@@ -77,6 +77,11 @@ class Counting:
             call = {'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': True, 'requests': 1}
             if schema.__name__ != 'ChatIntent':
                 call['raw'] = redact_output(out)
+                if schema.__name__ == 'DishEstimate':
+                    try:
+                        parse_model_json(out, schema)
+                    except (ValueError, TypeError, AttributeError, IndexError):
+                        call['invalid_estimate_payload'] = True
             elif self.capture_invalid_intent:
                 try:
                     parse_model_json(out, schema)

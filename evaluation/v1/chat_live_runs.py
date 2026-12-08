@@ -106,7 +106,8 @@ def main():
                          ensure_ascii=False), '| requests:', sum(c['requests'] for c in row['model_requests']), flush=True)
     runs = report['runs']
     measured = [r for r in runs if r['passed'] is not None]
-    invalid_estimates = lambda r: sum(c.get('schema') == 'DishEstimate' and c.get('code') == 'model_invalid_output'
+    invalid_estimates = lambda r: sum(c.get('schema') == 'DishEstimate'
+                                      and (c.get('code') == 'model_invalid_output' or c.get('invalid_estimate_payload', False))
                                       for c in r['model_requests'])
     report['summary'] = {'passed': sum(r['passed'] for r in measured), 'measured': len(measured),
                          'not_measured_429': sum(r.get('outcome') == 'not_measured_429' for r in runs),

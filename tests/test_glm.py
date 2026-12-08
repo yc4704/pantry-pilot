@@ -170,6 +170,36 @@ def test_estimate_requests_use_a_compact_schema_and_bounded_output(monkeypatch):
     assert one_row['max_tokens'] < requests[-1]['max_tokens'] <= 4096
 
 
+@pytest.mark.parametrize('tail', ['<END_ESTIMATE', '<END_ESTIMATE>'])
+def test_provider_stop_marker_remainder_does_not_discard_a_valid_estimate(monkeypatch, tail):
+    from app.dishes import DishEstimate, estimate_messages
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    raw = '{"lines":[{"i":0,"lo":500,"hi":540,"p":3,"c":60,"f":30,"g":40,"a":["wheat"]}]}'
+    monkeypatch.setattr(httpx, 'post', lambda url, **_: httpx.Response(
+        200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': raw + tail}}]}))
+
+    response = glm().complete(estimate_messages([{'index': 0, 'text': '1 bag of chips'}]), DishEstimate)
+    assert response == raw
+    assert models.parse_model_json(response, DishEstimate).lines[0].typical_grams == 40
+
+
+def test_other_malformed_estimate_suffix_is_recorded_as_invalid(monkeypatch):
+    from app.dishes import DishEstimate, estimate_messages
+    from evaluation.v1.chat_new_intents import Counting
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    raw = '{"lines":[{"i":0,"lo":500,"hi":540,"p":3,"c":60,"f":30,"g":40,"a":[]}]} trailing'
+    monkeypatch.setattr(httpx, 'post', lambda url, **_: httpx.Response(
+        200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': raw}}]}))
+    model = Counting(glm())
+    response = model.complete(estimate_messages([{'index': 0, 'text': '1 bag of chips'}]), DishEstimate)
+    assert response == raw
+    assert model.calls[0]['invalid_estimate_payload'] is True
+
+
 def test_glm_generation_and_tool_feedback_revision(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
     bad = [dict(m) for m in meals]
