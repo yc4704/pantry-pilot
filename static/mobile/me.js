@@ -28,12 +28,13 @@ const heightText = p => p.height_cm == null ? '—' : p.units === 'metric' ? `${
 const weightText = p => p.weight_kg == null ? '—' : `${weightDisplay(p.weight_kg, p.units)} ${p.units === 'metric' ? 'kg' : 'lb'}`;
 
 // Saves onto the latest profile: meal logs change the pantry and the settings version in the meantime.
-async function patch(fields, message) {
+async function patch(fields, message, onConflict) {
   try {
     const fresh = await api.profile();
     await api.saveProfile({ version: fresh.version, profile: { ...fresh.profile, ...fields } });
   } catch (e) {
     if (e.conflict) {
+      onConflict?.();
       ctx.toast('Your profile changed elsewhere. Reloaded the latest — please try again.', { error: true, ms: 6000 });
       await renderMe(ctx);
       return false;
@@ -154,7 +155,7 @@ function editor({ title, wide = false, body, bind, collect, message, saveLabel =
       let fields;
       try { fields = collect(box); } catch (e) { err.textContent = e.message; return; }
       save.disabled = true;
-      try { if (await patch(fields, typeof message === 'function' ? message(fields) : message)) close(); }
+      try { if (await patch(fields, typeof message === 'function' ? message(fields) : message, close)) close(); }
       catch (e) { err.textContent = e instanceof ApiError ? e.message : 'Could not save. Please try again.'; }
       save.disabled = false;
     };
