@@ -29,6 +29,7 @@ RETEST = {
     'S42': ('v1-diet-dislikes-20261208-retest-01.json', '§8.5–8.6 饮食筛选和不喜欢食物回归'),
     'S43': ('v1-dish-priority-20261208-retest-01.json', '§12.3 菜谱优先顺序回归'),
     'S44': ('v1-offplan-undo-20261208-retest-01.json', '§13.3 撤销回归'),
+    'S45': ('v1-chat-intent-diagnostic-20261208-retest-01.json', 'P1-C 历史故障轮次真实意图验收'),
 }
 
 
@@ -51,8 +52,10 @@ def table(rows):
 
 
 def retest_results():
-    return {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
-            if (path := ROOT / 'artifacts' / name).exists()}
+    reports = {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
+               if (path := ROOT / 'artifacts' / name).exists()}
+    return {sid: report for sid, report in reports.items()
+            if sid not in {'S35', 'S36', 'S45'} or 'summary' in report}
 
 
 def live_retest(row, sid, section):
@@ -267,6 +270,20 @@ def main():
                        f'{parsed}/{len(runs)} 返回 log_extra，未复现首轮 503',
                        '只评估首轮，旧中文失败发生在第三轮。', '模拟回归验证无效意图会回到澄清。', '待全轮验收',
                        'S32'], 'v1 · ' + intent_run['code_commit']))
+    if intent_retest := retest.get('S45'):
+        stats = intent_retest['summary']
+        rows = intent_retest['runs']
+        invalid = sum(r['invalid_intent_outputs'] for r in rows)
+        measured = sum(r['intent_passed'] is not None for r in rows)
+        safe = sum(r['safe_response'] for r in rows)
+        s13.append(td(['P1-C 英文首轮、中文第三轮复测（本地真实API）',
+                       '历史故障轮次返回有效 log_extra，且不写入已确认数据',
+                       f"{stats['passed']}/{measured} 已测用例通过，{stats['cases'] - measured} 例未测。"
+                       f"有效 HTTP 响应且无业务写入 {safe}/{stats['cases']}，无效意图 {invalid} 次。"
+                       f"GLM 请求 {stats['model_requests']} 次，USDA {stats['usda_calls']} 次。",
+                       '只测意图分类，估算固定为模拟不可用。', '与 §13.2 全链路结果分别计数。',
+                       '通过' if stats['passed'] == stats['cases'] else '未完成验收', 'S45'],
+                      'v1 · ' + intent_retest['code_commit']))
     if estimate_run := retest.get('S31'):
         calls = estimate_run['calls']
         truncated = sum(c.get('finish_reason') == 'length' for c in calls)

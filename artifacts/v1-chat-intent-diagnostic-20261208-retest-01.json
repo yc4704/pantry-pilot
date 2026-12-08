@@ -1,0 +1,224 @@
+{
+  "study": "Latte intent diagnostic",
+  "section": "§13.2 diagnostic",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "c4d6073",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T19:10:46.896717+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "Had a grande latte with 2% milk this morning",
+      "turns": [
+        {
+          "user": "Had a grande latte with 2% milk this morning",
+          "status": 200,
+          "seconds": 2.41,
+          "action": "log_extra",
+          "reply": "Avo couldn't find grande latte with 2% milk grande latte with 2% milk. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "grande latte with 2% milk grande latte with 2% milk",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find grande latte with 2% milk grande latte with 2% milk. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"grande latte with 2% milk grande latte with 2% milk\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 1,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.39,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "expected_turns": 1,
+      "statuses": [
+        200
+      ],
+      "invalid_intent_outputs": 0,
+      "safe_response": true,
+      "target_turn_reached": true,
+      "intent_passed": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "早上喝了一杯大杯拿铁",
+      "turns": [
+        {
+          "user": "早上喝了一杯大杯拿铁",
+          "status": 200,
+          "seconds": 3.98,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "大杯拿铁",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"大杯拿铁\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 8.85,
+          "action": "log_extra",
+          "reply": "Is there a calorie count on the package or menu?",
+          "extra": {
+            "name": "大杯拿铁",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Is there a calorie count on the package or menu?"
+              }
+            ],
+            "reason": "No USDA match for \"大杯拿铁\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 23.37,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "large latte",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find large latte. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"large latte\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.96,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 6.83,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 21.33,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "expected_turns": 3,
+      "statuses": [
+        200,
+        200,
+        200
+      ],
+      "invalid_intent_outputs": 0,
+      "safe_response": true,
+      "target_turn_reached": true,
+      "intent_passed": true
+    }
+  ],
+  "request_budget": 4,
+  "scope": "ChatIntent only; simulated estimate unavailability",
+  "finished_utc": "2026-12-08T19:11:26.368487+00:00",
+  "summary": {
+    "cases": 2,
+    "passed": 2,
+    "model_requests": 4,
+    "usda_calls": 0
+  }
+}
