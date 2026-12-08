@@ -796,6 +796,7 @@ async function renderWeek() {
   $view.innerHTML = `${head}<div class="days" role="list">${daysStrip}</div>
     <div class="week-pet">${avo(mood, { width: 86 })}<div class="bubble left"><p class="big" style="font-size:17px">${okCount} of 7 days on target</p>
       <p class="note">${esc(tidy(firstBad) || (draft ? 'Looks good. Confirm to save this week.' : 'Nice work — your week is set.'))}</p></div></div>
+    ${draft?.assessment?.passed && draft.dislikes_used?.length ? `<div class="notice" style="margin:0 16px 12px">Some meals include foods you dislike (${esc(draft.dislikes_used.join(', '))}): no checked week without them met your targets and budget.</div>` : ''}
     <a class="card" href="#/kitchen/buy" style="display:block;text-decoration:none;color:inherit"><div class="row-between"><h2 style="font-size:16px">Groceries to buy</h2>
       <span style="font-weight:800">${money(a.estimated_purchase_cost)}${budget ? ` <span class="muted small">of ${money(budget)}</span>` : ''}</span></div>
       <p class="sub" style="margin-bottom:0">After using your pantry · scenario prices, not store totals ›</p></a>

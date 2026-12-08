@@ -51,3 +51,39 @@ def test_selection_has_short_timeout_and_no_retry(monkeypatch):
     with pytest.raises(ModelError):
         GlmModel().complete([], PlanChoice)
     assert len(calls) == 1
+
+
+class _ModelOff:
+    name = 'off'
+
+    def complete(self, *args, **kwargs):
+        raise ModelError('off', code='model_unavailable')
+
+
+def _meals_with(result, words, catalog):
+    from app.diet import disliked_in
+    profile = Profile(**{**DEMO_PROFILE, 'dislikes': words})
+    recipes = {r['id']: r for r in catalog['recipes']}
+    return [m for m in result['meals'] if disliked_in(recipes[m['recipe_id']], profile, catalog)]
+
+
+@pytest.mark.parametrize('word', ['broccoli', 'tomato', 'onion', 'egg', 'rice', 'chicken'])
+def test_avoidable_dislike_is_left_out_of_the_week(word):
+    catalog = load_catalog()
+    assert _meals_with(run_agent(Profile(**DEMO_PROFILE), catalog, _ModelOff()), [word], catalog), 'baseline uses it'
+    result = run_agent(Profile(**{**DEMO_PROFILE, 'dislikes': [word]}), catalog, _ModelOff())
+    assert result['assessment']['passed']
+    assert _meals_with(result, [word], catalog) == []
+    assert result['dislikes_used'] == [] and 'dislike' not in result['notice']
+
+
+def test_unavoidable_dislikes_are_kept_few_and_disclosed():
+    catalog = load_catalog()
+    words = ['rice', 'chicken', 'egg']
+    base = _meals_with(run_agent(Profile(**DEMO_PROFILE), catalog, _ModelOff()), words, catalog)
+    result = run_agent(Profile(**{**DEMO_PROFILE, 'dislikes': words}), catalog, _ModelOff())
+    assert result['assessment']['passed']
+    assert 0 < len(_meals_with(result, words, catalog)) < len(base)
+    assert result['dislikes_used'] and set(result['dislikes_used']) <= set(words)
+    assert 'foods you dislike' in result['notice'] and all(w in result['notice'] for w in result['dislikes_used'])
+    assert result['trace'][0]['weekly_tool_event']['dislikes'] == 'no verified week without them'

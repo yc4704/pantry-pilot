@@ -7,10 +7,12 @@ from collections import Counter
 from itertools import product
 
 from .core import SLOTS, assess, restriction_errors, retrieve
+from .diet import dislike_matches, disliked_in
 from .quality import family, meal_energy_ok, portion_options, portion_rule
 from .schemas import Meal
 
 PRIORITY_BONUS = 0.75  # per meal: a prioritized user dish outranks portion fine-tuning, never the checks
+DISLIKE_COST = 1.0  # per disliked food in a meal, when the week can only be built with one
 
 
 def _day_options(profile, catalog, candidates):
@@ -18,8 +20,10 @@ def _day_options(profile, catalog, candidates):
     prices = {k: profile.prices.get(k, v.get('price_per_unit')) for k, v in catalog['ingredients'].items()}
     options = {slot: [] for slot in SLOTS}
     allowed = [r for r in candidates if not restriction_errors(r, profile, catalog)]
+    dislikes = dislike_matches(profile, catalog)
     for recipe in allowed:
         rule = portion_rule(recipe, catalog)
+        disliked = len(disliked_in(recipe, profile, catalog, dislikes))
         for portion in portion_options(recipe, catalog):
             needs = {row['ingredient_id']: row['quantity'] * portion / recipe['source_servings'] for row in recipe['ingredients']}
             # Retain unknown-price recipes only if inventory could cover this portion;
@@ -32,7 +36,8 @@ def _day_options(profile, catalog, candidates):
                 options[slot].append({'id': recipe['id'], 'portion': portion, 'needs': needs,
                     'family': family(recipe, catalog), 'kcal': recipe['nutrition_per_serving']['kcal'] * portion,
                     'protein': recipe['nutrition_per_serving']['protein_g'] * portion,
-                    'deviation': abs(portion - rule['preferred']) - (PRIORITY_BONUS if recipe.get('prioritized') else 0)})
+                    'deviation': abs(portion - rule['preferred']) - (PRIORITY_BONUS if recipe.get('prioritized') else 0)
+                                 + DISLIKE_COST * disliked})
     eligible = {s: len({o['id'] for o in opts}) for s, opts in options.items()}
     if any(not opts for opts in options.values()):
         return [], eligible
@@ -119,10 +124,29 @@ def _backtrack(profile, catalog, by_day, stock, prices, node_limit=5000, scan_li
 
 
 def repair_week(profile, meals, catalog, candidates):
+    """Dislikes are soft: first search without any disliked recipe; only if no verified week exists that way,
+    search the full pool, where each disliked food still costs extra so as few as possible are used."""
+    dislikes = dislike_matches(profile, catalog)
+    if any(dislikes.values()):
+        keep = lambda r: not disliked_in(r, profile, catalog, dislikes)
+        liked = [r for r in candidates if keep(r)]
+        if liked and len(liked) < len(candidates):
+            result, event = _repair_expanding(profile, meals, catalog, liked, keep)
+            if assess(profile, result, catalog)['passed']:
+                event['dislikes'] = 'avoided'
+                return result, event
+            result, full = _repair_expanding(profile, meals, catalog, candidates)
+            full['dislikes'] = 'no verified week without them'
+            full['dislike_free_attempt'] = event.get('reason')
+            return result, full
+    return _repair_expanding(profile, meals, catalog, candidates)
+
+
+def _repair_expanding(profile, meals, catalog, candidates, keep=lambda r: True):
     result, event = _repair_pool(profile, meals, catalog, candidates)
     if assess(profile, result, catalog)['passed'] or 'meal_quality_policy' not in catalog:
         return result, event
-    complete = [r for r in retrieve(profile, catalog) if portion_options(r, catalog)]
+    complete = [r for r in retrieve(profile, catalog) if portion_options(r, catalog) and keep(r)]
     if {r['id'] for r in complete} <= {r['id'] for r in candidates}:
         return result, event
     expanded, final = _repair_pool(profile, meals, catalog, complete)
