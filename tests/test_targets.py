@@ -143,3 +143,27 @@ def test_profile_saved_before_v1_still_loads(api):
     assert loaded['suggested_targets'] is None
     pantry = client.put('/api/pantry', json={'version': 1, 'items': []})
     assert pantry.status_code == 200
+
+
+def test_training_day_toggle_alone_keeps_auto_targets_server_computed(api):
+    # The Me page sends only a new training_days list on top of the latest profile.
+    client, _ = api
+    state = client.get('/api/profile').json()
+    first = client.put('/api/profile', json={'version': state['version'], 'profile': {
+        **state['profile'], **REFERENCE, 'targets_mode': 'auto', 'training_days': [1, 3, 5, 6]}}).json()
+    stale = {'kcal_min': 900, 'kcal_max': 1000, 'protein_min': 10}
+    toggled = client.put('/api/profile', json={'version': first['version'], 'profile': {
+        **first['profile'], 'training_days': [1, 3, 5], 'training_targets': stale}}).json()
+    assert toggled['profile']['training_days'] == [1, 3, 5]
+    assert toggled['profile']['training_targets'] == first['profile']['training_targets']
+    assert toggled['profile']['rest_targets'] == first['profile']['rest_targets']
+
+
+def test_stale_profile_version_is_rejected_and_writes_nothing(api):
+    client, _ = api
+    state = client.get('/api/profile').json()
+    saved = client.put('/api/profile', json={'version': state['version'], 'profile': {**state['profile'], 'budget': 80}}).json()
+    stale = client.put('/api/profile', json={'version': state['version'], 'profile': {**state['profile'], 'budget': 40}})
+    assert stale.status_code == 409
+    after = client.get('/api/profile').json()
+    assert after['version'] == saved['version'] and after['profile']['budget'] == 80

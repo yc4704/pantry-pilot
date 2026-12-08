@@ -4,6 +4,7 @@
 import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
 import { renderWelcome } from './onboarding.js';
+import { renderMe as renderProfile } from './me.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
@@ -17,8 +18,6 @@ const SLOTS = ['breakfast', 'lunch', 'dinner'];
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const DAY_LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const PORTIONS = [[1, 'Full'], [0.75, '3/4'], [0.5, '1/2'], [0.25, '1/4']];
-const ALLERGENS = [['peanut', 'Peanut'], ['tree_nut', 'Tree nut'], ['milk', 'Milk'], ['egg', 'Egg'], ['wheat', 'Wheat'],
-  ['soy', 'Soy'], ['fish', 'Fish'], ['shellfish', 'Shellfish'], ['sesame', 'Sesame']];
 
 const state = {
   catalog: null, recipes: {}, ingredients: {}, policy: {},
@@ -974,80 +973,7 @@ async function openAddManual() {
 }
 
 // ================= ME =================
-async function renderMe() {
-  const res = await api.profile();
-  const draft = structuredClone(res.profile);
-  const base = { kcal_min: draft.kcal_min, kcal_max: draft.kcal_max, protein_min: draft.protein_min };
-  draft.training_targets ||= { ...base };
-  draft.rest_targets ||= { ...base };
-  let version = res.version;
-
-  const targetBox = (key, title) => `<div class="target"><h3>${title}</h3>
-    <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${draft[key].kcal_min}" min="500" max="5000" step="50">
-    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${draft[key].kcal_max}" min="500" max="6000" step="50">
-    <label for="${key}-p">Min protein (g)</label><input type="number" id="${key}-p" data-t="${key}.protein_min" value="${draft[key].protein_min}" min="0" max="300" step="5"></div>`;
-
-  $view.innerHTML = `<header class="top"><div><p class="kicker">Plan settings</p><h1>Me</h1></div>${avo('happy', { width: 62 })}</header>
-    ${res.source !== 'saved' ? '<div class="notice info">These are starting values. Review and save them so Avo plans with your own targets.</div>' : ''}
-    <section class="card"><div class="field" style="margin-top:0"><span class="flabel">Training days</span>
-      <div class="chips days7" role="group" aria-label="Training days">${DAY_SHORT.map((d, i) =>
-        `<button type="button" class="chip circle" data-day="${i + 1}" aria-pressed="${draft.training_days.includes(i + 1)}" aria-label="${DAY_LONG[i]}">${d[0]}</button>`).join('')}</div></div>
-      <div class="field"><span class="flabel">Daily targets</span><div class="targets">${targetBox('training_targets', 'Training day')}${targetBox('rest_targets', 'Rest day')}</div>
-      <p class="small muted" style="margin:8px 0 0">You set these. Avo only plans with targets you've confirmed and never changes them on its own.</p></div></section>
-    <section class="card"><div class="field" style="margin-top:0"><label for="budget">Weekly grocery budget</label>
-      <div class="money">$ <input type="number" id="budget" value="${draft.budget}" min="1" step="5"></div></div>
-      <div class="field"><span class="flabel">Max cooking time</span><div class="chips" role="radiogroup">${[[15, '15 min'], [30, '30 min'], [45, '45 min'], [null, 'Any']].map(([v, l]) =>
-        `<button type="button" class="chip" role="radio" data-minutes="${v ?? ''}" aria-pressed="${(draft.max_minutes ?? null) === v}">${l}</button>`).join('')}</div></div>
-      <div class="field"><span class="flabel">Allergies to avoid</span><p class="small muted" style="margin:-4px 0 8px">Avo never plans a meal containing these.</p>
-        <div class="chips">${ALLERGENS.map(([v, l]) => `<button type="button" class="chip danger" data-allergen="${v}" aria-pressed="${draft.allergens.includes(v)}">${l}</button>`).join('')}</div></div></section>
-    <div style="margin:16px"><button class="pill primary block" type="button" id="save">Save settings</button>
-      <p class="small muted center" style="margin:10px 0 0">Saving doesn't change this week's saved menu. New targets apply to your next plan.</p></div>
-    <section class="card"><a href="#/kitchen" class="row-between" style="text-decoration:none;color:inherit"><span style="font-weight:800">Kitchen &amp; fridge photo</span><span class="muted">Kitchen ›</span></a>
-      <div class="row-between" style="margin-top:12px"><span style="font-weight:800">Recipe library</span><span class="muted">${state.catalog ? state.catalog.recipes.length + ' reviewed meals' : 'Reviewed meals'}</span></div></section>
-    ${state.catalog?.shared_demo ? '<section class="card"><p class="small muted">Shared team demo: everyone sees these changes. Free hosting may reset saved records after inactivity or a restart.</p><button class="pill" id="sign-out" type="button">Sign out</button></section>' : ''}`;
-
-  const signOut = document.getElementById('sign-out');
-  if (signOut) signOut.onclick = async () => {
-    try { await api.logout(); location.replace('/login'); } catch (e) { toastError(e); }
-  };
-
-  $view.querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
-    const d = +b.dataset.day; const on = draft.training_days.includes(d);
-    draft.training_days = on ? draft.training_days.filter(x => x !== d) : [...draft.training_days, d].sort();
-    b.setAttribute('aria-pressed', String(!on));
-  });
-  $view.querySelectorAll('[data-minutes]').forEach(b => b.onclick = () => {
-    draft.max_minutes = b.dataset.minutes ? +b.dataset.minutes : null;
-    $view.querySelectorAll('[data-minutes]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-  });
-  $view.querySelectorAll('[data-allergen]').forEach(b => b.onclick = () => {
-    const v = b.dataset.allergen; const on = draft.allergens.includes(v);
-    draft.allergens = on ? draft.allergens.filter(x => x !== v) : [...draft.allergens, v];
-    b.setAttribute('aria-pressed', String(!on));
-  });
-  document.getElementById('save').onclick = async e => {
-    const btn = e.currentTarget;
-    $view.querySelectorAll('[data-t]').forEach(input => { const [k, f] = input.dataset.t.split('.'); draft[k][f] = +input.value; });
-    draft.budget = +document.getElementById('budget').value;
-    btn.disabled = true; btn.textContent = 'Saving…';
-    try {
-      // Meal logs change the pantry and the settings version: apply these edits onto the latest settings.
-      const fresh = await api.profile();
-      if (fresh.version !== version) {
-        for (const key of ['training_days', 'training_targets', 'rest_targets', 'budget', 'max_minutes', 'allergens']) fresh.profile[key] = draft[key];
-        Object.assign(draft, fresh.profile);
-        version = fresh.version;
-      }
-      const saved = await api.saveProfile({ version, profile: draft });
-      version = saved.version;
-      toast('Saved. New targets apply to your next plan.');
-    } catch (err) {
-      if (err.conflict) { toast('Settings changed elsewhere. Reloaded the latest — please re-apply your edits.', { error: true, ms: 6000 }); renderMe(); return; }
-      toastError(err);
-    }
-    btn.disabled = false; btn.textContent = 'Save settings';
-  };
-}
+const renderMe = () => renderProfile({ toast, toastError, catalog: async () => { await ensureCatalog(); return state; } });
 
 // ================= ASK AVO =================
 function storedChatId() { try { return localStorage.getItem('pp-chat-id'); } catch { return null; } }

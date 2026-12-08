@@ -53,6 +53,164 @@ const custom = (attr, value, label, cls = '') =>
 const unitToggle = (name, options, units) => `<div class="ob-units" role="group" aria-label="${name} units">${options.map(([v, l]) =>
   `<button type="button" data-units="${v}" aria-pressed="${units === v}">${l}</button>`).join('')}</div>`;
 
+// ---------- sections (shared with the Me popups) ----------
+// Each takes the draft it edits; the matching bind* wires its controls and calls rerender() after a change.
+export const SECTIONS = {
+  about: d => {
+    const u = d.units;
+    return `<div class="ob-card"><label for="h">Height</label><div class="ob-row">
+      <input id="h" type="text" inputmode="${u === 'metric' ? 'decimal' : 'text'}" autocomplete="off" placeholder="${u === 'metric' ? '175' : '5 ft 9 in'}" value="${esc(heightDisplay(d.height_cm, u))}" data-orig="${esc(heightDisplay(d.height_cm, u))}">
+      ${unitToggle('Height', [['us', 'ft·in'], ['metric', 'cm']], u)}</div></div>
+    <div class="ob-card"><label for="w">Weight</label><div class="ob-row">
+      <input id="w" type="text" inputmode="decimal" autocomplete="off" placeholder="${u === 'metric' ? '72' : '159'}" value="${esc(weightDisplay(d.weight_kg, u))}" data-orig="${esc(weightDisplay(d.weight_kg, u))}">
+      ${unitToggle('Weight', [['us', 'lb'], ['metric', 'kg']], u)}</div></div>
+    <div class="ob-card"><label for="a">Age</label><div class="ob-row">
+      <input id="a" class="ob-age" type="number" inputmode="numeric" min="13" max="100" value="${d.age ?? ''}" ${d.ageSkipped ? 'disabled' : ''}>
+      ${chip('id="age-skip"', 'Prefer not to say', !!d.ageSkipped)}</div></div>
+    <div class="ob-card"><span class="flabel">Sex <span class="muted">· for the energy formula</span></span><div class="chips">
+      ${chip('data-sex="female"', 'Female', d.sex === 'female')}${chip('data-sex="male"', 'Male', d.sex === 'male')}
+      ${chip('data-sex=""', 'Prefer not to say', !!d.sexSkipped)}</div></div>`;
+  },
+  goal: d => `<div class="ob-grid">${GOALS.map(([v, e, t, desc]) => `<button type="button" class="ob-tile" data-goal="${v}" aria-pressed="${d.goal === v}">
+      <span class="ob-emoji">${e}</span><b>${t}</b><span>${desc}</span></button>`).join('')}</div>
+    ${d.goal === 'lose_fat' ? `<p class="flabel">How fast?</p><div class="ob-grid two">${PACES.map(([v, t, desc]) =>
+      `<button type="button" class="ob-tile ob-pace" data-pace="${v}" aria-pressed="${d.pace === v}"><b><i></i>${t}</b><span>${desc}</span></button>`).join('')}</div>
+      <div class="ob-tip">${avoAvatar(36)}<p>I never go below your basal needs or cut more than 500 kcal a day.</p></div>` : ''}`,
+  days: d => {
+    const n = d.training_days.length;
+    return `<div class="ob-days" role="group" aria-label="Training days">${DAYS.map((x, i) =>
+      `<button type="button" data-day="${i + 1}" aria-pressed="${d.training_days.includes(i + 1)}" aria-label="${DAY_NAMES[i]}">${x}</button>`).join('')}</div>
+    <p class="ob-count">${n} training day${n === 1 ? '' : 's'} · ${7 - n} rest day${7 - n === 1 ? '' : 's'} a week</p>`;
+  },
+  intensity: d => `<div class="ob-grid three">${INTENSITIES.map(([v, e, t, desc]) =>
+    `<button type="button" class="ob-tile center" data-intensity="${v}" aria-pressed="${d.training_intensity === v}"><span class="ob-emoji">${e}</span><b>${t}</b><span>${desc}</span></button>`).join('')}</div>`,
+  likes: d => {
+    const customFoods = d.liked_foods.filter(f => !CUISINES.some(([c]) => c === f));
+    return `<p class="flabel">Proteins you enjoy</p><div class="chips">${PROTEINS.map(([v, e, l]) => chip(`data-protein="${v}"`, `${e} ${l}`, d.liked_proteins.includes(v))).join('')}</div>
+    <p class="flabel">Eating style</p><div class="chips">${DIET_STYLES.map(([v, l]) => chip(`data-diet="${v}"`, l, d.diet_style === v)).join('')}</div>
+    ${DIET_NOTES[d.diet_style] ? `<p class="ob-note warn">${DIET_NOTES[d.diet_style]}</p>` : ''}
+    <p class="flabel">Dishes &amp; cuisines you love</p><div class="chips">${CUISINES.map(([v, e]) => chip(`data-food="${esc(v)}"`, `${e} ${esc(v)}`, d.liked_foods.includes(v))).join('')}
+      ${customFoods.map(f => custom('data-unfood', f, f)).join('')}</div>
+    <form class="ob-add" id="add-food"><input type="text" id="food-text" maxlength="60" placeholder="Add a dish or food you love…" aria-label="Add a dish or food you love">
+      <button type="submit" class="ob-plus" aria-label="Add">+</button></form>`;
+  },
+  avoid: d => {
+    const noneOn = !d.health_flags.length;
+    const customDislikes = d.dislikes.filter(x => !DISLIKE_CHIPS.includes(x));
+    return `<p class="flabel">Allergies <span class="muted">· never in your meals</span></p>
+    <div class="chips">${ALLERGEN_CHIPS.map(([v, l]) => chip(`data-allergen="${v}"`, l, d.allergens.includes(v), 'danger')).join('')}
+      ${d.customAllergies.map((a, i) => custom('data-unallergy', i, a.allergen ? `${a.text} → ${ALLERGEN_CHIPS.find(([v]) => v === a.allergen)[1]}` : a.text, 'danger')).join('')}</div>
+    ${d.customAllergies.filter(a => a.names?.length).map(a => `<p class="ob-note">Avo will never plan: ${a.names.map(esc).join(', ')}.</p>`).join('')}
+    <form class="ob-add" id="add-allergy"><input type="text" id="allergy-text" maxlength="60" placeholder="Other allergy…" aria-label="Other allergy">
+      <button type="submit" class="ob-plus" aria-label="Add allergy">+</button></form>
+    <div id="allergy-pick"></div>
+    <p class="flabel">Dislikes <span class="muted">· avoided when possible</span></p>
+    <div class="chips">${DISLIKE_CHIPS.map(x => chip(`data-dislike="${esc(x)}"`, esc(x), d.dislikes.includes(x))).join('')}
+      ${customDislikes.map(x => custom('data-undislike', x, x)).join('')}</div>
+    <form class="ob-add" id="add-dislike"><input type="text" id="dislike-text" maxlength="60" placeholder="Add a food you dislike…" aria-label="Add a food you dislike">
+      <button type="submit" class="ob-plus" aria-label="Add dislike">+</button></form>
+    <div class="ob-health"><b>Does any of this apply to you?</b><div class="chips">
+      ${HEALTH_FLAGS.map(([v, l]) => chip(`data-flag="${v}"`, l, d.health_flags.includes(v))).join('')}
+      ${chip('data-flag=""', 'None of these', noneOn)}</div>
+      <p class="ob-note">If any apply, Avo won't cut calories on its own — please check with a doctor or dietitian first.</p></div>`;
+  },
+};
+
+const onClick = (root, rerender) => (sel, fn) => root.querySelectorAll(sel).forEach(el => { el.onclick = () => { fn(el); rerender(); }; });
+
+// Returns read(): copies the typed values into the draft. An untouched field keeps its stored value,
+// so re-opening and saving never shifts 175 cm to 5 ft 9 in = 175.3 cm.
+export function bindAbout(root, d, rerender) {
+  const h = root.querySelector('#h'), w = root.querySelector('#w'), a = root.querySelector('#a');
+  const read = () => {
+    if (h.value !== h.dataset.orig) d.height_cm = parseHeight(h.value, d.units);
+    if (w.value !== w.dataset.orig) d.weight_kg = parseWeight(w.value, d.units);
+    d.age = d.ageSkipped || a.value === '' ? null : parseInt(a.value, 10);
+  };
+  const on = onClick(root, rerender);
+  // One `units` value is stored, so the two toggles switch together.
+  on('[data-units]', el => { read(); d.units = el.dataset.units; });
+  on('#age-skip', () => { read(); d.ageSkipped = !d.ageSkipped; if (d.ageSkipped) d.age = null; });
+  on('[data-sex]', el => { read(); d.sex = el.dataset.sex || null; d.sexSkipped = !el.dataset.sex; });
+  return read;
+}
+
+export function bindGoal(root, d, rerender) {
+  const on = onClick(root, rerender);
+  on('[data-goal]', el => { d.goal = el.dataset.goal; });
+  on('[data-pace]', el => { d.pace = el.dataset.pace; });
+}
+
+export function bindDays(root, d, rerender) {
+  onClick(root, rerender)('[data-day]', el => { d.training_days = toggle(d.training_days, +el.dataset.day).sort((x, y) => x - y); });
+}
+
+export function bindIntensity(root, d, rerender) {
+  onClick(root, rerender)('[data-intensity]', el => { d.training_intensity = el.dataset.intensity; });
+}
+
+export function bindLikes(root, d, rerender) {
+  const on = onClick(root, rerender);
+  on('[data-protein]', el => { d.liked_proteins = toggle(d.liked_proteins, el.dataset.protein); });
+  on('[data-diet]', el => { d.diet_style = el.dataset.diet; });
+  on('[data-food]', el => { d.liked_foods = toggle(d.liked_foods, el.dataset.food); });
+  on('[data-unfood]', el => { d.liked_foods = d.liked_foods.filter(f => f !== el.dataset.unfood); });
+  root.querySelector('#add-food').onsubmit = e => {
+    e.preventDefault();
+    const text = root.querySelector('#food-text').value.trim();
+    if (text && !d.liked_foods.includes(text) && d.liked_foods.length < 30) d.liked_foods.push(text);
+    rerender();
+  };
+}
+
+export function bindAvoid(root, d, rerender) {
+  const on = onClick(root, rerender);
+  on('[data-allergen]', el => { d.allergens = toggle(d.allergens, el.dataset.allergen); });
+  on('[data-unallergy]', el => {
+    const [gone] = d.customAllergies.splice(+el.dataset.unallergy, 1);
+    if (gone?.ids) {
+      const keep = new Set(d.customAllergies.flatMap(a => a.ids || []));
+      d.excluded_ingredients = d.excluded_ingredients.filter(i => keep.has(i));
+    }
+  });
+  on('[data-dislike]', el => { d.dislikes = toggle(d.dislikes, el.dataset.dislike); });
+  on('[data-undislike]', el => { d.dislikes = d.dislikes.filter(x => x !== el.dataset.undislike); });
+  on('[data-flag]', el => { d.health_flags = el.dataset.flag ? toggle(d.health_flags, el.dataset.flag) : []; });
+  root.querySelector('#add-dislike').onsubmit = e => {
+    e.preventDefault();
+    const text = root.querySelector('#dislike-text').value.trim();
+    if (text && !d.dislikes.includes(text) && d.dislikes.length < 30) d.dislikes.push(text);
+    rerender();
+  };
+  root.querySelector('#add-allergy').onsubmit = async e => {
+    e.preventDefault();
+    const text = root.querySelector('#allergy-text').value.trim();
+    if (!text) return;
+    const direct = allergenFromText(text);
+    if (direct) { if (!d.allergens.includes(direct)) d.allergens.push(direct); rerender(); return; }
+    let matches = [];
+    try { matches = (await api.matchFoods([text])).matches[text] || []; } catch { matches = []; }
+    if (matches.length) {
+      const ids = matches.map(m => m.ingredient_id);
+      d.excluded_ingredients = [...new Set([...d.excluded_ingredients, ...ids])];
+      d.customAllergies.push({ text, ids, names: matches.map(m => m.name) });
+      rerender();
+      return;
+    }
+    // Never drop a typed allergy silently: ask for the closest allergen.
+    root.querySelector('#allergy-pick').innerHTML = `<div class="ob-pick"><p class="ob-note">We couldn't find "${esc(text)}" in our ingredients. Pick the closest allergen so Avo can keep it out:</p>
+      <div class="chips">${ALLERGEN_CHIPS.map(([v, l]) => chip(`data-pick="${v}"`, l, false, 'danger')).join('')}
+        <button type="button" class="chip" id="pick-cancel">Cancel</button></div></div>`;
+    root.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+      const allergen = b.dataset.pick;
+      if (!d.allergens.includes(allergen)) d.allergens.push(allergen);
+      d.customAllergies.push({ text, allergen });
+      rerender();
+    });
+    root.querySelector('#pick-cancel').onclick = () => { root.querySelector('#allergy-pick').innerHTML = ''; };
+  };
+}
+
 // ---------- steps ----------
 function welcome() {
   return `<div class="ob ob-welcome"><div class="ob-hello">Hi, I'm Avo! 🥑</div>${avo('happy', { width: 170 })}
@@ -62,78 +220,19 @@ function welcome() {
     <div class="ob-foot"><button type="button" class="pill primary ob-cta" id="next">Let's go</button></div></div>`;
 }
 
-function about() {
-  const u = draft.units;
-  return frame(1, `<h1>About you</h1><p class="ob-lead">Used to estimate how much energy your body needs each day.</p>
-    <div class="ob-card"><label for="h">Height</label><div class="ob-row">
-      <input id="h" type="text" inputmode="${u === 'metric' ? 'decimal' : 'text'}" autocomplete="off" placeholder="${u === 'metric' ? '175' : '5 ft 9 in'}" value="${esc(heightDisplay(draft.height_cm, u))}">
-      ${unitToggle('Height', [['us', 'ft·in'], ['metric', 'cm']], u)}</div></div>
-    <div class="ob-card"><label for="w">Weight</label><div class="ob-row">
-      <input id="w" type="text" inputmode="decimal" autocomplete="off" placeholder="${u === 'metric' ? '72' : '159'}" value="${esc(weightDisplay(draft.weight_kg, u))}">
-      ${unitToggle('Weight', [['us', 'lb'], ['metric', 'kg']], u)}</div></div>
-    <div class="ob-card"><label for="a">Age</label><div class="ob-row">
-      <input id="a" class="ob-age" type="number" inputmode="numeric" min="13" max="100" value="${draft.age ?? ''}" ${draft.ageSkipped ? 'disabled' : ''}>
-      ${chip('id="age-skip"', 'Prefer not to say', draft.ageSkipped)}</div></div>
-    <div class="ob-card"><span class="flabel">Sex <span class="muted">· for the energy formula</span></span><div class="chips">
-      ${chip('data-sex="female"', 'Female', draft.sex === 'female')}${chip('data-sex="male"', 'Male', draft.sex === 'male')}
-      ${chip('data-sex=""', 'Prefer not to say', draft.sexSkipped)}</div></div>
+const about = () => frame(1, `<h1>About you</h1><p class="ob-lead">Used to estimate how much energy your body needs each day.</p>
+    ${SECTIONS.about(draft)}
     <p class="ob-note">Skip age or sex and Avo uses an average — you can add them later in Me for a closer estimate.</p>
     <div class="ob-error" id="err" role="alert"></div>`);
-}
-
-function goal() {
-  return frame(2, `<h1>What's your goal?</h1><p class="ob-lead">Avo sets your calories and protein around it.</p>
-    <div class="ob-grid">${GOALS.map(([v, e, t, d]) => `<button type="button" class="ob-tile" data-goal="${v}" aria-pressed="${draft.goal === v}">
-      <span class="ob-emoji">${e}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>
-    ${draft.goal === 'lose_fat' ? `<p class="flabel">How fast?</p><div class="ob-grid two">${PACES.map(([v, t, d]) =>
-      `<button type="button" class="ob-tile ob-pace" data-pace="${v}" aria-pressed="${draft.pace === v}"><b><i></i>${t}</b><span>${d}</span></button>`).join('')}</div>
-      <div class="ob-tip">${avoAvatar(36)}<p>I never go below your basal needs or cut more than 500 kcal a day.</p></div>` : ''}`);
-}
-
-function training() {
-  const n = draft.training_days.length;
-  return frame(3, `<h1>How do you train?</h1><p class="ob-lead">Training days get more fuel; rest days get lighter targets.</p>
-    <p class="flabel">Training days</p><div class="ob-days" role="group" aria-label="Training days">${DAYS.map((d, i) =>
-      `<button type="button" data-day="${i + 1}" aria-pressed="${draft.training_days.includes(i + 1)}" aria-label="${DAY_NAMES[i]}">${d}</button>`).join('')}</div>
-    <p class="ob-count">${n} training day${n === 1 ? '' : 's'} · ${7 - n} rest day${7 - n === 1 ? '' : 's'} a week</p>
-    <p class="flabel">Typical session</p><div class="ob-grid three">${INTENSITIES.map(([v, e, t, d]) =>
-      `<button type="button" class="ob-tile center" data-intensity="${v}" aria-pressed="${draft.training_intensity === v}"><span class="ob-emoji">${e}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+const goal = () => frame(2, `<h1>What's your goal?</h1><p class="ob-lead">Avo sets your calories and protein around it.</p>${SECTIONS.goal(draft)}`);
+const training = () => frame(3, `<h1>How do you train?</h1><p class="ob-lead">Training days get more fuel; rest days get lighter targets.</p>
+    <p class="flabel">Training days</p>${SECTIONS.days(draft)}
+    <p class="flabel">Typical session</p>${SECTIONS.intensity(draft)}
     <p class="ob-note">Not sure? Pick your usual week — you can switch any single day with Avo's daily check-in.</p>`);
-}
-
-function likes() {
-  const customFoods = draft.liked_foods.filter(f => !CUISINES.some(([c]) => c === f));
-  return frame(4, `<h1>What do you like to eat?</h1><p class="ob-lead">Avo puts these first when it plans. Pick a few or add your own.</p>
-    <p class="flabel">Proteins you enjoy</p><div class="chips">${PROTEINS.map(([v, e, l]) => chip(`data-protein="${v}"`, `${e} ${l}`, draft.liked_proteins.includes(v))).join('')}</div>
-    <p class="flabel">Eating style</p><div class="chips">${DIET_STYLES.map(([v, l]) => chip(`data-diet="${v}"`, l, draft.diet_style === v)).join('')}</div>
-    ${DIET_NOTES[draft.diet_style] ? `<p class="ob-note warn">${DIET_NOTES[draft.diet_style]}</p>` : ''}
-    <p class="flabel">Dishes &amp; cuisines you love</p><div class="chips">${CUISINES.map(([v, e]) => chip(`data-food="${esc(v)}"`, `${e} ${esc(v)}`, draft.liked_foods.includes(v))).join('')}
-      ${customFoods.map(f => custom('data-unfood', f, f)).join('')}</div>
-    <form class="ob-add" id="add-food"><input type="text" id="food-text" maxlength="60" placeholder="Add a dish or food you love…" aria-label="Add a dish or food you love">
-      <button type="submit" class="ob-plus" aria-label="Add">+</button></form>`, { skip: true });
-}
-
-function avoid() {
-  const noneOn = !draft.health_flags.length;
-  const customDislikes = draft.dislikes.filter(d => !DISLIKE_CHIPS.includes(d));
-  return frame(5, `<h1>Anything to avoid?</h1><p class="ob-lead">Allergies are never planned. Dislikes are avoided whenever possible.</p>
-    <p class="flabel">Allergies <span class="muted">· never in your meals</span></p>
-    <div class="chips">${ALLERGEN_CHIPS.map(([v, l]) => chip(`data-allergen="${v}"`, l, draft.allergens.includes(v), 'danger')).join('')}
-      ${draft.customAllergies.map((a, i) => custom('data-unallergy', i, a.allergen ? `${a.text} → ${ALLERGEN_CHIPS.find(([v]) => v === a.allergen)[1]}` : a.text, 'danger')).join('')}</div>
-    ${draft.customAllergies.filter(a => a.names?.length).map(a => `<p class="ob-note">Avo will never plan: ${a.names.map(esc).join(', ')}.</p>`).join('')}
-    <form class="ob-add" id="add-allergy"><input type="text" id="allergy-text" maxlength="60" placeholder="Other allergy…" aria-label="Other allergy">
-      <button type="submit" class="ob-plus" aria-label="Add allergy">+</button></form>
-    <div id="allergy-pick"></div>
-    <p class="flabel">Dislikes <span class="muted">· avoided when possible</span></p>
-    <div class="chips">${DISLIKE_CHIPS.map(d => chip(`data-dislike="${esc(d)}"`, esc(d), draft.dislikes.includes(d))).join('')}
-      ${customDislikes.map(d => custom('data-undislike', d, d)).join('')}</div>
-    <form class="ob-add" id="add-dislike"><input type="text" id="dislike-text" maxlength="60" placeholder="Add a food you dislike…" aria-label="Add a food you dislike">
-      <button type="submit" class="ob-plus" aria-label="Add dislike">+</button></form>
-    <div class="ob-health"><b>Does any of this apply to you?</b><div class="chips">
-      ${HEALTH_FLAGS.map(([v, l]) => chip(`data-flag="${v}"`, l, draft.health_flags.includes(v))).join('')}
-      ${chip('data-flag=""', 'None of these', noneOn)}</div>
-      <p class="ob-note">If any apply, Avo won't cut calories on its own — please check with a doctor or dietitian first.</p></div>`, { skip: true });
-}
+const likes = () => frame(4, `<h1>What do you like to eat?</h1><p class="ob-lead">Avo puts these first when it plans. Pick a few or add your own.</p>
+    ${SECTIONS.likes(draft)}`, { skip: true });
+const avoid = () => frame(5, `<h1>Anything to avoid?</h1><p class="ob-lead">Allergies are never planned. Dislikes are avoided whenever possible.</p>
+    ${SECTIONS.avoid(draft)}`, { skip: true });
 
 function result(preview) {
   const t = preview.training_targets, r = preview.rest_targets;
@@ -219,7 +318,8 @@ export async function renderWelcome(arg) {
     catch (e) { view.innerHTML = frame(6, `<div class="ob-error">${esc(e.message || 'Could not compute targets.')}</div>`, { cta: 'Back', ctaId: 'back5' });
       document.getElementById('back5').onclick = () => go(5); return; }
     view.innerHTML = result(preview);
-    document.getElementById('save').onclick = e => { e.currentTarget.disabled = true; save('auto', null, document.getElementById('err')).then(() => { e.currentTarget.disabled = false; }); };
+    const saveBtn = document.getElementById('save');
+    saveBtn.onclick = async () => { saveBtn.disabled = true; await save('auto', null, document.getElementById('err')); saveBtn.disabled = false; };
     document.getElementById('adjust').onclick = () => openAdjust(preview, (targets, err) => save('manual', targets, err));
     return;
   }
@@ -229,22 +329,11 @@ export async function renderWelcome(arg) {
   const next = document.getElementById('next');
   const skip = document.getElementById('skip');
   const rerender = () => { persist(); renderWelcome(String(step)); };
-  const on = (sel, fn) => view.querySelectorAll(sel).forEach(el => { el.onclick = () => { fn(el); rerender(); }; });
 
   if (step === 0) { next.onclick = () => go(1); return; }
-
   if (step === 1) {
-    const h = document.getElementById('h'), w = document.getElementById('w'), a = document.getElementById('a');
-    const read = () => {
-      draft.height_cm = parseHeight(h.value, draft.units);
-      draft.weight_kg = parseWeight(w.value, draft.units);
-      draft.age = draft.ageSkipped || a.value === '' ? null : parseInt(a.value, 10);
-    };
-    [h, w, a].forEach(el => el.addEventListener('change', () => { read(); persist(); }));
-    // One `units` value is stored, so the two toggles switch together.
-    on('[data-units]', el => { read(); draft.units = el.dataset.units; });
-    document.getElementById('age-skip').onclick = () => { read(); draft.ageSkipped = !draft.ageSkipped; if (draft.ageSkipped) draft.age = null; rerender(); };
-    on('[data-sex]', el => { read(); draft.sex = el.dataset.sex || null; draft.sexSkipped = !el.dataset.sex; });
+    const read = bindAbout(view, draft, rerender);
+    view.querySelectorAll('#h, #w, #a').forEach(el => el.addEventListener('change', () => { read(); persist(); }));
     next.onclick = () => {
       read();
       const errors = aboutErrors(draft);
@@ -253,86 +342,10 @@ export async function renderWelcome(arg) {
     };
     return;
   }
-
-  if (step === 2) {
-    on('[data-goal]', el => { draft.goal = el.dataset.goal; });
-    on('[data-pace]', el => { draft.pace = el.dataset.pace; });
-    next.onclick = () => go(3);
-    return;
-  }
-
-  if (step === 3) {
-    on('[data-day]', el => { draft.training_days = toggle(draft.training_days, +el.dataset.day).sort((x, y) => x - y); });
-    on('[data-intensity]', el => { draft.training_intensity = el.dataset.intensity; });
-    next.onclick = () => go(4);
-    return;
-  }
-
-  if (step === 4) {
-    on('[data-protein]', el => { draft.liked_proteins = toggle(draft.liked_proteins, el.dataset.protein); });
-    on('[data-diet]', el => { draft.diet_style = el.dataset.diet; });
-    on('[data-food]', el => { draft.liked_foods = toggle(draft.liked_foods, el.dataset.food); });
-    on('[data-unfood]', el => { draft.liked_foods = draft.liked_foods.filter(f => f !== el.dataset.unfood); });
-    document.getElementById('add-food').onsubmit = e => {
-      e.preventDefault();
-      const text = document.getElementById('food-text').value.trim();
-      if (text && !draft.liked_foods.includes(text) && draft.liked_foods.length < 30) draft.liked_foods.push(text);
-      rerender();
-    };
-    next.onclick = () => go(5);
-    skip.onclick = () => go(5);
-    return;
-  }
-
-  if (step === 5) {
-    on('[data-allergen]', el => { draft.allergens = toggle(draft.allergens, el.dataset.allergen); });
-    on('[data-unallergy]', el => {
-      const [gone] = draft.customAllergies.splice(+el.dataset.unallergy, 1);
-      if (gone?.ids) {
-        const keep = new Set(draft.customAllergies.flatMap(a => a.ids || []));
-        draft.excluded_ingredients = draft.excluded_ingredients.filter(i => keep.has(i));
-      }
-    });
-    on('[data-dislike]', el => { draft.dislikes = toggle(draft.dislikes, el.dataset.dislike); });
-    on('[data-undislike]', el => { draft.dislikes = draft.dislikes.filter(d => d !== el.dataset.undislike); });
-    on('[data-flag]', el => { draft.health_flags = el.dataset.flag ? toggle(draft.health_flags, el.dataset.flag) : []; });
-    document.getElementById('add-dislike').onsubmit = e => {
-      e.preventDefault();
-      const text = document.getElementById('dislike-text').value.trim();
-      if (text && !draft.dislikes.includes(text) && draft.dislikes.length < 30) draft.dislikes.push(text);
-      rerender();
-    };
-    document.getElementById('add-allergy').onsubmit = async e => {
-      e.preventDefault();
-      const input = document.getElementById('allergy-text');
-      const text = input.value.trim();
-      if (!text) return;
-      const direct = allergenFromText(text);
-      if (direct) { if (!draft.allergens.includes(direct)) draft.allergens.push(direct); rerender(); return; }
-      let matches = [];
-      try { matches = (await api.matchFoods([text])).matches[text] || []; } catch { matches = []; }
-      if (matches.length) {
-        const ids = matches.map(m => m.ingredient_id);
-        draft.excluded_ingredients = [...new Set([...draft.excluded_ingredients, ...ids])];
-        draft.customAllergies.push({ text, ids, names: matches.map(m => m.name) });
-        rerender();
-        return;
-      }
-      // Never drop a typed allergy silently: ask for the closest allergen.
-      document.getElementById('allergy-pick').innerHTML = `<div class="ob-pick"><p class="ob-note">We couldn't find "${esc(text)}" in our ingredients. Pick the closest allergen so Avo can keep it out:</p>
-        <div class="chips">${ALLERGEN_CHIPS.map(([v, l]) => chip(`data-pick="${v}"`, l, false, 'danger')).join('')}
-          <button type="button" class="chip" id="pick-cancel">Cancel</button></div></div>`;
-      view.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
-        const allergen = b.dataset.pick;
-        if (!draft.allergens.includes(allergen)) draft.allergens.push(allergen);
-        draft.customAllergies.push({ text, allergen });
-        rerender();
-      });
-      document.getElementById('pick-cancel').onclick = () => { document.getElementById('allergy-pick').innerHTML = ''; };
-    };
-    next.onclick = () => go(6);
-    skip.onclick = () => go(6);
-  }
+  if (step === 2) { bindGoal(view, draft, rerender); next.onclick = () => go(3); return; }
+  if (step === 3) { bindDays(view, draft, rerender); bindIntensity(view, draft, rerender); next.onclick = () => go(4); return; }
+  if (step === 4) { bindLikes(view, draft, rerender); next.onclick = () => go(5); skip.onclick = () => go(5); return; }
+  if (step === 5) { bindAvoid(view, draft, rerender); next.onclick = () => go(6); skip.onclick = () => go(6); }
 }
 
 // The fields the server needs; UI-only bookkeeping stays in the browser.

@@ -72,3 +72,26 @@ test('typed allergies that name an allergen map straight to it', async () => {
   assert.equal(allergenFromText('gluten'), 'wheat');
   assert.equal(allergenFromText('kiwi'), null);
 });
+
+test('profile page numbers match design 08', async () => {
+  const { dayNumber, proteinPct, kcalBar, trainingExtra, cookTag, perDay, goalPill, suggestionDiffers, targetErrors } = await load();
+  const training = { kcal_min: 2170, kcal_max: 2470, protein_min: 145 }, rest = { kcal_min: 1730, kcal_max: 2030, protein_min: 145 };
+  assert.equal(proteinPct(training), 25);
+  assert.equal(proteinPct(rest), 31);
+  assert.equal(trainingExtra(training, rest), 440);
+  assert.deepEqual(kcalBar(training), { left: 72.3, width: 10 });
+  assert.deepEqual(kcalBar({ kcal_min: 2800, kcal_max: 3300 }), { left: 93.3, width: 6.7 });
+  assert.equal(perDay(90), 12.86);
+  assert.deepEqual([15, 30, 45, null].map(cookTag), ['Very quick', 'Quick meals', '', 'No limit']);
+  assert.equal(goalPill({ goal: 'lose_fat', pace: 'standard' }), '🔥 Lose fat · standard');
+  assert.equal(goalPill({ goal: 'maintain' }), '⚡ Stay energized');
+  assert.equal(dayNumber(null), null);
+  assert.equal(dayNumber('2026-11-26T15:00:00', new Date('2026-12-07T09:00:00')), 12);
+  assert.equal(dayNumber('2026-12-07T08:00:00', new Date('2026-12-07T20:00:00')), 1);
+  const saved = { targets_mode: 'manual', training_targets: training, rest_targets: rest };
+  assert.equal(suggestionDiffers(saved, { training_targets: training, rest_targets: rest }), false);
+  assert.equal(suggestionDiffers(saved, { training_targets: { ...training, kcal_min: 2200 }, rest_targets: rest }), true);
+  assert.equal(suggestionDiffers({ ...saved, targets_mode: 'auto' }, { training_targets: {}, rest_targets: {} }), false);
+  assert.equal(targetErrors({ training_targets: training, rest_targets: rest }).length, 0);
+  assert.equal(targetErrors({ training_targets: { ...training, kcal_min: 2600 }, rest_targets: rest }).length, 1);
+});

@@ -425,3 +425,93 @@ body.onboarding .phone { padding-bottom: 120px; }
 .draft-bar .pill.primary { flex: 2; }
 body:has(.draft-bar) .fab-avo { bottom: 170px; }
 body:has(.draft-bar) .phone { padding-bottom: 260px; }
+
+/* ---------- Me profile (PNG 08, 09) ---------- */
+:root { --rest: #4A4E7A; --rest-bg: #ECEBF6; --ring-bg: #ECE8DA; }
+.me-top .kicker { text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; font-size: 12px; }
+.me-tools { display: flex; align-items: center; gap: 8px; }
+.me-units { display: flex; border: 2px solid var(--outline); border-radius: 999px; overflow: hidden; background: #fff; }
+.me-units button { border: 0; background: none; font-weight: 800; font-size: 12px; padding: 7px 10px; }
+.me-units button[aria-checked="true"] { background: var(--outline); color: #fff; }
+.me-gear { width: 42px; height: 42px; border-radius: 999px; border: 2.5px solid var(--outline); background: #fff; box-shadow: 0 3px 0 var(--outline); font-size: 19px; padding: 0; }
+.me-top ~ .card { border: 2.5px solid var(--outline); box-shadow: 0 5px 0 var(--outline); }
+.me-kicker { margin: 0 0 2px; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+.me-edit { border: 1.5px solid #CFE0AE; background: var(--mint); color: var(--green-dark); font-weight: 800; font-size: 13px; border-radius: 999px; padding: 5px 14px; flex-shrink: 0; }
+.me-hero { background: var(--mint-2) !important; }
+.me-hero-top { display: flex; gap: 12px; align-items: flex-start; }
+.me-avatar { position: relative; width: 84px; height: 84px; border-radius: 999px; border: 2.5px solid var(--outline); background: var(--mint); display: flex; align-items: flex-end; justify-content: center; overflow: visible; flex-shrink: 0; }
+.me-avatar svg { margin-bottom: -6px; }
+.me-daybadge { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: var(--gold); border: 2px solid var(--outline); border-radius: 999px; font-size: 11px; font-weight: 800; padding: 1px 8px; white-space: nowrap; }
+.me-id { flex: 1; min-width: 0; }
+.me-id h2 { font-size: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.me-stats span { background: #fff; border: 1.5px solid var(--track); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 800; }
+.me-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.me-pill { border: 2px solid var(--outline); box-shadow: 0 2px 0 var(--outline); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; background: var(--mint); }
+.me-pill.goal { background: var(--coral-bg); }
+.me-pill.mode { background: #FCF2C9; }
+.me-suggest { display: flex; gap: 10px; align-items: center; background: #FCF2C9; border-radius: 16px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
+.me-suggest .pill { flex-shrink: 0; }
+.me-targets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.me-tcard { border: 2.5px solid var(--outline); border-radius: 20px; padding: 10px; background: var(--mint-2); min-width: 0; }
+.me-tcard.rest { border-color: var(--rest); background: var(--rest-bg); }
+.me-tlabel { border: 1.5px solid var(--outline); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 800; padding: 2px 8px; }
+.me-tcard.rest .me-tlabel { border-color: var(--rest); }
+.me-perwk { font-size: 11px; font-weight: 800; color: var(--green); }
+.me-tcard.rest .me-perwk { color: var(--rest); }
+.me-kcal { margin: 10px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.3px; }
+.me-unit { margin: 0; font-size: 12px; color: var(--muted); }
+.me-bar { position: relative; height: 8px; border-radius: 999px; background: #fff; border: 1px solid var(--track); margin: 10px 0; }
+.me-bar i { position: absolute; top: -1px; bottom: -1px; background: var(--green); border-radius: 3px; }
+.me-tcard.rest .me-bar i { background: var(--rest); }
+.me-protein { display: flex; align-items: center; gap: 8px; border-top: 1.5px dashed var(--track); padding-top: 8px; }
+.me-protein b { display: block; font-size: 16px; }
+.me-protein span { font-size: 11px; color: var(--muted); }
+.me-ring { flex-shrink: 0; }
+.me-tfoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.me-extra { background: var(--mint); color: var(--green-dark); font-weight: 800; border-radius: 999px; padding: 4px 10px; text-align: center; }
+.me-badge { background: #FCF2C9; border: 1.5px solid #EAD9A0; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+.me-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+.me-week button { border-radius: 14px; padding: 6px 0; font-size: 12px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.me-week button span { font-size: 18px; }
+.me-week .train { background: var(--mint); border: 2.5px solid var(--outline); box-shadow: 0 2px 0 var(--outline); }
+.me-week .rest { background: transparent; border: 2px dashed #B9B39E; color: var(--muted); }
+.me-weeknote { margin-top: 10px; font-size: 12px; font-weight: 700; }
+.me-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.me-chips p { margin: 0; }
+.me-like { background: var(--mint); border: 1.5px solid #CFE0AE; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 14px; }
+.me-allergy { background: var(--coral-bg); border: 2px solid var(--coral); color: var(--coral); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px; }
+.me-dislike { border: 2px dashed #B9B39E; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 14px; }
+.me-allergy small, .me-dislike small { font-weight: 700; font-size: 11px; }
+.me-rule { border: 0; border-top: 2px dashed var(--track); margin: 16px 0; }
+.me-never { margin: 6px 0 0; color: var(--coral); font-weight: 800; font-size: 13px; }
+.me-flags { margin: 10px 0 0; }
+.me-limits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.me-mini { background: var(--bg); border-radius: 18px; padding: 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.me-big { margin: 8px 0 6px; font-size: 26px; font-weight: 800; color: var(--ink); }
+.me-big small { font-size: 13px; color: var(--muted); }
+.me-tag { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 800; }
+.me-tag.green { background: var(--mint); color: var(--green-dark); }
+.me-tag.rest { background: var(--rest-bg); color: var(--rest); }
+.me-dishhead { display: flex; gap: 10px; align-items: center; }
+.me-dishicon { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--outline); background: #FCF2C9; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.me-dishhead p { margin: 2px 0 0; }
+.me-add small { font-size: 10px; margin-left: 4px; }
+.me-empty { margin: 14px 0 2px; }
+/* popups */
+.me-mhead { margin-bottom: 12px; }
+.me-mbody .ob-card { background: #fff; }
+.me-cancel { background: #ECE8DA; border-color: #CFC9B5; box-shadow: 0 3px 0 #CFC9B5; color: var(--muted); }
+.me-seg { display: flex; border: 2.5px solid var(--outline); border-radius: 999px; padding: 3px; background: #fff; }
+.me-seg button { flex: 1; border: 0; background: none; border-radius: 999px; padding: 9px 0; font-weight: 800; font-size: 15px; }
+.me-seg button[aria-checked="true"] { background: var(--outline); color: #fff; }
+.me-tboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.me-tbox { background: var(--line); border-radius: 18px; padding: 10px; min-width: 0; }
+.me-tbox h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; }
+.me-tbox label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 6px 0 3px; }
+.me-tbox input { width: 100%; border: 2px solid var(--outline); border-radius: 12px; padding: 8px 10px; font-size: 17px; font-weight: 800; font-family: inherit; background: #fff; }
+.me-tbox p { margin: 4px 0 0; }
+.me-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; padding: 12px 4px; border: 0; border-bottom: 1.5px solid var(--track); background: none; font-weight: 800; font-size: 14px; text-align: left; }
+.me-row .muted { font-weight: 600; font-size: 12px; text-align: right; }
+/* Long popups: Cancel / Save stay in view while the body scrolls. */
+.modal:has(.me-mbody) .actions { position: sticky; bottom: -18px; margin: 12px -16px -18px; padding: 12px 16px 16px; background: var(--bg); border-top: 1.5px solid var(--track); }

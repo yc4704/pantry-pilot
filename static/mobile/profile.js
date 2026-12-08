@@ -149,3 +149,55 @@ export function allergenFromText(text) {
     wheat: 'wheat', soy: 'soy', fish: 'fish', shellfish: 'shellfish', sesame: 'sesame' };
   return alias[t] || null;
 }
+
+// ---------- profile page (Me, PNG 08) ----------
+const mid = t => (Number(t.kcal_min) + Number(t.kcal_max)) / 2;
+
+// "Day N" since onboarding, counting the onboarding day as Day 1. null when not onboarded.
+export function dayNumber(onboardedAt, now = new Date()) {
+  if (!onboardedAt) return null;
+  const start = new Date(onboardedAt);
+  if (Number.isNaN(start.getTime())) return null;
+  const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.max(1, Math.round((day(now) - day(start)) / 86400000) + 1);
+}
+
+// Share of the range midpoint that protein supplies (4 kcal per gram).
+export const proteinPct = t => Math.round(Number(t.protein_min) * 4 / mid(t) * 100);
+
+// Range position on a 0–max kcal bar, as percentages.
+export function kcalBar(t, max = 3000) {
+  const clamp = n => Math.min(100, Math.max(0, n));
+  const left = clamp(t.kcal_min / max * 100), right = clamp(t.kcal_max / max * 100);
+  return { left: Math.round(left * 10) / 10, width: Math.round((right - left) * 10) / 10 };
+}
+
+export const trainingExtra = (training, rest) => Math.round(mid(training) - mid(rest));
+
+export function cookTag(minutes) {
+  if (minutes == null) return 'No limit';
+  if (minutes <= 15) return 'Very quick';
+  if (minutes <= 30) return 'Quick meals';
+  return '';
+}
+
+export const perDay = budget => Math.round(Number(budget) / 7 * 100) / 100;
+
+export function goalPill(profile) {
+  const [, emoji, label] = GOALS.find(([v]) => v === profile.goal) || GOALS[2];
+  const pace = profile.goal === 'lose_fat' ? ` · ${(PACES.find(([v]) => v === profile.pace) || PACES[1])[1].toLowerCase()}` : '';
+  return `${emoji} ${label}${pace}`;
+}
+
+// Manual mode: suggest the auto numbers only when they differ from what is saved.
+export function suggestionDiffers(profile, suggested) {
+  if (!suggested || profile.targets_mode !== 'manual') return false;
+  return ['training_targets', 'rest_targets'].some(k => ['kcal_min', 'kcal_max', 'protein_min']
+    .some(f => Number(profile[k]?.[f]) !== Number(suggested[k]?.[f])));
+}
+
+// Every target box must be a sane range before we send it.
+export function targetErrors(targets) {
+  const ok = t => t.kcal_min >= 500 && t.kcal_max <= 6000 && t.kcal_min <= t.kcal_max && t.protein_min >= 0 && t.protein_min <= 300;
+  return ['training_targets', 'rest_targets'].every(k => ok(targets[k])) ? [] : ['Check the numbers: min must be at most max, 500–6,000 kcal, protein 0–300 g.'];
+}
