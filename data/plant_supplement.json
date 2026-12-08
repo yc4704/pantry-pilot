@@ -1,0 +1,1082 @@
+{
+  "catalog_revision": "plant-complete-meals-2026-12-08",
+  "ingredients": {
+    "plant_firm_tofu_g": {
+      "name": "Firm tofu, drained, weighed",
+      "unit": "g",
+      "price_per_unit": 0.0038,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "soy"
+      ],
+      "fdc_id": 172475,
+      "food_identity": "extra_firm_tofu"
+    },
+    "plant_rolled_oats_g": {
+      "name": "Rolled oats, dry, weighed",
+      "unit": "g",
+      "price_per_unit": 0.0025,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 173904,
+      "food_identity": "rolled_oats"
+    },
+    "plant_blueberries_g": {
+      "name": "Blueberries, raw, weighed",
+      "unit": "g",
+      "price_per_unit": 0.008,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 171711,
+      "food_identity": "blueberries_fresh"
+    },
+    "plant_pumpkin_seeds_g": {
+      "name": "Roasted unsalted pumpkin seed kernels",
+      "unit": "g",
+      "price_per_unit": 0.013,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 170557
+    },
+    "plant_sweet_potato_g": {
+      "name": "Sweet potato, already baked, flesh only",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 168483
+    },
+    "plant_olive_oil_g": {
+      "name": "Olive oil, weighed",
+      "unit": "g",
+      "price_per_unit": 0.012,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 171413,
+      "food_identity": "olive_oil"
+    },
+    "plant_peanut_butter_g": {
+      "name": "Smooth unsalted peanut butter, weighed",
+      "unit": "g",
+      "price_per_unit": 0.006,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "peanut"
+      ],
+      "fdc_id": 172470
+    },
+    "plant_lentils_g": {
+      "name": "Unsalted lentils, already boiled and drained",
+      "unit": "g",
+      "price_per_unit": 0.0025,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 172421
+    },
+    "plant_quinoa_g": {
+      "name": "Quinoa, already cooked, weighed",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 168917
+    },
+    "plant_carrots_g": {
+      "name": "Carrots, raw, weighed",
+      "unit": "g",
+      "price_per_unit": 0.002,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 170393,
+      "food_identity": "carrot_small"
+    },
+    "plant_spinach_g": {
+      "name": "Unsalted spinach, already boiled and drained",
+      "unit": "g",
+      "price_per_unit": 0.005,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 168463,
+      "food_identity": "spinach_fresh"
+    },
+    "plant_lemon_juice_g": {
+      "name": "Lemon juice, freshly squeezed, weighed",
+      "unit": "g",
+      "price_per_unit": 0.009,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 167747
+    },
+    "plant_chickpeas_g": {
+      "name": "Unsalted chickpeas, already boiled and drained",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 173757
+    },
+    "plant_corn_g": {
+      "name": "Unsalted sweet yellow corn kernels, already boiled",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 169999
+    },
+    "plant_edamame_g": {
+      "name": "Unsalted shelled edamame, already boiled and drained",
+      "unit": "g",
+      "price_per_unit": 0.005,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "soy"
+      ],
+      "fdc_id": 169283
+    },
+    "plant_broccoli_g": {
+      "name": "Unsalted broccoli, already boiled and drained",
+      "unit": "g",
+      "price_per_unit": 0.004,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "fdc_id": 169967,
+      "food_identity": "broccoli_chopped"
+    },
+    "plant_shoyu_g": {
+      "name": "Lower-sodium soy sauce (shoyu), weighed",
+      "unit": "g",
+      "price_per_unit": 0.008,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [
+        "soy",
+        "wheat"
+      ],
+      "fdc_id": 172473
+    }
+  },
+  "recipes": [
+    {
+      "id": "plant:blueberry-oats",
+      "title": "Blueberry oats with blended tofu and pumpkin seeds",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 15,
+      "meal_types": [
+        "breakfast"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_rolled_oats_g",
+          "quantity": 90,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_blueberries_g",
+          "quantity": 110,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_pumpkin_seeds_g",
+          "quantity": 22,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_rolled_oats_g",
+          "quantity": 90,
+          "grams_per_unit": 1,
+          "fdc_id": 173904,
+          "description": "Cereals, oats, regular and quick, not fortified, dry"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 180,
+          "grams_per_unit": 1,
+          "fdc_id": 172475,
+          "description": "Tofu, raw, firm, prepared with calcium sulfate"
+        },
+        {
+          "ingredient_id": "plant_blueberries_g",
+          "quantity": 110,
+          "grams_per_unit": 1,
+          "fdc_id": 171711,
+          "description": "Blueberries, raw"
+        },
+        {
+          "ingredient_id": "plant_pumpkin_seeds_g",
+          "quantity": 22,
+          "grams_per_unit": 1,
+          "fdc_id": 170557,
+          "description": "Seeds, pumpkin and squash seed kernels, roasted, without salt"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 789.28,
+        "protein_g": 50.2998,
+        "carbs_g": 85.1092,
+        "fat_g": 32.718
+      },
+      "allergens": [
+        "soy"
+      ],
+      "instructions": [
+        "Cook the dry oats in water until soft. Blend the weighed tofu with a little water until smooth.",
+        "Stir the tofu into the warm oats and top with the measured blueberries and pumpkin seeds."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:sweet-potato-hash",
+      "title": "Sweet potato and black bean tofu hash",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 20,
+      "meal_types": [
+        "breakfast"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 130,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 220,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 120,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 200,
+          "grams_per_unit": 1,
+          "fdc_id": 172475,
+          "description": "Tofu, raw, firm, prepared with calcium sulfate"
+        },
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 130,
+          "grams_per_unit": 1,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 220,
+          "grams_per_unit": 1,
+          "fdc_id": 168483,
+          "description": "Sweet potato, cooked, baked in skin, flesh, without salt"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 10,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 120,
+          "grams_per_unit": 1,
+          "fdc_id": 170457,
+          "description": "Tomatoes, red, ripe, raw, year round average"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 767.6,
+        "protein_g": 51.536,
+        "carbs_g": 86.613,
+        "fat_g": 28.712
+      },
+      "allergens": [
+        "soy"
+      ],
+      "instructions": [
+        "Dice the already-baked sweet potato. Crumble the drained tofu.",
+        "Brown the potato and tofu in the measured oil. Add the drained beans and diced tomato and heat through."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:banana-rice-bowl",
+      "title": "Warm banana peanut rice bowl with tofu",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 15,
+      "meal_types": [
+        "breakfast"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "fitness_banana_g",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_peanut_butter_g",
+          "quantity": 25,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_pumpkin_seeds_g",
+          "quantity": 12,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 180,
+          "grams_per_unit": 1,
+          "fdc_id": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 180,
+          "grams_per_unit": 1,
+          "fdc_id": 172475,
+          "description": "Tofu, raw, firm, prepared with calcium sulfate"
+        },
+        {
+          "ingredient_id": "fitness_banana_g",
+          "quantity": 120,
+          "grams_per_unit": 1,
+          "fdc_id": 173944,
+          "description": "Bananas, raw"
+        },
+        {
+          "ingredient_id": "plant_peanut_butter_g",
+          "quantity": 25,
+          "grams_per_unit": 1,
+          "fdc_id": 172470,
+          "description": "Peanut butter, smooth style, without salt"
+        },
+        {
+          "ingredient_id": "plant_pumpkin_seeds_g",
+          "quantity": 12,
+          "grams_per_unit": 1,
+          "fdc_id": 170557,
+          "description": "Seeds, pumpkin and squash seed kernels, roasted, without salt"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 818.38,
+        "protein_g": 46.3693,
+        "carbs_g": 90.4607,
+        "fat_g": 35.322
+      },
+      "allergens": [
+        "peanut",
+        "soy"
+      ],
+      "instructions": [
+        "Reheat the cooked rice with a splash of water. Blend tofu, half the banana and the peanut butter.",
+        "Fold the tofu mixture through the warm rice. Top with the remaining banana and pumpkin seeds."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:lentil-quinoa",
+      "title": "Lemon lentil and quinoa bowl with carrots",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 20,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_lentils_g",
+          "quantity": 280,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_quinoa_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_carrots_g",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_spinach_g",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 17,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_lentils_g",
+          "quantity": 280,
+          "grams_per_unit": 1,
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt"
+        },
+        {
+          "ingredient_id": "plant_quinoa_g",
+          "quantity": 250,
+          "grams_per_unit": 1,
+          "fdc_id": 168917,
+          "description": "Quinoa, cooked"
+        },
+        {
+          "ingredient_id": "plant_carrots_g",
+          "quantity": 120,
+          "grams_per_unit": 1,
+          "fdc_id": 170393,
+          "description": "Carrots, raw"
+        },
+        {
+          "ingredient_id": "plant_spinach_g",
+          "quantity": 120,
+          "grams_per_unit": 1,
+          "fdc_id": 168463,
+          "description": "Spinach, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 17,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "grams_per_unit": 1,
+          "fdc_id": 167747,
+          "description": "Lemon juice, raw"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 856.28,
+        "protein_g": 41.006,
+        "carbs_g": 126.99,
+        "fat_g": 23.512
+      },
+      "allergens": [],
+      "instructions": [
+        "Dice the raw carrots and sauté in half the measured oil until tender.",
+        "Warm the cooked quinoa, lentils and spinach with the carrots. Toss with the remaining oil and lemon juice."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:chickpea-sweet-potato",
+      "title": "Crisp chickpea and sweet potato quinoa plate",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 25,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_chickpeas_g",
+          "quantity": 240,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 260,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_quinoa_g",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 12,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_chickpeas_g",
+          "quantity": 240,
+          "grams_per_unit": 1,
+          "fdc_id": 173757,
+          "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 260,
+          "grams_per_unit": 1,
+          "fdc_id": 168483,
+          "description": "Sweet potato, cooked, baked in skin, flesh, without salt"
+        },
+        {
+          "ingredient_id": "plant_quinoa_g",
+          "quantity": 120,
+          "grams_per_unit": 1,
+          "fdc_id": 168917,
+          "description": "Quinoa, cooked"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 12,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "grams_per_unit": 1,
+          "fdc_id": 167747,
+          "description": "Lemon juice, raw"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 100,
+          "grams_per_unit": 1,
+          "fdc_id": 170457,
+          "description": "Tomatoes, red, ripe, raw, year round average"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 900.08,
+        "protein_g": 32.72,
+        "carbs_g": 150.484,
+        "fat_g": 21.158
+      },
+      "allergens": [],
+      "instructions": [
+        "Dice the already-baked sweet potato. Pan-crisp it with the drained chickpeas in the measured oil.",
+        "Warm the cooked quinoa. Top with chickpeas, potato and diced raw tomato. Finish with the measured lemon juice."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:black-bean-rice",
+      "title": "Black bean and corn rice bowl with tomato",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 15,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 225,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_corn_g",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "fitness_black_beans_g",
+          "quantity": 250,
+          "grams_per_unit": 1,
+          "fdc_id": 173735,
+          "description": "Beans, black, mature seeds, cooked, boiled, without salt"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 225,
+          "grams_per_unit": 1,
+          "fdc_id": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked"
+        },
+        {
+          "ingredient_id": "plant_corn_g",
+          "quantity": 150,
+          "grams_per_unit": 1,
+          "fdc_id": 169999,
+          "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "tomato_raw_g",
+          "quantity": 150,
+          "grams_per_unit": 1,
+          "fdc_id": 170457,
+          "description": "Tomatoes, red, ripe, raw, year round average"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 10,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 20,
+          "grams_per_unit": 1,
+          "fdc_id": 167747,
+          "description": "Lemon juice, raw"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 886.3,
+        "protein_g": 34.7075,
+        "carbs_g": 161.3425,
+        "fat_g": 14.578
+      },
+      "allergens": [],
+      "instructions": [
+        "Reheat the cooked rice, drained black beans and cooked corn.",
+        "Dice the fresh tomato and toss with the measured lemon juice and oil. Spoon over the bowl."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:edamame-broccoli-rice",
+      "title": "Edamame, tofu and broccoli rice skillet",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 20,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_edamame_g",
+          "quantity": 170,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 170,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_broccoli_g",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_shoyu_g",
+          "quantity": 12,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 8,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_edamame_g",
+          "quantity": 170,
+          "grams_per_unit": 1,
+          "fdc_id": 169283,
+          "description": "Soybeans, green, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "plant_firm_tofu_g",
+          "quantity": 170,
+          "grams_per_unit": 1,
+          "fdc_id": 172475,
+          "description": "Tofu, raw, firm, prepared with calcium sulfate"
+        },
+        {
+          "ingredient_id": "rice_cooked_g",
+          "quantity": 250,
+          "grams_per_unit": 1,
+          "fdc_id": 168878,
+          "description": "Rice, white, long-grain, regular, enriched, cooked"
+        },
+        {
+          "ingredient_id": "plant_broccoli_g",
+          "quantity": 150,
+          "grams_per_unit": 1,
+          "fdc_id": 169967,
+          "description": "Broccoli, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "plant_shoyu_g",
+          "quantity": 12,
+          "grams_per_unit": 1,
+          "fdc_id": 172473,
+          "description": "Soy sauce made from soy and wheat (shoyu), low sodium"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 8,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 939.56,
+        "protein_g": 61.735,
+        "carbs_g": 105.3768,
+        "fat_g": 35.055
+      },
+      "allergens": [
+        "soy",
+        "wheat"
+      ],
+      "instructions": [
+        "Cube the drained tofu and brown it in the measured oil.",
+        "Add the cooked edamame and broccoli. Heat through, then stir in cooked rice and the measured shoyu."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    },
+    {
+      "id": "plant:lentil-corn-soup",
+      "title": "Lentil and corn soup with sweet potato",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_servings": 1,
+      "authorship": "app-authored plate, not a USDA recipe",
+      "minutes": 25,
+      "meal_types": [
+        "lunch",
+        "dinner"
+      ],
+      "quantities_complete": true,
+      "ingredients": [
+        {
+          "ingredient_id": "plant_lentils_g",
+          "quantity": 280,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_corn_g",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_spinach_g",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 12,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 15,
+          "unit": "g"
+        }
+      ],
+      "nutrition_evidence": [
+        {
+          "ingredient_id": "plant_lentils_g",
+          "quantity": 280,
+          "grams_per_unit": 1,
+          "fdc_id": 172421,
+          "description": "Lentils, mature seeds, cooked, boiled, without salt"
+        },
+        {
+          "ingredient_id": "plant_corn_g",
+          "quantity": 200,
+          "grams_per_unit": 1,
+          "fdc_id": 169999,
+          "description": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "plant_sweet_potato_g",
+          "quantity": 200,
+          "grams_per_unit": 1,
+          "fdc_id": 168483,
+          "description": "Sweet potato, cooked, baked in skin, flesh, without salt"
+        },
+        {
+          "ingredient_id": "plant_spinach_g",
+          "quantity": 100,
+          "grams_per_unit": 1,
+          "fdc_id": 168463,
+          "description": "Spinach, cooked, boiled, drained, without salt"
+        },
+        {
+          "ingredient_id": "plant_olive_oil_g",
+          "quantity": 12,
+          "grams_per_unit": 1,
+          "fdc_id": 171413,
+          "description": "Oil, olive, salad or cooking"
+        },
+        {
+          "ingredient_id": "plant_lemon_juice_g",
+          "quantity": 15,
+          "grams_per_unit": 1,
+          "fdc_id": 167747,
+          "description": "Lemon juice, raw"
+        }
+      ],
+      "nutrition_per_serving": {
+        "kcal": 829.18,
+        "protein_g": 39.1185,
+        "carbs_g": 144.529,
+        "fat_g": 16.66
+      },
+      "allergens": [],
+      "instructions": [
+        "Simmer the cooked lentils, corn and sweet potato in enough water to cover for about 10 minutes.",
+        "Mash half the sweet potato against the pot to thicken the soup. Stir in the cooked spinach, oil and lemon juice."
+      ],
+      "time_basis": "Estimated assembly time using ingredients already prepared as specified; not kitchen tested.",
+      "nutrition_basis": "Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients."
+    }
+  ],
+  "meal_quality_rules": {
+    "plant:blueberry-oats": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:sweet-potato-hash": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:banana-rice-bowl": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:lentil-quinoa": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:chickpea-sweet-potato": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:black-bean-rice": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:edamame-broccoli-rice": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    },
+    "plant:lentil-corn-soup": {
+      "min": 0.75,
+      "max": 1,
+      "preferred": 1,
+      "standalone": true,
+      "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+    }
+  },
+  "reviewed_sources": [
+    {
+      "id": "plant:blueberry-oats",
+      "production_ids": [
+        "plant:blueberry-oats"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:sweet-potato-hash",
+      "production_ids": [
+        "plant:sweet-potato-hash"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:banana-rice-bowl",
+      "production_ids": [
+        "plant:banana-rice-bowl"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:lentil-quinoa",
+      "production_ids": [
+        "plant:lentil-quinoa"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:chickpea-sweet-potato",
+      "production_ids": [
+        "plant:chickpea-sweet-potato"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:black-bean-rice",
+      "production_ids": [
+        "plant:black-bean-rice"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:edamame-broccoli-rice",
+      "production_ids": [
+        "plant:edamame-broccoli-rice"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    },
+    {
+      "id": "plant:lentil-corn-soup",
+      "production_ids": [
+        "plant:lentil-corn-soup"
+      ],
+      "decision": "admitted_app_authored_combination",
+      "usda_reference": "data/usda_plant_reference.json",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "review_notes": "Local USDA extract verifies nutrient arithmetic. Time and prices are scenario estimates."
+    }
+  ]
+}

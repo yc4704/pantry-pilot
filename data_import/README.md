@@ -1,6 +1,6 @@
 # Recipe sources, cleaning and promotion
 
-The production catalog combines `data/recipes.json` and four supplements: `reviewed_supplement.json`, `quick_supplement.json`, `internal_batch2.json` and `fitness_supplement.json`. It contains 56 records, 41 standalone planning choices and 167 ingredient records. The latest eight entries are authored combinations of reviewed recipes and weighed USDA additions, not eight newly published source recipes.
+The production catalog combines `data/recipes.json` and five supplements: `reviewed_supplement.json`, `quick_supplement.json`, `internal_batch2.json`, `fitness_supplement.json` and `plant_supplement.json`. It contains 64 records, 49 standalone planning choices and 184 ingredient records. The plant supplement adds three breakfasts and five mains. They are app-authored recipes with USDA ingredient-level nutrient arithmetic.
 
 The archive preserves import-time candidate states. Final planning admission comes from explicit promotion rules and portion policies. See [the latest search/data results](../docs/search-and-fitness-verification.md).
 
@@ -49,6 +49,11 @@ Source text supports discovery; budget and grocery arithmetic require separate a
 The HowToCook snapshot is pinned to `58c1b9af7900a9489c340bca39ef94a9a62314b1`. A new snapshot should use another import version. USDA references use SR Legacy April 2018, with hashes and food mappings retained. External recipe images were not downloaded.
 
 Production builders are `python -m data_import.promote_reviewed`, `python -m data_import.promote_quick`, `python -m data_import.promote_internal_batch2` and `python -m data_import.promote_fitness_meals`. Check each builder's required source files before running. The fitness builder supports the committed `data/usda_fitness_reference.json` extract and does not automatically download a large archive.
+
+Run `python -m data_import.promote_plant_meals` to rebuild the plant supplement from the local USDA archive
+or the committed `data/usda_plant_reference.json` extract. Each recipe uses one weighed plate and an explicit
+0.75–1 portion policy. Preparation state matches each USDA entry. Estimated assembly times assume ingredients
+are already cooked where specified. Prices are classroom assumptions, and the recipes have not been kitchen-tested.
 
 ## Attribution and licenses
 

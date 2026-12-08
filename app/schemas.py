@@ -294,6 +294,7 @@ class ReplaceOptionsInput(ReplaceMealInput):
     accept_off_target: Literal[False] = False
     query: str | None = Field(default=None, max_length=80)
     filter: Literal['mine', 'quick', 'on_shelf'] | None = None
+    requested_recipe_id: str | None = Field(default=None, min_length=1, max_length=120)
 
 
 class ChatInput(StrictModel):

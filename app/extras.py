@@ -9,7 +9,7 @@ import uuid
 
 from . import calendar
 from .core import NUTRIENTS
-from .dishes import parse_text, preview as preview_dish
+from .dishes import canonical_unit, parse_text, preview as preview_dish
 from .schemas import DishLineIn, DishPreviewInput, Meal, Profile
 
 EXTRA_SOURCES = ('database', 'label', 'estimate', 'user_recipe')
@@ -30,12 +30,69 @@ def _scale(values, factor):
     return {k: round(values[k] * factor, 1) for k in NUTRIENTS}
 
 
+# Amounts people type or say in chat that parse_text (built for recipe lines) doesn't read.
+MEASURE = r'(\d+(?:\.\d+)?)\s*(ml|millilit(?:er|re)s?|l|lit(?:er|re)s?|g|grams?|kg|oz|fl\.? ?oz|lbs?|毫升|升|克|千克|公斤)(?![a-z])'
+MEASURE_UNITS = {'毫升': 'ml', '升': 'l', '克': 'g', '千克': 'kg', '公斤': 'kg'}
+WORD_NUMBERS = {'a': 1, 'an': 1, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'half': .5, 'half a': .5}
+SIZES = r'(?:small|medium|large|regular|tall|grande|venti|小杯|中杯|大杯|超大杯)'
+CONTAINERS = r'(?:cups?|glass(?:es)?|bottles?|cans?|bowls?|pieces?|slices?|bars?|servings?|portions?)'
+BAG_AMOUNT = re.compile(rf'^(\d+(?:\.\d+)?|half a|half|an?|one|two|three|four)\s+'
+                        rf'(?:({SIZES})\s+)?bags?\b\s+(?:(?:of|bags?\s+of)\s+)?(.+)$', re.I)
+ZH_NUMBERS = {'一': 1, '两': 2, '二': 2, '三': 3, '四': 4, '五': 5, '半': .5}
+ZH_MEASURE = r'([一两二三四五半])\s*(杯|碗|个|块|片|包|瓶|罐|根|份|盒|袋|勺|支)'
+
+
+def _tidy(text):
+    text = re.sub(r'\b(?:about|around|roughly|approximately|approx\.?|maybe)\s*(?=[,，。.]|$)', '', text, flags=re.I)
+    text = re.sub(r'(?:大约|大概|约)\s*(?=[,，。]|$)', '', text)
+    return re.sub(r'\s+', ' ', re.sub(r'^[\s,，。.;:]+|[\s,，。.;:]+$', '', re.sub(r'\s*[,，]\s*(?=[,，])', '', text))).strip()
+
+
+def parse_extra_amount(text):
+    """(quantity, unit, name) for off-plan food. Reads what recipe-line parsing doesn't: a measure anywhere
+    ("…, about 500 ml"), word counts ("one medium cup", "a medium"), a size alone ("medium boba tea" = 1),
+    and Chinese counts ("一杯", "中杯"). Size words stay in the name: they change the estimate."""
+    text = re.sub(r'\s+', ' ', str(text)).strip()
+    if bag := BAG_AMOUNT.match(text):
+        count, size, name = bag.groups()
+        quantity = WORD_NUMBERS.get(count.lower())
+        return float(count) if quantity is None else float(quantity), 'count', _tidy(' '.join(filter(None, (size, name))))
+    quantity, unit, name = parse_text(text)
+    if quantity is not None:
+        size = re.match(rf'^\S+\s+({SIZES})\s', text, re.I)  # "1 medium boba tea": recipe parsing drops the size
+        return quantity, unit or 'count', f'{size.group(1)} {name}' if size and not name.lower().startswith(size.group(1).lower()) else name
+    measure = re.search(MEASURE, text, re.I)
+    if measure:
+        unit = canonical_unit(MEASURE_UNITS.get(measure.group(2), measure.group(2).lower().replace('.', '')))
+        rest = re.sub(r'(?:about|around|roughly|approximately|大约|大概|约)\s*$', '', text[:measure.start()].rstrip(), flags=re.I) + text[measure.end():]
+        name = _strip_count(_tidy(rest))[2] or _tidy(rest)
+        return float(measure.group(1)), unit, name
+    q, u, n = _strip_count(text)
+    if q is not None:
+        return q, u, n
+    zh = re.search(ZH_MEASURE, text)
+    if zh:
+        return ZH_NUMBERS[zh.group(1)], 'count', _tidy(text[:zh.start()] + ' ' + text[zh.end():])
+    if re.search(rf'(?<![a-z]){SIZES}(?![a-z])', text, re.I):
+        return 1.0, 'count', _tidy(text)
+    return None, None, text
+
+
+def _strip_count(text):
+    """'One medium cup, boba tea' -> (1, 'count', 'medium boba tea'); 'a medium boba tea' -> (1, 'count', 'medium boba tea')."""
+    match = re.match(rf'^(half an?|half|an?|one|two|three|four)\s+(?:({SIZES})\s+)?(?:{CONTAINERS}\b)?\s*(?:of\b)?[\s,，]*(.*)$', text, re.I)
+    if not match or not (match.group(3) or match.group(2)):
+        return None, None, None
+    number = WORD_NUMBERS.get(re.sub(r' an?$', ' a', match.group(1).lower()), 1)
+    name = _tidy(' '.join(x for x in (match.group(2), match.group(3)) if x))
+    return float(number), 'count', name
+
+
 def _amount(payload):
     """(name, amount, unit) from free text or fields. amount None means "ask how much"."""
     if payload.text and not payload.name:
-        quantity, unit, name = parse_text(payload.text.strip())
-        has_number = bool(re.search(r'\d|\b(a|an|one|half|two|three|splash|handful|slice|cup)\b', payload.text.lower()))
-        return name.strip() or payload.text.strip(), quantity if has_number else None, unit or 'count'
+        quantity, unit, name = parse_extra_amount(payload.text.strip())
+        return name.strip() or payload.text.strip(), quantity, unit or 'count'
     return (payload.name or '').strip(), payload.amount, payload.unit or 'count'
 
 

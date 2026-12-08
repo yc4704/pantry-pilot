@@ -17,7 +17,8 @@ def load_catalog(directory=DATA_DIR):
     catalog = {key: json.loads((Path(directory) / f'{key}.json').read_text(encoding='utf-8'))
                for key in ('ingredients', 'recipes')}
     quality_rules = {}
-    for filename in ('reviewed_supplement.json', 'quick_supplement.json', 'internal_batch2.json', 'fitness_supplement.json'):
+    for filename in ('reviewed_supplement.json', 'quick_supplement.json', 'internal_batch2.json', 'fitness_supplement.json',
+                     'plant_supplement.json'):
         supplement = Path(directory) / filename
         if not supplement.exists():
             continue

@@ -1,0 +1,480 @@
+{
+  "study": "v1 chat §13.2",
+  "section": "§13.2",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "3e37689",
+  "catalog_sha256": "1422969055c2f3cbcf15ffa56ce18d44b16fb0fc17ba168b25a2e05482116c27",
+  "started_utc": "2026-12-08T19:48:08.302250+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "request_budget": 24,
+  "scoring_change": "Reports invalid estimate responses and rounds with invalid estimates alongside the original scores.",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I just ate a bag of potato chips",
+      "turns": [
+        {
+          "user": "I just ate a bag of potato chips",
+          "status": 200,
+          "seconds": 22.26,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "potato chips",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 540.0,
+              "protein_g": 3.5,
+              "carbs_g": 60.0,
+              "fat_g": 28.0
+            },
+            "kcal_low": 486.0,
+            "kcal_high": 594.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 17.7,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.52,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 540, \"hi\": 540, \"p\": 3.5, \"c\": 60, \"f\": 28, \"g\": 100, \"a\": [\"wheat\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had two chocolate chip cookies",
+      "turns": [
+        {
+          "user": "I had two chocolate chip cookies",
+          "status": 200,
+          "seconds": 27.01,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "chocolate chip cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 37.8,
+              "protein_g": 1.0,
+              "carbs_g": 5.6,
+              "fat_g": 1.7
+            },
+            "kcal_low": 33.6,
+            "kcal_high": 42.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 19.87,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 3.1,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 120, \"hi\": 150, \"p\": 3.5, \"c\": 20, \"f\": 6, \"g\": 28, \"a\": [\"wheat\", \"milk\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "Had a grande latte with 2% milk this morning",
+      "turns": [
+        {
+          "user": "Had a grande latte with 2% milk this morning",
+          "status": 200,
+          "seconds": 124.6,
+          "action": "log_extra",
+          "reply": "Avo couldn't find this morning grande latte with 2% milk. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "this morning grande latte with 2% milk",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find this morning grande latte with 2% milk. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"this morning grande latte with 2% milk\". Avo's estimate is busy right now; try again in a minute, or type the numbers.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 10.35,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "grande latte with 2% milk",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 672.0,
+              "protein_g": 24.0,
+              "carbs_g": 72.0,
+              "fat_g": 28.8
+            },
+            "kcal_low": 576.0,
+            "kcal_high": 768.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 1,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 30.48,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 90.07,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503,
+          "requests": 1,
+          "finish_reason": null,
+          "output_length": null
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 4.55,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 1.75,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 120, \"hi\": 160, \"p\": 5, \"c\": 15, \"f\": 6, \"g\": 480, \"a\": [\"milk\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "outcome": "not_measured_provider_timeout",
+      "passed": null,
+      "before_timeout": {
+        "clarifying_questions": 1,
+        "actions": [
+          "log_extra",
+          "log_extra"
+        ]
+      }
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我刚吃了一包薯片",
+      "turns": [
+        {
+          "user": "我刚吃了一包薯片",
+          "status": 200,
+          "seconds": 18.15,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "薯片",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 540.0,
+              "protein_g": 4.0,
+              "carbs_g": 60.0,
+              "fat_g": 30.0
+            },
+            "kcal_low": 486.0,
+            "kcal_high": 594.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 12.17,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 1.95,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 540, \"hi\": 540, \"p\": 4, \"c\": 60, \"f\": 30, \"g\": 100, \"a\": [\"wheat\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我吃了两块巧克力曲奇",
+      "turns": [
+        {
+          "user": "我吃了两块巧克力曲奇",
+          "status": 200,
+          "seconds": 7.97,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "chocolate cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 192.0,
+              "protein_g": 1.8,
+              "carbs_g": 26.0,
+              "fat_g": 8.8
+            },
+            "kcal_low": 176.0,
+            "kcal_high": 208.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.12,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 1.81,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 440, \"hi\": 520, \"p\": 4.5, \"c\": 65, \"f\": 22, \"g\": 40, \"a\": [\"wheat\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "早上喝了一杯大杯拿铁",
+      "turns": [
+        {
+          "user": "早上喝了一杯大杯拿铁",
+          "status": 200,
+          "seconds": 31.39,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "大杯拿铁",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 720.0,
+              "protein_g": 28.8,
+              "carbs_g": 72.0,
+              "fat_g": 24.0
+            },
+            "kcal_low": 576.0,
+            "kcal_high": 864.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 6.66,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 20.7,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"i\": 0, \"lo\": 120, \"hi\": 180, \"p\": 6, \"c\": 15, \"f\": 5, \"g\": 480, \"a\": [\"milk\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    }
+  ],
+  "finished_utc": "2026-12-08T19:52:20.002941+00:00",
+  "summary": {
+    "passed": 5,
+    "measured": 5,
+    "not_measured_429": 0,
+    "not_measured_provider_timeout": 1,
+    "got_numbers": 5,
+    "not_measured_budget": 0,
+    "invalid_estimate_responses": 0,
+    "runs_with_invalid_estimate": 0,
+    "model_requests": 14,
+    "usda_calls": 0
+  }
+}

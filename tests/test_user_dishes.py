@@ -1,14 +1,17 @@
 """Stage 5a/5b: My dishes. Fake USDA and fake model only; nothing live is called."""
 import json
 import sqlite3
+from pathlib import Path
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from app.core import load_catalog, retrieve
-from app.dishes import catalog_view, match_catalog, measure_grams, parse_text, possible_allergens, reviewed_nutrition
-from app.model import ModelError
+from app.dishes import (DishEstimate, LineEstimate, catalog_view, estimate_lines, match_catalog, measure_grams, parse_text,
+                        possible_allergens, reviewed_nutrition)
+from app.model import ModelError, parse_model_json
 from app.schemas import Profile
 
 REAL = load_catalog()
@@ -16,6 +19,8 @@ SAVE_FIELDS = ['name', 'quantity', 'unit', 'ingredient_id', 'grams', 'grams_basi
                'nutrition', 'kcal_low', 'kcal_high', 'estimate_100g', 'allergens']
 FRIED_RICE = [{'name': '400 g cooked rice'}, {'name': '4 eggs'}, {'name': '200 g tomato'},
               {'name': '1 tbsp sesame oil'}, {'name': '1/2 tsp salt'}]
+DIAGNOSTIC = Path(__file__).resolve().parents[1] / 'artifacts' / 'v1-estimate-diagnostic-20261208.json'
+VALID_ALLERGENS = {'milk', 'egg', 'fish', 'shellfish', 'tree_nut', 'peanut', 'wheat', 'soy', 'sesame'}
 
 
 class NoModel:
@@ -62,6 +67,55 @@ def make(tmp_path, monkeypatch):
     return build
 
 
+def test_diagnostic_estimates_ignore_non_allergens_without_losing_the_numbers():
+    calls = json.loads(DIAGNOSTIC.read_text(encoding='utf-8'))['calls']
+    parsed = [parse_model_json(call['raw'], DishEstimate) for call in calls]
+
+    assert len(parsed) == 4
+    assert all(result.lines and set(result.lines[0].allergens) <= VALID_ALLERGENS for result in parsed)
+    assert [result.lines[0].allergens for result in parsed] == [['milk'], ['milk'], ['milk'], ['milk']]
+
+
+@pytest.mark.parametrize(('code', 'expected_calls'), [
+    ('model_invalid_output', 2), ('model_timeout', 1), ('model_rate_limited', 1),
+])
+def test_estimates_retry_only_invalid_provider_output(code, expected_calls):
+    model = EstimateModel()
+    original = model.complete
+    calls = []
+
+    def complete(messages, schema):
+        calls.append(messages)
+        if len(calls) == 1:
+            raise ModelError('simulated provider failure', code=code)
+        return original(messages, schema)
+
+    model.complete = complete
+    rows = [{'index': 0, 'text': '1 cookie'}]
+    if expected_calls == 2:
+        assert estimate_lines(model, rows)[0].typical_grams == 10
+        assert calls[0] != calls[1]
+    else:
+        with pytest.raises(ModelError, match='simulated provider failure'):
+            estimate_lines(model, rows)
+    assert len(calls) == expected_calls
+
+
+def test_estimate_allergen_aliases_are_normalized_deduplicated_and_stay_strict():
+    estimate = LineEstimate.model_validate({
+        'index': 0, 'kcal_per_100g_low': 10, 'kcal_per_100g_high': 20,
+        'protein_per_100g': 1, 'carbs_per_100g': 2, 'fat_per_100g': 3, 'typical_grams': 100,
+        'allergens': [' DAIRY ', 'cheese', 'butter', 'cream', 'nuts', 'almond', 'walnut', 'cashew',
+                      'gluten', 'flour', 'bread', 'shrimp', 'crab', 'prawn', 'lobster', 'soybean', 'tofu',
+                      'peanuts', 'eggs', 'fish', 'sesame', 'tea', 'sugar'],
+    })
+
+    assert estimate.allergens == ['milk', 'tree_nut', 'wheat', 'shellfish', 'soy', 'peanut', 'egg', 'fish', 'sesame']
+    assert set(estimate.allergens) <= VALID_ALLERGENS
+    with pytest.raises(ValidationError):
+        LineEstimate.model_validate({**estimate.model_dump(), 'allergens': [123]})
+
+
 def save_body(preview, **extra):
     body = {'name': 'Egg fried rice', 'servings': 2, 'meal_types': ['lunch', 'dinner'], 'minutes': 20,
             'lines': [{k: l[k] for k in SAVE_FIELDS} for l in preview['lines']]}
@@ -96,7 +150,8 @@ def test_lines_parse_amount_unit_and_name(text, expected):
     ('1/2 tsp salt', 'salt'),                  # teaspoon seasoning, not salt in grams
     ('3 cloves garlic', 'garlic_clove'),
     ('3 eggs', 'egg'),
-    ('2 tbsp peanut butter', None),            # nothing contains every word: offered, not applied
+    ('2 tbsp peanut butter', 'plant_peanut_butter_g'),  # identity is known; measuring the serving is separate
+    ('2 tbsp sunflower seed butter', None),    # partial matches are only offered
 ])
 def test_catalog_match_prefers_full_name_fit_unit_and_review(text, expected):
     quantity, unit, name = parse_text(text)

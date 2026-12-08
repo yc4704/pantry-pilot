@@ -539,13 +539,14 @@ async function openSwapSheet(t, m, preset = {}) {
   const more = { mine: false, other: false, off: false };
   const load = async () => {
     const mine = ++seq;
-    const r = await api.replaceOptions({ date: t.date, meal: slot, plan_version: t.plan_version, query, filter });
+    const requested_recipe_id = query === preset.query && !filter ? preset.pick : undefined;
+    const r = await api.replaceOptions({ date: t.date, meal: slot, plan_version: t.plan_version, query, filter, requested_recipe_id });
     if (mine !== seq) return false;
     res = r;
     if (!open) open = initialOpen(r.groups);
     else if (!r.groups.mine.length && !r.groups.other.length) open.off = true;  // nothing fits this search: show the rest
     const all = r.options.map(o => o.recipe_id);
-    if (!picked || !all.includes(picked)) picked = defaultPick(r.groups);
+    if (!picked || !all.includes(picked)) picked = r.blocked_request ? null : defaultPick(r.groups);
     return true;
   };
   busy('Avo is checking every dish against the day…');
@@ -563,8 +564,13 @@ async function openSwapSheet(t, m, preset = {}) {
         ${open[g] ? shown.map(o => cardHtml(o, { picked: o.recipe_id === picked, dim: g === 'off', emoji: recipeEmoji(state.recipes[o.recipe_id], state.ingredients), mealName: slot, money })).join('')
           + (rows.length > shown.length ? `<button type="button" class="ghost cmore" data-more="${g}">Show ${rows.length - shown.length} more ▾</button>` : '') : ''}</section>`;
     }).join('');
-    const empty = res.options.length ? '' : `<div class="notice warn" style="margin:0">${query || filter ? 'No dishes match this search.' : `No other dish works for this ${slot}.`}</div>`;
-    return `${empty}${body}<p class="center" style="margin:14px 0 6px"><button class="ghost" type="button" id="to-avo">💬 None of these? Tell Avo what you feel like ›</button></p>`;
+    const blocked = res.blocked_request;
+    const warning = blocked ? `<div class="notice warn" style="margin:0"><strong>${esc(cleanTitle(blocked.title))}</strong>
+      <p style="margin:6px 0">${esc(blocked.reason)}</p>
+      ${blocked.conflicts.filter(c => c.changeable).map(c => `<button class="pill" type="button"
+        data-change-conflict="${esc(c.meal)}">Change ${esc(c.meal)}</button>`).join('')}</div>` : '';
+    const empty = res.options.length || blocked ? '' : `<div class="notice warn" style="margin:0">${query || filter ? 'No dishes match this search.' : `No other dish works for this ${slot}.`}</div>`;
+    return `${warning}${empty}${body}<p class="center" style="margin:14px 0 6px"><button class="ghost" type="button" id="to-avo">💬 None of these? Tell Avo what you feel like ›</button></p>`;
   };
 
   openSheet(`<div class="cwrap">
@@ -585,6 +591,10 @@ async function openSwapSheet(t, m, preset = {}) {
       list.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { picked = b.dataset.pick; drawList(); drawFoot(); });
       list.querySelectorAll('[data-group]').forEach(b => b.onclick = () => { open[b.dataset.group] = !open[b.dataset.group]; drawList(); });
       list.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { more[b.dataset.more] = true; drawList(); });
+      list.querySelectorAll('[data-change-conflict]').forEach(b => b.onclick = () => {
+        const conflicting = t.meals.find(meal => meal.meal === b.dataset.changeConflict);
+        if (conflicting && !conflicting.log) openSwapSheet(t, conflicting);
+      });
       list.querySelector('#to-avo').onclick = () => {
         state.chat.context = { date: t.date, meal: slot, label: `${DAY_SHORT[t.day - 1]} ${slot}`, title: cleanTitle(m.title) };
         closeSheet();
@@ -796,6 +806,7 @@ async function renderWeek() {
   $view.innerHTML = `${head}<div class="days" role="list">${daysStrip}</div>
     <div class="week-pet">${avo(mood, { width: 86 })}<div class="bubble left"><p class="big" style="font-size:17px">${okCount} of 7 days on target</p>
       <p class="note">${esc(tidy(firstBad) || (draft ? 'Looks good. Confirm to save this week.' : 'Nice work — your week is set.'))}</p></div></div>
+    ${draft?.assessment?.passed && draft.dislikes_used?.length ? `<div class="notice" style="margin:0 16px 12px">Some meals include foods you dislike (${esc(draft.dislikes_used.join(', '))}): no checked week without them met your targets and budget.</div>` : ''}
     <a class="card" href="#/kitchen/buy" style="display:block;text-decoration:none;color:inherit"><div class="row-between"><h2 style="font-size:16px">Groceries to buy</h2>
       <span style="font-weight:800">${money(a.estimated_purchase_cost)}${budget ? ` <span class="muted small">of ${money(budget)}</span>` : ''}</span></div>
       <p class="sub" style="margin-bottom:0">After using your pantry · scenario prices, not store totals ›</p></a>
@@ -1469,9 +1480,15 @@ async function proposeCustom(cm, accept) {
 
 function customCard(cm, i) {
   const name = esc(cm.dish_name);
-  if (cm.stage === 'offer') return `<div class="proposal ccard"><div class="actions" style="margin-top:0">
+  if (cm.stage === 'offer') {
+    const meals = cm.meal_choices || [cm.meal];
+    return `<div class="proposal ccard"><label class="small">Add to
+      <select data-cmeal="${i}" aria-label="Meal to add dish to">${meals.map(meal =>
+        `<option value="${esc(meal)}"${meal === cm.meal ? ' selected' : ''}>${esc(cap(meal))}</option>`).join('')}</select>
+      <span class="muted"> · ${esc(customDay(cm))}</span></label><div class="actions">
       <button class="pill" type="button" data-cmine="${i}">No, make mine</button>
       <button class="pill primary" type="button" data-cuse="${i}">Use that</button></div></div>`;
+  }
   if (cm.stage === 'estimating') return `<div class="proposal ccard est"><p style="margin:0">⏳ <b>${name}</b></p>
       <p class="small muted" style="margin:6px 0 0">Avo is drafting the lines and adding up the numbers. This can take a minute.</p></div>`;
   const editLink = cm.draftId && (cm.stage === 'ready' || cm.stage === 'blocked') ? `<a class="small" href="#/dish/d-${esc(cm.draftId)}">Edit lines</a>` : '';
@@ -1506,13 +1523,17 @@ function customCard(cm, i) {
 function bindCustomCards(box) {
   const c = state.chat;
   const at = el => c.messages[+Object.values(el.dataset)[0]].custom;
+  box.querySelectorAll('[data-cmeal]').forEach(select => select.onchange = () => {
+    const cm = at(select);
+    if (cm.meal_choices?.includes(select.value)) cm.meal = select.value;
+  });
   box.querySelectorAll('[data-cmine],[data-cretry]').forEach(b => b.onclick = () => runCustom(at(b)));
   box.querySelectorAll('[data-cuse]').forEach(b => b.onclick = async () => {
     const cm = at(b);
     try {
       const t = await api.today(cm.date);
       const meal = t.meals.find(x => x.meal === cm.meal);
-      if (!meal) throw new ApiError(409, 'That meal is no longer in your plan.');
+      if (!meal || meal.log || !t.changeable) throw new ApiError(409, 'That meal is no longer editable. Choose another meal.');
       await ensureCatalog();
       openSwapSheet(t, meal, { query: cleanTitle(cm.match.title), pick: cm.match.recipe_id });
     } catch (e) { toastError(e); }

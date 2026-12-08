@@ -25,6 +25,7 @@ METHOD_WORDS = {'stir', 'fry', 'fried', 'frying', 'baked', 'bake', 'grilled', 'g
                 'boiled', 'boil', 'scrambled', 'sauteed', 'saute', 'braised', 'braise', 'pan', 'seared', 'homemade', 'easy',
                 'quick', 'simple', 'my', 'mom', 'moms', 'style', 'with', 'and', 'the', 'a', 'of', 'tonight', 'today', 'dish',
                 'howtocook', 'recipe', 'plate', 'bowl'}
+HAN = re.compile(r'[\u3400-\u9fff]+')
 
 
 def _core(text):
@@ -39,17 +40,28 @@ def _allowed(recipe, profile, slot):
 
 
 def close_match(name, catalog, profile, slot, model_pick=None, exclude=None):
-    """The closest existing recipe or saved dish for this slot, or None. Every core word of the name must appear."""
+    """Find an eligible dish by core words or by a Chinese title or alias."""
     recipes = {r['id']: r for r in catalog['recipes']}
     wanted = _core(name)
+    chinese = HAN.fullmatch((name or '').strip())
     best = None
     for r in catalog['recipes']:
         if r['id'] == exclude or not _allowed(r, profile, slot):
             continue
         title = _core(r['title'])
-        if not wanted or not wanted <= title:
-            continue
-        key = (r.get('source') != 'user', len(title - wanted), len(r['title']), r['id'])
+        if chinese:
+            query = chinese.group()
+            titles = [r['title'], r.get('source_text', {}).get('title', ''), *r.get('title_aliases', [])]
+            names = [part for text in titles for part in HAN.findall(text)]
+            matches = [len(part) - len(query) for part in names if part == query or (len(query) >= 4 and query in part)]
+            if not matches:
+                continue
+            distance = min(matches)
+        else:
+            if not wanted or not wanted <= title:
+                continue
+            distance = len(title - wanted)
+        key = (r.get('source') != 'user', distance, len(r['title']), r['id'])
         if best is None or key < best[0]:
             best = (key, r)
     if best is None and model_pick in recipes and model_pick != exclude and _allowed(recipes[model_pick], profile, slot) \

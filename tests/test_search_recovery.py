@@ -9,7 +9,7 @@ from evaluation.independent import score, practical_score
 
 def original_catalog():
     catalog = deepcopy(load_catalog())
-    catalog['recipes'] = [r for r in catalog['recipes'] if not r['id'].startswith('fitness:')]
+    catalog['recipes'] = [r for r in catalog['recipes'] if not r['id'].startswith(('fitness:', 'plant:'))]
     return catalog
 
 

@@ -169,6 +169,22 @@ def test_stale_profile_version_is_rejected_and_writes_nothing(api):
     assert after['version'] == saved['version'] and after['profile']['budget'] == 80
 
 
+@pytest.mark.parametrize('slot', [None, 'training_targets', 'rest_targets'])
+def test_new_manual_maximum_cannot_exceed_5000(api, slot):
+    client, _ = api
+    saved = client.get('/api/profile').json()
+    profile = saved['profile']
+    if slot:
+        profile[slot] = {'kcal_min': 4900, 'kcal_max': 5001, 'protein_min': 100}
+    else:
+        profile['kcal_max'] = 5001
+    attempted = client.put('/api/profile', json={'profile': profile, 'version': saved['version']})
+    assert attempted.status_code == 422
+    assert client.get('/api/profile').json()['version'] == saved['version']
+    (profile[slot] if slot else profile)['kcal_max'] = 5000
+    assert client.put('/api/profile', json={'profile': profile, 'version': saved['version']}).status_code == 200
+
+
 def test_very_large_body_is_capped_not_rejected():
     # 175 cm / 180 kg / 23 / male / build muscle / hard: the training minimum came out above 5000 and failed validation.
     result = targets(weight_kg=180, goal='build_muscle', training_intensity='hard')
@@ -176,6 +192,12 @@ def test_very_large_body_is_capped_not_rejected():
     assert t['kcal_min'] == 5000 and t['kcal_max'] <= 6000 and t['kcal_min'] <= t['kcal_max']
     assert result['explanation']['training_day']['limit_capped']
     assert any('capped' in n for n in result['explanation']['notes'])
+
+
+def test_rounding_cannot_drop_the_rest_day_minimum_below_bmr():
+    result = targets(height_cm=120, weight_kg=72, age=100, sex=None, goal='lose_fat', pace='gentle',
+                     training_intensity='light')
+    assert result['rest_targets']['kcal_min'] >= 892
 
 
 def test_every_input_at_the_limits_returns_targets():

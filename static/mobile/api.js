@@ -128,8 +128,8 @@ export const api = {
   customMeal: ({ draft_id, date, meal, plan_version, accept_off_target = false }) =>
     request('POST', '/api/proposals/custom-meal', { body: { draft_id, date, meal, plan_version, accept_off_target, ...tz } }),
 
-  replaceOptions: ({ date, meal, plan_version, query = '', filter = null }) =>
-    request('POST', '/api/proposals/replace-options', { body: { date, meal, plan_version, query, filter, ...tz } }),
+  replaceOptions: ({ date, meal, plan_version, query = '', filter = null, requested_recipe_id }) =>
+    request('POST', '/api/proposals/replace-options', { body: { date, meal, plan_version, query, filter, requested_recipe_id, ...tz } }),
 
   // Kitchen: remaining-week groceries against the current pantry, and the pantry itself.
   groceries: (week_start) => request('GET', '/api/groceries', { query: { week_start, ...tz } }),

@@ -1,0 +1,534 @@
+{
+  "study": "v1 chat §13.2",
+  "section": "§13.2",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "f101111+dirty",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:40:22.573886+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "known_issue_not_fixed": "AI estimates rejected when the model lists a non-allergen word",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I just ate a bag of potato chips",
+      "turns": [
+        {
+          "user": "I just ate a bag of potato chips",
+          "status": 200,
+          "seconds": 26.78,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "bag bag of potato chips",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 840.0,
+              "protein_g": 5.2,
+              "carbs_g": 82.5,
+              "fat_g": 48.0
+            },
+            "kcal_low": 810.0,
+            "kcal_high": 870.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 24.16,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.61,
+          "ok": true,
+          "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 540, \"kcal_per_100g_high\": 580, \"protein_per_100g\": 3.5, \"carbs_per_100g\": 55, \"fat_per_100g\": 32, \"typical_grams\": 150, \"allergens\": [\"wheat\", \"milk\"], \"index\": 0}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had two chocolate chip cookies",
+      "turns": [
+        {
+          "user": "I had two chocolate chip cookies",
+          "status": 200,
+          "seconds": 48.65,
+          "action": "log_extra",
+          "reply": "Avo couldn't find chocolate chip cookies. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "chocolate chip cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find chocolate chip cookies. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"chocolate chip cookies\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 65.63,
+          "action": "log_extra",
+          "reply": "Avo couldn't find chocolate chip cookies. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "chocolate chip cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find chocolate chip cookies. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"chocolate chip cookies\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 68.35,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "chocolate chip cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find chocolate chip cookies. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"chocolate chip cookies\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.33,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 47.29,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.08,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 63.51,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 3.54,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 64.77,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "Had a grande latte with 2% milk this morning",
+      "turns": [
+        {
+          "user": "Had a grande latte with 2% milk this morning",
+          "status": 503,
+          "seconds": 1.82,
+          "error": {
+            "detail": "The assistant returned an invalid intent. No meal plan was changed; retry or use the form.",
+            "code": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.82,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": false,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": {
+        "detail": "The assistant returned an invalid intent. No meal plan was changed; retry or use the form.",
+        "code": null
+      },
+      "passed": false,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我刚吃了一包薯片",
+      "turns": [
+        {
+          "user": "我刚吃了一包薯片",
+          "status": 200,
+          "seconds": 12.19,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "薯片",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 536.0,
+              "protein_g": 4.5,
+              "carbs_g": 53.5,
+              "fat_g": 30.5
+            },
+            "kcal_low": 536.0,
+            "kcal_high": 536.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.26,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 10.9,
+          "ok": true,
+          "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 536, \"kcal_per_100g_high\": 536, \"protein_per_100g\": 4.5, \"carbs_per_100g\": 53.5, \"fat_per_100g\": 30.5, \"typical_grams\": 100, \"allergens\": [\"wheat\", \"milk\", \"soy\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": false,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": false,
+      "estimate_labelled": false
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我吃了两块巧克力曲奇",
+      "turns": [
+        {
+          "user": "我吃了两块巧克力曲奇",
+          "status": 200,
+          "seconds": 5.33,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "chocolate cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 237.5,
+              "protein_g": 2.0,
+              "carbs_g": 30.0,
+              "fat_g": 11.0
+            },
+            "kcal_low": 225.0,
+            "kcal_high": 250.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.34,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.97,
+          "ok": true,
+          "raw": "{\"lines\": [{\"index\": 0, \"typical_grams\": 50, \"kcal_per_100g_low\": 450, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 4, \"carbs_per_100g\": 60, \"fat_per_100g\": 22, \"allergens\": [\"wheat\", \"milk\", \"egg\"]}, {\"index\": 1, \"typical_grams\": 50, \"kcal_per_100g_low\": 450, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 4, \"carbs_per_100g\": 60, \"fat_per_100g\": 22, \"allergens\": [\"wheat\", \"milk\", \"egg\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "早上喝了一杯大杯拿铁",
+      "turns": [
+        {
+          "user": "早上喝了一杯大杯拿铁",
+          "status": 200,
+          "seconds": 3.42,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "大杯拿铁",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"大杯拿铁\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 35.77,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "大杯拿铁",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 大杯拿铁. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"大杯拿铁\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 503,
+          "seconds": 0.99,
+          "error": {
+            "detail": "The assistant returned an invalid intent. No meal plan was changed; retry or use the form.",
+            "code": null
+          }
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.37,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 2.04,
+          "ok": true,
+          "raw": "{\"lines\": [{\"index\": 0, \"typical_grams\": 480, \"kcal_per_100g_low\": 15, \"kcal_per_100g_high\": 25, \"protein_per_100g\": 1.5, \"carbs_per_100g\": 2, \"fat_per_100g\": 1.5, \"allergens\": [\"milk\", \"coffee\"]}]}"
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.7,
+          "ok": true
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 34.04,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 0.98,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": {
+        "detail": "The assistant returned an invalid intent. No meal plan was changed; retry or use the form.",
+        "code": null
+      },
+      "passed": false,
+      "estimate_labelled": true
+    }
+  ],
+  "finished_utc": "2026-12-08T17:44:54.213710+00:00",
+  "summary": {
+    "passed": 3,
+    "measured": 6,
+    "not_measured_429": 0,
+    "not_measured_provider_timeout": 0,
+    "got_numbers": 3,
+    "model_requests": 18,
+    "usda_calls": 0
+  }
+}

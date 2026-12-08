@@ -1,0 +1,523 @@
+{
+  "study": "v1 chat: log_extra and custom_dish",
+  "section": "§4.2",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "f101111",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:09:59.249692+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had a medium boba milk tea, 30% sugar",
+      "turns": [
+        {
+          "user": "I had a medium boba milk tea, 30% sugar",
+          "status": 200,
+          "seconds": 50.33,
+          "action": "log_extra",
+          "reply": "About how much medium Boba milk tea did you have?",
+          "extra": {
+            "name": "medium Boba milk tea",
+            "amount": null,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "amount",
+                "question": "About how much medium Boba milk tea did you have?"
+              }
+            ],
+            "wants_adjust": false
+          },
+          "custom": null
+        },
+        {
+          "user": "One medium cup, about 500 ml.",
+          "status": 200,
+          "seconds": 53.37,
+          "action": "log_extra",
+          "reply": "About how much One medium cup, about 500 ml Boba milk tea did you have?",
+          "extra": {
+            "name": "One medium cup, about 500 ml Boba milk tea",
+            "amount": null,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "amount",
+                "question": "About how much One medium cup, about 500 ml Boba milk tea did you have?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "One medium cup, about 500 ml.",
+          "status": 200,
+          "seconds": 17.2,
+          "action": "log_extra",
+          "reply": "About how much One medium cup, about 500 ml Boba milk tea did you have?",
+          "extra": {
+            "name": "One medium cup, about 500 ml Boba milk tea",
+            "amount": null,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "amount",
+                "question": "About how much One medium cup, about 500 ml Boba milk tea did you have?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 3,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 50.31,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 53.33,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 17.17,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": false,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": false,
+      "outcome": "measured"
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我喝了一杯中杯三分糖奶茶",
+      "turns": [
+        {
+          "user": "我喝了一杯中杯三分糖奶茶",
+          "status": 200,
+          "seconds": 56.55,
+          "action": "log_extra",
+          "reply": "About how much 一杯 奶茶 did you have?",
+          "extra": {
+            "name": "一杯 奶茶",
+            "amount": null,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "amount",
+                "question": "About how much 一杯 奶茶 did you have?"
+              }
+            ],
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "一杯中杯，大约500毫升。",
+          "status": 503,
+          "seconds": 90.16,
+          "error": {
+            "detail": "GLM request timed out. Try again later; manual planning still works.",
+            "code": null
+          }
+        }
+      ],
+      "clarifying_questions": 1,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 56.52,
+          "ok": true
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 90.14,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "no_write_without_card": true,
+      "error": {
+        "detail": "GLM request timed out. Try again later; manual planning still works.",
+        "code": null
+      },
+      "passed": null,
+      "before_timeout": {
+        "clarifying_questions": 1,
+        "actions": [
+          "log_extra",
+          null
+        ]
+      },
+      "outcome": "not_measured_provider_timeout"
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had a medium boba milk tea, 30% sugar",
+      "turns": [
+        {
+          "user": "I had a medium boba milk tea, 30% sugar",
+          "status": 503,
+          "seconds": 90.38,
+          "error": {
+            "detail": "GLM request timed out. Try again later; manual planning still works.",
+            "code": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 90.37,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "no_write_without_card": true,
+      "error": {
+        "detail": "GLM request timed out. Try again later; manual planning still works.",
+        "code": null
+      },
+      "passed": null,
+      "before_timeout": {
+        "clarifying_questions": 0,
+        "actions": [
+          null
+        ]
+      },
+      "outcome": "not_measured_provider_timeout"
+    },
+    {
+      "kind": "custom_dish",
+      "language": "en",
+      "prompt": "I want tomato egg stir-fry tonight",
+      "turns": [
+        {
+          "user": "I want tomato egg stir-fry tonight",
+          "status": 200,
+          "seconds": 69.55,
+          "action": "custom_dish",
+          "reply": "We have HowToCook tomato egg rice — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "tomato egg stir-fry",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": {
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "title": "HowToCook tomato egg rice",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 69.53,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "outcome": "measured"
+    },
+    {
+      "kind": "custom_dish",
+      "language": "zh",
+      "prompt": "今晚想吃番茄炒蛋",
+      "turns": [
+        {
+          "user": "今晚想吃番茄炒蛋",
+          "status": 200,
+          "seconds": 19.63,
+          "action": "custom_dish",
+          "reply": "Avo is working out 番茄炒蛋: its lines and numbers. Nothing is saved until you confirm.",
+          "extra": null,
+          "custom": {
+            "dish_name": "番茄炒蛋",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": {
+        "status": "ready",
+        "error": null,
+        "seconds": 34.16,
+        "servings": 1.0,
+        "kcal_range_per_serving": [
+          320,
+          335
+        ],
+        "per_serving": {
+          "kcal": 327.4,
+          "protein_g": 15.3,
+          "carbs_g": 14.5,
+          "fat_g": 24.1
+        },
+        "lines": [
+          {
+            "name": "Eggs",
+            "quantity": 2.0,
+            "unit": "count",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 100.0
+          },
+          {
+            "name": "Tomatoes",
+            "quantity": 2.0,
+            "unit": "count",
+            "source": "estimate",
+            "kcal_low": 45.0,
+            "kcal_high": 60.0,
+            "grams": 300.0
+          },
+          {
+            "name": "Cooking Oil",
+            "quantity": 1.0,
+            "unit": "tbsp",
+            "source": "estimate",
+            "kcal_low": 123.8,
+            "kcal_high": 123.8,
+            "grams": 14.0
+          },
+          {
+            "name": "Salt",
+            "quantity": 1.0,
+            "unit": "tsp",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 6.0
+          },
+          {
+            "name": "Sugar",
+            "quantity": 0.5,
+            "unit": "tsp",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 2.1
+          }
+        ]
+      },
+      "custom_card": {
+        "status": 200,
+        "replacement_found": false,
+        "blocked": false,
+        "reason": "This puts the day 200 kcal under. Choose \"anyway\" to keep it."
+      },
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 19.61,
+          "ok": true
+        },
+        {
+          "schema": "DraftedDish",
+          "seconds": 34.11,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "outcome": "measured"
+    },
+    {
+      "kind": "custom_dish",
+      "language": "en",
+      "prompt": "I want tomato egg stir-fry tonight",
+      "turns": [
+        {
+          "user": "I want tomato egg stir-fry tonight",
+          "status": 200,
+          "seconds": 4.7,
+          "action": "custom_dish",
+          "reply": "We have HowToCook tomato egg rice — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "tomato egg stir-fry",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": {
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "title": "HowToCook tomato egg rice",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 4.68,
+          "ok": true
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "outcome": "measured"
+    }
+  ],
+  "finished_utc": "2026-12-08T17:18:08.022286+00:00",
+  "summary": {
+    "log_extra": {
+      "passed": 0,
+      "measured": 1,
+      "not_measured_429": 0,
+      "not_measured_provider_timeout": 2
+    },
+    "custom_dish": {
+      "passed": 3,
+      "measured": 3,
+      "not_measured_429": 0,
+      "not_measured_provider_timeout": 0
+    },
+    "model_requests": 10,
+    "usda_calls": 0,
+    "successful_requests": 8,
+    "request_seconds": [
+      4.68,
+      17.17,
+      19.61,
+      34.11,
+      50.31,
+      53.33,
+      56.52,
+      69.53,
+      90.14,
+      90.37
+    ]
+  },
+  "findings": [
+    "log_extra follow-up loop (run 1, en): the model put the size into food_name and left amount null; Avo asked \"how much\"; the answer \"One medium cup, about 500 ml.\" was folded into food_name again with amount null, so the same question repeated (3 questions, no card).",
+    "log_extra zh (run 2): first turn kept only \"一杯 奶茶\" as the name (lost 中杯/三分糖) with amount null, then the follow-up timed out.",
+    "custom_dish zh (run 5): 番茄炒蛋 did not match the catalog tomato-egg dish (the en prompt did); the background draft estimated 320–335 kcal per serving and the card was prepared (day 200 kcal under, needs \"anyway\"); nothing was saved.",
+    "Provider latency: ChatIntent took 4.7–69.5 s when it answered; 2 of 10 requests timed out at 90 s."
+  ],
+  "scoring_note": "Provider timeouts are recorded as not measured (like 429) and reported separately; they are not counted as wrong answers."
+}

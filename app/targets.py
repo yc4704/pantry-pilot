@@ -19,6 +19,7 @@ PROTEIN_PER_KG = {'lose_fat': 2.0, 'build_muscle': 1.8, 'maintain': 1.6, 'tone_u
 PROTEIN_LIMITS = (60, 220)
 KCAL_LIMITS = (500, 6000)  # DayTargets bounds for kcal_max
 KCAL_MIN_CAP = 5000        # DayTargets bound for kcal_min (always above any BMR the input limits allow)
+MANUAL_KCAL_MAX = 5000
 CAP_NOTE = 'Your estimate is above what this app plans for, so it was capped. Please check targets with a doctor or dietitian.'
 NOTE = 'A starting estimate, not medical advice.'
 CHECK_NOTE = 'Please check calorie goals with a doctor or dietitian.'
@@ -50,10 +51,9 @@ def _day(base, factor, profile, deficit_allowed):
     midpoint = tdee + adjustment
     # Never below basal needs: the bottom of the range (midpoint - 150) stays at or above BMR.
     floor = base + HALF_RANGE
-    floored = midpoint < floor
-    midpoint = max(midpoint, floor)
-    if floored:  # round up, so rounding to 10 can't pull the bottom of the range under BMR
-        midpoint = math.ceil(midpoint / 10) * 10
+    floor_midpoint = math.ceil(base / 10) * 10 + HALF_RANGE
+    floored = _round(midpoint - HALF_RANGE, 10) < base
+    midpoint = floor_midpoint if floored else max(midpoint, floor)
     low = max(_round(midpoint - HALF_RANGE, 10), KCAL_LIMITS[0])
     high = min(_round(midpoint + HALF_RANGE, 10), KCAL_LIMITS[1])
     limit_capped = low > KCAL_MIN_CAP

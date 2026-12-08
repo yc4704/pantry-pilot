@@ -1,0 +1,801 @@
+{
+  "study": "v1 dairy gap D0–D4",
+  "section": "§1 rows D0–D4 (handoff §4.1)",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "3a41dd4",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T18:34:12.717659+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "baseline_case": {
+    "source": "artifacts/current-pilot-20261208.json",
+    "case": "no_milk",
+    "execution": "search_unresolved",
+    "seconds": 0.069,
+    "passed": false,
+    "profile": {
+      "budget": 90.0,
+      "kcal_min": 1800,
+      "kcal_max": 2400,
+      "protein_min": 80,
+      "allergens": [
+        "milk"
+      ],
+      "pantry": []
+    }
+  },
+  "method": "Each case: empty temp DB, profile saved via PUT /api/profile, dishes previewed and saved via /api/user-recipes (catalog lines only), plan via POST /api/proposals with the model off (verified search fallback), approve only if the assessment passed. Per-day totals are re-summed from /api/catalog, not taken from the proposal.",
+  "cases": [
+    {
+      "case": "D0",
+      "all_lines_catalog": true,
+      "note": "control: no user dish; v1 alone should change nothing",
+      "expected": "fail",
+      "met_expectation": true,
+      "plan_passed": false,
+      "execution": "search_unresolved",
+      "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+      "seconds": 0.042,
+      "dishes": [],
+      "breakfasts": [],
+      "breakfast_counts": {},
+      "user_dish_meals": 0,
+      "all_meal_counts": {},
+      "days": [
+        {
+          "day": 1,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 2,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 3,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 4,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 5,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 6,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 7,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        }
+      ],
+      "all_days_meet_targets": false,
+      "milk_in_plan": 0,
+      "violation_codes": {
+        "coverage": 1,
+        "calories": 7,
+        "protein": 7
+      },
+      "failure_reason": "calories, coverage, protein"
+    },
+    {
+      "case": "D1",
+      "all_lines_catalog": true,
+      "note": "1 dairy-free breakfast, prioritized: catalog breakfast ≤4 + own dish ≤3",
+      "expected": "pass",
+      "met_expectation": true,
+      "plan_passed": true,
+      "execution": "verified_fallback",
+      "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+      "seconds": 0.129,
+      "dishes": [
+        {
+          "name": "Scallion egg fried rice",
+          "prioritized": true,
+          "save_status": 200,
+          "saved_id": "2b9e9a541e68",
+          "refusal": null,
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg"
+          ],
+          "per_serving": {
+            "kcal": 560.1,
+            "protein_g": 19.8,
+            "carbs_g": 73.3,
+            "fat_g": 19.6
+          },
+          "preview_blocked": []
+        }
+      ],
+      "breakfasts": [
+        {
+          "day": 1,
+          "recipe_id": "user:2b9e9a541e68",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "recipe_id": "user:2b9e9a541e68",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "recipe_id": "user:2b9e9a541e68",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "recipe_id": "user:2b9e9a541e68",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        }
+      ],
+      "breakfast_counts": {
+        "Scallion egg fried rice": 4,
+        "HowToCook tomato egg rice": 3
+      },
+      "user_dish_meals": 4,
+      "all_meal_counts": {
+        "user:2b9e9a541e68": 4,
+        "fitness:turkey-chicken-bowl": 4,
+        "cn-tomato-egg-quick-rice": 1,
+        "fitness:tomato-egg-chicken-rice": 2,
+        "salsa-chicken-rice": 1,
+        "cn-howtocook-tomato-egg-rice": 3,
+        "cn-chicken-broccoli-quick-rice": 2,
+        "cn-cauliflower-rice-egg": 1,
+        "beef-and-broccoli": 1,
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken": 1,
+        "medlineplus:turkey-salad": 1
+      },
+      "days": [
+        {
+          "day": 1,
+          "meals": 3,
+          "kcal": 2076.8,
+          "protein_g": 103.4,
+          "meets": true
+        },
+        {
+          "day": 2,
+          "meals": 3,
+          "kcal": 1899.7,
+          "protein_g": 111.8,
+          "meets": true
+        },
+        {
+          "day": 3,
+          "meals": 3,
+          "kcal": 2043.4,
+          "protein_g": 127.1,
+          "meets": true
+        },
+        {
+          "day": 4,
+          "meals": 3,
+          "kcal": 1839.4,
+          "protein_g": 86.5,
+          "meets": true
+        },
+        {
+          "day": 5,
+          "meals": 3,
+          "kcal": 1879.7,
+          "protein_g": 105.5,
+          "meets": true
+        },
+        {
+          "day": 6,
+          "meals": 3,
+          "kcal": 1829.4,
+          "protein_g": 108.8,
+          "meets": true
+        },
+        {
+          "day": 7,
+          "meals": 3,
+          "kcal": 1829.4,
+          "protein_g": 109.8,
+          "meets": true
+        }
+      ],
+      "all_days_meet_targets": true,
+      "milk_in_plan": 0,
+      "violation_codes": {},
+      "failure_reason": null
+    },
+    {
+      "case": "D2",
+      "all_lines_catalog": true,
+      "note": "2 dairy-free breakfasts, prioritized; every dish within the repeat cap",
+      "expected": "pass",
+      "met_expectation": true,
+      "plan_passed": true,
+      "execution": "verified_fallback",
+      "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+      "seconds": 0.276,
+      "dishes": [
+        {
+          "name": "Scallion egg fried rice",
+          "prioritized": true,
+          "save_status": 200,
+          "saved_id": "c46b3cfef0d7",
+          "refusal": null,
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg"
+          ],
+          "per_serving": {
+            "kcal": 560.1,
+            "protein_g": 19.8,
+            "carbs_g": 73.3,
+            "fat_g": 19.6
+          },
+          "preview_blocked": []
+        },
+        {
+          "name": "Tomato and boiled egg rice bowl",
+          "prioritized": true,
+          "save_status": 200,
+          "saved_id": "e7db2d13931c",
+          "refusal": null,
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg",
+            "sesame"
+          ],
+          "per_serving": {
+            "kcal": 639.7,
+            "protein_g": 25.6,
+            "carbs_g": 63.8,
+            "fat_g": 30.4
+          },
+          "preview_blocked": []
+        }
+      ],
+      "breakfasts": [
+        {
+          "day": 1,
+          "recipe_id": "user:c46b3cfef0d7",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "recipe_id": "user:e7db2d13931c",
+          "title": "Tomato and boiled egg rice bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "recipe_id": "user:e7db2d13931c",
+          "title": "Tomato and boiled egg rice bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "recipe_id": "user:c46b3cfef0d7",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "recipe_id": "user:c46b3cfef0d7",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "recipe_id": "user:e7db2d13931c",
+          "title": "Tomato and boiled egg rice bowl",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "recipe_id": "user:e7db2d13931c",
+          "title": "Tomato and boiled egg rice bowl",
+          "servings": 1.0
+        }
+      ],
+      "breakfast_counts": {
+        "Scallion egg fried rice": 3,
+        "Tomato and boiled egg rice bowl": 4
+      },
+      "user_dish_meals": 7,
+      "all_meal_counts": {
+        "user:c46b3cfef0d7": 3,
+        "fitness:turkey-chicken-bowl": 3,
+        "cn-tomato-egg-quick-rice": 1,
+        "user:e7db2d13931c": 4,
+        "salsa-chicken-rice": 1,
+        "fitness:tomato-egg-chicken-rice": 2,
+        "cn-chicken-broccoli-quick-rice": 2,
+        "medlineplus:vegetables-and-turkey-stir-fry": 1,
+        "cn-cauliflower-rice-egg": 1,
+        "beef-and-broccoli": 1,
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken": 1,
+        "medlineplus:turkey-salad": 1
+      },
+      "days": [
+        {
+          "day": 1,
+          "meals": 3,
+          "kcal": 2076.8,
+          "protein_g": 103.4,
+          "meets": true
+        },
+        {
+          "day": 2,
+          "meals": 3,
+          "kcal": 1979.3,
+          "protein_g": 117.6,
+          "meets": true
+        },
+        {
+          "day": 3,
+          "meals": 3,
+          "kcal": 1873.7,
+          "protein_g": 96.8,
+          "meets": true
+        },
+        {
+          "day": 4,
+          "meals": 3,
+          "kcal": 1995.1,
+          "protein_g": 105.6,
+          "meets": true
+        },
+        {
+          "day": 5,
+          "meals": 3,
+          "kcal": 1879.7,
+          "protein_g": 105.5,
+          "meets": true
+        },
+        {
+          "day": 6,
+          "meals": 3,
+          "kcal": 1813.7,
+          "protein_g": 95.8,
+          "meets": true
+        },
+        {
+          "day": 7,
+          "meals": 3,
+          "kcal": 1969.5,
+          "protein_g": 115.9,
+          "meets": true
+        }
+      ],
+      "all_days_meet_targets": true,
+      "milk_in_plan": 0,
+      "violation_codes": {},
+      "failure_reason": null
+    },
+    {
+      "case": "D3",
+      "all_lines_catalog": true,
+      "note": "same dish as D1, not prioritized: the fix comes from coverage, not priority",
+      "expected": "pass",
+      "met_expectation": true,
+      "plan_passed": true,
+      "execution": "verified_fallback",
+      "notice": "A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.",
+      "seconds": 0.118,
+      "dishes": [
+        {
+          "name": "Scallion egg fried rice",
+          "prioritized": false,
+          "save_status": 200,
+          "saved_id": "7e2c5d9bfa15",
+          "refusal": null,
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg"
+          ],
+          "per_serving": {
+            "kcal": 560.1,
+            "protein_g": 19.8,
+            "carbs_g": 73.3,
+            "fat_g": 19.6
+          },
+          "preview_blocked": []
+        }
+      ],
+      "breakfasts": [
+        {
+          "day": 1,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        },
+        {
+          "day": 2,
+          "recipe_id": "user:7e2c5d9bfa15",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 3,
+          "recipe_id": "user:7e2c5d9bfa15",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 4,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        },
+        {
+          "day": 5,
+          "recipe_id": "user:7e2c5d9bfa15",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 6,
+          "recipe_id": "user:7e2c5d9bfa15",
+          "title": "Scallion egg fried rice",
+          "servings": 1.0
+        },
+        {
+          "day": 7,
+          "recipe_id": "cn-howtocook-tomato-egg-rice",
+          "title": "HowToCook tomato egg rice",
+          "servings": 1.0
+        }
+      ],
+      "breakfast_counts": {
+        "HowToCook tomato egg rice": 3,
+        "Scallion egg fried rice": 4
+      },
+      "user_dish_meals": 4,
+      "all_meal_counts": {
+        "cn-howtocook-tomato-egg-rice": 3,
+        "cn-chicken-broccoli-quick-rice": 3,
+        "fitness:turkey-chicken-bowl": 3,
+        "user:7e2c5d9bfa15": 4,
+        "fitness:tomato-egg-chicken-rice": 2,
+        "medlineplus:vegetables-and-turkey-stir-fry": 1,
+        "cn-tomato-egg-quick-rice": 1,
+        "salsa-chicken-rice": 1,
+        "cn-cauliflower-rice-egg": 1,
+        "medlineplus:sesame-noodles-with-broccoli-and-chicken": 1,
+        "beef-and-broccoli": 1
+      },
+      "days": [
+        {
+          "day": 1,
+          "meals": 3,
+          "kcal": 2043.4,
+          "protein_g": 127.1,
+          "meets": true
+        },
+        {
+          "day": 2,
+          "meals": 3,
+          "kcal": 1894.7,
+          "protein_g": 100.0,
+          "meets": true
+        },
+        {
+          "day": 3,
+          "meals": 3,
+          "kcal": 2076.8,
+          "protein_g": 103.4,
+          "meets": true
+        },
+        {
+          "day": 4,
+          "meals": 3,
+          "kcal": 1894.4,
+          "protein_g": 121.6,
+          "meets": true
+        },
+        {
+          "day": 5,
+          "meals": 3,
+          "kcal": 1839.4,
+          "protein_g": 86.5,
+          "meets": true
+        },
+        {
+          "day": 6,
+          "meals": 3,
+          "kcal": 1834.7,
+          "protein_g": 99.0,
+          "meets": true
+        },
+        {
+          "day": 7,
+          "meals": 3,
+          "kcal": 1823.6,
+          "protein_g": 102.7,
+          "meets": true
+        }
+      ],
+      "all_days_meet_targets": true,
+      "milk_in_plan": 0,
+      "violation_codes": {},
+      "failure_reason": null
+    },
+    {
+      "case": "D4a",
+      "all_lines_catalog": true,
+      "note": "breakfast with milk, prioritized, saved while milk is avoided: the save must be refused",
+      "expected": "save_blocked",
+      "met_expectation": true,
+      "plan_passed": false,
+      "execution": "search_unresolved",
+      "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+      "seconds": 0.037,
+      "dishes": [
+        {
+          "name": "Egg rice with marinara",
+          "prioritized": true,
+          "save_status": 422,
+          "saved_id": null,
+          "refusal": "Can't save: \"marinara_g\" contains milk, which you avoid.",
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ],
+          "per_serving": {
+            "kcal": 463.0,
+            "protein_g": 19.7,
+            "carbs_g": 65.9,
+            "fat_g": 12.0
+          },
+          "preview_blocked": [
+            {
+              "allergen": "milk",
+              "line": "marinara_g",
+              "basis": "catalog"
+            }
+          ]
+        }
+      ],
+      "breakfasts": [],
+      "breakfast_counts": {},
+      "user_dish_meals": 0,
+      "all_meal_counts": {},
+      "days": [
+        {
+          "day": 1,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 2,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 3,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 4,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 5,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 6,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 7,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        }
+      ],
+      "all_days_meet_targets": false,
+      "milk_in_plan": 0,
+      "violation_codes": {
+        "coverage": 1,
+        "calories": 7,
+        "protein": 7
+      },
+      "failure_reason": "calories, coverage, protein"
+    },
+    {
+      "case": "D4b",
+      "all_lines_catalog": true,
+      "note": "the same milk dish saved before milk was avoided: it must never be planned; the plan still fails",
+      "expected": "fail",
+      "met_expectation": true,
+      "plan_passed": false,
+      "execution": "search_unresolved",
+      "notice": "Search did not find a verified week within its limits. Your targets were not changed.",
+      "seconds": 0.054,
+      "dishes": [
+        {
+          "name": "Egg rice with marinara",
+          "prioritized": true,
+          "save_status": 200,
+          "saved_id": "c2f031dc5caf",
+          "refusal": null,
+          "line_sources": [
+            "catalog",
+            "catalog",
+            "catalog"
+          ],
+          "line_allergens": [
+            "egg",
+            "milk",
+            "soy"
+          ],
+          "per_serving": {
+            "kcal": 463.0,
+            "protein_g": 19.7,
+            "carbs_g": 65.9,
+            "fat_g": 12.0
+          },
+          "preview_blocked": []
+        }
+      ],
+      "breakfasts": [],
+      "breakfast_counts": {},
+      "user_dish_meals": 0,
+      "all_meal_counts": {},
+      "days": [
+        {
+          "day": 1,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 2,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 3,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 4,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 5,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 6,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        },
+        {
+          "day": 7,
+          "meals": 0,
+          "kcal": 0,
+          "protein_g": 0,
+          "meets": false
+        }
+      ],
+      "all_days_meet_targets": false,
+      "milk_in_plan": 0,
+      "violation_codes": {
+        "coverage": 1,
+        "calories": 7,
+        "protein": 7
+      },
+      "failure_reason": "calories, coverage, protein"
+    }
+  ],
+  "summary": {
+    "cases": 6,
+    "met_expectation": 6
+  },
+  "finished_utc": "2026-12-08T18:34:13.777212+00:00"
+}

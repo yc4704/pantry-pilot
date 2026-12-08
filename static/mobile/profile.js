@@ -2,6 +2,7 @@
 
 export const CM_PER_IN = 2.54;
 export const KG_PER_LB = 0.45359237;
+export const MANUAL_KCAL_MAX = 5000;
 
 export const LIMITS = { height_cm: [120, 230], weight_kg: [30, 250], age: [13, 100] };
 
@@ -19,7 +20,6 @@ export const PROTEINS = [['chicken', '🍗', 'Chicken'], ['beef', '🥩', 'Beef'
 export const DIET_STYLES = [['none', 'No restrictions'], ['vegetarian', 'Vegetarian'], ['vegan', 'Vegan'],
   ['pescatarian', 'Pescatarian'], ['no_pork', 'No pork'], ['halal', 'Halal']];
 export const DIET_NOTES = {
-  vegan: "Our verified recipes can't cover a full vegan week yet.",
   halal: 'Avo plans with no pork or alcohol. This is not certified halal.',
 };
 export const CUISINES = [['Chinese home cooking', '🥢'], ['Mexican', '🌮'], ['Italian', '🍝'], ['Korean', '🍜']];
@@ -198,6 +198,6 @@ export function suggestionDiffers(profile, suggested) {
 
 // Every target box must be a sane range before we send it.
 export function targetErrors(targets) {
-  const ok = t => t.kcal_min >= 500 && t.kcal_max <= 6000 && t.kcal_min <= t.kcal_max && t.protein_min >= 0 && t.protein_min <= 300;
-  return ['training_targets', 'rest_targets'].every(k => ok(targets[k])) ? [] : ['Check the numbers: min must be at most max, 500–6,000 kcal, protein 0–300 g.'];
+  const ok = t => t.kcal_min >= 500 && t.kcal_max <= MANUAL_KCAL_MAX && t.kcal_min <= t.kcal_max && t.protein_min >= 0 && t.protein_min <= 300;
+  return ['training_targets', 'rest_targets'].every(k => ok(targets[k])) ? [] : ['Check the numbers: min must be at most max, 500–5,000 kcal, protein 0–300 g.'];
 }

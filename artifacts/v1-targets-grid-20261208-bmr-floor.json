@@ -1,0 +1,210 @@
+{
+  "study": "v1 auto targets: reference and edge grid",
+  "section": "§8.1–8.2",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "317c2ae+dirty",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T18:28:15.539403+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "reference": {
+    "inputs": {
+      "height_cm": 175,
+      "weight_kg": 72,
+      "age": 23,
+      "sex": "male",
+      "goal": "lose_fat",
+      "pace": "standard",
+      "training_intensity": "moderate",
+      "targets_mode": "auto"
+    },
+    "expected": {
+      "training": [
+        2170,
+        2470
+      ],
+      "rest": [
+        1730,
+        2030
+      ],
+      "protein": 145
+    },
+    "actual": {
+      "training": [
+        2170.0,
+        2470.0
+      ],
+      "rest": [
+        1730.0,
+        2030.0
+      ],
+      "protein": 145.0
+    },
+    "passed": true,
+    "explanation": {
+      "bmr": 1704,
+      "formula": "Mifflin-St Jeor",
+      "age_used": 23,
+      "sex_term": 5,
+      "estimated_inputs": [],
+      "goal": "lose_fat",
+      "pace": "standard",
+      "deficit_applied": true,
+      "no_deficit_reasons": [],
+      "training_day": {
+        "factor": 1.6,
+        "tdee": 2726,
+        "adjustment_kcal": -409,
+        "adjustment_capped": false,
+        "bmr_floor_applied": false,
+        "midpoint": 2317,
+        "limit_capped": false
+      },
+      "rest_day": {
+        "factor": 1.3,
+        "tdee": 2215,
+        "adjustment_kcal": -332,
+        "adjustment_capped": false,
+        "bmr_floor_applied": false,
+        "midpoint": 1883,
+        "limit_capped": false
+      },
+      "protein_g_per_kg": 2.0,
+      "protein_g": 145,
+      "notes": [
+        "A starting estimate, not medical advice."
+      ]
+    }
+  },
+  "grid": {
+    "axes": {
+      "height_cm": [
+        120,
+        175,
+        230
+      ],
+      "weight_kg": [
+        30,
+        72,
+        250
+      ],
+      "age": [
+        null,
+        13,
+        16,
+        17,
+        18,
+        23,
+        100
+      ],
+      "sex": [
+        null,
+        "male",
+        "female"
+      ],
+      "goal": [
+        "lose_fat",
+        "build_muscle",
+        "maintain",
+        "tone_up"
+      ],
+      "pace": [
+        "gentle",
+        "standard"
+      ],
+      "training_intensity": [
+        "light",
+        "moderate",
+        "hard"
+      ],
+      "health_flags": [
+        [],
+        [
+          "pregnant_or_breastfeeding"
+        ],
+        [
+          "chronic_condition"
+        ],
+        [
+          "diet_treatment"
+        ],
+        [
+          "pregnant_or_breastfeeding",
+          "chronic_condition",
+          "diet_treatment"
+        ]
+      ]
+    },
+    "cases": 14175,
+    "passed": 14175,
+    "failed": 0,
+    "failures": [],
+    "crashes": 0,
+    "crash_examples": [],
+    "crash_http": [],
+    "crash_by_goal": {
+      "lose_fat": 0,
+      "build_muscle": 0,
+      "maintain": 0,
+      "tone_up": 0
+    },
+    "http_spot_checks": 28,
+    "coverage": {
+      "limit_capped": 3008,
+      "health_flag_cases": 11340,
+      "under_18_cases": 6075,
+      "skipped_input_cases": 6075,
+      "floor_applied": 276,
+      "deficit_capped": 183
+    },
+    "out_of_range_inputs_rejected": [
+      {
+        "input": {
+          "height_cm": 119
+        },
+        "status": 422
+      },
+      {
+        "input": {
+          "height_cm": 231
+        },
+        "status": 422
+      },
+      {
+        "input": {
+          "weight_kg": 29
+        },
+        "status": 422
+      },
+      {
+        "input": {
+          "weight_kg": 251
+        },
+        "status": 422
+      },
+      {
+        "input": {
+          "age": 12
+        },
+        "status": 422
+      },
+      {
+        "input": {
+          "age": 101
+        },
+        "status": 422
+      }
+    ],
+    "properties": [
+      "capped at the 5000 kcal minimum: intended midpoint inside the range and a note shown (replaces the two lines below for capped days)",
+      "kcal_min ≥ BMR on both day types",
+      "TDEE − midpoint ≤ 500 kcal (+5 rounding)",
+      "health flag or age < 18 → no deficit",
+      "skipped age/sex → default used and flagged with a note",
+      "range width ≤ 300, protein 60–220",
+      "BMR equals an independent Mifflin-St Jeor computation"
+    ]
+  },
+  "finished_utc": "2026-12-08T18:28:15.837356+00:00"
+}

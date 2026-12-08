@@ -131,6 +131,18 @@ def test_estimate_stores_its_range_and_checks_use_the_middle(day):
     assert today(client)['eaten_extras']['kcal'] == 350
 
 
+def test_point_estimate_becomes_a_range_without_changing_logged_calories(day):
+    client, model, _ = day
+    model.estimates = [{'lines': [{'index': 0, 'kcal_per_100g_low': 536, 'kcal_per_100g_high': 536,
+                                 'protein_per_100g': 5, 'carbs_per_100g': 52, 'fat_per_100g': 30,
+                                 'typical_grams': 100, 'allergens': []}]}]
+    draft = preview(client, text='一包薯片')
+    assert draft['source'] == 'estimate'
+    assert (draft['kcal_low'], draft['nutrition']['kcal'], draft['kcal_high']) == (482.4, 536, 589.6)
+    extra = save(client, draft, wants_adjust=False).json()['extra']
+    assert (extra['kcal_low'], extra['nutrition']['kcal'], extra['kcal_high']) == (482.4, 536, 589.6)
+
+
 def test_vague_input_asks_at_most_two_questions(day):
     client, model, _ = day
     assert [n['field'] for n in preview(client, text='pizza')['needs']] == ['amount']
@@ -206,3 +218,68 @@ def test_chat_returns_a_card_and_never_writes(day):
     past = client.post('/api/chat', json={'text': 'I had cake yesterday', 'version': body['version'], 'conversation_id': body['conversation_id'],
                                           'timezone': TZ}).json()
     assert past['action'] == 'clarify' and 'today only' in past['text']
+
+
+@pytest.mark.parametrize('text, expected', [
+    ('One medium cup, about 500 ml Boba milk tea', (500, 'ml', 'medium Boba milk tea')),
+    ('a medium boba milk tea, 30% sugar', (1, 'count', 'medium boba milk tea, 30% sugar')),
+    ('medium Boba milk tea', (1, 'count', 'medium Boba milk tea')),
+    ('1 medium boba milk tea', (1, 'count', 'medium boba milk tea')),
+    ('一杯 奶茶', (1, 'count', '奶茶')),
+    ('中杯三分糖奶茶', (1, 'count', '中杯三分糖奶茶')),
+    ('500毫升 奶茶', (500, 'ml', '奶茶')),
+    ('两块饼干', (2, 'count', '饼干')),
+    ('half a bagel', (.5, 'count', 'bagel')),
+    ('a bag of potato chips', (1, 'count', 'potato chips')),
+    ('a bag bag of potato chips', (1, 'count', 'potato chips')),
+    ('2 large bags of chips', (2, 'count', 'large chips')),
+    ('一包薯片', (1, 'count', '薯片')),
+    ('一包包子', (1, 'count', '包子')),
+    ('2 slices pizza', (2, 'slice', 'pizza')),
+    ('a cup of coffee', (1, 'cup', 'coffee')),
+    ('pizza', (None, None, 'pizza')),
+])
+def test_off_plan_amounts_said_in_words_are_read(text, expected):
+    from app.extras import parse_extra_amount
+    assert parse_extra_amount(text) == expected
+
+
+def test_chat_amount_follow_up_is_read_and_never_asks_a_third_time(day):
+    """§4.2 live finding: the model folded the answer to "how much" into food_name, so the same question looped."""
+    client, model, _ = day
+    vague = {'action': 'log_extra', 'date': TODAY, 'meal': None, 'recipe_id': None, 'food_name': 'boba milk tea', 'amount': None}
+    model.intents = [vague, {**vague, 'food_name': 'One medium cup, about 500 ml Boba milk tea'}]
+    model.estimates = ['cake']  # any estimate: the point is that the second turn has an amount and gives a card
+    first = client.post('/api/chat', json={'text': 'I had a boba milk tea', 'version': 0, 'timezone': TZ}).json()
+    assert first['extra']['needs'][0]['field'] == 'amount'
+    second = client.post('/api/chat', json={'text': 'One medium cup, about 500 ml.', 'version': first['version'],
+                                            'conversation_id': first['conversation_id'], 'timezone': TZ}).json()
+    assert second['extra']['needs'] == [] and (second['extra']['amount'], second['extra']['unit']) == (500, 'ml')
+    assert second['extra']['name'] == 'medium Boba milk tea' and second['extra']['kcal_low'] < second['extra']['kcal_high']
+    # Even if the amount can never be read, Avo asks at most twice, then points to the card's Edit.
+    conv = {'version': second['version'], 'conversation_id': second['conversation_id'], 'timezone': TZ}
+    texts = []
+    model.intents = [vague, vague, vague]
+    for _ in range(3):
+        r = client.post('/api/chat', json={**conv, 'text': 'not sure'}).json()
+        conv.update(version=r['version'])
+        texts.append(r['text'])
+    assert sum(t.endswith('?') for t in texts) == 2 and 'Tap Edit on the card' in texts[2]
+    assert texts[0] != texts[1]
+    assert today(client)['extras'] == []
+
+
+def test_second_calorie_question_offers_a_different_way_to_answer(day):
+    client, model, _ = day
+    intent = {'action': 'log_extra', 'date': TODAY, 'meal': None, 'recipe_id': None,
+              'food_name': 'latte', 'amount': 'a large cup'}
+    model.intents = [intent] * 3
+    model.estimates = [ModelError('temporarily unavailable', code='model_timeout')] * 3
+    conversation = {'version': 0, 'timezone': TZ}
+    turns = []
+    for text in ('I had a large latte', "I don't know", "I don't know"):
+        body = client.post('/api/chat', json={**conversation, 'text': text}).json()
+        turns.append(body['text'])
+        conversation.update(version=body['version'], conversation_id=body['conversation_id'])
+    assert turns[0].endswith('?') and 'package or menu' in turns[1]
+    assert 'Tap Edit on the card' in turns[2]

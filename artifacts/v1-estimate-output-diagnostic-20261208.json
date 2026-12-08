@@ -1,0 +1,100 @@
+{
+  "study": "estimate diagnostic for off-plan milk tea",
+  "section": "§4.2 follow-up",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "e921619+dirty",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T18:13:18.949178+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "records_raw_output": false,
+  "calls": [
+    {
+      "language": "en",
+      "attempt": 1,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count medium boba milk tea, 30% sugar"
+        }
+      ],
+      "error_code": "model_invalid_output",
+      "status": 503,
+      "finish_reason": "length",
+      "output_length": 8789,
+      "seconds": 44.06
+    },
+    {
+      "language": "en",
+      "attempt": 2,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count medium boba milk tea, 30% sugar"
+        }
+      ],
+      "error_code": "model_invalid_output",
+      "status": 503,
+      "finish_reason": "length",
+      "output_length": 8726,
+      "seconds": 41.32
+    },
+    {
+      "language": "zh",
+      "attempt": 1,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count 中杯三分糖奶茶"
+        }
+      ],
+      "output_length": 205,
+      "seconds": 2.18,
+      "parsed_lines": [
+        {
+          "index": 0,
+          "kcal_per_100g_low": 45.0,
+          "kcal_per_100g_high": 65.0,
+          "protein_per_100g": 0.5,
+          "carbs_per_100g": 10.0,
+          "fat_per_100g": 1.5,
+          "typical_grams": 350.0,
+          "allergens": [
+            "milk"
+          ]
+        }
+      ],
+      "kept_by_app_filter": [
+        {
+          "index": 0,
+          "kcal_per_100g_low": 45.0,
+          "kcal_per_100g_high": 65.0,
+          "protein_per_100g": 0.5,
+          "carbs_per_100g": 10.0,
+          "fat_per_100g": 1.5,
+          "typical_grams": 350.0,
+          "allergens": [
+            "milk"
+          ]
+        }
+      ]
+    },
+    {
+      "language": "zh",
+      "attempt": 2,
+      "request_rows": [
+        {
+          "index": 0,
+          "text": "1.0 count 中杯三分糖奶茶"
+        }
+      ],
+      "error_code": "model_invalid_output",
+      "status": 503,
+      "finish_reason": "length",
+      "output_length": 8876,
+      "seconds": 43.82
+    }
+  ],
+  "finished_utc": "2026-12-08T18:15:36.340522+00:00"
+}

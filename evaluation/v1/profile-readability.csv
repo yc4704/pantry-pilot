@@ -1,0 +1,4 @@
+participant_id,date,device_and_browser,consent_yes_no,stated_targets,targets_correct_yes_partly_no,stated_training_days,training_days_correct_yes_partly_no,stated_allergies,allergies_correct_yes_partly_no,tapped_anything_yes_no,seconds,observer,notes,expected_targets,expected_training_days,expected_allergies
+P1,,,,,,,,,,,,,,"2,300–2,900 kcal and 110 g protein on training days; 2,000–2,600 kcal and 100 g on rest days","Mon, Wed, Fri, Sat","Peanut, Shellfish"
+P2,,,,,,,,,,,,,,"2,300–2,900 kcal and 110 g protein on training days; 2,000–2,600 kcal and 100 g on rest days","Mon, Wed, Fri, Sat","Peanut, Shellfish"
+P3,,,,,,,,,,,,,,"2,300–2,900 kcal and 110 g protein on training days; 2,000–2,600 kcal and 100 g on rest days","Mon, Wed, Fri, Sat","Peanut, Shellfish"

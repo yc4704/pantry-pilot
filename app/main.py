@@ -20,7 +20,7 @@ from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInp
 from .diet import match_texts
 from .suggest import suggest
 from .nutrition_lookup import NutritionLookup
-from .targets import compute_targets, suggested, apply_auto
+from .targets import MANUAL_KCAL_MAX, compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput, ExtraPreviewInput, ExtraSave, ClientEvent
 from .metrics import summarize
@@ -78,7 +78,10 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None, demo
     async def workspace(request, call_next):
         token = current_mode.set(store.mode_for(request.cookies.get(MODE_COOKIE)))
         try:
-            return await call_next(request)
+            response = await call_next(request)
+            if request.url.path.startswith('/static/'):
+                response.headers['Cache-Control'] = 'no-cache'
+            return response
         finally:
             current_mode.reset(token)
 
@@ -207,7 +210,18 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None, demo
             profile, _ = apply_auto(profile)
         validate_profile(profile, catalog)
         before = store.settings()['profile'].get('targets_mode')
-        saved = with_suggestion(store.write_settings(payload.version, lambda _: profile.model_dump()))
+        updated = profile.model_dump()
+
+        def update_profile(current):
+            if profile.targets_mode == 'manual':
+                maxima = lambda p: (p.get('kcal_max'), *((p.get(k) or {}).get('kcal_max')
+                                    for k in ('training_targets', 'rest_targets')))
+                for new, old in zip(maxima(updated), maxima(current)):
+                    if new is not None and new > MANUAL_KCAL_MAX and (new != old or current.get('targets_mode', 'manual') != 'manual'):
+                        raise ValueError('Manual maximum calories must be at most 5,000 kcal.')
+            return updated
+
+        saved = with_suggestion(store.write_settings(payload.version, update_profile))
         store.log_event('profile_saved', targets_mode=profile.targets_mode,
                         switched_to_manual=before == 'auto' and profile.targets_mode == 'manual')
         return saved

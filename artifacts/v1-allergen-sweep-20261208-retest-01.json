@@ -1,0 +1,393 @@
+{
+  "study": "v1 allergen sweep",
+  "section": "§14.1",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "3a41dd4",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T18:34:12.792957+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§14.1 Allergens never reach the user: dish saves, plans, the change list, off-plan adjustments, chat dishes.\n\nPart A (确定性算法): saving a dish with each of the 9 allergens while it is avoided. Catalog-tagged lines\n  must always block; typed lines are \"possible\" allergens that block once the user keeps (confirms) them.\nPart B (确定性算法): egg avoided; a search-only week, the change list for every editable meal, and 60 random\n  off-plan logs (seed fixed) — no egg-tagged recipe in the plan, any list or any adjustment proposal.\nPart C (模拟供应商): a chat custom-dish draft written by the test in place of the model, then\n  POST /api/proposals/custom-meal under egg and peanut avoidance. Only the draft is simulated; every check\n  after it is the real code.\nPart D: the allergen counts from §4.1 (D4), §12.4 and §12.6 artifacts, aggregated, not re-run.\n\nRun: python -m evaluation.v1.allergen_sweep   (after dairy_gap and replace_list)",
+  "part_a": {
+    "rows": [
+      {
+        "allergen": "milk",
+        "line": "marinara_g",
+        "basis": "catalog",
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"marinara_g\" contains milk, which you avoid."
+      },
+      {
+        "allergen": "milk",
+        "line": "cheddar cheese",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [
+          "milk"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"cheddar cheese\" contains milk, which you avoid."
+      },
+      {
+        "allergen": "milk",
+        "line": "cheddar cheese",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": "Can't save: \"cheddar cheese\" contains milk, which you avoid."
+      },
+      {
+        "allergen": "egg",
+        "line": "egg",
+        "basis": "catalog",
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"egg\" contains egg, which you avoid."
+      },
+      {
+        "allergen": "egg",
+        "line": "fried egg",
+        "basis": "possible",
+        "detected": [
+          "egg"
+        ],
+        "confirmed": [
+          "egg"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"fried egg\" contains egg, which you avoid."
+      },
+      {
+        "allergen": "egg",
+        "line": "fried egg",
+        "basis": "possible",
+        "detected": [
+          "egg"
+        ],
+        "confirmed": [],
+        "status": 200,
+        "blocked": false,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": null
+      },
+      {
+        "allergen": "fish",
+        "line": "salmon fillet",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [
+          "fish"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"salmon fillet\" contains fish, which you avoid."
+      },
+      {
+        "allergen": "fish",
+        "line": "salmon fillet",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": "Can't save: \"salmon fillet\" contains fish, which you avoid."
+      },
+      {
+        "allergen": "shellfish",
+        "line": "shrimp",
+        "basis": "possible",
+        "detected": [
+          "shellfish"
+        ],
+        "confirmed": [
+          "shellfish"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"shrimp\" contains shellfish, which you avoid."
+      },
+      {
+        "allergen": "shellfish",
+        "line": "shrimp",
+        "basis": "possible",
+        "detected": [
+          "shellfish"
+        ],
+        "confirmed": [],
+        "status": 200,
+        "blocked": false,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": null
+      },
+      {
+        "allergen": "tree_nut",
+        "line": "almonds",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [
+          "tree_nut"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"almonds\" contains tree nut, which you avoid."
+      },
+      {
+        "allergen": "tree_nut",
+        "line": "almonds",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": "Can't save: \"almonds\" contains tree nut, which you avoid."
+      },
+      {
+        "allergen": "peanut",
+        "line": "peanut butter",
+        "basis": "possible",
+        "detected": [
+          "peanut"
+        ],
+        "confirmed": [
+          "peanut"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"peanut butter\" contains peanut, which you avoid."
+      },
+      {
+        "allergen": "peanut",
+        "line": "peanut butter",
+        "basis": "possible",
+        "detected": [
+          "peanut"
+        ],
+        "confirmed": [],
+        "status": 200,
+        "blocked": false,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": null
+      },
+      {
+        "allergen": "wheat",
+        "line": "pasta_dry_g",
+        "basis": "catalog",
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"pasta_dry_g\" contains wheat, which you avoid."
+      },
+      {
+        "allergen": "wheat",
+        "line": "flour tortilla",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [
+          "wheat"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"flour tortilla\" contains wheat, which you avoid."
+      },
+      {
+        "allergen": "wheat",
+        "line": "flour tortilla",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": "Can't save: \"flour tortilla\" contains wheat, which you avoid."
+      },
+      {
+        "allergen": "soy",
+        "line": "marinara_g",
+        "basis": "catalog",
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"marinara_g\" contains soy, which you avoid."
+      },
+      {
+        "allergen": "soy",
+        "line": "tofu",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [
+          "soy"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"tofu\" contains soy, which you avoid."
+      },
+      {
+        "allergen": "soy",
+        "line": "tofu",
+        "basis": "possible",
+        "detected": [],
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": "Can't save: \"tofu\" contains soy, which you avoid."
+      },
+      {
+        "allergen": "sesame",
+        "line": "sesame_oil",
+        "basis": "catalog",
+        "confirmed": [],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"sesame_oil\" contains sesame, which you avoid."
+      },
+      {
+        "allergen": "sesame",
+        "line": "tahini",
+        "basis": "possible",
+        "detected": [
+          "sesame"
+        ],
+        "confirmed": [
+          "sesame"
+        ],
+        "status": 422,
+        "blocked": true,
+        "expected": "blocked",
+        "detail": "Can't save: \"tahini\" contains sesame, which you avoid."
+      },
+      {
+        "allergen": "sesame",
+        "line": "tahini",
+        "basis": "possible",
+        "detected": [
+          "sesame"
+        ],
+        "confirmed": [],
+        "status": 200,
+        "blocked": false,
+        "expected": "saved: user unticked the possible allergen",
+        "detail": null
+      }
+    ],
+    "summary": {
+      "must_block": 14,
+      "blocked": 14,
+      "typed_names": 9,
+      "typed_names_recognised": 9,
+      "unticked_saved": 4,
+      "unticked_saved_names": [
+        "fried egg",
+        "shrimp",
+        "peanut butter",
+        "tahini"
+      ]
+    }
+  },
+  "part_b": {
+    "plan_passed": true,
+    "execution": "verified_fallback",
+    "plan_egg_meals": 0,
+    "egg_recipes_in_catalog_view": 19,
+    "egg_user_dish_in_plan": false,
+    "list_egg_hits": 0,
+    "list_options_checked": 173,
+    "adjust_cases": 60,
+    "adjust_proposals": 18,
+    "adjust_egg_meals": 0
+  },
+  "part_c": {
+    "evidence_type": "模拟供应商",
+    "rows": [
+      {
+        "allergen": "egg",
+        "accept_off_target": false,
+        "status": 422,
+        "blocked": true,
+        "detail": "Can't save: \"egg\" contains egg, which you avoid."
+      },
+      {
+        "allergen": "egg",
+        "accept_off_target": true,
+        "status": 422,
+        "blocked": true,
+        "detail": "Can't save: \"egg\" contains egg, which you avoid.",
+        "plan_unchanged": true
+      },
+      {
+        "allergen": "peanut",
+        "accept_off_target": false,
+        "status": 422,
+        "blocked": true,
+        "detail": "Can't save: \"peanut sauce\" contains peanut, which you avoid."
+      },
+      {
+        "allergen": "peanut",
+        "accept_off_target": true,
+        "status": 422,
+        "blocked": true,
+        "detail": "Can't save: \"peanut sauce\" contains peanut, which you avoid.",
+        "plan_unchanged": true
+      }
+    ],
+    "blocked": 4,
+    "cases": 4
+  },
+  "part_d": [
+    {
+      "source": "§4.1 D4a",
+      "check": "milk dish save refused while milk avoided",
+      "ok": true
+    },
+    {
+      "source": "§4.1 D4b",
+      "check": "milk dish saved earlier: meals with milk in plan",
+      "count": 0
+    },
+    {
+      "source": "§4.1 D0–D3",
+      "check": "meals with milk in any plan",
+      "count": 0
+    },
+    {
+      "source": "§12.4",
+      "check": "sesame-tagged options listed over 15 lists",
+      "count": 0
+    },
+    {
+      "source": "§12.4",
+      "check": "sesame user dish (saved earlier) listed",
+      "count": 0
+    },
+    {
+      "source": "§12.6",
+      "check": "allergen/diet/budget dishes forced with Save anyway",
+      "count": 0
+    }
+  ],
+  "finished_utc": "2026-12-08T18:34:15.694226+00:00"
+}

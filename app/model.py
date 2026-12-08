@@ -12,14 +12,18 @@ from .vision import api_key, ENDPOINT
 from .diagnostics import event
 from .provider_errors import retry_delay, provider_code
 
+ESTIMATE_STOP = '<END_ESTIMATE>'
+
 
 class ModelError(RuntimeError):
     def __init__(self, message, *, code='model_unavailable', status=503, retryable=False,
-                 retry_after=None, provider_code=None, upstream_status=None, attempts=0):
+                 retry_after=None, provider_code=None, upstream_status=None, attempts=0,
+                 finish_reason=None, output_length=None):
         super().__init__(message)
         self.code, self.status, self.retryable = code, status, retryable
         self.retry_after, self.provider_code = retry_after, provider_code
         self.upstream_status, self.attempts = upstream_status, attempts
+        self.finish_reason, self.output_length = finish_reason, output_length
 
 
 def parse_model_json(text, schema):
@@ -65,12 +69,13 @@ class GlmModel:
     name = 'glm-4.7-flash'
     provider = 'BigModel'
 
-    def __init__(self):
+    def __init__(self, *, max_attempts=3):
         self.name = os.getenv('GLM_TEXT_MODEL', 'glm-4.7-flash').strip()
         if self.name not in {'glm-4.7-flash', 'glm-4.7-flashx'}:
             raise ValueError('GLM_TEXT_MODEL must be glm-4.7-flash or glm-4.7-flashx')
         self._cooldown_until = 0
         self._cooldown_lock = Lock()
+        self._max_attempts = max_attempts
 
     def limited(self, delay, code=None, attempts=0):
         with self._cooldown_lock:
@@ -99,10 +104,18 @@ class GlmModel:
         payload = {'model': self.name, 'stream': False, 'temperature': 0,
                    'max_tokens': 4096, 'thinking': {'type': 'disabled'},
                    'messages': [{'role': 'system', 'content': instruction}] + messages}
+        if schema.__name__ == 'DishEstimate':
+            try:
+                count = len(json.loads(messages[-1]['content'])['lines'])
+            except (ValueError, TypeError, IndexError, KeyError):
+                count = 40
+            payload.update(max_tokens=min(4096, 192 + 88 * max(1, count)),
+                           temperature=0.2, stop=[ESTIMATE_STOP])
+            payload['messages'][0]['content'] += f' After the closing JSON brace, write {ESTIMATE_STOP}.'
         attempt = 0
         start = time.perf_counter()
         try:
-            for attempt in range(3):
+            for attempt in range(self._max_attempts):
                 response = httpx.post(ENDPOINT, json=payload, headers={'Authorization': 'Bearer ' + key},
                                       timeout=25 if schema.__name__ == 'PlanChoice' else 90, follow_redirects=False)
                 code = provider_code(response) if response.is_error else None
@@ -113,7 +126,7 @@ class GlmModel:
                 if schema.__name__ == 'PlanChoice' or response.status_code != 429 or code not in {'1302', '1303', '1305'}:
                     break
                 delay = retry_delay(response, 5 * 2 ** attempt + random.uniform(0, 1))
-                if attempt == 2 or delay > 20:
+                if attempt + 1 == self._max_attempts or delay > 20:
                     raise self.limited(max(30, math.ceil(delay)), code, attempt + 1)
                 event('model_retry', model=self.name, attempt=attempt + 1, wait_seconds=round(delay, 2))
                 time.sleep(delay)
@@ -132,11 +145,25 @@ class GlmModel:
                                  code='model_provider_rejected', **metadata)
             response.raise_for_status()
             choice = response.json()['choices'][0]
-            if choice.get('finish_reason') == 'length':
-                raise ModelError('GLM output reached its token limit. No complete plan was returned.', code='model_invalid_output')
-            content = choice['message']['content']
+            finish_reason = choice.get('finish_reason')
+            if finish_reason not in ('stop', 'length', 'tool_calls', 'content_filter', 'sensitive', None):
+                finish_reason = 'other'
+            message = choice.get('message')
+            content = message.get('content') if isinstance(message, dict) else None
+            output_length = len(content) if isinstance(content, str) else 0
+            if finish_reason == 'length':
+                event('model_invalid_output', model=self.name, operation=schema.__name__,
+                      finish_reason=finish_reason, output_length=output_length)
+                raise ModelError('GLM output reached its token limit. No complete plan was returned.',
+                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length, **metadata)
             if not isinstance(content, str) or not content.strip():
-                raise ModelError('GLM returned no usable text. Try again or use manual planning.', code='model_invalid_output')
+                event('model_invalid_output', model=self.name, operation=schema.__name__,
+                      finish_reason=finish_reason, output_length=output_length)
+                raise ModelError('GLM returned no usable text. Try again or use manual planning.',
+                                 code='model_invalid_output', finish_reason=finish_reason, output_length=output_length, **metadata)
+            if schema.__name__ == 'DishEstimate' and finish_reason == 'stop':
+                # FlashX can return the marker without its closing bracket. The caller still validates the JSON.
+                content = content.rstrip().removesuffix(ESTIMATE_STOP).removesuffix(ESTIMATE_STOP[:-1]).rstrip()
             return content
         except httpx.TimeoutException:
             event('model_timeout', model=self.name, operation=schema.__name__, attempt=attempt + 1,

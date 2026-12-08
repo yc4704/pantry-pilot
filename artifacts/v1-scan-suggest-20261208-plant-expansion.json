@@ -1,0 +1,343 @@
+{
+  "study": "v1 scan suggestions top-3",
+  "section": "§10.1",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "25111f5",
+  "catalog_sha256": "1422969055c2f3cbcf15ffa56ce18d44b16fb0fc17ba168b25a2e05482116c27",
+  "started_utc": "2026-12-08T19:32:33.024459+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§10.1 Scan suggestions: top-3 hit rate on 20 fixed names that don't match a catalog ingredient exactly.\n\nThe accepted answers below were written from the catalog ingredient list BEFORE the first run and are\nnot changed after it. Names 1–5 are the handoff's examples; they were seen while the suggester was built\n(its phrase table names \"green onion\", \"bell pepper\", \"dairy drink\"), so they are reported separately\nfrom names 6–20, which were not. Two extra names with no catalog food are shown for information only.\nEach name is sent 3 times through POST /api/pantry/suggest; output must be identical every time.\n\nRun: python -m evaluation.v1.scan_suggest",
+  "rows": [
+    {
+      "name": "red peppers",
+      "seen_in_development": true,
+      "accepted": [
+        "bell_pepper_chopped",
+        "green_bell_pepper"
+      ],
+      "top3": [
+        "bell_pepper_chopped",
+        "green_bell_pepper"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "green onions",
+      "seen_in_development": true,
+      "accepted": [
+        "green_onion_diced",
+        "scallion_count"
+      ],
+      "top3": [
+        "green_onion_diced",
+        "scallion_count"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "dairy drink",
+      "seen_in_development": true,
+      "accepted": [
+        "fitness_milk_2pct_g",
+        "lowfat_milk",
+        "skim_milk"
+      ],
+      "top3": [
+        "lowfat_milk",
+        "skim_milk",
+        "vanilla_soy_milk"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "scallion",
+      "seen_in_development": true,
+      "accepted": [
+        "green_onion_diced",
+        "scallion_count"
+      ],
+      "top3": [
+        "green_onion_diced",
+        "scallion_count"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "bell pepper strips",
+      "seen_in_development": true,
+      "accepted": [
+        "bell_pepper_chopped",
+        "green_bell_pepper"
+      ],
+      "top3": [
+        "bell_pepper_chopped",
+        "green_bell_pepper"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "roma tomatoes",
+      "seen_in_development": false,
+      "accepted": [
+        "tomato_diced",
+        "tomato_large",
+        "tomato_medium_count",
+        "tomato_raw_g",
+        "tomato_small_count"
+      ],
+      "top3": [
+        "tomato_diced",
+        "tomato_large",
+        "tomato_medium_count"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "baby spinach",
+      "seen_in_development": false,
+      "accepted": [
+        "frozen_spinach",
+        "spinach_fresh"
+      ],
+      "top3": [
+        "spinach_fresh",
+        "frozen_spinach",
+        "plant_spinach_g"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "cremini mushrooms",
+      "seen_in_development": false,
+      "accepted": [
+        "mushrooms_sliced"
+      ],
+      "top3": [
+        "mushrooms_sliced"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "chicken thighs",
+      "seen_in_development": false,
+      "accepted": [
+        "chicken_breast_raw",
+        "chicken_cooked_diced",
+        "fitness_chicken_roasted_g"
+      ],
+      "top3": [
+        "chicken_broth",
+        "chicken_cooked_diced",
+        "chicken_breast_raw"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "name": "greek yogurt cup",
+      "seen_in_development": false,
+      "accepted": [
+        "fitness_greek_yogurt_g",
+        "lowfat_yogurt",
+        "vanilla_yogurt_lowfat"
+      ],
+      "top3": [
+        "fitness_greek_yogurt_g",
+        "lowfat_yogurt",
+        "vanilla_yogurt_lowfat"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "2% milk carton",
+      "seen_in_development": false,
+      "accepted": [
+        "fitness_milk_2pct_g",
+        "lowfat_milk",
+        "skim_milk"
+      ],
+      "top3": [
+        "fitness_milk_2pct_g",
+        "lowfat_milk",
+        "skim_milk"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "russet potatoes",
+      "seen_in_development": false,
+      "accepted": [
+        "potato_boiled_diced",
+        "potato_medium_count",
+        "potato_raw"
+      ],
+      "top3": [
+        "potato_raw",
+        "potato_boiled_diced",
+        "plant_sweet_potato_g"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "yellow onion",
+      "seen_in_development": false,
+      "accepted": [
+        "onion_chopped",
+        "onion_large",
+        "onion_medium",
+        "onion_raw_g"
+      ],
+      "top3": [
+        "onion_chopped",
+        "onion_large",
+        "onion_medium"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "jasmine rice",
+      "seen_in_development": false,
+      "accepted": [
+        "brown_rice_cooked",
+        "rice_cooked_g",
+        "rice_dry_cup"
+      ],
+      "top3": [
+        "rice_vinegar",
+        "brown_rice_cooked",
+        "rice_cooked_g"
+      ],
+      "hit": true,
+      "rank": 2
+    },
+    {
+      "name": "old fashioned oats",
+      "seen_in_development": false,
+      "accepted": [
+        "quick_oats",
+        "rolled_oats",
+        "steel_oats"
+      ],
+      "top3": [
+        "quick_oats",
+        "rolled_oats",
+        "steel_oats"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "firm tofu block",
+      "seen_in_development": false,
+      "accepted": [
+        "extra_firm_tofu",
+        "silken_tofu"
+      ],
+      "top3": [
+        "extra_firm_tofu",
+        "plant_firm_tofu_g",
+        "silken_tofu"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "canned tuna",
+      "seen_in_development": false,
+      "accepted": [
+        "tuna_water_5oz_can"
+      ],
+      "top3": [
+        "tuna_water_5oz_can"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "frozen blueberries bag",
+      "seen_in_development": false,
+      "accepted": [
+        "blueberries_fresh",
+        "blueberries_frozen",
+        "mixed_berries"
+      ],
+      "top3": [
+        "blueberries_frozen",
+        "blueberries_fresh",
+        "peas_frozen"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "whole wheat bread loaf",
+      "seen_in_development": false,
+      "accepted": [
+        "fitness_wholewheat_bread_g",
+        "whole_wheat_bread_slice"
+      ],
+      "top3": [
+        "whole_wheat_bread_slice",
+        "fitness_wholewheat_bread_g"
+      ],
+      "hit": true,
+      "rank": 1
+    },
+    {
+      "name": "baby carrots bag",
+      "seen_in_development": false,
+      "accepted": [
+        "carrot_diced_cup",
+        "carrot_grated_cup",
+        "carrot_small"
+      ],
+      "top3": [
+        "carrot_diced_cup",
+        "carrot_small",
+        "carrot_grated_cup"
+      ],
+      "hit": true,
+      "rank": 1
+    }
+  ],
+  "not_in_catalog": {
+    "sweet potato": [
+      "plant_sweet_potato_g",
+      "potato_raw",
+      "potato_boiled_diced"
+    ],
+    "kimchi": []
+  },
+  "summary": {
+    "cases": 20,
+    "top3_hits": 20,
+    "top3_hit_rate": 1.0,
+    "top1_hits": 18,
+    "held_out": {
+      "cases": 15,
+      "top3_hits": 15,
+      "top1_hits": 13
+    },
+    "seen_in_development": {
+      "cases": 5,
+      "top3_hits": 5
+    },
+    "identical_over_3_runs": true,
+    "target": "top-3 ≥ 80%"
+  },
+  "finished_utc": "2026-12-08T19:32:33.165287+00:00"
+}

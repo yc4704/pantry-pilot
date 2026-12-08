@@ -8,8 +8,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import calendar
+from app.core import load_catalog
+from app.custom_meal import close_match
 from app.main import create_app
 from app.model import ModelError
+from app.presentation import english_catalog
+from app.schemas import Profile
 
 # 4 eggs (≈280 kcal), 200 g tomato (36), 1 tbsp oil (≈124): one dinner of about 440 kcal.
 EGG_DINNER = [
@@ -20,6 +24,25 @@ EGG_DINNER = [
     {'name': 'vegetable oil', 'quantity': 1, 'unit': 'tbsp', 'kcal_per_100g_low': 880, 'kcal_per_100g_high': 888, 'protein_per_100g': 0,
      'carbs_per_100g': 0, 'fat_per_100g': 100, 'typical_grams': 14, 'allergens': []},
 ]
+
+
+@pytest.mark.parametrize(('name', 'expected'), [
+    ('番茄炒蛋', 'cn-tomato-egg-quick-rice'),
+    ('西兰花炒牛肉', 'beef-and-broccoli'),
+    ('牛肉西兰花', 'beef-and-broccoli'),
+])
+def test_chinese_dish_names_match_reviewed_catalog_titles(name, expected):
+    catalog = english_catalog(load_catalog())
+    match = close_match(name, catalog, Profile(), 'dinner')
+    assert match and match['recipe_id'] == expected
+
+
+def test_chinese_partial_names_respect_recipe_filters():
+    catalog = load_catalog()
+    assert close_match('番茄炒蛋', catalog, Profile(allergens=['egg']), 'dinner') is None
+    assert close_match('西兰花炒牛肉', catalog, Profile(diet_style='vegan'), 'dinner') is None
+    assert close_match('麻婆豆腐', catalog, Profile(), 'dinner') is None
+    assert close_match('番茄', catalog, Profile(), 'dinner') is None
 
 
 class ChatModel:
@@ -52,7 +75,7 @@ def app5c(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setattr(calendar, 'utc_now', lambda: datetime(2026, 12, 3, 17, tzinfo=timezone.utc))  # Thursday
     catalog = deepcopy(catalog)
     other = deepcopy(catalog['recipes'][0])
-    other.update(id='tomato-egg-rice', title='HowToCook tomato egg rice')
+    other.update(id='tomato-egg-rice', title='HowToCook tomato egg rice', title_aliases=['番茄炒蛋饭'])
     catalog['recipes'].append(other)
     model = ChatModel()
     client = TestClient(create_app(catalog=catalog, db_path=tmp_path / 'state.db', model=model, nutrition_http=NoUsda()))
@@ -100,6 +123,63 @@ def test_close_existing_dish_is_offered_first(app5c):
     assert r['custom']['match'] == {'recipe_id': 'tomato-egg-rice', 'title': 'HowToCook tomato egg rice', 'source': 'catalog'}
     assert 'use that' in r['text']
     assert model.calls == ['ChatIntent']  # nothing drafted until the user says no
+
+
+def test_named_catalog_request_offers_the_dish_even_if_model_chooses_replace(app5c):
+    client, model, _ = app5c
+    model.intents = [{**intent(None, recipe_id='tomato-egg-rice'), 'action': 'replace'}] * 2
+    offered = chat(client, 'Can I have HowToCook tomato egg rice for dinner?')
+    assert offered['action'] == 'custom_dish'
+    assert offered['custom']['match']['recipe_id'] == 'tomato-egg-rice'
+    assert offered['proposal'] is None
+
+    explicit_swap = chat(client, 'Replace my dinner with HowToCook tomato egg rice')
+    assert explicit_swap['action'] == 'replace'
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+@pytest.mark.parametrize('text', [
+    '我中午想吃番茄炒蛋',
+    '今天午饭想吃番茄炒蛋',
+    'I want tomato egg stir-fry for lunch',
+    'For my dinner on 2026-12-03 (now Rice Egg): 我中午想吃番茄炒蛋',
+])
+def test_explicit_lunch_wins_over_wrong_model_slot_and_offer_can_be_adjusted(app5c, text):
+    client, model, _ = app5c
+    model.intents = [intent('番茄炒蛋', meal='dinner')]
+    response = chat(client, text)
+    assert response['custom']['meal'] == 'lunch'
+    assert response['custom']['match']['recipe_id'] == 'tomato-egg-rice'
+    assert {'lunch', 'dinner'} <= set(response['custom']['meal_choices'])
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+def test_two_explicit_meals_ask_for_a_choice_instead_of_guessing(app5c):
+    client, model, _ = app5c
+    model.intents = [intent('番茄炒蛋', meal='dinner')]
+    response = chat(client, '我中午或者晚上想吃番茄炒蛋')
+    assert response['action'] == 'clarify' and 'Which meal' in response['text']
+    assert response['custom'] is None and response['proposal'] is None
+
+
+def test_named_option_explains_same_day_family_conflict(tmp_path):
+    from evaluation.v1.common import fixed_clock
+    from scripts.seed_mobile_demo import demo_client, ensure_demo_week
+
+    path = tmp_path / 'demo.db'
+    with fixed_clock(datetime(2026, 12, 8, 17, tzinfo=timezone.utc)):
+        ensure_demo_week(path, 'America/New_York')
+        client = demo_client(path)
+        params = {'date': '2026-12-08', 'meal': 'lunch', 'plan_version': 1,
+                  'timezone': 'America/New_York', 'requested_recipe_id': 'cn-tomato-egg-quick-rice'}
+        response = client.post('/api/proposals/replace-options', json=params)
+        assert response.status_code == 200
+        blocked = response.json()['blocked_request']
+        assert blocked['title'] == 'Tomato egg with ready-cooked rice'
+        assert blocked['conflicts'][0]['meal'] == 'dinner'
+        assert blocked['conflicts'][0]['title'] == 'Tomato egg rice with chicken'
+        assert 'already has' in blocked['reason']
+        assert client.get('/api/plans/latest').json()['version'] == 1
 
 
 def test_chat_asks_for_the_meal_and_refuses_past_days(app5c):

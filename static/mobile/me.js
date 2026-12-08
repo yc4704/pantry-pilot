@@ -8,7 +8,7 @@ import { openModal, clearOnboarding, SECTIONS, bindAbout, bindGoal, bindIntensit
 import {
   PROTEINS, DIET_STYLES, CUISINES, ALLERGEN_CHIPS, HEALTH_FLAGS, INTENSITIES,
   heightDisplay, weightDisplay, aboutErrors, kcalRange, dayNumber, proteinPct, kcalBar, trainingExtra, cookTag, perDay,
-  goalPill, suggestionDiffers, targetErrors,
+  goalPill, suggestionDiffers, targetErrors, MANUAL_KCAL_MAX,
 } from './profile.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,12 +28,13 @@ const heightText = p => p.height_cm == null ? '—' : p.units === 'metric' ? `${
 const weightText = p => p.weight_kg == null ? '—' : `${weightDisplay(p.weight_kg, p.units)} ${p.units === 'metric' ? 'kg' : 'lb'}`;
 
 // Saves onto the latest profile: meal logs change the pantry and the settings version in the meantime.
-async function patch(fields, message) {
+async function patch(fields, message, onConflict) {
   try {
     const fresh = await api.profile();
     await api.saveProfile({ version: fresh.version, profile: { ...fresh.profile, ...fields } });
   } catch (e) {
     if (e.conflict) {
+      onConflict?.();
       ctx.toast('Your profile changed elsewhere. Reloaded the latest — please try again.', { error: true, ms: 6000 });
       await renderMe(ctx);
       return false;
@@ -154,7 +155,7 @@ function editor({ title, wide = false, body, bind, collect, message, saveLabel =
       let fields;
       try { fields = collect(box); } catch (e) { err.textContent = e.message; return; }
       save.disabled = true;
-      try { if (await patch(fields, typeof message === 'function' ? message(fields) : message)) close(); }
+      try { if (await patch(fields, typeof message === 'function' ? message(fields) : message, close)) close(); }
       catch (e) { err.textContent = e instanceof ApiError ? e.message : 'Could not save. Please try again.'; }
       save.disabled = false;
     };
@@ -190,8 +191,8 @@ function editTargets(p, suggested) {
   const d = { mode: p.targets_mode, ...structuredClone(targetsOf(p)) };
   const readInputs = box => box.querySelectorAll('[data-t]').forEach(i => { const [k, f] = i.dataset.t.split('.'); d[k][f] = +i.value; });
   const inputs = (key, label) => `<div class="me-tbox"><h3>${label}</h3>
-    <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${d[key].kcal_min}" min="500" max="6000" step="10">
-    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${d[key].kcal_max}" min="500" max="6000" step="10">
+    <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${d[key].kcal_min}" min="500" max="${MANUAL_KCAL_MAX}" step="10">
+    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${d[key].kcal_max}" min="500" max="${MANUAL_KCAL_MAX}" step="10">
     <label for="${key}-p">Protein (g)</label><input type="number" id="${key}-p" data-t="${key}.protein_min" value="${d[key].protein_min}" min="0" max="300" step="5"></div>`;
   const shown = (key, label) => `<div class="me-tbox"><h3>${label}</h3><p class="me-kcal">${kcalRange(suggested[key])}</p><p class="me-unit">kcal a day</p>
     <p><b>${fmt(suggested[key].protein_min)} g</b> protein</p></div>`;

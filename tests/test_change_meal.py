@@ -105,6 +105,21 @@ def test_option_servings_match_replace_meal(app5d):
         assert p['assessment']['passed']
 
 
+@pytest.mark.parametrize(('recipe_id', 'reason'), [
+    ('heavy', '150 kcal over'),
+    ('pricey', 'Estimated purchase cost'),
+    ('nutty', 'Contains excluded allergen: peanut'),
+    ('beef', 'vegetarian'),
+])
+def test_named_swap_explains_why_a_dish_cannot_replace_the_meal(app5d, recipe_id, reason):
+    client, _ = app5d
+    response = client.post('/api/proposals/replace-meal', json=req(recipe_id=recipe_id))
+    assert response.status_code == 200
+    proposal = response.json()
+    assert not proposal['replacement_found']
+    assert reason in proposal['search']['reason']
+
+
 def test_window_counts_logged_meals_as_eaten(app5d):
     client, _ = app5d
     assert client.put('/api/meal-logs', json=req(meal='breakfast', portion=0.5)).status_code == 200

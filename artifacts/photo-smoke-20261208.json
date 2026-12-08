@@ -1,0 +1,39 @@
+{
+  "scope": "Local API and real GLM-4.6V-Flash, two clean dataset images; no browser/Render or general accuracy claim.",
+  "runs": [
+    {
+      "source": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Banana%201/100_100.jpg",
+      "label": "Banana",
+      "sha256": "9d8bbe3dfff4001831fa8e078515da2f7605ab8829ae4e6c0dfc71c813fc5827",
+      "status": 429,
+      "seconds": 6.491,
+      "response": {
+        "detail": "Photo recognition is temporarily busy or rate-limited. Retry after the countdown or add ingredients manually.",
+        "error_code": "vision_rate_limited",
+        "retryable": true,
+        "retry_after": 30,
+        "request_id": "2600e90d75574c148d77cb3798ceb3a8"
+      },
+      "recognition_did_not_write": true,
+      "label_basis": "Existing dataset category, visually inspected by assistant; not independently human annotated."
+    },
+    {
+      "source": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Tomato%201/10_100.jpg",
+      "label": "Tomato",
+      "sha256": "d331303a3f127b05bea8a8301a89ce7e5592f4464a7e42d5a1a9fde0e4402c0a",
+      "status": 429,
+      "seconds": 7.307,
+      "response": {
+        "detail": "Photo recognition is temporarily busy or rate-limited. Retry after the countdown or add ingredients manually.",
+        "error_code": "vision_rate_limited",
+        "retryable": true,
+        "retry_after": 30,
+        "request_id": "c9c6ce26d06640e38e324cdf8fd55c3f"
+      },
+      "recognition_did_not_write": true,
+      "label_basis": "Existing dataset category, visually inspected by assistant; not independently human annotated."
+    }
+  ],
+  "application_commit": "898a471",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210"
+}

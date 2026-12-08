@@ -5,7 +5,7 @@ import time
 from pydantic import Field
 from .schemas import StrictModel
 from .core import assess, retrieve
-from .diet import dislike_matches
+from .diet import dislike_matches, disliked_in
 from .quality import portion_options
 from .practical import repair_week
 from .model import ModelError, parse_model_json
@@ -58,8 +58,20 @@ def plan_week(profile, catalog, model):
             trace.append({'attempt': 1, 'error_code': getattr(exc, 'code', 'invalid_choice')})
     # Always revalidate the actual returned meals, including the fallback.
     assessment = assess(profile, meals, catalog)
+    dislikes_used = used_dislikes(profile, meals, catalog)
+    if assessment['passed'] and dislikes_used:
+        notice += (' Some meals include foods you dislike (' + ', '.join(dislikes_used) + ') because no verified week '
+                   'without them met your targets and budget.')
     return {'profile': profile.model_dump(), 'meals': [m.model_dump() for m in meals],
             'assessment': assessment, 'status': 'ready_for_review' if assessment['passed'] else 'needs_changes',
-            'mode': 'agent', 'model': model.name, 'execution': outcome, 'notice': notice,
+            'mode': 'agent', 'model': model.name, 'execution': outcome, 'notice': notice, 'dislikes_used': dislikes_used,
             'trace': trace, 'candidate_ids': [r['id'] for r in candidates],
             'initial_messages': messages, 'seconds': round(time.perf_counter() - started, 3)}
+
+
+def used_dislikes(profile, meals, catalog):
+    """Dislike texts that appear in the planned meals, in the profile's order."""
+    dislikes = dislike_matches(profile, catalog)
+    recipes = {r['id']: r for r in catalog['recipes']}
+    found = {text for m in meals if m.recipe_id in recipes for text in disliked_in(recipes[m.recipe_id], profile, catalog, dislikes)}
+    return [text for text in profile.dislikes if text in found]

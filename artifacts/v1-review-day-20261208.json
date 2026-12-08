@@ -1,0 +1,191 @@
+{
+  "study": "v1 review day (user dish + off-plan item)",
+  "section": "§4.3 review pack",
+  "evidence_type": "确定性算法",
+  "model": "none (deterministic)",
+  "code_commit": "f101111",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T17:06:06.699494+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "profile": "scripts/seed_mobile_demo.py DEMO_PROFILE + one Other food item (protein bar)",
+  "date": "2026-12-09",
+  "day_type": "training",
+  "targets": {
+    "kcal_min": 2300.0,
+    "kcal_max": 2900.0,
+    "protein_min": 110.0
+  },
+  "user_dish": {
+    "id": "user:0c2277ce50a8",
+    "name": "Scallion egg fried rice",
+    "how_it_got_there": "switched into today's dinner from the change-meal list (group \"mine\", fits)"
+  },
+  "meals": [
+    {
+      "meal": "breakfast",
+      "recipe_id": "fitness:banana-protein-bowl",
+      "title": "Banana split bowl with Greek yogurt and almonds",
+      "servings": 1.0,
+      "user_dish": false,
+      "minutes": 10.0,
+      "kcal": 752,
+      "protein_g": 38.7,
+      "ingredients": [
+        {
+          "amount": 1.0,
+          "unit": "count",
+          "name": "Banana, small, one whole"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "Low-fat granola; check package allergens"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "Low-fat vanilla yogurt; check package"
+        },
+        {
+          "amount": 0.17,
+          "unit": "tbsp",
+          "name": "Honey"
+        },
+        {
+          "amount": 0.5,
+          "unit": "cup",
+          "name": "Canned pineapple chunks, drained"
+        },
+        {
+          "amount": 200.0,
+          "unit": "g",
+          "name": "Plain nonfat Greek yogurt, weighed"
+        },
+        {
+          "amount": 30.0,
+          "unit": "g",
+          "name": "Almonds, plain, weighed; no unlisted oil or toppings"
+        }
+      ],
+      "source_url": "https://medlineplus.gov/recipes/breakfast-banana-split/",
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Split the small banana and top with the measured vanilla yogurt, granola, honey and drained pineapple. This uses one complete original banana split.",
+        "Add the weighed plain Greek yogurt and almonds. Both kinds of yogurt are included in the ingredient and nutrient totals."
+      ]
+    },
+    {
+      "meal": "lunch",
+      "recipe_id": "fitness:tuna-bean-melt",
+      "title": "Tuna veggie melts with black beans",
+      "servings": 1.0,
+      "user_dish": false,
+      "minutes": 25.0,
+      "kcal": 798,
+      "protein_g": 53.3,
+      "ingredients": [
+        {
+          "amount": 0.67,
+          "unit": "count",
+          "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe"
+        },
+        {
+          "amount": 0.17,
+          "unit": "cup",
+          "name": "Celery, chopped"
+        },
+        {
+          "amount": 0.67,
+          "unit": "count",
+          "name": "Scallion, medium stalk (15 g edible estimate)"
+        },
+        {
+          "amount": 0.33,
+          "unit": "cup",
+          "name": "Carrot, grated"
+        },
+        {
+          "amount": 0.04,
+          "unit": "cup",
+          "name": "Regular mayonnaise; check package"
+        },
+        {
+          "amount": 0.17,
+          "unit": "tsp",
+          "name": "Ground black pepper"
+        },
+        {
+          "amount": 2.0,
+          "unit": "count",
+          "name": "Whole-wheat English muffin, one whole muffin; check label"
+        },
+        {
+          "amount": 1.33,
+          "unit": "oz",
+          "name": "Cheddar cheese"
+        },
+        {
+          "amount": 150.0,
+          "unit": "g",
+          "name": "Black beans, already boiled without salt, drained edible portion"
+        }
+      ],
+      "source_url": "https://medlineplus.gov/recipes/tuna-veggie-melt/",
+      "instructions": [
+        "Amounts listed are for ONE complete plate. Scale every listed ingredient together for a different portion.",
+        "Mix the drained tuna with the measured vegetables, mayonnaise and pepper. Spread on the split English muffins, top with cheese and broil until the cheese melts, watching closely. One complete plate includes two whole muffins.",
+        "Heat the weighed already-cooked black beans and serve alongside. Bean cooking from dry is not included."
+      ]
+    },
+    {
+      "meal": "dinner",
+      "recipe_id": "user:0c2277ce50a8",
+      "title": "Scallion egg fried rice",
+      "servings": 2.0,
+      "user_dish": true,
+      "minutes": 10,
+      "kcal": 1120,
+      "protein_g": 39.6,
+      "ingredients": [
+        {
+          "amount": 500.0,
+          "unit": "g",
+          "name": "White rice, already cooked"
+        },
+        {
+          "amount": 4.0,
+          "unit": "count",
+          "name": "Egg"
+        },
+        {
+          "amount": 4.0,
+          "unit": "count",
+          "name": "Scallion, medium stalk (15 g edible estimate)"
+        },
+        {
+          "amount": 4.0,
+          "unit": "tsp",
+          "name": "Vegetable oil"
+        }
+      ],
+      "source_url": null,
+      "instructions": []
+    }
+  ],
+  "off_plan": {
+    "name": "Protein bar",
+    "amount": "1 bar",
+    "kcal": 200,
+    "protein_g": 20,
+    "source": "values typed from its label; test values, not a real product",
+    "logged_id": null
+  },
+  "totals": {
+    "planned_kcal": 2670,
+    "with_off_plan_kcal": 2870,
+    "planned_protein_g": 131.6,
+    "with_off_plan_protein_g": 151.6
+  },
+  "finished_utc": "2026-12-08T17:06:07.523263+00:00"
+}

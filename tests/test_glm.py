@@ -106,6 +106,100 @@ def test_incomplete_or_empty_response_is_error(monkeypatch, choice):
         glm().complete([], ExtractedPreferences)
 
 
+@pytest.mark.parametrize(('choice', 'finish_reason', 'output_length'), [
+    ({'finish_reason': 'length', 'message': {'content': '{"private":"text"}'}}, 'length', 18),
+    ({'finish_reason': 'stop', 'message': {'content': ''}}, 'stop', 0),
+    ({'finish_reason': 'stop', 'message': {'content': None}}, 'stop', 0),
+])
+def test_invalid_output_error_records_only_safe_response_metadata(monkeypatch, choice, finish_reason, output_length):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(
+        200, request=httpx.Request('POST', url), json={'choices': [choice]}))
+
+    with pytest.raises(models.ModelError) as error:
+        glm().complete([], ExtractedPreferences)
+
+    assert error.value.code == 'model_invalid_output'
+    assert error.value.finish_reason == finish_reason
+    assert error.value.output_length == output_length
+    assert error.value.attempts == 1
+    assert error.value.upstream_status == 200
+    assert '{"private":"text"}' not in repr(vars(error.value))
+
+
+def test_single_attempt_budget_prevents_hidden_provider_retries(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    calls = []
+
+    def post(url, **kwargs):
+        calls.append(url)
+        return httpx.Response(429, request=httpx.Request('POST', url), json={'error': {'code': '1302'}})
+
+    monkeypatch.setattr(httpx, 'post', post)
+    with pytest.raises(models.ModelError) as error:
+        models.GlmModel(max_attempts=1).complete([], ExtractedPreferences)
+
+    assert error.value.attempts == 1
+    assert len(calls) == 1
+
+
+def test_estimate_requests_use_a_compact_schema_and_bounded_output(monkeypatch):
+    from app.dishes import DishEstimate, estimate_messages
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    requests = []
+    output = {'lines': [{'i': 0, 'lo': 300, 'hi': 400, 'p': 5, 'c': 60, 'f': 20, 'g': 50, 'a': ['Milk', 'tea']}]}
+
+    def post(url, **kwargs):
+        requests.append(kwargs['json'])
+        return httpx.Response(200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(output)}}]})
+
+    monkeypatch.setattr(httpx, 'post', post)
+    rows = [{'index': 0, 'text': '1 bag of chips'}]
+    raw = glm().complete(estimate_messages(rows), DishEstimate)
+    result = models.parse_model_json(raw, DishEstimate).lines[0]
+    assert (result.kcal_per_100g_low, result.kcal_per_100g_high, result.typical_grams) == (300, 400, 50)
+    assert result.allergens == ['milk']
+    one_row = requests[-1]
+    assert one_row['max_tokens'] <= 512
+    assert one_row['stop'] == ['<END_ESTIMATE>']
+    assert '"kcal_per_100g_low"' not in one_row['messages'][0]['content']
+
+    glm().complete(estimate_messages(rows * 25), DishEstimate)
+    assert one_row['max_tokens'] < requests[-1]['max_tokens'] <= 4096
+
+
+@pytest.mark.parametrize('tail', ['<END_ESTIMATE', '<END_ESTIMATE>'])
+def test_provider_stop_marker_remainder_does_not_discard_a_valid_estimate(monkeypatch, tail):
+    from app.dishes import DishEstimate, estimate_messages
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    raw = '{"lines":[{"i":0,"lo":500,"hi":540,"p":3,"c":60,"f":30,"g":40,"a":["wheat"]}]}'
+    monkeypatch.setattr(httpx, 'post', lambda url, **_: httpx.Response(
+        200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': raw + tail}}]}))
+
+    response = glm().complete(estimate_messages([{'index': 0, 'text': '1 bag of chips'}]), DishEstimate)
+    assert response == raw
+    assert models.parse_model_json(response, DishEstimate).lines[0].typical_grams == 40
+
+
+def test_other_malformed_estimate_suffix_is_recorded_as_invalid(monkeypatch):
+    from app.dishes import DishEstimate, estimate_messages
+    from evaluation.v1.chat_new_intents import Counting
+
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    raw = '{"lines":[{"i":0,"lo":500,"hi":540,"p":3,"c":60,"f":30,"g":40,"a":[]}]} trailing'
+    monkeypatch.setattr(httpx, 'post', lambda url, **_: httpx.Response(
+        200, request=httpx.Request('POST', url), json={
+            'choices': [{'finish_reason': 'stop', 'message': {'content': raw}}]}))
+    model = Counting(glm())
+    response = model.complete(estimate_messages([{'index': 0, 'text': '1 bag of chips'}]), DishEstimate)
+    assert response == raw
+    assert model.calls[0]['invalid_estimate_payload'] is True
+
+
 def test_glm_generation_and_tool_feedback_revision(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
     bad = [dict(m) for m in meals]

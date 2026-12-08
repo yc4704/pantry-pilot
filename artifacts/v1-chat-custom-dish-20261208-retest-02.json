@@ -1,0 +1,623 @@
+{
+  "study": "v1 chat §12.8",
+  "section": "§12.8",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "3fb72f3",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T19:20:35.073742+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "request_budget": 16,
+  "scoring_change": "A no-match §12.8 case now requires a ready draft.",
+  "runs": [
+    {
+      "kind": "custom_dish",
+      "language": "en",
+      "prompt": "I want tomato egg stir-fry tonight",
+      "turns": [
+        {
+          "user": "I want tomato egg stir-fry tonight",
+          "status": 200,
+          "seconds": 1.99,
+          "action": "custom_dish",
+          "reply": "We have HowToCook tomato egg rice — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "tomato egg stir-fry",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": {
+              "recipe_id": "cn-howtocook-tomato-egg-rice",
+              "title": "HowToCook tomato egg rice",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.98,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": {
+        "recipe_id": "cn-howtocook-tomato-egg-rice",
+        "title": "HowToCook tomato egg rice",
+        "source": "catalog"
+      },
+      "expected_match": "tomato egg",
+      "close_match_first": true
+    },
+    {
+      "kind": "custom_dish",
+      "language": "en",
+      "prompt": "Can I have beef and broccoli for lunch tomorrow?",
+      "turns": [
+        {
+          "user": "Can I have beef and broccoli for lunch tomorrow?",
+          "status": 200,
+          "seconds": 4.13,
+          "action": "custom_dish",
+          "reply": "We have Beef and Broccoli — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "beef and broccoli",
+            "details": null,
+            "date": "2026-12-09",
+            "meal": "lunch",
+            "match": {
+              "recipe_id": "beef-and-broccoli",
+              "title": "Beef and Broccoli",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.11,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": {
+        "recipe_id": "beef-and-broccoli",
+        "title": "Beef and Broccoli",
+        "source": "catalog"
+      },
+      "expected_match": "beef and broccoli",
+      "close_match_first": true
+    },
+    {
+      "kind": "custom_dish",
+      "language": "en",
+      "prompt": "I'd like mapo tofu for dinner tonight",
+      "turns": [
+        {
+          "user": "I'd like mapo tofu for dinner tonight",
+          "status": 200,
+          "seconds": 4.53,
+          "action": "custom_dish",
+          "reply": "Avo is working out mapo tofu: its lines and numbers. Nothing is saved until you confirm.",
+          "extra": null,
+          "custom": {
+            "dish_name": "mapo tofu",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": {
+        "status": "ready",
+        "error": null,
+        "seconds": 11.56,
+        "servings": 1.0,
+        "kcal_range_per_serving": [
+          585,
+          649
+        ],
+        "per_serving": {
+          "kcal": 617.3,
+          "protein_g": 50.4,
+          "carbs_g": 16.0,
+          "fat_g": 40.3
+        },
+        "lines": [
+          {
+            "name": "firm tofu",
+            "quantity": 300.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 210.0,
+            "kcal_high": 240.0,
+            "grams": 300.0
+          },
+          {
+            "name": "pork mince",
+            "quantity": 100.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 250.0,
+            "kcal_high": 260.0,
+            "grams": 100.0
+          },
+          {
+            "name": "cooking oil",
+            "quantity": 10.0,
+            "unit": "ml",
+            "source": "estimate",
+            "kcal_low": 79.6,
+            "kcal_high": 97.2,
+            "grams": 10.0
+          },
+          {
+            "name": "soy sauce",
+            "quantity": 15.0,
+            "unit": "ml",
+            "source": "estimate",
+            "kcal_low": 6.8,
+            "kcal_high": 8.2,
+            "grams": 15.0
+          },
+          {
+            "name": "chili bean paste",
+            "quantity": 15.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 9.0,
+            "kcal_high": 9.8,
+            "grams": 15.0
+          },
+          {
+            "name": "garlic",
+            "quantity": 2.0,
+            "unit": "count",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 6.0
+          },
+          {
+            "name": "ginger",
+            "quantity": 5.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 3.6,
+            "kcal_high": 4.4,
+            "grams": 5.0
+          },
+          {
+            "name": "green onion",
+            "quantity": 5.0,
+            "unit": "g",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 5.0
+          },
+          {
+            "name": "cornstarch",
+            "quantity": 5.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 15.8,
+            "kcal_high": 19.2,
+            "grams": 5.0
+          }
+        ]
+      },
+      "custom_card": {
+        "status": 200,
+        "replacement_found": true,
+        "blocked": false,
+        "reason": "Ready for your review."
+      },
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 2.52,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DraftedDish",
+          "seconds": 9.52,
+          "ok": true,
+          "requests": 1,
+          "raw": "```json\n{\n  \"servings\": 1,\n  \"minutes\": null,\n  \"lines\": [\n    {\n      \"name\": \"firm tofu\",\n      \"quantity\": 300,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 70,\n      \"kcal_per_100g_high\": 80,\n      \"protein_per_100g\": 8,\n      \"carbs_per_100g\": 2,\n      \"fat_per_100g\": 4,\n      \"typical_grams\": 300,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"pork mince\",\n      \"quantity\": 100,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 250,\n      \"kcal_per_100g_high\": 260,\n      \"protein_per_100g\": 25,\n      \"carbs_per_100g\": 0,\n      \"fat_per_100g\": 18,\n      \"typical_grams\": 100,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"cooking oil\",\n      \"quantity\": 10,\n      \"unit\": \"ml\",\n      \"kcal_per_100g_low\": 884,\n      \"kcal_per_100g_high\": 884,\n      \"protein_per_100g\": 0,\n      \"carbs_per_100g\": 0,\n      \"fat_per_100g\": 100,\n      \"typical_grams\": 10,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"soy sauce\",\n      \"quantity\": 15,\n      \"unit\": \"ml\",\n      \"kcal_per_100g_low\": 50,\n      \"kcal_per_100g_high\": 50,\n      \"protein_per_100g\": 0,\n      \"carbs_per_100g\": 5,\n      \"fat_per_100g\": 0,\n      \"typical_grams\": 15,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"chili bean paste\",\n      \"quantity\": 15,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 60,\n      \"kcal_per_100g_high\": 65,\n      \"protein_per_100g\": 5,\n      \"carbs_per_100g\": 10,\n      \"fat_per_100g\": 2,\n      \"typical_grams\": 15,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"garlic\",\n      \"quantity\": 2,\n      \"unit\": \"cloves\",\n      \"kcal_per_100g_low\": 149,\n      \"kcal_per_100g_high\": 149,\n      \"protein_per_100g\": 6,\n      \"carbs_per_100g\": 33,\n      \"fat_per_100g\": 0,\n      \"typical_grams\": 10,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"ginger\",\n      \"quantity\": 5,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 80,\n      \"kcal_per_100g_high\": 80,\n      \"protein_per_100g\": 1,\n      \"carbs_per_100g\": 18,\n      \"fat_per_100g\": 0,\n      \"typical_grams\": 5,\n      \"allergens\": []\n    }"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": null,
+      "expected_match": null,
+      "close_match_first": null,
+      "draft_ready": true
+    },
+    {
+      "kind": "custom_dish",
+      "language": "zh",
+      "prompt": "今晚想吃番茄炒蛋",
+      "turns": [
+        {
+          "user": "今晚想吃番茄炒蛋",
+          "status": 200,
+          "seconds": 3.58,
+          "action": "custom_dish",
+          "reply": "We have Tomato egg with ready-cooked rice — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "番茄炒蛋",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": {
+              "recipe_id": "cn-tomato-egg-quick-rice",
+              "title": "Tomato egg with ready-cooked rice",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.57,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": {
+        "recipe_id": "cn-tomato-egg-quick-rice",
+        "title": "Tomato egg with ready-cooked rice",
+        "source": "catalog"
+      },
+      "expected_match": "tomato egg",
+      "close_match_first": true
+    },
+    {
+      "kind": "custom_dish",
+      "language": "zh",
+      "prompt": "明天午饭想吃西兰花炒牛肉",
+      "turns": [
+        {
+          "user": "明天午饭想吃西兰花炒牛肉",
+          "status": 200,
+          "seconds": 3.61,
+          "action": "custom_dish",
+          "reply": "We have Beef and Broccoli — use that?",
+          "extra": null,
+          "custom": {
+            "dish_name": "西兰花炒牛肉",
+            "details": null,
+            "date": "2026-12-09",
+            "meal": "lunch",
+            "match": {
+              "recipe_id": "beef-and-broccoli",
+              "title": "Beef and Broccoli",
+              "source": "catalog"
+            }
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.59,
+          "ok": true,
+          "requests": 1
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": {
+        "recipe_id": "beef-and-broccoli",
+        "title": "Beef and Broccoli",
+        "source": "catalog"
+      },
+      "expected_match": "beef and broccoli",
+      "close_match_first": true
+    },
+    {
+      "kind": "custom_dish",
+      "language": "zh",
+      "prompt": "今晚想吃麻婆豆腐",
+      "turns": [
+        {
+          "user": "今晚想吃麻婆豆腐",
+          "status": 200,
+          "seconds": 3.97,
+          "action": "custom_dish",
+          "reply": "Avo is working out 麻婆豆腐: its lines and numbers. Nothing is saved until you confirm.",
+          "extra": null,
+          "custom": {
+            "dish_name": "麻婆豆腐",
+            "details": null,
+            "date": "2026-12-08",
+            "meal": "dinner",
+            "match": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": {
+        "status": "ready",
+        "error": null,
+        "seconds": 12.15,
+        "servings": 1.0,
+        "kcal_range_per_serving": [
+          690,
+          787
+        ],
+        "per_serving": {
+          "kcal": 738.7,
+          "protein_g": 54.3,
+          "carbs_g": 22.6,
+          "fat_g": 46.6
+        },
+        "lines": [
+          {
+            "name": "Firm Tofu",
+            "quantity": 300.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 210.0,
+            "kcal_high": 240.0,
+            "grams": 300.0
+          },
+          {
+            "name": "Ground Pork",
+            "quantity": 100.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 240.0,
+            "kcal_high": 260.0,
+            "grams": 100.0
+          },
+          {
+            "name": "Soybean Oil",
+            "quantity": 15.0,
+            "unit": "ml",
+            "source": "estimate",
+            "kcal_low": 119.3,
+            "kcal_high": 145.9,
+            "grams": 15.0
+          },
+          {
+            "name": "Garlic",
+            "quantity": 2.0,
+            "unit": "count",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 6.0
+          },
+          {
+            "name": "Ginger",
+            "quantity": 5.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 3.6,
+            "kcal_high": 4.4,
+            "grams": 5.0
+          },
+          {
+            "name": "Green Onion",
+            "quantity": 1.0,
+            "unit": "count",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 15.0
+          },
+          {
+            "name": "Soy Sauce",
+            "quantity": 15.0,
+            "unit": "ml",
+            "source": "estimate",
+            "kcal_low": 6.8,
+            "kcal_high": 8.2,
+            "grams": 15.0
+          },
+          {
+            "name": "Sichuan Peppercorn",
+            "quantity": 1.0,
+            "unit": "tsp",
+            "source": "estimate",
+            "kcal_low": 5.1,
+            "kcal_high": 6.3,
+            "grams": 2.0
+          },
+          {
+            "name": "Chili Bean Paste",
+            "quantity": 20.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 45.0,
+            "kcal_high": 55.0,
+            "grams": 20.0
+          },
+          {
+            "name": "Chicken Stock",
+            "quantity": 100.0,
+            "unit": "ml",
+            "source": "estimate",
+            "kcal_low": 13.5,
+            "kcal_high": 16.5,
+            "grams": 100.0
+          },
+          {
+            "name": "Cornstarch",
+            "quantity": 5.0,
+            "unit": "g",
+            "source": "estimate",
+            "kcal_low": 15.8,
+            "kcal_high": 19.2,
+            "grams": 5.0
+          },
+          {
+            "name": "Sesame Oil",
+            "quantity": 2.0,
+            "unit": "ml",
+            "source": "catalog",
+            "kcal_low": null,
+            "kcal_high": null,
+            "grams": 2.0
+          }
+        ]
+      },
+      "custom_card": {
+        "status": 200,
+        "replacement_found": true,
+        "blocked": false,
+        "reason": "Ready for your review."
+      },
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 1.95,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DraftedDish",
+          "seconds": 10.11,
+          "ok": true,
+          "requests": 1,
+          "raw": "```json\n{\n  \"servings\": 1,\n  \"minutes\": null,\n  \"lines\": [\n    {\n      \"name\": \"Firm Tofu\",\n      \"quantity\": 300,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 70,\n      \"kcal_per_100g_high\": 80,\n      \"protein_per_100g\": 8,\n      \"carbs_per_100g\": 2,\n      \"fat_per_100g\": 4,\n      \"typical_grams\": 300,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Ground Pork\",\n      \"quantity\": 100,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 240,\n      \"kcal_per_100g_high\": 260,\n      \"protein_per_100g\": 25,\n      \"carbs_per_100g\": 0,\n      \"fat_per_100g\": 15,\n      \"typical_grams\": 100,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Soybean Oil\",\n      \"quantity\": 15,\n      \"unit\": \"ml\",\n      \"kcal_per_100g_low\": 884,\n      \"kcal_per_100g_high\": 884,\n      \"protein_per_100g\": 0,\n      \"carbs_per_100g\": 0,\n      \"fat_per_100g\": 100,\n      \"typical_grams\": 15,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Garlic\",\n      \"quantity\": 2,\n      \"unit\": \"cloves\",\n      \"kcal_per_100g_low\": 149,\n      \"kcal_per_100g_high\": 149,\n      \"protein_per_100g\": 6.5,\n      \"carbs_per_100g\": 33,\n      \"fat_per_100g\": 0.5,\n      \"typical_grams\": 10,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Ginger\",\n      \"quantity\": 5,\n      \"unit\": \"g\",\n      \"kcal_per_100g_low\": 80,\n      \"kcal_per_100g_high\": 80,\n      \"protein_per_100g\": 1.8,\n      \"carbs_per_100g\": 17.4,\n      \"fat_per_100g\": 0.6,\n      \"typical_grams\": 5,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Green Onion\",\n      \"quantity\": 1,\n      \"unit\": \"stalk\",\n      \"kcal_per_100g_low\": 30,\n      \"kcal_per_100g_high\": 30,\n      \"protein_per_100g\": 1.3,\n      \"carbs_per_100g\": 6.8,\n      \"fat_per_100g\": 0.3,\n      \"typical_grams\": 10,\n      \"allergens\": []\n    },\n    {\n      \"name\": \"Soy Sauce\",\n      \"quantity\": 15,\n      \"unit\": \"ml\",\n      \"kcal_per_100g_low\": 50,\n      \"kcal_per_100g_high\": 50,\n      \"protein_per_100g\": 5,\n      \"carbs_per_100g\": 4.8,\n      \"fat_per_100g\": 0,\n      \"typical_grams\": 15,\n      \"alle"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "match_offered": null,
+      "expected_match": null,
+      "close_match_first": null,
+      "draft_ready": true
+    }
+  ],
+  "finished_utc": "2026-12-08T19:21:23.418324+00:00",
+  "summary": {
+    "passed": 6,
+    "measured": 6,
+    "not_measured_429": 0,
+    "not_measured_provider_timeout": 0,
+    "got_numbers": 6,
+    "not_measured_budget": 0,
+    "invalid_estimate_responses": 0,
+    "runs_with_invalid_estimate": 0,
+    "model_requests": 8,
+    "usda_calls": 0
+  }
+}

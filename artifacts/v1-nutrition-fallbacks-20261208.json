@@ -1,0 +1,296 @@
+{
+  "study": "v1 nutrition lookup cache and fallbacks",
+  "section": "§11.2",
+  "evidence_type": "模拟供应商",
+  "model": "fake USDA (no network)",
+  "code_commit": "2ed1ffd",
+  "catalog_sha256": "657571738b0c6ef33baea25484175da658cbec406ba4637d28008b8d3dd2e210",
+  "started_utc": "2026-12-08T16:49:17.973437+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "method": "§11.2 Nutrition lookup: cache and fallbacks. 模拟供应商 — USDA is replaced by a local fake; no network.\n\nEach scenario uses a fresh app and database and calls POST /api/nutrition/lookup (and once the dish\npreview), counting the fake's HTTP calls. A placeholder key is used; the check is that it travels only\nin the X-Api-Key header and never appears in a URL, a response body or the app's log output.\n\nRun: python -m evaluation.v1.nutrition_fallbacks",
+  "scenarios": [
+    {
+      "scenario": "cache",
+      "mode": "ok",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "Milk",
+          "status": 200,
+          "matches": 1,
+          "first": "Milk, whole",
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "milk ",
+          "status": 200,
+          "matches": 1,
+          "first": "Milk, whole",
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "MILK",
+          "status": 200,
+          "matches": 1,
+          "first": "Milk, whole",
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "usda",
+          "reason": null
+        }
+      ],
+      "total_http_calls": 2,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "no_key",
+      "mode": "ok",
+      "key_set": false,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 0,
+          "configured": false
+        },
+        {
+          "query": "apple",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 0,
+          "configured": false
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 0,
+      "key_in_url": false,
+      "key_in_header_only": null,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "offline",
+      "mode": "offline",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "apple",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 1,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "timeout",
+      "mode": "timeout",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 1,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "rate_limited",
+      "mode": "429",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "apple",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "rice",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 1,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "server_error",
+      "mode": "500",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 1,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "not_json",
+      "mode": "garbage",
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 1,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    },
+    {
+      "scenario": "cache_then_offline",
+      "mode": [
+        "ok",
+        "offline"
+      ],
+      "key_set": true,
+      "requests": [
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 1,
+          "first": "Milk, whole",
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "milk",
+          "status": 200,
+          "matches": 1,
+          "first": "Milk, whole",
+          "http_calls": 0,
+          "configured": true
+        },
+        {
+          "query": "apple",
+          "status": 200,
+          "matches": 0,
+          "first": null,
+          "http_calls": 1,
+          "configured": true
+        },
+        {
+          "query": "dish preview: dragonfruit smoothie",
+          "status": 200,
+          "line_source": "none",
+          "reason": "No USDA match for \"dragonfruit smoothie\". Avo's estimate isn't available; type the numbers or try again."
+        }
+      ],
+      "total_http_calls": 2,
+      "key_in_url": false,
+      "key_in_header_only": true,
+      "key_in_response_or_logs": false
+    }
+  ],
+  "checks": {
+    "repeat_query_hits_cache": true,
+    "no_key_empty_no_call": true,
+    "failures_return_empty_200": true,
+    "rate_limit_pauses_no_retry": true,
+    "cached_answer_survives_offline": true,
+    "dish_preview_never_crashes": true,
+    "key_never_in_url": true,
+    "key_never_in_response_or_logs": true
+  },
+  "summary": {
+    "checks": 8,
+    "passed": 8
+  },
+  "finished_utc": "2026-12-08T16:49:18.212272+00:00"
+}
