@@ -86,6 +86,8 @@ Live checks have demonstrated GLM weekly planning and replacement proposals, but
 
 ## Scope and limitations
 
+The [December 8 effectiveness pilot](docs/evaluation-current-pilot-20261208.md) records 12 search scenarios and 36 real model calls. Run `python -m evaluation.run` to regenerate its summary without API calls; see the [evaluation protocol](docs/evaluation-protocol.md) for fresh runs. Successful fallback plans are reported separately from successful model selection.
+
 This is a course-project prototype, not a medical nutrition service. Targets are user-confirmed; ingredient restrictions are catalog screening rather than a guarantee about brands or cross-contact. Cuisine and allergy coverage remain limited. Photo recognition does not estimate food weights. Real kitchen accuracy, cooking times, retail prices and user acceptance need further measurement.
 
 AI tools assisted development and documentation. Model-generated suggestions are constrained by reviewed catalog data and checked by deterministic code; test evidence and remaining limitations are retained in the repository.
