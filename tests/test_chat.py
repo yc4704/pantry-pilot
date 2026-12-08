@@ -62,7 +62,10 @@ def test_chat_model_output_cannot_create_unchecked_changes(chat, bad):
     client, model, _, _ = chat
     model.outputs = [bad]
     response = client.post('/api/chat', json={'text': '换晚餐', 'version': 0})
-    assert response.status_code in (422, 503)
+    if response.status_code == 200:
+        assert response.json()['action'] == 'clarify' and response.json()['proposal'] is None
+    else:
+        assert response.status_code == 422
     assert client.get('/api/plans/latest').json()['version'] == 1
 
 
@@ -175,3 +178,50 @@ def test_shortcuts_reject_unsupported_actions_and_constraints(chat, extra):
     response = client.post('/api/chat/actions', json={'action': 'summary_today', 'version': 0, **extra})
     assert response.status_code == 422
     assert not model.messages
+
+
+class ProseModel(IntentModel):
+    def complete(self, messages, schema):
+        self.messages.append(messages)
+        return self.outputs.pop(0)
+
+
+@pytest.fixture
+def prose_chat(chat):
+    client, _, path, catalog = chat
+    model = ProseModel()
+    return TestClient(create_app(catalog=catalog, db_path=path, model=model)), model
+
+
+def test_unreadable_intent_becomes_clarify_without_changes(prose_chat):
+    client, model = prose_chat
+    model.outputs = ['I am a GLM large language model developed by Z.ai.']
+    response = client.post('/api/chat', json={'text': '你现在用的是什么模型', 'version': 0})
+    assert response.status_code == 200
+    body = response.json()
+    assert body['action'] == 'clarify' and body['proposal'] is None and body['intent_unreadable']
+    assert 'Nothing was changed' in body['text'] and 'GLM' not in body['text']
+    assert body['version'] == 1
+    assert client.get('/api/plans/latest').json()['version'] == 1
+
+
+def test_intent_wrapped_in_prose_is_still_read(prose_chat):
+    client, model = prose_chat
+    model.outputs = ['Sure! ' + json.dumps(intent('summary')) + ' Hope that helps.']
+    body = client.post('/api/chat', json={'text': 'menu?', 'version': 0}).json()
+    assert body['action'] == 'summary' and not body['intent_unreadable']
+
+
+def test_model_sees_only_recent_history(chat):
+    client, model, _, _ = chat
+    model.outputs = [intent('summary') for _ in range(4)]
+    conversation, version = None, 0
+    for turn in range(4):
+        body = {'text': f'turn {turn}', 'version': version}
+        if conversation:
+            body['conversation_id'] = conversation
+        result = client.post('/api/chat', json=body).json()
+        conversation, version = result['conversation_id'], result['version']
+    last = model.messages[-1]
+    assert len(last) == 1 + 4 + 1
+    assert last[-1]['content'] == 'turn 3' and not any(m['content'] == 'turn 0' for m in last[1:])

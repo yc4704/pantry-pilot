@@ -23,6 +23,8 @@ Every HTTP response includes a server-generated `X-Request-ID`. Model errors ret
 | `model_provider_rejected` | 503 | Unrecognized or nontransient provider rejection; inspect the logged business code. |
 | `model_timeout` / `model_invalid_output` / `model_unavailable` | 503 | Distinct explanatory message; no automatic POST replay. |
 
+In typed chat, an intent the model returns as prose or invalid JSON is not an error: the turn becomes a `clarify` reply that names the supported requests, sets `intent_unreadable: true` and changes nothing. One JSON object surrounded by prose is still accepted after schema validation. Only the latest four history messages are sent to the model; the stored conversation is unchanged. The `model_intent_unreadable` log event records the model name only.
+
 Existing 401 login, 409 version conflict and 422 input-validation behavior is unchanged. Clients should read the error category rather than treating every 503 as a busy model. The browser never receives the provider key or raw provider error body.
 
 ## Retry policy

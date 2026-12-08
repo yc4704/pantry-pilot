@@ -105,8 +105,9 @@ def test_invalid_model_output_and_timeout_are_distinct(monkeypatch, tmp_path, ca
     client = TestClient(create_app(catalog=catalog, db_path=tmp_path/'state.db', model=model))
     monkeypatch.setattr(model, 'complete', lambda *args: 'private-output-not-json')
     response = client.post('/api/chat', json={'text': 'hello', 'version': 0})
-    assert response.status_code == 503
-    assert response.json()['error_code'] == 'model_invalid_output'
+    assert response.status_code == 200
+    assert response.json()['action'] == 'clarify' and response.json()['intent_unreadable']
+    assert 'private-output' not in response.text
     assert 'private-output' not in caplog.text
     monkeypatch.undo()
     monkeypatch.setenv('ZHIPU_API_KEY', 'private-key-never-log')
