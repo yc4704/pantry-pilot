@@ -65,7 +65,10 @@ def live_retest(row, sid, section):
     if requests != scores['model_requests']:
         result += ' 请求次数按逐条响应核对，补入原摘要漏计的无效输出响应。'
     if section == '13.2':
-        result += f" 拿到热量 {scores['got_numbers']}/6，无效估算回复 {scores['invalid_estimate_responses']} 次。"
+        invalid_total = sum(c.get('schema') == 'DishEstimate' and c.get('code') == 'model_invalid_output'
+                            for run in row['runs'] for c in run['model_requests'])
+        result += (f" 拿到热量 {scores['got_numbers']}/6，整批无效估算回复 {invalid_total} 次，"
+                   f"其中已测轮次 {scores['invalid_estimate_responses']} 次。")
         passed = scores['got_numbers'] >= 5 and scores['invalid_estimate_responses'] <= 1
         expected = '至少 5/6 拿到热量，无效估算回复至多 1 次'
     else:

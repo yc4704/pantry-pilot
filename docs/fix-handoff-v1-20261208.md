@@ -26,21 +26,21 @@
 ## 2. 待修清单
 
 ### P1-A 估算因过敏原字段被整条丢弃（最高优先）
-- 状态：已提交本地修复 · `e921619`。历史回复离线重放 4/4 解析通过，§13.2 真实验收待测。
+- 状态：已提交本地修复 · `e921619`。历史回复离线重放 4/4 解析通过，§13.2 批次只在 2/6 用例拿到热量，综合验收未达标（S35）。
 - 证据：`artifacts/v1-estimate-diagnostic-20261208.json`，4/4 被拒；`v1-chat-new-intents-20261208.json` 中 7 次估算被丢弃。
 - 原因：`app/dishes.py:281` `LineEstimate.allergens: list[Allergen]`，`Allergen` 为严格 Literal（`app/schemas.py:8`）。模型常写 “tea”“sugar”“dairy”“nuts” 等，整条 JSON 校验失败。模型给的热量本身合理（45–65 kcal/100 g，350–500 g）。
 - 修法：给 `allergens` 加 `field_validator(mode='before')`：小写、同义词映射（dairy/cheese/butter/cream→milk，nuts/almond/walnut/cashew→tree_nut，gluten/flour/bread→wheat，shrimp/crab/prawn/lobster→shellfish，soybean/tofu→soy，peanuts→peanut，eggs→egg），无法映射的词丢弃，去重。不要放宽到任意字符串。
 - 验收：新增单元测试，用诊断文件里的 4 条原始回复构造输入，全部解析成功且 allergens 只含九类；`pytest` 全绿；（经同意后）重跑 §13.2 的 6 轮，拿到热量 ≥5/6。
 
 ### P1-B 估算回复截断或为空（model_invalid_output）
-- 状态：已提交本地修复 · `795aaf5`。四次诊断记录到三次 `length`，见 S31。缩短提示并对截断或空输出重试一次，修复后真实验收待测。
+- 状态：已提交缓解 · `795aaf5`。S31 四次诊断记录到三次 `length`。缩短提示并对截断或空输出重试一次后，S35 仍有 6 次截断，其中 5 次发生在已测轮次。继续修复。无效响应漏计修复 · `5c89fe0`。
 - 证据：`v1-chat-log-extra-20261208.json`（cookies 3 次、latte 1 次），`v1-chat-new-intents-20261208.json` 2 次；每次 34–65 秒。
 - 可能原因：输出 token 上限不够或模型思考占满。先在 `GlmModel` 出错时把 `finish_reason` 与输出长度（不含内容中的个人数据）记到结果文件里确认。
 - 修法候选：提高估算调用的 max_tokens；缩短 schema（只要求 per_100g_range、typical_grams、allergens）；失败重试 1 次。
 - 验收：诊断中能看到 finish_reason；同一批 6 轮里无效输出 ≤1。
 
 ### P1-C ChatIntent 被判无效返回 503
-- 状态：已提交本地修复 · `12dafc3`。两条拿铁首轮均返回 `log_extra`，见 S32。旧中文失败发生在第三轮，完整重跑待测。测试覆盖无法解析的意图安全回到澄清。
+- 状态：已提交本地缓解 · `12dafc3`。S32 两条拿铁首轮均返回 `log_extra`。S35 英文拿铁的无效意图进入澄清，随后估算超时，超时前累计 3 问。中文拿铁因预算耗尽未测。继续核验意图与两问上限。
 - 证据：`v1-chat-log-extra-20261208.json`，EN/ZH 大杯拿铁 2 次；`app/chat.py:74`。原始回复没有保存，原因未知。
 - 修法：出错时把模型原始输出（截断 2,000 字）写进服务端日志／测评结果（不写进用户可见内容），然后看是哪个字段不合 schema；视情况放宽或加 before-validator。
 - 验收：复现后有原始输出；修复后“a grande latte”“一杯大杯拿铁”两轮不再 503。

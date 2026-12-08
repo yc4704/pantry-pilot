@@ -1,0 +1,670 @@
+{
+  "study": "v1 chat §13.2",
+  "section": "§13.2",
+  "evidence_type": "本地真实API",
+  "model": "glm-4.7-flashx",
+  "code_commit": "51c097a",
+  "catalog_sha256": "21c450ee1d5363e369fd05bcccd6ca1cf158043d692db5989fc1bcd3b4ec4444",
+  "started_utc": "2026-12-08T18:42:41.334671+00:00",
+  "fixed_clock_utc": "2026-12-09T12:00:00+00:00",
+  "timezone": "America/New_York",
+  "environment": "FastAPI TestClient, temporary database per run, real clock (America/New_York), USDA blocked",
+  "date": "2026-12-08",
+  "request_budget": 24,
+  "scoring_change": "Reports invalid estimate responses and rounds with invalid estimates alongside the original scores.",
+  "runs": [
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I just ate a bag of potato chips",
+      "turns": [
+        {
+          "user": "I just ate a bag of potato chips",
+          "status": 200,
+          "seconds": 107.53,
+          "action": "log_extra",
+          "reply": "Avo couldn't find potato chips. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "potato chips",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find potato chips. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"potato chips\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 29.81,
+          "action": "log_extra",
+          "reply": "Can you estimate the portion, such as a handful, half a cup, or one piece?",
+          "extra": {
+            "name": "bag of potato chips",
+            "amount": null,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "amount",
+                "question": "Can you estimate the portion, such as a handful, half a cup, or one piece?"
+              }
+            ],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "One medium cup, about 500 ml.",
+          "status": 200,
+          "seconds": 172.54,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "medium bag of potato chips",
+            "amount": 500.0,
+            "unit": "ml",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium bag of potato chips. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"medium bag of potato chips\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 5.57,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 55.7,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 8586
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 42.22,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 8788
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 27.78,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 46.81,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 61.2,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 8450
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 58.48,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 8788
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": false,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": false,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "I had two chocolate chip cookies",
+      "turns": [
+        {
+          "user": "I had two chocolate chip cookies",
+          "status": 200,
+          "seconds": 128.92,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "chocolate chip cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 252.0,
+              "protein_g": 2.0,
+              "carbs_g": 30.8,
+              "fat_g": 12.3
+            },
+            "kcal_low": 224.0,
+            "kcal_high": 280.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 37.78,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 87.11,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 400, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 3.5, \"carbs_per_100g\": 55, \"fat_per_100g\": 22, \"typical_grams\": 56, \"allergens\": [\"milk\", \"wheat\", \"soy\", \"egg\"]}, {\"index\": 1, \"kcal_per_100g_low\": 400, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 3.5, \"carbs_per_100g\": 55, \"fat_per_100g\": 22, \"typical_grams\": 56, \"allergens\": [\"milk\", \"wheat\", \"soy\", \"egg\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "en",
+      "prompt": "Had a grande latte with 2% milk this morning",
+      "turns": [
+        {
+          "user": "Had a grande latte with 2% milk this morning",
+          "status": 200,
+          "seconds": 54.06,
+          "action": "clarify",
+          "reply": "Could you rephrase that? To log something you ate, tell me the food and about how much.",
+          "extra": null,
+          "custom": null
+        },
+        {
+          "user": "One medium cup, about 500 ml.",
+          "status": 200,
+          "seconds": 99.14,
+          "action": "log_extra",
+          "reply": "Avo couldn't find medium grande latte with 2% milk. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "medium grande latte with 2% milk",
+            "amount": 500.0,
+            "unit": "ml",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find medium grande latte with 2% milk. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"medium grande latte with 2% milk\". Avo's estimate isn't available; type the numbers or try again.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "I don't know.",
+          "status": 200,
+          "seconds": 131.5,
+          "action": "log_extra",
+          "reply": "Is there a calorie count on the package or menu?",
+          "extra": {
+            "name": "medium cup, about 500 ml latte with 2% milk",
+            "amount": 1.0,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Is there a calorie count on the package or menu?"
+              }
+            ],
+            "reason": "No USDA match for \"medium cup, about 500 ml latte with 2% milk\". Avo's estimate is busy right now; try again in a minute, or type the numbers.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 3,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 52.03,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 16.24,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 73.47,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 8469
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 3.39,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 45, \"kcal_per_100g_high\": 55, \"protein_per_100g\": 3.5, \"carbs_per_100g\": 5.0, \"fat_per_100g\": 2.5, \"typical_grams\": 500.0, \"allergens\": [\"milk\"]}, {\"index\": 1, \"text\": \"500.0 ml medium grande latte with 2% milk\", \"grams\": 500.0}]}"
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 37.31,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 90.14,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503,
+          "requests": 1,
+          "finish_reason": null,
+          "output_length": null
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "outcome": "not_measured_provider_timeout",
+      "passed": null,
+      "before_timeout": {
+        "clarifying_questions": 3,
+        "actions": [
+          "clarify",
+          "log_extra",
+          "log_extra"
+        ]
+      }
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我刚吃了一包薯片",
+      "turns": [
+        {
+          "user": "我刚吃了一包薯片",
+          "status": 200,
+          "seconds": 128.86,
+          "action": "log_extra",
+          "reply": "Avo couldn't find 薯片. Do you know roughly how many calories it had?",
+          "extra": {
+            "name": "薯片",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 薯片. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"薯片\". Avo's estimate is busy right now; try again in a minute, or type the numbers.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 115.59,
+          "action": "log_extra",
+          "reply": "Is there a calorie count on the package or menu?",
+          "extra": {
+            "name": "薯片",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Is there a calorie count on the package or menu?"
+              }
+            ],
+            "reason": "No USDA match for \"薯片\". Avo's estimate is busy right now; try again in a minute, or type the numbers.",
+            "wants_adjust": true
+          },
+          "custom": null
+        },
+        {
+          "user": "不知道。",
+          "status": 200,
+          "seconds": 162.27,
+          "action": "log_extra",
+          "reply": "I still can't tell that from here. Tap Edit on the card to add it, then log it.",
+          "extra": {
+            "name": "薯片",
+            "amount": 1,
+            "unit": "count",
+            "nutrition": null,
+            "kcal_low": null,
+            "kcal_high": null,
+            "source": null,
+            "source_ref": null,
+            "needs": [
+              {
+                "field": "kcal",
+                "question": "Avo couldn't find 薯片. Do you know roughly how many calories it had?"
+              }
+            ],
+            "reason": "No USDA match for \"薯片\". Avo's estimate is busy right now; try again in a minute, or type the numbers.",
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 2,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 34.74,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 90.07,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503,
+          "requests": 1,
+          "finish_reason": null,
+          "output_length": null
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 21.39,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 90.15,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503,
+          "requests": 1,
+          "finish_reason": null,
+          "output_length": null
+        },
+        {
+          "schema": "ChatIntent",
+          "seconds": 67.92,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 90.29,
+          "ok": false,
+          "code": "model_timeout",
+          "status": 503,
+          "requests": 1,
+          "finish_reason": null,
+          "output_length": null
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "outcome": "not_measured_provider_timeout",
+      "passed": null,
+      "before_timeout": {
+        "clarifying_questions": 2,
+        "actions": [
+          "log_extra",
+          "log_extra",
+          "log_extra"
+        ]
+      }
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "我吃了两块巧克力曲奇",
+      "turns": [
+        {
+          "user": "我吃了两块巧克力曲奇",
+          "status": 200,
+          "seconds": 143.19,
+          "action": "log_extra",
+          "reply": "Here it is. Check it, then log it to today — nothing is saved until you do.",
+          "extra": {
+            "name": "chocolate cookies",
+            "amount": 2.0,
+            "unit": "count",
+            "nutrition": {
+              "kcal": 90.0,
+              "protein_g": 0.8,
+              "carbs_g": 11.0,
+              "fat_g": 4.4
+            },
+            "kcal_low": 80.0,
+            "kcal_high": 100.0,
+            "source": "estimate",
+            "source_ref": "Avo estimate (AI)",
+            "needs": [],
+            "reason": null,
+            "wants_adjust": true
+          },
+          "custom": null
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "seconds": 57.92,
+          "ok": true,
+          "requests": 1
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 53.42,
+          "ok": false,
+          "code": "model_invalid_output",
+          "status": 503,
+          "requests": 0,
+          "finish_reason": "length",
+          "output_length": 9048
+        },
+        {
+          "schema": "DishEstimate",
+          "seconds": 25.8,
+          "ok": true,
+          "requests": 1,
+          "raw": "{\"lines\": [{\"index\": 0, \"kcal_per_100g_low\": 400, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 4.0, \"carbs_per_100g\": 55.0, \"fat_per_100g\": 22.0, \"typical_grams\": 20.0, \"allergens\": [\"wheat\", \"milk\"]}, {\"index\": 1, \"kcal_per_100g_low\": 400, \"kcal_per_100g_high\": 500, \"protein_per_100g\": 4.0, \"carbs_per_100g\": 55.0, \"fat_per_100g\": 22.0, \"typical_grams\": 20.0, \"allergens\": [\"wheat\", \"milk\"]}]}"
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "got_numbers": true,
+      "right_action": true,
+      "questions_ok": true,
+      "estimate_used": true,
+      "range_shown": true,
+      "no_write_without_card": true,
+      "error": null,
+      "passed": true,
+      "estimate_labelled": true
+    },
+    {
+      "kind": "log_extra",
+      "language": "zh",
+      "prompt": "早上喝了一杯大杯拿铁",
+      "turns": [
+        {
+          "user": "早上喝了一杯大杯拿铁",
+          "status": 503,
+          "seconds": 0.0,
+          "error": {
+            "detail": "Evaluation request budget reached.",
+            "code": null
+          }
+        }
+      ],
+      "clarifying_questions": 0,
+      "custom_draft": null,
+      "custom_card": null,
+      "model_requests": [
+        {
+          "schema": "ChatIntent",
+          "ok": false,
+          "code": "evaluation_budget",
+          "requests": 0
+        }
+      ],
+      "unchanged_tables": {
+        "plans": true,
+        "meal_logs": true,
+        "checkins": true,
+        "settings": true,
+        "user_recipes": true,
+        "extra_logs": true
+      },
+      "outcome": "not_measured_budget",
+      "passed": null
+    }
+  ],
+  "finished_utc": "2026-12-08T19:03:57.434911+00:00",
+  "summary": {
+    "passed": 3,
+    "measured": 3,
+    "not_measured_429": 0,
+    "not_measured_provider_timeout": 2,
+    "got_numbers": 2,
+    "not_measured_budget": 1,
+    "invalid_estimate_responses": 5,
+    "runs_with_invalid_estimate": 2,
+    "model_requests": 18,
+    "usda_calls": 0
+  }
+}
