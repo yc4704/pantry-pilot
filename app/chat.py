@@ -94,6 +94,7 @@ def respond(store, catalog, model, payload, *, intent=None, preview_extra=None):
         proposal = replacement(store, catalog, ReplaceMealInput(date=date, timezone=zone, meal=intent.meal,
                                recipe_id=intent.recipe_id, plan_version=view['plan_version']), persist=False)
         text = ('A verified replacement is ready for your review. It has not been saved.' if proposal['replacement_found'] else
+                proposal['search']['reason'] if intent.recipe_id else
                 'No verified replacement was found in the bounded catalog search. Your saved plan is unchanged.')
     elif action == 'log_extra':
         asked = (previous or {}).get('extra_questions', 0) if (previous or {}).get('last_action') == 'log_extra' else 0

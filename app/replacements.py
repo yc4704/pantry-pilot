@@ -1,7 +1,7 @@
 """Catalog-only single meal proposals, shared preservation rules and explicit approval."""
 from . import calendar
 from .schemas import Meal, Profile
-from .core import retrieve
+from .core import restriction_errors, retrieve
 from .quality import portion_options, meal_energy_ok
 from .checkins import projected_assessment, past_days, ACCEPTABLE, day_signature
 from .diet import dislike_matches, disliked_in
@@ -158,6 +158,7 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
     prices = (settings or {}).get('prices') or {}
     dislikes = dislike_matches(profile, catalog)
     out = []
+    rejected = []
     for recipe in retrieve(profile, catalog):
         if old.meal not in recipe['meal_types'] or recipe['id'] == old.recipe_id or (recipe_id and recipe['id'] != recipe_id):
             continue
@@ -166,7 +167,10 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
             continue
         meals = [Meal(day=m.day, meal=m.meal, recipe_id=recipe['id'], servings=servings) if m is old else m for m in ctx['original']]
         assessment = ctx['verify'](meals)
-        if any(not (v.get('day') == old.day and v['code'] in ACCEPTABLE) for v in assessment['violations']):
+        blocked = [v for v in assessment['violations'] if not (v.get('day') == old.day and v['code'] in ACCEPTABLE)]
+        if blocked:
+            if recipe_id:
+                rejected = [v['message'] for v in blocked]
             continue
         meal = _meal_nutrition(recipe, servings)
         fit = option_fit(target, assessment, meal['kcal'], old.meal, catalog)
@@ -197,7 +201,7 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
         out = [o for o in out if o['pantry_coverage']['total'] and o['pantry_coverage']['have'] / o['pantry_coverage']['total'] >= .75]
     if out and out[0]['group'] == 'mine':
         out[0]['recommended'] = True
-    return out, {'target': target, 'window': window, 'eaten': eaten, 'other': other}
+    return out, {'target': target, 'window': window, 'eaten': eaten, 'other': other, 'rejected': rejected}
 
 
 def _public(option):
@@ -236,11 +240,12 @@ def off_target_reason(option, meal):
 
 def replacement(store, catalog, payload, persist=True):
     ctx = _context(store, catalog, payload)
-    if payload.recipe_id and payload.recipe_id not in {r['id'] for r in catalog['recipes']}:
+    requested = next((r for r in catalog['recipes'] if r['id'] == payload.recipe_id), None)
+    if payload.recipe_id and requested is None:
         raise ValueError('Unknown recipe. Choose a verified catalog recipe.')
     original, plan, logs, zone, snapshot = ctx['original'], ctx['plan'], ctx['logs'], ctx['zone'], ctx['snapshot']
     before = ctx['verify'](original)
-    options, _ = ranked_options(ctx, catalog, store.settings()['profile'], recipe_id=payload.recipe_id)
+    options, info = ranked_options(ctx, catalog, store.settings()['profile'], recipe_id=payload.recipe_id)
     accept = bool(getattr(payload, 'accept_off_target', False))
     if payload.recipe_id:
         chosen = options[0] if options else None
@@ -262,8 +267,15 @@ def replacement(store, catalog, payload, persist=True):
     profile = ctx['profile']
     reason = ('Off target by your choice; review before saving.' if found and chosen['status'] != 'fits' else
               'Verified replacement; review before saving.' if found else
-              'This dish is outside today\'s target. Choose "Save anyway" to keep it.' if payload.recipe_id and options else
               'No passing replacement found. Original plan is unchanged.')
+    if requested and not found:
+        if options:
+            mismatch = off_target_reason(options[0], payload.meal)
+            reason = f'This dish is outside the target ({mismatch}). Choose "Save anyway" to keep it.'
+        else:
+            rejected = [message for _, message in restriction_errors(requested, profile, catalog)] or info['rejected']
+            if rejected:
+                reason = ' '.join(rejected)
     proposal = {'kind': 'meal_replace', 'mode': 'deterministic', 'model': None, 'trace': [],
                 'profile': profile.model_dump(), 'meals': [m.model_dump() for m in best],
                 'week_start': ctx['week'], 'timezone': zone, 'day_types': plan.get('day_types', {}),
