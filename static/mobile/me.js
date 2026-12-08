@@ -264,16 +264,53 @@ function editLimits(p) {
   });
 }
 
-function openSettings(state) {
+const MODE_NOTES = {
+  demo: 'Sample profile, a planned week and a stocked kitchen. Log and change freely; Reset puts it back.',
+  personal: 'Your own profile and kitchen. The first time, Avo asks a few setup questions.',
+};
+
+function modeSwitch(info) {
+  if (!info || info.available.length < 2) return '';
+  const opt = (key, label) => `<button type="button" class="${info.mode === key ? 'on' : ''}" data-mode="${key}" aria-pressed="${info.mode === key}">${label}</button>`;
+  return `<p class="me-kicker" style="margin-top:4px">Data</p>
+    <div class="mode-switch" role="group" aria-label="Which data to show">${opt('demo', '🧪 Demo data')}${opt('personal', '🙋 My data')}</div>
+    <p class="small muted" id="mode-note">${MODE_NOTES[info.mode]} The other set is kept as it is.</p>
+    ${info.mode === 'demo' ? '<button type="button" class="me-row" id="reset-demo"><span>↺ Reset demo data</span><span class="muted">Back to the sample week ›</span></button>' : ''}`;
+}
+
+async function switchMode(mode) {
+  await api.setMode(mode);
+  clearOnboarding();
+  // Reload so no page keeps the other workspace's data in memory.
+  location.replace('/mobile#/today');
+  location.reload();
+}
+
+async function openSettings(state) {
   const demo = state.catalog?.shared_demo;
+  let info = null;
+  try { info = await api.mode(); } catch { /* the switch just doesn't show */ }
   openModal(`<div class="row-between me-mhead"><div><p class="me-kicker">Settings</p><h2>PantryPilot</h2></div>
       <button type="button" class="modal-x" data-close aria-label="Close">✕</button></div>
+    ${modeSwitch(info)}
     <button type="button" class="me-row" id="redo"><span>🔁 Redo setup</span><span class="muted">Walk through the questions again ›</span></button>
     <div class="me-row"><span>📚 Recipe library</span><span class="muted">${state.catalog ? `${state.catalog.recipes.filter(r => r.source !== 'user').length} reviewed meals` : 'Reviewed meals'}</span></div>
     ${demo ? `<p class="small muted">Shared team demo: everyone sees these changes. Free hosting may reset saved records after inactivity or a restart.</p>
       <button type="button" class="pill block" id="sign-out">Sign out</button>` : ''}`,
   (modal, close) => {
     modal.querySelector('#redo').onclick = () => { close(); clearOnboarding(); location.hash = '#/welcome/1'; };
+    modal.querySelectorAll('[data-mode]').forEach(b => b.onclick = async () => {
+      if (b.dataset.mode === info.mode) return;
+      modal.querySelectorAll('[data-mode]').forEach(x => { x.disabled = true; });
+      b.textContent = 'Switching…';
+      try { await switchMode(b.dataset.mode); } catch (e) { ctx.toastError(e); close(); }
+    });
+    const reset = modal.querySelector('#reset-demo');
+    if (reset) reset.onclick = async () => {
+      if (!confirm('Reset the demo? Logs, swaps and kitchen changes in the demo go back to the sample week. Your own data is not touched.')) return;
+      reset.disabled = true; reset.querySelector('span').textContent = '↺ Resetting…';
+      try { await api.resetDemo(); location.replace('/mobile#/today'); location.reload(); } catch (e) { ctx.toastError(e); close(); }
+    };
     const out = modal.querySelector('#sign-out');
     if (out) out.onclick = async () => { try { await api.logout(); location.replace('/login'); } catch (e) { ctx.toastError(e); } };
   });

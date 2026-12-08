@@ -709,3 +709,9 @@ a.me-add { text-decoration: none; color: var(--ink); }
 .xform input, .xform select { font: inherit; font-weight: 600; font-size: 15px; border: 2px solid var(--outline); border-radius: 14px; padding: 9px 12px; background: #fff; width: 100%; }
 .xform label { display: flex; flex-direction: column; gap: 4px; }
 .xrow2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+/* Demo data / my data */
+.demo-tag { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: #EFE7FA; color: #6B4FA8; font-size: 12px; font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--track); margin: 6px 0 8px; }
+.mode-switch button { border: 0; border-radius: 10px; padding: 10px 6px; background: none; font-weight: 800; font-size: 14px; color: inherit; }
+.mode-switch button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }

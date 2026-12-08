@@ -3,7 +3,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Query, BackgroundTasks
+from fastapi import FastAPI, HTTPException, Request, Query, BackgroundTasks, Response
 from typing import Literal
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -22,7 +22,10 @@ from .suggest import suggest
 from .nutrition_lookup import NutritionLookup
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
-from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput, ExtraPreviewInput, ExtraSave
+from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput, ExtraPreviewInput, ExtraSave, ClientEvent
+from .metrics import summarize
+from .modes import Workspaces, demo_path_for, current as current_mode, COOKIE as MODE_COOKIE
+from .schemas import ModeInput
 from .custom_meal import draft_lines, custom_meal
 from .extras import preview_extra, build_extra, after_extra
 from .dishes import now as dish_now, preview as preview_dish, build_record, changes_planning, catalog_view, reviewed_nutrition, USER_PREFIX
@@ -53,14 +56,15 @@ def merge_other(items):
     return list(merged.values())
 
 
-def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
+def create_app(catalog=None, db_path=None, model=None, nutrition_http=None, demo_db=None):
     catalog = load_catalog() if catalog is None else catalog
     validate_catalog(catalog)
     catalog = english_catalog(catalog)
-    store = Store(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
+    # Two workspaces (demo data / my data) when a demo database is configured; otherwise just one.
+    store = Workspaces(db_path or os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')), demo_path_for(demo_db))
     model = model or get_model()
     vision = ZhipuVision()
-    nutrition = NutritionLookup(store.path, http_get=nutrition_http)
+    nutrition = NutritionLookup(store.paths['personal'], http_get=nutrition_http)  # a shared lookup cache
     reviewed_nutrition(catalog)  # computed once on the base catalog; views share it
 
     def cat():
@@ -69,6 +73,14 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     app = FastAPI(title='PantryPilot', version='0.1.0', description='Source-grounded meal planning with explicit review.')
     install_access(app)
     install_diagnostics(app)
+
+    @app.middleware('http')
+    async def workspace(request, call_next):
+        token = current_mode.set(store.mode_for(request.cookies.get(MODE_COOKIE)))
+        try:
+            return await call_next(request)
+        finally:
+            current_mode.reset(token)
 
     @app.exception_handler(VisionError)
     async def vision_error(request, exc):
@@ -194,7 +206,11 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
             # Auto mode recomputes targets on the server and ignores the client's numbers.
             profile, _ = apply_auto(profile)
         validate_profile(profile, catalog)
-        return with_suggestion(store.write_settings(payload.version, lambda _: profile.model_dump()))
+        before = store.settings()['profile'].get('targets_mode')
+        saved = with_suggestion(store.write_settings(payload.version, lambda _: profile.model_dump()))
+        store.log_event('profile_saved', targets_mode=profile.targets_mode,
+                        switched_to_manual=before == 'auto' and profile.targets_mode == 'manual')
+        return saved
 
     def pantry_view(state):
         return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry'],
@@ -297,6 +313,15 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
             return assess_saved(proposal, cat(), logs)
         # Validate inside the same write transaction as version checks and saving.
         saved = store.approve(key, validate, save_dish=payload.save_dish)
+        kind = saved.get('kind')
+        if saved.get('custom_record') and payload.save_dish:
+            store.log_event('user_dish_added', origin='chat')
+        if kind in ('day_adjust', 'extra_adjust'):
+            store.log_event('adjustment_confirmed', kind=kind)
+        elif kind in (None, 'week_plan'):
+            meals = saved.get('meals') or []
+            store.log_event('plan_approved', mode=saved.get('mode'), meals=len(meals),
+                            user_dish_meals=sum(1 for m in meals if str(m.get('recipe_id', '')).startswith(USER_PREFIX)))
         if saved.get('draft_id'):
             try:
                 store.delete_dish_draft(saved['draft_id'])
@@ -430,6 +455,7 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
     def create_dish(payload: DishSave):
         profile = Profile(**store.settings()['profile'])
         saved = dish_view(store.put_user_recipe(build_record(payload, catalog, profile)))
+        store.log_event('user_dish_added', origin='my_dishes')
         if payload.draft_id:
             store.delete_dish_draft(payload.draft_id)
         return saved
@@ -457,6 +483,46 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         old = store.user_recipe(key)
         store.put_user_recipe({**old, 'archived': True})
         return {'archived': True, 'id': key}
+
+    # ---------- Demo data / my data ----------
+    def mode_view(timezone):
+        mode = current_mode.get()
+        if mode == 'demo':
+            zone = timezone or os.getenv('APP_TIMEZONE', 'America/New_York')
+            if today_view(store, cat(), None, zone)['plan_status'] != 'approved':
+                store.ensure_demo(zone)
+        return {'mode': mode, 'available': list(store.stores)}
+
+    @app.get('/api/mode')
+    def get_mode(timezone: str | None = None):
+        return mode_view(timezone)
+
+    @app.put('/api/mode')
+    def set_mode(payload: ModeInput, response: Response):
+        if payload.mode not in store.stores:
+            raise HTTPException(422, 'Demo data is not set up on this server.')
+        response.set_cookie(MODE_COOKIE, payload.mode, max_age=365 * 24 * 3600, httponly=True, samesite='lax')
+        token = current_mode.set(payload.mode)
+        try:
+            return mode_view(payload.timezone)
+        finally:
+            current_mode.reset(token)
+
+    @app.post('/api/mode/reset-demo')
+    def reset_demo(payload: ModeInput):
+        if current_mode.get() != 'demo' or payload.mode != 'demo':
+            raise HTTPException(409, 'Switch to demo data before resetting it.')
+        store.reset_demo(payload.timezone or os.getenv('APP_TIMEZONE', 'America/New_York'))
+        return {'mode': 'demo', 'available': list(store.stores), 'reset': True}
+
+    # ---------- Usage metrics (handoff section 5) ----------
+    @app.post('/api/events', status_code=204)
+    def client_event(payload: ClientEvent):
+        store.log_event(payload.name, **payload.model_dump(exclude={'name'}, exclude_none=True))
+
+    @app.get('/api/metrics')
+    def metrics(since: str | None = None):
+        return summarize(store.events(since), store.settings()['profile'].get('targets_mode'))
 
     @app.get('/')
     def index():
@@ -497,13 +563,17 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         record = build_extra(payload, zone)
         take = (payload.take_other_id, payload.take_amount or 1) if payload.take_other_id else None
         saved = store.write_extra(record, monday(day).isoformat(), payload.plan_version, take)
-        return {'extra': saved, **after_extra(store, cat(), payload.date, zone, payload.wants_adjust)}
+        result = after_extra(store, cat(), payload.date, zone, payload.wants_adjust)
+        store.log_event('extra_logged', source=record['source'], adjust_offered=bool(result.get('adjustment')))
+        return {'extra': saved, **result}
 
     @app.delete('/api/extra-logs/{key}')
     def delete_extra_log(key: str, timezone: str | None = None):
         record = store.extra(key)
         today, _, _ = daily_context(None, timezone or record.get('timezone'))
-        return store.delete_extra(key, today.isoformat())
+        result = store.delete_extra(key, today.isoformat())
+        store.log_event('extra_undone', source=record.get('source'))
+        return result
 
     @app.get('/api/meal-logs')
     def meal_logs(date: str | None = None, timezone: str | None = None):

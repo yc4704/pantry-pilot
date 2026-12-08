@@ -36,8 +36,27 @@ class Store:
                 CREATE TABLE IF NOT EXISTS user_recipes (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS dish_drafts (id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS extra_logs (id TEXT PRIMARY KEY, date TEXT NOT NULL, payload TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS events (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, name TEXT NOT NULL, payload TEXT NOT NULL);
             ''')
             db.commit()
+
+    def log_event(self, name, **data):
+        """Usage metrics (handoff section 5). Counts and labels only, never food text or credentials.
+        A failure here must never break the request that triggered it."""
+        from datetime import datetime, timezone
+        try:
+            with closing(self.connect()) as db, db:
+                db.execute('INSERT INTO events(at,name,payload) VALUES (?,?,?)',
+                           (datetime.now(timezone.utc).isoformat(timespec='seconds'), name, json.dumps(data)))
+        except sqlite3.Error:
+            pass
+
+    def events(self, since=None):
+        with closing(self.connect()) as db:
+            rows = db.execute('SELECT at,name,payload FROM events WHERE at >= ? ORDER BY id',
+                              (since or '',)).fetchall()
+        return [{'at': r['at'], 'name': r['name'], **json.loads(r['payload'])} for r in rows]
 
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)

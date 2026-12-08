@@ -508,3 +508,21 @@ class ExtraSave(StrictModel):
     def valid_date(cls, value):
         parse_date(value)
         return value
+
+
+class ClientEvent(StrictModel):
+    """Usage events only the page can see (handoff section 5). Counts and labels, no free text."""
+    name: Literal['onboarding_step', 'onboarding_done', 'scan_saved', 'adjustment_dismissed']
+    run: str | None = Field(default=None, pattern=r'^[A-Za-z0-9_-]{1,40}$')
+    step: int | None = Field(default=None, ge=0, le=6)
+    mode: Literal['auto', 'manual'] | None = None
+    kind: Literal['extra_adjust', 'day_adjust'] | None = None
+    matched: int | None = Field(default=None, ge=0, le=200)
+    other: int | None = Field(default=None, ge=0, le=200)
+    ignored: int | None = Field(default=None, ge=0, le=200)
+    undecided: int | None = Field(default=None, ge=0, le=200)
+
+
+class ModeInput(StrictModel):
+    mode: Literal['demo', 'personal']
+    timezone: str | None = Field(default=None, max_length=64)

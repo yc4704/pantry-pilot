@@ -33,6 +33,16 @@ function load(saved) {
 const persist = () => { try { sessionStorage.setItem(KEY, JSON.stringify(draft)); } catch { /* storage unavailable */ } };
 export const clearOnboarding = () => { try { sessionStorage.removeItem(KEY); } catch { /* ignore */ } draft = null; };
 
+// One random id per pass through onboarding, so drop-off can be counted per run.
+const RUN_KEY = 'pp-onboarding-run';
+function runId() {
+  try {
+    let id = sessionStorage.getItem(RUN_KEY);
+    if (!id) { id = Math.random().toString(36).slice(2, 12); sessionStorage.setItem(RUN_KEY, id); }
+    return id;
+  } catch { return 'unknown'; }
+}
+
 const go = step => { persist(); location.hash = `#/welcome/${step}`; };
 
 function frame(step, body, { skip = false, cta = 'Continue', ctaId = 'next' } = {}) {
@@ -294,6 +304,8 @@ async function save(mode, targets, errBox) {
     const current = await api.profile();
     const profile = mergeOnboarding(current.profile, draft, { mode, targets, now: new Date().toISOString() });
     await api.saveProfile({ version: current.version, profile });
+    api.event({ name: 'onboarding_done', run: runId(), mode });
+    try { sessionStorage.removeItem(RUN_KEY); } catch { /* ignore */ }
     clearOnboarding();
     location.hash = '#/week';
     return true;
@@ -310,6 +322,7 @@ export async function renderWelcome(arg) {
   if (!draft) load((await api.profile()).profile);
   // Steps after "About you" need height and weight; send the user back if they deep-link ahead.
   if (step > 1 && aboutErrors(draft).length) { go(1); return; }
+  api.event({ name: 'onboarding_step', run: runId(), step });
 
   if (step === 6) {
     view.innerHTML = `<div class="ob"><p class="ob-lead center" style="margin-top:120px">Avo is working out your targets…</p></div>`;

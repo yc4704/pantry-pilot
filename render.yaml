@@ -4,7 +4,7 @@ services:
     runtime: docker
     plan: free
     repo: https://github.com/yc4704/pantry-pilot
-    branch: feature/mobile-cloud-integration
+    branch: feature/v1
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
     envVars:
@@ -26,3 +26,5 @@ services:
         value: "8000"
       - key: STATE_DB
         value: /app/state/planner.db
+      - key: DEMO_DB
+        value: /app/state/demo.db

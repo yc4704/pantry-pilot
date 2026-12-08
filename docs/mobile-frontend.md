@@ -1,9 +1,8 @@
-# Mobile frontend (v0)
+# Mobile frontend (v1)
 
-Branch `feature/mobile-frontend`, built on `feature/mobile-today-backend`. Plain HTML/CSS/JS served by the
-existing FastAPI app, so there is no build step. The combined English/cloud version is on
-`feature/mobile-cloud-integration`; it retains the mobile design and repairs the desktop page at `/`.
-See [deployment](render-deployment.md) and [verification](cloud-integration-verification.md).
+Branch `feature/v1` (stages 1–6 of `docs/handoff/v1-handoff.md`), built on `feature/mobile-cloud-integration`.
+Plain HTML/CSS/JS served by the FastAPI app, so there is no build step. Deployment:
+[Render guide](deploy-render-v1.md) (current) and [older notes](render-deployment.md).
 
 ## Run it
 
@@ -31,16 +30,36 @@ plan passes. The demo targets are training 2300–2900 kcal / 110 g and rest 200
 with 56 production records (41 standalone options). Startup seeding preserves existing profiles, any
 approved plan and current-week drafts; use `--force` only for an intentional demo reset.
 
+## Demo data / my data
+
+Two workspaces, each its own SQLite file, chosen **per browser** with the `pp_mode` cookie:
+
+| Mode | Database | What it shows |
+|---|---|---|
+| 🧪 Demo data (default for a new browser) | `DEMO_DB` (`/app/state/demo.db` in Docker) | Seeded profile, a planned week, a stocked kitchen. No first-run setup. Reading `GET /api/mode` plans the current week if it has no plan yet |
+| 🙋 My data | `STATE_DB` (`/app/state/planner.db`) | The user's own profile and kitchen. The first open goes through onboarding |
+
+Switch in **Me → ⚙️ Settings → Data**. Switching reloads the page and never copies or deletes the other set.
+"Reset demo data" deletes only the demo file and re-seeds it. Without `DEMO_DB` the app has one workspace
+(the switch is hidden). Usage metrics are per workspace. On Render's free plan both files are wiped on redeploy;
+the demo rebuilds itself, my data does not.
+
 ## Files
 
 | File | Role |
 |---|---|
 | `static/mobile/index.html` | App shell |
 | `static/mobile/api.js` | **Every** backend call. Sends `timezone` on each request; normalises errors to `ApiError` (409 conflict, 422 invalid, 503 model down) |
-| `static/mobile/app.js` | Hash router and pages: `#/today`, `#/meal/<slot>`, `#/week`, `#/kitchen`, `#/kitchen/buy`, `#/me`, `#/avo` (`#/shop` redirects to `#/kitchen/buy`) |
+| `static/mobile/app.js` | Hash router and pages: `#/today`, `#/meal/<slot>` and `#/meal/<slot>@YYYY-MM-DD`, `#/week`, `#/kitchen`, `#/kitchen/buy`, `#/me`, `#/dish/…`, `#/avo`, `#/welcome/N` (`#/shop` redirects to `#/kitchen/buy`) |
 | `static/mobile/food.js` | Pure helpers: the one emoji / kitchen-zone / store-section map, amount formatting, recipe-step parsing, pantry merge. Tested by `tests/mobile_food.test.cjs` |
 | `static/mobile/avo.js` | Avo SVG states: training, rest, happy, worried, cooking, plus an avatar crop |
-| `static/mobile/style.css` | Design tokens from the v0 design canvas |
+| `static/mobile/onboarding.js` | First-run setup `#/welcome/N` (PNG 01–07); sends `onboarding_step` / `onboarding_done` events |
+| `static/mobile/me.js`, `profile.js` | Me page (PNG 08–09), Settings with the Data switch; pure profile helpers |
+| `static/mobile/otherfood.js` | "Other food" sheet: name, amount, unit, nutrition from USDA, a label photo or typed numbers |
+| `static/mobile/dishes.js` | My dishes `#/dish/new`, `#/dish/<id>` (PNG 10–11) |
+| `static/mobile/change.js` | Ranked change-meal list helpers (PNG 12–13). Tested by `tests/mobile_change.test.cjs` |
+| `static/mobile/extras.js` | Off-plan food card, labels and gauge segment. Tested by `tests/mobile_extras.test.cjs` |
+| `static/mobile/style.css` | Design tokens from the design canvas |
 | `scripts/seed_mobile_demo.py` | Demo data without an LLM |
 | `app/main.py` | Adds `GET /mobile`; the backend endpoints below are documented in the next-sprint handoff |
 
@@ -58,7 +77,8 @@ itself and while a sheet is open.
 | Log button (full portion, with Undo) | `PUT /api/meal-logs` and `DELETE /api/meal-logs`; the toast says how many items came off the shelf |
 | Meal detail: `✓ Log meal` popover (4 portion chips log immediately; Remove log) | `PUT` / `DELETE /api/meal-logs` |
 | Meal detail: `× N servings ▾` popover, then Check | `GET /api/plans/week`, then `POST /api/proposals/manual` with one meal resized, then confirm sheet |
-| Meal detail: `🔄 Swap` sheet (3 verified options) | `POST /api/proposals/replace-options`; Confirm & save calls `POST /api/proposals/replace-meal` with `recipe_id`, then approve |
+| Meal detail: `🔄 Swap` sheet (ranked list: your dishes that fit, other fits, off-target in red/amber; search + filters) | `POST /api/proposals/replace-options` with `query` / `filter`; Confirm & save (or "Save anyway · N kcal over" with `accept_off_target`) calls `POST /api/proposals/replace-meal`, then approve |
+| Meal on a later day (from Week) | same as above for `slot@date`; logging only for today |
 | Meal detail: "What you'll need" shelf | `GET /api/pantry` (✓ when the pantry covers this meal's amount; spices are have / don't have) |
 | Swap sheet: "None of these?" | Opens `#/avo` with a "Changing: Fri dinner · title" chip; chat sends `date` and names the meal |
 | Check-in in Avo's bubble | `POST /api/checkins`; a `day_adjust` proposal opens a confirm sheet |
@@ -71,6 +91,14 @@ itself and while a sheet is open.
 | Add manually | `GET /api/catalog` ingredients (search), `GET /api/pantry`, then `PUT /api/pantry` |
 | Me | `GET /api/profile`, then `PUT /api/profile`; Save refetches first and applies the edits onto the latest settings, so a meal log's pantry change is never overwritten |
 | Ask Avo | `POST /api/chat` and `GET /api/chat/{id}` (needs GLM); proposal cards use approve |
+| Onboarding `#/welcome` | `POST /api/targets/preview`, `POST /api/foods/match`, then `GET`/`PUT /api/profile` on "Looks good" |
+| Me · Settings · Data | `GET /api/mode`, `PUT /api/mode` (sets the cookie), `POST /api/mode/reset-demo` |
+| Kitchen · Other food (USDA / label / typed) | `POST /api/nutrition/lookup`, `POST /api/nutrition/label`, then `PUT /api/pantry` with `pantry_other` |
+| Scan: suggestions for unmatched rows | `POST /api/pantry/suggest` |
+| My dishes: list, add, edit, delete | `GET /api/user-recipes`, `POST /api/user-recipes/preview`, `POST`/`PUT`/`DELETE /api/user-recipes[/{id}]`; background drafts `POST /api/user-recipes/drafts`, `GET`/`DELETE /api/user-recipes/drafts/{id}` |
+| Custom dish from chat | `POST /api/custom-dishes` (background draft), then `POST /api/proposals/custom-meal`; approve with `save_dish` |
+| Off-plan food (Today "＋ Log something off-plan", chat card) | `POST /api/extra-logs/preview`, `POST /api/extra-logs` (may return an `extra_adjust` proposal), `DELETE /api/extra-logs/{id}` (Undo, today only) |
+| Usage metrics | `POST /api/events` (page events, counts only), `GET /api/metrics[?since=ISO]` |
 
 ## Rules the UI follows
 
@@ -88,7 +116,23 @@ itself and while a sheet is open.
   never deducted.
 - On 503 (model unavailable), chat and plan generation explain it and point to non-LLM paths (Swap, the seed script).
 
-## Known limits (retested 2026-12-04 on backend d672e6f)
+## Usage metrics (handoff section 5)
+
+Stored in the `events` table of each workspace, counts and labels only (no food names, chat text or photos).
+`GET /api/metrics` summarises: onboarding runs, completion rate and the step with the biggest drop; target mode
+and switches to manual; off-plan logs per ISO week and the share with `source = estimate`; adjustment offered /
+confirmed / dismissed; scan rows matched / other / ignored; user dishes added and how many weekly plans use them.
+
+## v1 limits
+
+1. **Chat, scan, custom dishes and weekly generation need GLM** (`glm-4.7-flash`). It is often rate-limited
+   (HTTP 429); the app then says "Avo is busy" and the non-LLM paths still work.
+2. **USDA lookups need `FDC_API_KEY`.** Without it, nutrition falls back to the catalog or an Avo estimate.
+3. **Off-plan food is logged for today only**, and only today's adjustment is offered.
+4. **Metrics are per workspace, not per person**: everyone using one shared link counts as one user.
+5. **Render free plan**: the disk is wiped on redeploy or restart. Demo data reseeds; my data is lost.
+
+## Known limits from v0 (retested 2026-12-04 on backend d672e6f)
 
 1. **Lifter-level targets now work.** The four screenshot targets (up to 2300–2900 kcal / 110 g) and mixed
    training/rest weeks (training 2400–2800 / 130 g, rest 2100–2500 / 110 g) all plan successfully. The demo seed

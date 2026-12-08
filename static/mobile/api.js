@@ -87,6 +87,14 @@ async function postImage(path, blob) {
 const tz = { timezone: TIMEZONE };
 
 export const api = {
+  // Usage metrics (handoff section 5): fire-and-forget, never blocks or breaks the page.
+  event: (body) => { request('POST', '/api/events', { body }).catch(() => {}); },
+
+  // Workspace: demo data or my data (per browser). Reading it in demo mode makes sure this week is planned.
+  mode: () => request('GET', '/api/mode', { query: tz }),
+  setMode: (mode) => request('PUT', '/api/mode', { body: { mode, ...tz } }),
+  resetDemo: () => request('POST', '/api/mode/reset-demo', { body: { mode: 'demo', ...tz } }),
+
   // Reference data
   catalog: () => request('GET', '/api/catalog'),
   modelStatus: () => request('GET', '/api/model-status'),

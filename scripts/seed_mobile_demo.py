@@ -91,6 +91,44 @@ def stock_demo_pantry(client, timezone):
     return len(items)
 
 
+def plan_week(client, today, timezone):
+    """Save the demo profile, plan this week with the starter menu, approve it, stock an empty kitchen."""
+    current = client.get('/api/profile').json()
+    # onboarded_at: the demo workspace never shows the first-run setup.
+    profile = {**current['profile'], **DEMO_PROFILE, 'onboarded_at': current['profile'].get('onboarded_at') or 'demo'}
+    client.put('/api/profile', json={'version': current['version'], 'profile': profile}).raise_for_status()
+    proposal = client.post('/api/proposals', json={'profile': profile, 'week_start': today['week_start'],
+                                                   'timezone': timezone}).json()
+    if not proposal['assessment']['passed']:
+        for v in proposal['assessment']['violations'][:5]:
+            print(' -', v['message'])
+        raise RuntimeError('The starter menu could not pass the checks; nothing was approved.')
+    approved = client.post(f"/api/proposals/{proposal['id']}/approve", json={'confirm': True})
+    approved.raise_for_status()
+    return approved.json()['version'], stock_demo_pantry(client, timezone)
+
+
+def demo_client(db, catalog=None):
+    catalog = load_catalog() if catalog is None else catalog
+    # demo_db='' : this inner app writes only to `db`, never to a second demo workspace.
+    client = TestClient(create_app(catalog=catalog, db_path=db, model=StarterModel(catalog), demo_db=''))
+    # Internal client uses the same access check as any caller; never bypass cloud auth.
+    if os.getenv('DEMO_PASSCODE'):
+        client.headers['Authorization'] = 'Bearer ' + os.environ['DEMO_PASSCODE']
+    return client
+
+
+def ensure_demo_week(db, timezone):
+    """Demo mode: make sure this week has a saved plan. Returns True when it planned one."""
+    Path(db).parent.mkdir(parents=True, exist_ok=True)
+    client = demo_client(db)
+    today = client.get('/api/today', params={'timezone': timezone}).raise_for_status().json()
+    if today['plan_status'] == 'approved':
+        return False
+    plan_week(client, today, timezone)
+    return True
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--db', default=os.getenv('STATE_DB', str(ROOT / 'state' / 'planner.db')))
@@ -99,11 +137,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     Path(args.db).parent.mkdir(parents=True, exist_ok=True)
 
-    catalog = load_catalog()
-    client = TestClient(create_app(catalog=catalog, db_path=args.db, model=StarterModel(catalog)))
-    # Internal client uses the same access check as any caller; never bypass cloud auth.
-    if os.getenv('DEMO_PASSCODE'):
-        client.headers['Authorization'] = 'Bearer ' + os.environ['DEMO_PASSCODE']
+    client = demo_client(args.db)
     today = client.get('/api/today', params={'timezone': args.timezone}).raise_for_status().json()
     if today['plan_status'] == 'approved' and not args.force:
         print(f"Week of {today['week_start']} already has a saved plan (v{today['plan_version']}). Use --force to add another.")
@@ -114,20 +148,11 @@ def main(argv=None):
                            or client.get('/api/plans/latest').json() is not None):
         print('Existing workspace found; demo initialization skipped. Use --force only for an intentional reset.')
         return
-    profile = {**current['profile'], **DEMO_PROFILE}
-    saved = client.put('/api/profile', json={'version': current['version'], 'profile': profile})
-    saved.raise_for_status()
-
-    proposal = client.post('/api/proposals', json={'profile': profile, 'week_start': today['week_start'],
-                                                   'timezone': args.timezone}).json()
-    if not proposal['assessment']['passed']:
-        for v in proposal['assessment']['violations'][:5]:
-            print(' -', v['message'])
-        sys.exit('The starter menu could not pass the checks; nothing was approved.')
-    approved = client.post(f"/api/proposals/{proposal['id']}/approve", json={'confirm': True})
-    approved.raise_for_status()
-    print(f"Saved plan v{approved.json()['version']} for the week of {today['week_start']} in {args.db}.")
-    stocked = stock_demo_pantry(client, args.timezone)
+    try:
+        version, stocked = plan_week(client, today, args.timezone)
+    except RuntimeError as error:
+        sys.exit(str(error))
+    print(f"Saved plan v{version} for the week of {today['week_start']} in {args.db}.")
     if stocked:
         print(f'Stocked a demo kitchen with {stocked} items (only because the pantry was empty).')
     print('Open http://localhost:8000/mobile')

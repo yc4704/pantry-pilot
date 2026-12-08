@@ -204,7 +204,8 @@ async function renderToday() {
   const t = await api.today();
   state.today = t;
   state.weekStart ||= t.week_start;
-  const head = `<header class="top"><div><p class="kicker">${esc(longDate(t.date))}</p><h1>Today</h1></div>${dayPill(t.day_type)}</header>`;
+  const demoTag = state.mode === 'demo' ? ' <a class="demo-tag" href="#/me" title="Showing demo data. Switch in Me → Settings.">Demo</a>' : '';
+  const head = `<header class="top"><div><p class="kicker">${esc(longDate(t.date))}</p><h1>Today${demoTag}</h1></div>${dayPill(t.day_type)}</header>`;
 
   if (t.plan_status !== 'approved') {
     const copy = {
@@ -706,7 +707,7 @@ function showAdjustment(res, t) {
     <div class="actions"><button class="pill" type="button" data-adj="no">Not now</button>
       ${res.next_meal ? `<button class="pill" type="button" data-adj="pick">Pick ${esc(res.next_meal)} myself</button>` : ''}
       <button class="pill primary" type="button" data-adj="yes">Confirm &amp; save</button></div>`, sheet => {
-    sheet.querySelector('[data-adj=no]').onclick = () => { closeSheet(); route(); };
+    sheet.querySelector('[data-adj=no]').onclick = () => { api.event({ name: 'adjustment_dismissed', kind: 'extra_adjust' }); closeSheet(); route(); };
     const pick = sheet.querySelector('[data-adj=pick]');
     if (pick) pick.onclick = () => pickMealMyself(res.next_meal, t?.date);
     const yes = sheet.querySelector('[data-adj=yes]');
@@ -1353,6 +1354,9 @@ function bindScanCards(box) {
           items => mergePantry(items, chosen.map(r => ({ ingredient_id: r.ingredient_id, quantity: r.quantity, unit: state.ingredients[r.ingredient_id].unit }))),
           others.length ? other => mergeOther(other, others.map(r => ({ name: r.name.trim(), quantity: r.otherQty, unit: r.otherUnit }))) : null);
         scan.saved = count;
+        api.event({ name: 'scan_saved', matched: chosen.length, other: others.length,
+          ignored: scan.rows.filter(r => r.mode === 'ignore').length,
+          undecided: scan.rows.length - chosen.length - others.length - scan.rows.filter(r => r.mode === 'ignore').length });
         redraw();
       } catch (err) { toastError(err); refresh(+d.scanSave); }
     }
@@ -1413,7 +1417,11 @@ function drawChat(scroll = true) {
     if (ok) c.context = null;
     if (ok && !document.querySelector('.ctx-chip')) drawChat(); else renderAvo();
   });
-  box.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { c.messages[+b.dataset.skip].done = 'Kept your current menu.'; drawChat(); });
+  box.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => {
+    const m = c.messages[+b.dataset.skip];
+    if (['extra_adjust', 'day_adjust'].includes(m.proposal?.kind)) api.event({ name: 'adjustment_dismissed', kind: m.proposal.kind });
+    m.done = 'Kept your current menu.'; drawChat();
+  });
   bindCustomCards(box);
   bindExtraCards(box);
   if (scroll) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
@@ -1660,6 +1668,9 @@ async function firstOpenRedirect() {
   if (firstOpenChecked) return false;
   firstOpenChecked = true;
   try {
+    // Mode first: in demo mode this also makes sure the demo week exists before Today loads.
+    state.mode = (await api.mode()).mode;
+    if (state.mode === 'demo') return false;  // the demo never shows first-run setup
     const [profile, today] = await Promise.all([api.profile(), api.today()]);
     if (!profile.profile.onboarded_at && today.plan_status === 'none') { location.replace('#/welcome'); return true; }
   } catch { /* fall through to the requested page */ }

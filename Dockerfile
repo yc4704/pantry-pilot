@@ -9,6 +9,7 @@ COPY scripts ./scripts
 RUN useradd --create-home planner && mkdir /app/state && chown planner:planner /app/state
 USER planner
 ENV STATE_DB=/app/state/planner.db
+ENV DEMO_DB=/app/state/demo.db
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=60s CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.getenv('PORT', '8000') + '/health', timeout=3)"
 CMD ["python", "scripts/start_server.py"]
