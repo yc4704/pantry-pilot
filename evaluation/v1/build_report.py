@@ -77,6 +77,12 @@ def live_retest(row, sid, section):
     else:
         passed = scores['measured'] > 0 and scores['passed'] == scores['measured']
         expected = '已测轮次全部通过'
+        chinese = [run for run in row['runs'] if run['language'] == 'zh' and run['passed'] is not None]
+        zh_matches = sum(run.get('close_match_first') is True for run in chinese)
+        zh_drafts = sum(run.get('draft_ready') is True for run in chinese)
+        result += f" 中文已测 {sum(run['passed'] for run in chinese)}/{len(chinese)} 通过，{zh_matches} 次目录推荐，{zh_drafts} 次草稿就绪。"
+    unchanged = sum(all(run['unchanged_tables'].values()) for run in row['runs'])
+    result += f" 已确认业务数据保持不变 {unchanged}/{len(row['runs'])}。"
     return td([f'§{section} 修复后（本地真实API）', expected, result, row['scoring_change'],
                '按同一版本与同一批次计数。', '通过' if passed else '未达标／P1', sid], 'v1 · ' + row['code_commit'])
 
