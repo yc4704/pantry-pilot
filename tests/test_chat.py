@@ -181,6 +181,11 @@ def test_shortcuts_work_without_model_and_require_approval(chat):
     approved = client.post('/api/proposals/' + swap['proposal']['id'] + '/approve', json={'confirm': True})
     assert approved.status_code == 200
     assert client.get('/api/plans/latest').json()['version'] == 2
+    saved = client.get('/api/plans/latest').json()
+    assert saved['meals'] == swap['proposal']['meals']
+    dinner = next(m for m in client.get('/api/today', params={'date': '2026-12-03'}).json()['meals'] if m['meal'] == 'dinner')
+    expected = next(m for m in saved['meals'] if m['day'] == 4 and m['meal'] == 'dinner')
+    assert (dinner['recipe_id'], dinner['servings']) == (expected['recipe_id'], expected['servings'])
     stale = client.post('/api/chat/actions', json={'action': 'summary_today',
         'conversation_id': summary['conversation_id'], 'version': 1})
     assert stale.status_code == 409

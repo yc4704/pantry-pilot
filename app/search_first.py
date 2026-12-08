@@ -19,6 +19,8 @@ def plan_week(profile, catalog, model):
     started = time.perf_counter()
     candidates = [r for r in retrieve(profile, catalog) if portion_options(r, catalog)]
     meals, search = repair_week(profile, [], catalog, candidates)
+    search_seconds = time.perf_counter() - started
+    model_seconds = 0.
     assessment = assess(profile, meals, catalog)
     trace = [{'attempt': 0, 'weekly_tool_event': search, 'assessment': assessment}]
     outcome = 'search_unresolved'
@@ -46,6 +48,7 @@ def plan_week(profile, catalog, model):
                 'dislikes_not_in_catalog': [d for d, ids in dislike_matches(profile, catalog).items() if not ids],
                 'options': [[{'day': m.day, 'meal': m.meal, 'title': titles.get(m.recipe_id, m.recipe_id)}
                              for m in option] for option in options]}, ensure_ascii=False)}]
+        model_started = time.perf_counter()
         try:
             selected = parse_model_json(model.complete(messages, PlanChoice), PlanChoice).choice
             if selected >= len(options):
@@ -56,6 +59,8 @@ def plan_week(profile, catalog, model):
             outcome = 'verified_fallback'
             notice = 'A verified menu is ready. AI preference selection was unavailable; your targets are unchanged.'
             trace.append({'attempt': 1, 'error_code': getattr(exc, 'code', 'invalid_choice')})
+        finally:
+            model_seconds = time.perf_counter() - model_started
     # Always revalidate the actual returned meals, including the fallback.
     assessment = assess(profile, meals, catalog)
     dislikes_used = used_dislikes(profile, meals, catalog)
@@ -66,7 +71,8 @@ def plan_week(profile, catalog, model):
             'assessment': assessment, 'status': 'ready_for_review' if assessment['passed'] else 'needs_changes',
             'mode': 'agent', 'model': model.name, 'execution': outcome, 'notice': notice, 'dislikes_used': dislikes_used,
             'trace': trace, 'candidate_ids': [r['id'] for r in candidates],
-            'initial_messages': messages, 'seconds': round(time.perf_counter() - started, 3)}
+            'initial_messages': messages, 'seconds': round(time.perf_counter() - started, 3),
+            'timings': {'search_seconds': round(search_seconds, 3), 'model_seconds': round(model_seconds, 3)}}
 
 
 def used_dislikes(profile, meals, catalog):

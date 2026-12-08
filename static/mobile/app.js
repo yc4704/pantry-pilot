@@ -10,7 +10,7 @@ import { openOtherSheet, setOtherFoodDeps } from './otherfood.js';
 import { kcalText, amountText, offPlanSummary, segmentDash, draftHtml, saveBody, OFFPLAN_COLOR } from './extras.js';
 import { FILTERS, GROUP_TITLES, PAGE, initialOpen, defaultPick, recipeEmoji, cardHtml, footerHtml } from './change.js';
 import {
-  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
+  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, replacePantryQuantity, mergeOther, otherAmount, otherKcalText, OTHER_UNITS,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
 } from './food.js';
 
@@ -908,8 +908,8 @@ async function renderKitchen(view) {
       const amount = f.spice ? (f.have > 0 ? 'Have it' : 'Need it')
         : f.have > 0 ? `${formatAmount(f.have, f.unit)}${f.needBuy ? ` · buy ${formatAmount(f.row.to_buy, f.unit)}` : ''}`
         : `Buy ${formatAmount(f.row?.to_buy || 0, f.unit)}`;
-      return `<div class="basket ${f.level}${f.spice ? ' spice' : ''}">${f.today ? '<span class="today-tag">Today</span>' : ''}
-        <span class="fill" aria-hidden="true">${fill}</span><span class="bname">${esc(f.label)}</span><span class="bamt">${esc(amount)}</span></div>`;
+      return `<button type="button" data-edit-pantry="${esc(f.id)}" aria-label="Edit ${esc(f.label)} quantity" class="basket ${f.level}${f.spice ? ' spice' : ''}">${f.today ? '<span class="today-tag">Today</span>' : ''}
+        <span class="fill" aria-hidden="true">${fill}</span><span class="bname">${esc(f.label)}</span><span class="bamt">${esc(amount)}</span></button>`;
     };
     const others = (pantry.pantry_other || []).filter(o => o.quantity > 0).sort((a, b) => a.name.localeCompare(b.name));
     const otherTile = o => `<button type="button" class="basket other" data-other="${esc(o.id)}" aria-label="Edit ${esc(o.name)}">
@@ -924,9 +924,10 @@ async function renderKitchen(view) {
       return zone === 'shelf' ? html + otherZone : html;
     }).join('');
     $view.innerHTML = `${head}<section class="card"><h2>Add to your kitchen</h2>${addButtons}</section>${banner}${foods.length || others.length ? `
-      <p class="small muted" style="margin:10px 20px 0">Full basket: enough for the rest of this week's meals · one: running low · empty: buy it.</p>${zones}`
+      <p class="small muted" style="margin:10px 20px 0">Tap an ingredient to edit its current quantity. Full basket: enough for the rest of this week's meals · one: running low · empty: buy it.</p>${zones}`
       : `<div class="empty">${avo('happy', { width: 120 })}<p>Your kitchen is empty. Scan your fridge or add what you have, and Avo will track it as you cook.</p></div>`}`;
     $view.querySelectorAll('[data-other]').forEach(b => b.onclick = () => openOtherSheet({ item: others.find(o => o.id === b.dataset.other) }));
+    $view.querySelectorAll('[data-edit-pantry]').forEach(b => b.onclick = () => editPantryQuantity(foods.find(f => f.id === b.dataset.editPantry)));
     const undo = document.getElementById('undo-log');
     if (undo) undo.onclick = async () => {
       undo.disabled = true;
@@ -994,6 +995,40 @@ async function renderKitchen(view) {
   }
   $view.querySelectorAll('[data-scan]').forEach(b => b.onclick = openScanSheet);
   $view.querySelectorAll('[data-manual]').forEach(b => b.onclick = openAddManual);
+}
+
+async function editPantryQuantity(food) {
+  // Reopening after a stale write must show the current stock, not the old tile snapshot.
+  try {
+    const latest = await api.pantry();
+    const item = latest.items.find(i => i.ingredient_id === food.id);
+    food = {...food, have: item?.quantity || 0};
+  } catch (err) { toastError(err); return; }
+  openSheet(`<h2>Edit ${esc(food.label)}</h2>
+    <p class="small muted">Set the total you have now, not an amount to add. Use 0 when it is gone.</p>
+    <label for="pantry-total">Current quantity (${esc(food.unit)})</label>
+    <input id="pantry-total" type="number" min="0" step="any" value="${food.have}" inputmode="decimal">
+    <p class="small muted">Keep raw, cooked and canned amounts separate. Unit: ${esc(food.unit)}.</p>
+    <p id="pantry-edit-error" role="alert"></p>
+    <div class="choices"><button class="pill" id="pantry-cancel">Cancel</button><button class="pill primary" id="pantry-save">Save quantity</button></div>`, sheet => {
+    sheet.querySelector('#pantry-cancel').onclick = closeSheet;
+    sheet.querySelector('#pantry-save').onclick = async e => {
+      const input = sheet.querySelector('#pantry-total');
+      const error = sheet.querySelector('#pantry-edit-error');
+      error.textContent = '';
+      const quantity = input.value === '' ? NaN : Number(input.value);
+      e.currentTarget.disabled = true;
+      try {
+        await changePantry(items => replacePantryQuantity(items, food.id, quantity, food.unit, food.have));
+        closeSheet();
+        await route();
+        toast(`Saved ${formatAmount(quantity, food.unit)} ${food.label}`);
+      } catch (err) {
+        error.textContent = err.message || 'Could not save this quantity. Please try again.';
+        sheet.querySelector('#pantry-save').disabled = false;
+      }
+    };
+  });
 }
 
 async function unbuy(index) {

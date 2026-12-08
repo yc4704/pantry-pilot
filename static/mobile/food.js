@@ -178,6 +178,25 @@ export function basketLevel(have, toBuy, spice = false) {
   return toBuy > 1e-6 ? 'low' : 'full';
 }
 
+// Replace a reviewed total; never silently overwrite a concurrent stock change.
+export function replacePantryQuantity(items, id, quantity, unit, expected) {
+  if (typeof quantity !== 'number' || !Number.isFinite(quantity) || quantity < 0) {
+    throw new Error('Enter a valid quantity of zero or more.');
+  }
+  const current = items.find(i => i.ingredient_id === id);
+  if (current && current.unit !== unit) throw new Error('The ingredient unit changed. Reopen it and try again.');
+  if (Math.abs((current?.quantity || 0) - expected) > 1e-6) {
+    throw new Error('This quantity changed while you were editing. Reopen the ingredient to review the latest amount.');
+  }
+  const out = items.filter(i => i.ingredient_id !== id).map(i => ({...i}));
+  if (quantity > 0) {
+    const item = {ingredient_id: id, quantity, unit};
+    const index = items.findIndex(i => i.ingredient_id === id);
+    out.splice(index < 0 ? out.length : index, 0, item);
+  }
+  return out;
+}
+
 // Adds amounts to pantry items (merging by ingredient id). Amounts <= 0 are ignored.
 export function mergePantry(items, adds) {
   const out = items.map(i => ({ ...i }));

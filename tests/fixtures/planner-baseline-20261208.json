@@ -1,0 +1,131 @@
+{
+  "seconds": 5.469830800022464,
+  "meals": [
+    {
+      "day": 1,
+      "meal": "breakfast",
+      "recipe_id": "fitness:burrito-breakfast",
+      "servings": 1.0
+    },
+    {
+      "day": 1,
+      "meal": "lunch",
+      "recipe_id": "fitness:stuffed-potato-chicken",
+      "servings": 1.0
+    },
+    {
+      "day": 1,
+      "meal": "dinner",
+      "recipe_id": "plant:edamame-broccoli-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 2,
+      "meal": "breakfast",
+      "recipe_id": "fitness:tofu-breakfast",
+      "servings": 1.0
+    },
+    {
+      "day": 2,
+      "meal": "lunch",
+      "recipe_id": "fitness:turkey-chicken-bowl",
+      "servings": 1.0
+    },
+    {
+      "day": 2,
+      "meal": "dinner",
+      "recipe_id": "fitness:tomato-egg-chicken-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 3,
+      "meal": "breakfast",
+      "recipe_id": "plant:banana-rice-bowl",
+      "servings": 1.0
+    },
+    {
+      "day": 3,
+      "meal": "lunch",
+      "recipe_id": "plant:black-bean-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 3,
+      "meal": "dinner",
+      "recipe_id": "plant:chickpea-sweet-potato",
+      "servings": 1.0
+    },
+    {
+      "day": 4,
+      "meal": "breakfast",
+      "recipe_id": "fitness:banana-protein-bowl",
+      "servings": 1.0
+    },
+    {
+      "day": 4,
+      "meal": "lunch",
+      "recipe_id": "plant:lentil-quinoa",
+      "servings": 1.0
+    },
+    {
+      "day": 4,
+      "meal": "dinner",
+      "recipe_id": "cn-chicken-broccoli-quick-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 5,
+      "meal": "breakfast",
+      "recipe_id": "plant:blueberry-oats",
+      "servings": 1.0
+    },
+    {
+      "day": 5,
+      "meal": "lunch",
+      "recipe_id": "fitness:tuna-bean-casserole",
+      "servings": 1.0
+    },
+    {
+      "day": 5,
+      "meal": "dinner",
+      "recipe_id": "plant:lentil-corn-soup",
+      "servings": 1.0
+    },
+    {
+      "day": 6,
+      "meal": "breakfast",
+      "recipe_id": "plant:sweet-potato-hash",
+      "servings": 1.0
+    },
+    {
+      "day": 6,
+      "meal": "lunch",
+      "recipe_id": "fitness:tuna-bean-melt",
+      "servings": 1.0
+    },
+    {
+      "day": 6,
+      "meal": "dinner",
+      "recipe_id": "plant:chickpea-sweet-potato",
+      "servings": 1.0
+    },
+    {
+      "day": 7,
+      "meal": "breakfast",
+      "recipe_id": "medlineplus:breakfast-burritos",
+      "servings": 2.5
+    },
+    {
+      "day": 7,
+      "meal": "lunch",
+      "recipe_id": "cn-tomato-egg-quick-rice",
+      "servings": 1.0
+    },
+    {
+      "day": 7,
+      "meal": "dinner",
+      "recipe_id": "plant:edamame-broccoli-rice",
+      "servings": 1.0
+    }
+  ]
+}

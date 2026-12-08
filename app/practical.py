@@ -158,7 +158,8 @@ def _repair_expanding(profile, meals, catalog, candidates, keep=lambda r: True):
 def _repair_pool(profile, meals, catalog, candidates):
     event = {'tool': 'practical_week_search', 'changed_recipes': 0, 'changed_meals': 0,
              'scope': 'Bounded recipe and quarter-portion search; confirmed targets unchanged.',
-             'beam_width': 32, 'branches_per_state': 8}
+             'beam_width': 32, 'branches_per_state': 8,
+             'ranked_options': 0, 'feasibility_checks': 0}
     policy = catalog.get('meal_quality_policy')
     if not policy or assess(profile, meals, catalog)['passed']:
         event['reason'] = 'No practical policy or draft already passes.'
@@ -200,6 +201,18 @@ def _repair_pool(profile, meals, catalog, candidates):
             ranked = []
             for row in by_day[day]:
                 choices = row['choices']
+                repeat_penalty = sum(counts[o['id']] * .25 for o in choices)
+                draft_changes = sum(original.get((day, slot)) is None or original[(day, slot)].recipe_id != o['id'] for slot, o in zip(SLOTS, choices))
+                rank = score + row['quality'] + repeat_penalty + draft_changes * .15
+                ranked.append((rank, row))
+            ranked.sort(key=lambda item: (item[0], item[1]['gross']))
+            event['ranked_options'] += len(ranked)
+            taken = 0
+            # Filtering after the same stable sort preserves the exact ranking.
+            # Stop after eight feasible branches instead of checking every row.
+            for rank, row in ranked:
+                event['feasibility_checks'] += 1
+                choices = row['choices']
                 if any(counts[o['id']] >= (policy['breakfast_repeat_limit'] if i == 0 else policy['main_repeat_limit']) for i, o in enumerate(choices)):
                     continue
                 if any(fam_counts[(i == 0, o['family'])] >= policy['breakfast_repeat_limit' if i == 0 else 'main_repeat_limit'] for i, o in enumerate(choices)):
@@ -208,13 +221,6 @@ def _repair_pool(profile, meals, catalog, candidates):
                     all(old['choices'][i]['family'] == o['family'] for old in chosen_days[-policy['consecutive_slot_limit']:])
                     for i, o in enumerate(choices)):
                     continue
-                repeat_penalty = sum(counts[o['id']] * .25 for o in choices)
-                draft_changes = sum(original.get((day, slot)) is None or original[(day, slot)].recipe_id != o['id'] for slot, o in zip(SLOTS, choices))
-                rank = score + row['quality'] + repeat_penalty + draft_changes * .15
-                ranked.append((rank, row))
-            ranked.sort(key=lambda item: (item[0], item[1]['gross']))
-            taken = 0
-            for rank, row in ranked:
                 new_demand = demand.copy()
                 for key, amount in row['needs'].items():
                     new_demand[key] = new_demand.get(key, 0) + amount

@@ -236,6 +236,7 @@ input[type=number], textarea, input[type=text] { width: 100%; font: inherit; fon
 .baskets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
 .basket { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 12px 4px 8px; border: 2.5px solid var(--outline); border-radius: 18px; background: var(--mint-2); box-shadow: 0 3px 0 var(--outline); min-width: 0; }
 .basket.low { background: #FFF6D6; }
+button.basket { font-family: inherit; color: inherit; cursor: pointer; }
 .basket.buy { background: transparent; border-style: dashed; border-color: #9AA38C; box-shadow: none; }
 .basket.spice { border-radius: 14px 14px 22px 22px; }
 .basket .fill { font-size: 20px; letter-spacing: -4px; min-height: 28px; line-height: 28px; }

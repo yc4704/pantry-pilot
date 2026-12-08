@@ -3,6 +3,20 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const load = () => import('../static/mobile/food.js');
 
+test('editing pantry replaces a total, retains other items, and rejects stale or invalid totals', async () => {
+  const { replacePantryQuantity } = await load();
+  const items = [{ingredient_id:'rice', quantity:100, unit:'g'}, {ingredient_id:'egg', quantity:2, unit:'count'}];
+  assert.equal(replacePantryQuantity(items, 'rice', 25.5, 'g', 100)[0].quantity, 25.5);
+  assert.deepEqual(replacePantryQuantity(items, 'rice', 0, 'g', 100), [items[1]]);
+  assert.equal(items[0].quantity, 100);
+  assert.throws(() => replacePantryQuantity(items, 'rice', 50, 'g', 80), /changed/);
+  assert.throws(() => replacePantryQuantity(items, 'rice', 50, 'cup', 100), /unit/);
+  for (const invalid of [-1, NaN, Infinity, '']) {
+    assert.throws(() => replacePantryQuantity(items, 'rice', invalid, 'g', 100), /quantity/);
+  }
+  assert.deepEqual(replacePantryQuantity([], 'rice', 10, 'g', 0), [{ingredient_id:'rice',quantity:10,unit:'g'}]);
+});
+
 test('legacy saved Chinese recipe titles use the reviewed English catalog display', async () => {
   const { displayRecipeTitle } = await load();
   const recipes = [{title: 'Pasta with meat sauce', source_text: {title: '意式肉酱面的做法'}}];
