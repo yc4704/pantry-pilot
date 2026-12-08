@@ -6,7 +6,7 @@ import { avo, avoAvatar } from './avo.js';
 import { renderWelcome } from './onboarding.js';
 import { renderMe as renderProfile } from './me.js';
 import {
-  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry,
+  foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry, mergeOther, otherAmount, OTHER_UNITS,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
 } from './food.js';
 
@@ -671,10 +671,13 @@ async function generateWeek(ws) {
 // ================= KITCHEN =================
 // Pantry writes always refetch first and apply the change to the latest items, because every meal log
 // also changes the pantry and the settings version. One retry covers a log landing in between.
-async function changePantry(change) {
+// Applies a change to the latest pantry (one retry on a version conflict). Pass changeOther to edit other food too.
+async function changePantry(change, changeOther = null) {
   for (let attempt = 0; ; attempt++) {
     const fresh = await api.pantry();
-    try { return await api.savePantry({ version: fresh.version, items: change(fresh.items) }); }
+    const body = { version: fresh.version, items: change(fresh.items) };
+    if (changeOther) body.pantry_other = changeOther(fresh.pantry_other || []);
+    try { return await api.savePantry(body); }
     catch (e) { if (!e.conflict || attempt) throw e; }
   }
 }
@@ -720,14 +723,23 @@ async function renderKitchen(view) {
       return `<div class="basket ${f.level}${f.spice ? ' spice' : ''}">${f.today ? '<span class="today-tag">Today</span>' : ''}
         <span class="fill" aria-hidden="true">${fill}</span><span class="bname">${esc(f.label)}</span><span class="bamt">${esc(amount)}</span></div>`;
     };
+    const others = (pantry.pantry_other || []).filter(o => o.quantity > 0).sort((a, b) => a.name.localeCompare(b.name));
+    const otherTile = o => `<button type="button" class="basket other" data-other="${esc(o.id)}" aria-label="Edit ${esc(o.name)}">
+        <span class="fill" aria-hidden="true">🍽️</span><span class="bname">${esc(o.name)}</span><span class="bamt">${esc(otherAmount(o.quantity, o.unit))}</span>
+        <span class="bkcal">${o.nutrition_per_unit ? `${num(o.nutrition_per_unit.kcal)} kcal each` : 'kcal unknown'}</span></button>`;
+    // "Other food" sits under the Pantry shelf: not in our recipes, so never planned or bought.
+    const otherZone = others.length ? `<section class="card zone"><h2>Other food</h2><p class="small muted" style="margin:2px 0 8px">Not in our recipes · Avo doesn't plan with these yet. Tap to edit.</p>
+      <div class="baskets">${others.map(otherTile).join('')}</div></section>` : '';
     const zones = ZONES.map(([zone, title]) => {
       const list = foods.filter(f => f.zone === zone);
-      return list.length ? `<section class="card zone"><h2>${title}</h2><div class="baskets">${list.map(basket).join('')}</div></section>` : '';
+      const html = list.length ? `<section class="card zone"><h2>${title}</h2><div class="baskets">${list.map(basket).join('')}</div></section>` : '';
+      return zone === 'shelf' ? html + otherZone : html;
     }).join('');
-    $view.innerHTML = `${head}${banner}${foods.length ? `
+    $view.innerHTML = `${head}${banner}${foods.length || others.length ? `
       <p class="small muted" style="margin:10px 20px 0">Full basket: enough for the rest of this week's meals · one: running low · empty: buy it.</p>${zones}`
       : `<div class="empty">${avo('happy', { width: 120 })}<p>Your kitchen is empty. Scan your fridge or add what you have, and Avo will track it as you cook.</p></div>`}
       <section class="card"><h2>Add to your kitchen</h2>${addButtons}</section>`;
+    $view.querySelectorAll('[data-other]').forEach(b => b.onclick = () => openOtherSheet({ item: others.find(o => o.id === b.dataset.other) }));
     const undo = document.getElementById('undo-log');
     if (undo) undo.onclick = async () => {
       undo.disabled = true;
@@ -888,7 +900,8 @@ async function scanPhoto(file) {
     await loadChat();
     const rows = (res.items || []).map(item => {
       const ing = item.ingredient_id ? state.ingredients[item.ingredient_id] : null;
-      return { name: item.name, note: item.note || '', ingredient_id: ing ? item.ingredient_id : null, include: !!ing, quantity: null, unit: ing?.unit || '' };
+      return { name: item.name, note: item.note || '', ingredient_id: ing ? item.ingredient_id : null, include: !!ing, quantity: null, unit: ing?.unit || '',
+        mode: ing ? 'catalog' : null, suggestions: ing ? null : (item.suggestions || []), otherQty: null, otherUnit: 'count' };
     });
     const matched = rows.filter(r => r.ingredient_id).length;
     state.chat.messages.push({ who: 'me', image: thumb });
@@ -908,6 +921,47 @@ async function scanPhoto(file) {
   }
 }
 
+// Other food: not in the verified catalog. Shown in Kitchen; never planned, bought or deducted by planned meals.
+function openOtherSheet({ item = null, name = '', back = null }) {
+  const d = item ? { name: item.name, quantity: item.quantity, unit: item.unit } : { name, quantity: 1, unit: 'count' };
+  const draw = () => openSheet(`<h2>${item ? 'Edit other food' : 'Add as other food'}</h2>
+    <p class="small muted" style="margin:4px 0 10px">Not in our recipes, so Avo shows it in Kitchen but doesn't plan with it.${item?.nutrition_per_unit ? '' : ' Nutrition: kcal unknown for now.'}</p>
+    <label class="flabel" for="of-name">Name</label>
+    <input id="of-name" type="text" maxlength="80" autocomplete="off" value="${esc(d.name)}" placeholder="e.g. Beer, kimchi, oat drink">
+    <div class="of-amount"><div class="stepper qty"><button type="button" data-d="-1" aria-label="Less">−</button>
+      <input type="number" id="of-qty" min="0" step="any" value="${d.quantity}" aria-label="Amount"><button type="button" data-d="1" aria-label="More">+</button></div>
+      <select id="of-unit" class="sunit" aria-label="Unit">${OTHER_UNITS.map(u => `<option value="${u}" ${u === d.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+    <p class="ob-error" id="of-err" role="alert"></p>
+    <div class="actions">${item ? '<button class="pill of-remove" type="button" id="of-del">Remove</button>' : `<button class="pill" type="button" id="of-back">${back ? 'Back' : 'Cancel'}</button>`}
+      <button class="pill primary" type="button" id="of-save">${item ? 'Save' : 'Add to kitchen'}</button></div>`, sheet => {
+    const read = () => { d.name = sheet.querySelector('#of-name').value; d.quantity = Math.max(0, +sheet.querySelector('#of-qty').value || 0); d.unit = sheet.querySelector('#of-unit').value; };
+    sheet.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { read(); d.quantity = Math.max(0, Math.round((d.quantity + stepFor(d.unit, d.quantity) * +b.dataset.d) * 100) / 100); draw(); });
+    const done = message => { closeSheet(); toast(message); if (location.hash.startsWith('#/kitchen')) route(); };
+    const backBtn = sheet.querySelector('#of-back');
+    if (backBtn) backBtn.onclick = () => (back ? back() : closeSheet());
+    sheet.querySelector('#of-save').onclick = async e => {
+      read();
+      const clean = { name: d.name.trim(), quantity: d.quantity, unit: d.unit };
+      if (!clean.name) { sheet.querySelector('#of-err').textContent = 'Give it a name.'; return; }
+      if (!(clean.quantity > 0)) { sheet.querySelector('#of-err').textContent = 'Enter an amount above 0.'; return; }
+      e.currentTarget.disabled = true;
+      try {
+        await changePantry(items => items, other => item
+          ? other.map(o => (o.id === item.id ? { ...o, ...clean } : o))
+          : mergeOther(other, [clean]));
+        done(`🍽️ ${item ? 'Saved' : 'Added'} ${otherAmount(clean.quantity, clean.unit)}${clean.unit === 'count' ? ' ×' : ' of'} ${clean.name}`);
+      } catch (err) { toastError(err); sheet.querySelector('#of-save').disabled = false; }
+    };
+    const del = sheet.querySelector('#of-del');
+    if (del) del.onclick = async () => {
+      del.disabled = true;
+      try { await changePantry(items => items, other => other.filter(o => o.id !== item.id)); done(`Removed ${item.name} from your kitchen`); }
+      catch (err) { toastError(err); del.disabled = false; }
+    };
+  });
+  draw();
+}
+
 async function openAddManual() {
   await ensureCatalog();
   let pantry;
@@ -918,11 +972,13 @@ async function openAddManual() {
   let query = '', pick = null, qty = 0;
   const results = () => {
     const q = query.trim().toLowerCase();
-    if (!q) return '<p class="small muted" style="margin:10px 2px">Type to search the ingredients our recipes use.</p>';
+    if (!q) return '<p class="small muted" style="margin:10px 2px">Type to search the ingredients our recipes use.</p><button type="button" class="am-other" data-as-other>Not in the list? <b>Add as other food</b></button>';
     const list = all.filter(f => f.full.toLowerCase().includes(q) || f.id.includes(q.replace(/\s+/g, '_'))).slice(0, 8);
     return list.length ? list.map(f => `<button type="button" class="am-item" data-am="${esc(f.id)}"><span>${f.emoji}</span><span class="am-name">${esc(f.full)}</span>
         <span class="small muted">${(have[f.id] || 0) > 0 ? (f.spice ? 'have' : 'have ' + esc(formatAmount(have[f.id], f.unit))) : esc(f.unit)}</span></button>`).join('')
-      : '<p class="small muted" style="margin:10px 2px">No matching ingredient in our recipes.</p>';
+      + `<button type="button" class="am-other" data-as-other>Not in the list? <b>Add as other food</b></button>`
+      : `<p class="small muted" style="margin:10px 2px">No matching ingredient in our recipes.</p>
+        <button type="button" class="pill primary block" data-as-other>🍽️ Add “${esc(query.trim())}” as other food</button>`;
   };
   const picked = () => {
     const now = have[pick.id] || 0;
@@ -966,9 +1022,13 @@ async function openAddManual() {
       };
     });
   };
-  const bindResults = sheet => sheet.querySelectorAll('[data-am]').forEach(b => b.onclick = () => {
-    pick = all.find(f => f.id === b.dataset.am); qty = stepFor(pick.unit, 0); draw();
-  });
+  const bindResults = sheet => {
+    sheet.querySelectorAll('[data-am]').forEach(b => b.onclick = () => {
+      pick = all.find(f => f.id === b.dataset.am); qty = stepFor(pick.unit, 0); draw();
+    });
+    const other = sheet.querySelector('[data-as-other]');
+    if (other) other.onclick = () => openOtherSheet({ name: query.trim(), back: draw });
+  };
   draw();
 }
 
@@ -1010,90 +1070,152 @@ async function renderAvo() {
   bindScanCards(document.getElementById('chat'));
 }
 
+// A scan row is one of: matched to the catalog, kept as other food, ignored, or undecided (grey).
+// Undecided rows are simply not saved; they never block the save button.
 const scanReady = scan => {
-  const chosen = scan.rows.filter(r => r.include && r.ingredient_id);
-  return { chosen, missing: chosen.filter(r => !(r.quantity > 0)).length };
+  const chosen = scan.rows.filter(r => r.mode === 'catalog' && r.include && r.ingredient_id);
+  const others = scan.rows.filter(r => r.mode === 'other');
+  const missing = chosen.filter(r => !(r.quantity > 0)).length + others.filter(r => !(r.otherQty > 0) || !r.name.trim()).length;
+  return { chosen, others, missing, count: chosen.length + others.length };
 };
+const saveLabel = n => `Save ${n} to kitchen`;
+const sameFood = (a, b) => a.trim().toLowerCase().replace(/e?s$/, '') === b.trim().toLowerCase().replace(/e?s$/, '');
+
+function scanRow(r, i, j) {
+  const key = `${i}:${j}`;
+  if (r.mode === 'ignore') return `<div class="scan-row ignored"><span class="semoji">❔</span><span class="sname">${esc(r.name)}<small>Ignored — not saved</small></span>
+    <button type="button" class="ghost" data-undo-row="${key}">Undo</button></div>`;
+  if (r.mode === 'other') return `<div class="scan-row other${r.otherQty > 0 ? '' : ' need'}"><span class="semoji">🍽️</span>
+    <span class="sname"><input class="sname-input" type="text" maxlength="80" data-oname="${key}" value="${esc(r.name)}" aria-label="Food name"><small>Other food · shown in Kitchen, not planned</small></span>
+    <span class="stepper qty"><button type="button" data-oqd="${key}:-1" aria-label="Less">−</button><input type="number" min="0" step="any" data-oqty="${key}" value="${r.otherQty ?? ''}" placeholder="?" aria-label="Amount of ${esc(r.name)}"><button type="button" data-oqd="${key}:1" aria-label="More">+</button></span>
+    <select class="sunit" data-ounit="${key}" aria-label="Unit for ${esc(r.name)}">${OTHER_UNITS.map(u => `<option value="${u}" ${u === r.otherUnit ? 'selected' : ''}>${u}</option>`).join('')}</select>
+    <button type="button" class="ghost" data-undo-row="${key}" aria-label="Choose again for ${esc(r.name)}">↺</button></div>`;
+  if (r.mode === 'catalog' && !r.choosing) {
+    const info = foodInfo(r.ingredient_id, state.ingredients[r.ingredient_id]);
+    const need = r.include && !(r.quantity > 0);
+    return `<div class="scan-row${need ? ' need' : ''}${r.include ? '' : ' skip'}"><input type="checkbox" data-inc="${key}" ${r.include ? 'checked' : ''} aria-label="Include ${esc(info.name)}">
+      <span class="semoji">${info.emoji}</span><span class="sname">${esc(info.name)}<small>${sameFood(r.name, info.name) ? '' : `Scanned as “${esc(r.name)}” · `}<button type="button" class="linkish" data-change="${key}">Change</button>${r.note ? ` · ${esc(r.note)}` : ''}</small></span>
+      <span class="stepper qty"><button type="button" data-qd="${key}:-1" aria-label="Less">−</button><input type="number" min="0" step="any" data-qty="${key}" value="${r.quantity ?? ''}" placeholder="?" aria-label="Amount of ${esc(info.name)} in ${esc(info.unit)}"><span class="unit">${esc(info.unit)}</span><button type="button" data-qd="${key}:1" aria-label="More">+</button></span></div>`;
+  }
+  // Undecided (grey), or a matched row being changed: edit the name, then match / keep / ignore.
+  const chips = (r.suggestions || []).map(s => {
+    const info = foodInfo(s.ingredient_id, state.ingredients[s.ingredient_id]);
+    return `<button type="button" class="chip" data-match="${key}" data-id="${esc(s.ingredient_id)}">${info.emoji} ${esc(info.name)} <small>· ${esc(s.unit)}</small></button>`;
+  }).join('');
+  return `<div class="scan-row choose"><span class="semoji">❔</span><div class="schoose">
+    <input class="sname-input" type="text" maxlength="80" data-name="${key}" value="${esc(r.name)}" aria-label="Food name — edit to find a better match">
+    <small>${r.choosing ? 'Pick a different match:' : 'Not in our recipes. Match it, keep it as other food, or ignore it.'}</small>
+    <div class="chips schips">${r.loading ? '<span class="small muted">Looking for matches…</span>' : chips || '<span class="small muted">No close match in our recipes.</span>'}</div>
+    <div class="sacts"><button type="button" class="pill" data-keep="${key}">🍽️ Keep as other food</button>
+      <button type="button" class="pill" data-ignore="${key}">Ignore</button>
+      ${r.choosing ? `<button type="button" class="ghost" data-unchange="${key}">Cancel</button>` : ''}</div></div></div>`;
+}
 
 function scanCard(m, i) {
   const scan = m.scan;
   if (scan.saved !== null) return `<div class="scan-done">Saved ${scan.saved} item${scan.saved === 1 ? '' : 's'} to your kitchen ✓ · <a href="#/kitchen">View shelves</a></div>`;
   if (scan.skipped) return '<div class="scan-done muted">Skipped — nothing was saved.</div>';
   if (!scan.rows.length) return '';
-  const { chosen, missing } = scanReady(scan);
-  return `<div class="scan-card" data-scan="${i}">${scan.rows.map((r, j) => {
-      const ing = r.ingredient_id ? state.ingredients[r.ingredient_id] : null;
-      const info = ing ? foodInfo(r.ingredient_id, ing) : null;
-      if (!info) return `<div class="scan-row off"><input type="checkbox" disabled aria-label="${esc(r.name)} cannot be saved"><span class="semoji">❔</span>
-        <span class="sname">${esc(r.name)}<small>Not in our recipes</small></span></div>`;
-      const need = r.include && !(r.quantity > 0);
-      return `<div class="scan-row${need ? ' need' : ''}${r.include ? '' : ' skip'}"><input type="checkbox" data-inc="${i}:${j}" ${r.include ? 'checked' : ''} aria-label="Include ${esc(info.name)}">
-        <span class="semoji">${info.emoji}</span><span class="sname">${esc(info.name)}${r.note ? `<small>${esc(r.note)}</small>` : ''}</span>
-        <span class="stepper qty"><button type="button" data-qd="${i}:${j}:-1" aria-label="Less">−</button><input type="number" min="0" step="any" data-qty="${i}:${j}" value="${r.quantity ?? ''}" placeholder="?" aria-label="Amount of ${esc(info.name)} in ${esc(info.unit)}"><span class="unit">${esc(info.unit)}</span><button type="button" data-qd="${i}:${j}:1" aria-label="More">+</button></span></div>`;
-    }).join('')}
+  const { count, missing } = scanReady(scan);
+  return `<div class="scan-card" data-scan="${i}">${scan.rows.map((r, j) => scanRow(r, i, j)).join('')}
     <p class="small scan-hint" ${missing ? '' : 'hidden'}>Add an amount for each highlighted item, or uncheck it.</p>
     <div class="actions"><button class="pill" type="button" data-scan-skip="${i}">Skip</button>
-      <button class="pill primary" type="button" data-scan-save="${i}" ${chosen.length && !missing ? '' : 'disabled'}>Save ${chosen.length} to kitchen</button></div></div>`;
+      <button class="pill primary" type="button" data-scan-save="${i}" ${count && !missing ? '' : 'disabled'}>${saveLabel(count)}</button></div></div>`;
 }
 
 // Scan card controls are bound once on the chat box, so typing an amount never re-renders the chat.
 function bindScanCards(box) {
   if (!box) return;
-  const at = key => { const [i, j] = key.split(':').map(Number); return { m: state.chat.messages[i], i, row: state.chat.messages[i]?.scan?.rows[j] }; };
+  const at = key => { const [i, j] = key.split(':').map(Number); return { i, row: state.chat.messages[i]?.scan?.rows[j] }; };
   const refresh = i => {
     const el = box.querySelector(`[data-scan="${i}"]`);
     if (!el) return;
-    const { chosen, missing } = scanReady(state.chat.messages[i].scan);
+    const { count, missing } = scanReady(state.chat.messages[i].scan);
     el.querySelectorAll('.scan-row').forEach((rowEl, j) => {
       const r = state.chat.messages[i].scan.rows[j];
-      if (!r.ingredient_id) return;
-      rowEl.classList.toggle('need', r.include && !(r.quantity > 0));
-      rowEl.classList.toggle('skip', !r.include);
+      if (r.mode === 'catalog' && !r.choosing) {
+        rowEl.classList.toggle('need', r.include && !(r.quantity > 0));
+        rowEl.classList.toggle('skip', !r.include);
+      } else if (r.mode === 'other') rowEl.classList.toggle('need', !(r.otherQty > 0));
     });
     el.querySelector('.scan-hint').hidden = !missing;
     const save = el.querySelector('[data-scan-save]');
-    save.disabled = !chosen.length || !!missing;
-    save.textContent = `Save ${chosen.length} to kitchen`;
+    save.disabled = !count || !!missing;
+    save.textContent = saveLabel(count);
+  };
+  const redraw = () => drawChat(false);
+  const findSuggestions = async row => {
+    row.loading = true; redraw();
+    try { row.suggestions = (await api.suggestIngredients([row.name])).suggestions[row.name] || []; }
+    catch { row.suggestions = []; }
+    row.loading = false; redraw();
   };
   box.addEventListener('input', e => {
-    const key = e.target.dataset.qty;
-    if (!key) return;
-    const { i, row } = at(key);
-    const v = e.target.value.trim();
-    row.quantity = v === '' ? null : Math.max(0, +v || 0);
-    refresh(i);
+    const d = e.target.dataset;
+    if (d.qty) { const { i, row } = at(d.qty); const v = e.target.value.trim(); row.quantity = v === '' ? null : Math.max(0, +v || 0); refresh(i); }
+    else if (d.oqty) { const { i, row } = at(d.oqty); const v = e.target.value.trim(); row.otherQty = v === '' ? null : Math.max(0, +v || 0); refresh(i); }
+    else if (d.oname) { const { i, row } = at(d.oname); row.name = e.target.value; refresh(i); }
   });
   box.addEventListener('change', e => {
-    const key = e.target.dataset.inc;
-    if (!key) return;
-    const { i, row } = at(key);
-    row.include = e.target.checked;
-    refresh(i);
+    const d = e.target.dataset;
+    if (d.inc) { const { i, row } = at(d.inc); row.include = e.target.checked; refresh(i); }
+    else if (d.ounit) { at(d.ounit).row.otherUnit = e.target.value; }
+    else if (d.name) {
+      // An edited name gets fresh suggestions from the same deterministic matcher.
+      const { row } = at(d.name);
+      const name = e.target.value.trim();
+      if (name && name !== row.name) { row.name = name; findSuggestions(row); }
+    }
   });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.name) e.target.blur(); });
   box.addEventListener('click', async e => {
-    const step = e.target.closest('[data-qd]');
-    if (step) {
-      const [i, j, d] = step.dataset.qd.split(':');
+    const t = e.target.closest('button');
+    if (!t) return;
+    const d = t.dataset;
+    if (d.qd || d.oqd) {
+      const [i, j, dir] = (d.qd || d.oqd).split(':');
       const { row } = at(`${i}:${j}`);
-      const now = row.quantity || 0;
-      row.quantity = Math.max(0, Math.round((now + stepFor(row.unit, now) * +d) * 100) / 100);
-      box.querySelector(`[data-qty="${i}:${j}"]`).value = row.quantity;
+      if (d.qd) {
+        const now = row.quantity || 0;
+        row.quantity = Math.max(0, Math.round((now + stepFor(row.unit, now) * +dir) * 100) / 100);
+        box.querySelector(`[data-qty="${i}:${j}"]`).value = row.quantity;
+      } else {
+        const now = row.otherQty || 0;
+        row.otherQty = Math.max(0, Math.round((now + stepFor(row.otherUnit, now) * +dir) * 100) / 100);
+        box.querySelector(`[data-oqty="${i}:${j}"]`).value = row.otherQty;
+      }
       refresh(+i);
       return;
     }
-    const skip = e.target.closest('[data-scan-skip]');
-    if (skip) { state.chat.messages[+skip.dataset.scanSkip].scan.skipped = true; drawChat(false); return; }
-    const save = e.target.closest('[data-scan-save]');
-    if (save) {
-      const scan = state.chat.messages[+save.dataset.scanSave].scan;
-      const { chosen, missing } = scanReady(scan);
-      if (!chosen.length || missing) return;
-      save.disabled = true; save.textContent = 'Saving…';
+    if (d.match) {
+      const { row } = at(d.match);
+      const ing = state.ingredients[d.id];
+      Object.assign(row, { mode: 'catalog', ingredient_id: d.id, unit: ing?.unit || '', include: true, quantity: null, choosing: false });
+      redraw(); return;
+    }
+    if (d.keep) { Object.assign(at(d.keep).row, { mode: 'other', ingredient_id: null, choosing: false, otherQty: 1, otherUnit: 'count' }); redraw(); return; }
+    if (d.ignore) { Object.assign(at(d.ignore).row, { mode: 'ignore', ingredient_id: null, choosing: false }); redraw(); return; }
+    if (d.undoRow) { Object.assign(at(d.undoRow).row, { mode: null }); redraw(); return; }
+    if (d.change) {
+      const { row } = at(d.change);
+      row.choosing = true;
+      if (!row.suggestions) await findSuggestions(row); else redraw();
+      return;
+    }
+    if (d.unchange) { at(d.unchange).row.choosing = false; redraw(); return; }
+    if (d.scanSkip !== undefined) { state.chat.messages[+d.scanSkip].scan.skipped = true; redraw(); return; }
+    if (d.scanSave !== undefined) {
+      const scan = state.chat.messages[+d.scanSave].scan;
+      const { chosen, others, missing, count } = scanReady(scan);
+      if (!count || missing) return;
+      t.disabled = true; t.textContent = 'Saving…';
       try {
-        await changePantry(items => mergePantry(items, chosen.map(r => ({ ingredient_id: r.ingredient_id, quantity: r.quantity, unit: state.ingredients[r.ingredient_id].unit }))));
-        scan.saved = new Set(chosen.map(r => r.ingredient_id)).size;
-        drawChat(false);
-      } catch (err) { toastError(err); refresh(+save.dataset.scanSave); }
+        await changePantry(
+          items => mergePantry(items, chosen.map(r => ({ ingredient_id: r.ingredient_id, quantity: r.quantity, unit: state.ingredients[r.ingredient_id].unit }))),
+          others.length ? other => mergeOther(other, others.map(r => ({ name: r.name.trim(), quantity: r.otherQty, unit: r.otherUnit }))) : null);
+        scan.saved = count;
+        redraw();
+      } catch (err) { toastError(err); refresh(+d.scanSave); }
     }
   });
 }

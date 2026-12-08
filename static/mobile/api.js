@@ -99,7 +99,10 @@ export const api = {
   // Kitchen: remaining-week groceries against the current pantry, and the pantry itself.
   groceries: (week_start) => request('GET', '/api/groceries', { query: { week_start, ...tz } }),
   pantry: () => request('GET', '/api/pantry'),
-  savePantry: ({ version, items }) => request('PUT', '/api/pantry', { body: { version, items } }),
+  // pantry_other omitted = unchanged on the server.
+  savePantry: ({ version, items, pantry_other }) => request('PUT', '/api/pantry', { body: { version, items, pantry_other } }),
+  // Deterministic catalog suggestions for typed or scanned names; writes nothing.
+  suggestIngredients: (names) => request('POST', '/api/pantry/suggest', { body: { names } }),
   // Photo recognition: raw image body; returns suggestions only and never changes the pantry.
   recognize: async (blob) => {
     let response;

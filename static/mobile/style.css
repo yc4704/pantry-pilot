@@ -515,3 +515,27 @@ body:has(.draft-bar) .phone { padding-bottom: 260px; }
 .me-row .muted { font-weight: 600; font-size: 12px; text-align: right; }
 /* Long popups: Cancel / Save stay in view while the body scrolls. */
 .modal:has(.me-mbody) .actions { position: sticky; bottom: -18px; margin: 12px -16px -18px; padding: 12px 16px 16px; background: var(--bg); border-top: 1.5px solid var(--track); }
+
+/* ---------- Stage 3: scan choices and the "Other food" shelf ---------- */
+.linkish { border: 0; background: none; padding: 0; color: var(--green); font-weight: 800; font-size: 11px; text-decoration: underline; }
+.scan-row.choose { align-items: flex-start; background: #FAF8F1; border-radius: 12px; }
+.schoose { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.schoose small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.sname-input { width: 100%; border: 2px solid var(--track); border-radius: 10px; padding: 6px 8px; font: inherit; font-weight: 800; font-size: 14px; background: #fff; }
+.sname-input:focus { border-color: var(--outline); }
+.schips { gap: 6px; }
+.schips .chip { font-size: 12px; font-weight: 800; padding: 5px 10px; }
+.schips .chip small { font-weight: 600; color: var(--muted); }
+.sacts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sacts .pill { min-height: 34px; font-size: 12px; padding: 5px 10px; }
+.scan-row.other .sname { min-width: 120px; }
+.sunit { border: 2px solid var(--outline); border-radius: 10px; background: #fff; font: inherit; font-weight: 800; font-size: 13px; padding: 6px 4px; }
+.scan-row.ignored { opacity: .6; }
+.am-other { display: block; width: 100%; margin-top: 10px; border: 2px dashed #B9B39E; background: none; border-radius: 14px; padding: 10px; font-size: 13px; color: var(--muted); }
+.am-other b { color: var(--green); }
+.of-amount { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.of-amount .sunit { padding: 9px 6px; font-size: 15px; }
+.of-remove { color: var(--coral); border-color: var(--coral); box-shadow: 0 3px 0 var(--coral); }
+#of-name { width: 100%; }
+.basket.other { font-family: inherit; color: inherit; cursor: pointer; background: #FCF2C9; }
+.basket .bkcal { font-size: 10px; font-weight: 700; color: var(--muted); }

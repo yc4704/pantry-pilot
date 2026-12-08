@@ -200,6 +200,29 @@ export function subtractPantry(items, takes) {
   return out.filter(i => i.quantity > 0);
 }
 
+// ---------- other food (not in the verified catalog) ----------
+export const OTHER_UNITS = ['count', 'g', 'oz', 'cup', 'ml', 'pack', 'bottle', 'box'];
+
+export function otherAmount(quantity, unit) {
+  const n = friendly(quantity);
+  if (unit === 'count') return n;
+  if (['pack', 'bottle', 'box', 'cup'].includes(unit)) return `${n} ${quantity <= 1 ? unit : unit === 'box' ? 'boxes' : unit + 's'}`;
+  return `${n} ${unit}`;
+}
+
+// Same name (case-insensitive) and unit add up, like the server does; amounts <= 0 are ignored.
+export function mergeOther(items, adds) {
+  const out = items.map(i => ({ ...i }));
+  for (const add of adds) {
+    if (!(add.quantity > 0)) continue;
+    const name = String(add.name).trim();
+    const hit = out.find(i => i.name.trim().toLowerCase() === name.toLowerCase() && i.unit === add.unit);
+    if (hit) hit.quantity = round(hit.quantity + add.quantity, 4);
+    else out.push({ name, quantity: round(add.quantity, 4), unit: add.unit });
+  }
+  return out;
+}
+
 // ---------- recipe steps ----------
 const NOTE_PREFIX = /^(amounts listed|use this ingredient list|for this explicitly)/i;
 const VERBS = /\b(add|bake|beat|blend|boil|bring|broil|brown|chop|coat|combine|cook|cool|cover|crack|cut|dice|divide|drain|drizzle|fill|flip|fold|fry|garnish|grate|grill|heat|layer|let|marinate|mash|measure|melt|microwave|mince|mix|place|pour|preheat|prepare|reduce|refrigerate|remove|rinse|roast|roll|saute|sauté|scramble|season|serve|set|simmer|slice|soak|spoon|spread|sprinkle|steam|stir|stuff|top|toss|transfer|turn|wash|whisk|wrap|assemble|arrange|warm|peel|split|squeeze|shred|spray|pat|put|keep|thaw|toast|enjoy|eat|use|portion|weigh|pack|line)\b/i;

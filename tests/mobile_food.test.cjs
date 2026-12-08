@@ -74,3 +74,16 @@ test('step text: ingredient chips once each, durations as timers', async () => {
     assert.equal(stepParts(text, []).filter(p => p.duration).length, 1, text);
   }
 });
+
+test('other food amounts read naturally and merge by name and unit', async () => {
+  const { otherAmount, mergeOther } = await import('../static/mobile/food.js');
+  assert.equal(otherAmount(2, 'bottle'), '2 bottles');
+  assert.equal(otherAmount(1, 'box'), '1 box');
+  assert.equal(otherAmount(3, 'box'), '3 boxes');
+  assert.equal(otherAmount(0.5, 'cup'), '½ cup');
+  assert.equal(otherAmount(3, 'count'), '3');
+  assert.equal(otherAmount(250, 'ml'), '250 ml');
+  const merged = mergeOther([{ id: 'a', name: 'Beer', quantity: 2, unit: 'bottle' }],
+    [{ name: ' beer', quantity: 1, unit: 'bottle' }, { name: 'Beer', quantity: 1, unit: 'pack' }, { name: 'Kimchi', quantity: 0, unit: 'box' }]);
+  assert.deepEqual(merged, [{ id: 'a', name: 'Beer', quantity: 3, unit: 'bottle' }, { name: 'Beer', quantity: 1, unit: 'pack' }]);
+});

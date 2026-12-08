@@ -19,6 +19,39 @@ class PantryItem(StrictModel):
     unit: Unit
 
 
+OtherUnit = Literal['count', 'g', 'oz', 'cup', 'ml', 'pack', 'bottle', 'box']
+
+
+class NutritionPerUnit(StrictModel):
+    kcal: Amount
+    protein_g: Amount
+    carbs_g: Amount
+    fat_g: Amount
+
+
+class PantryOther(StrictModel):
+    # Food that isn't in the verified catalog (stage 3): stored and shown, never planned or bought.
+    id: str = Field(min_length=1, max_length=40)
+    name: str = Field(min_length=1, max_length=80)
+    quantity: Amount
+    unit: OtherUnit
+    nutrition_per_unit: NutritionPerUnit | None = None
+    source: str | None = Field(default=None, max_length=40)
+    label_note: str | None = Field(default=None, max_length=240)
+
+    @field_validator('name')
+    @classmethod
+    def strip_name(cls, value):
+        value = value.strip()
+        if not value:
+            raise ValueError('Name cannot be blank')
+        return value
+
+
+class PantryOtherWrite(PantryOther):
+    id: str | None = Field(default=None, min_length=1, max_length=40)  # the server assigns one when missing
+
+
 class DayTargets(StrictModel):
     kcal_min: float = Field(ge=500, le=5000)
     kcal_max: float = Field(ge=500, le=6000)
@@ -51,6 +84,7 @@ class Profile(StrictModel):
     cuisine_preference: str = Field(default='', max_length=100)
     preferences: str = Field(default='', max_length=1200)
     pantry: list[PantryItem] = Field(default_factory=list, max_length=200)
+    pantry_other: list[PantryOther] = Field(default_factory=list, max_length=100)
     prices: dict[str, Amount] = Field(default_factory=dict)
     training_days: list[Annotated[int, Field(ge=1, le=7, strict=True)]] = Field(default_factory=list, max_length=7)
     training_targets: DayTargets | None = None
@@ -95,6 +129,9 @@ class Profile(StrictModel):
         ids = [p.ingredient_id for p in self.pantry]
         if len(ids) != len(set(ids)):
             raise ValueError('Duplicate pantry ingredient; combine quantities first')
+        other_ids = [o.id for o in self.pantry_other]
+        if len(other_ids) != len(set(other_ids)):
+            raise ValueError('Duplicate other-food id')
         return self
 
 
@@ -149,6 +186,12 @@ class TargetsPreviewInput(StrictModel):
 class PantryWrite(StrictModel):
     version: int = Field(ge=0, strict=True)
     items: list[PantryItem] = Field(max_length=200)
+    # Omitted = unchanged, so an older client that only sends `items` never wipes other food.
+    pantry_other: list[PantryOtherWrite] | None = Field(default=None, max_length=100)
+
+
+class SuggestInput(StrictModel):
+    names: list[Annotated[str, Field(min_length=1, max_length=120)]] = Field(min_length=1, max_length=30)
 
 
 class ModelPlan(StrictModel):

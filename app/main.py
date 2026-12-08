@@ -1,3 +1,4 @@
+import uuid
 import os
 from pathlib import Path
 
@@ -14,8 +15,9 @@ from .presentation import english_catalog
 from .access import install_access
 from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
-from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput, FoodMatchInput
+from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput, FoodMatchInput, SuggestInput
 from .diet import match_texts
+from .suggest import suggest
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput, ChatActionInput
@@ -28,6 +30,22 @@ from .store import Store, Conflict
 from .vision import ZhipuVision, VisionError, api_key, MAX_IMAGE_BYTES, MODEL as VISION_MODEL
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def merge_other(items):
+    """Other food: assign missing ids, combine same name + unit, drop used-up rows."""
+    merged = {}
+    for item in items:
+        row = item.model_dump()
+        if not row['quantity'] > 0:
+            continue
+        key = (row['name'].casefold(), row['unit'])
+        if key in merged:
+            merged[key]['quantity'] = round(merged[key]['quantity'] + row['quantity'], 4)
+        else:
+            row['id'] = row['id'] or uuid.uuid4().hex[:12]
+            merged[key] = row
+    return list(merged.values())
 
 
 def create_app(catalog=None, db_path=None, model=None):
@@ -67,7 +85,17 @@ def create_app(catalog=None, db_path=None, model=None):
                 raise HTTPException(413, 'Choose a photo of at most 5 MB.')
             raw.extend(chunk)
         # Recognition never creates a proposal or modifies the saved plan/pantry.
-        return await run_in_threadpool(vision.recognize, bytes(raw), catalog['ingredients'])
+        result = await run_in_threadpool(vision.recognize, bytes(raw), catalog['ingredients'])
+        # Unmatched rows get deterministic catalog suggestions; the model's strict match is unchanged.
+        for item in result['items']:
+            if item.get('ingredient_id') is None:
+                item['suggestions'] = suggest(item['name'], catalog['ingredients'])
+        return result
+
+    @app.post('/api/pantry/suggest')
+    def suggest_ingredients(payload: SuggestInput):
+        # Same code as scan suggestions, for a name the user edited. Read-only.
+        return {'suggestions': {name: suggest(name, catalog['ingredients']) for name in payload.names}}
 
     @app.exception_handler(ModelError)
     async def model_error(request, exc):
@@ -135,19 +163,24 @@ def create_app(catalog=None, db_path=None, model=None):
         validate_profile(profile, catalog)
         return with_suggestion(store.write_settings(payload.version, lambda _: profile.model_dump()))
 
+    def pantry_view(state):
+        return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry'],
+                'pantry_other': state['profile'].get('pantry_other', [])}
+
     @app.get('/api/pantry')
     def get_pantry():
-        state = store.settings()
-        return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry']}
+        return pantry_view(store.settings())
 
     @app.put('/api/pantry')
     def save_pantry(payload: PantryWrite):
         def update(current):
-            profile = Profile(**{**current, 'pantry': [i.model_dump() for i in payload.items]})
+            fields = {'pantry': [i.model_dump() for i in payload.items]}
+            if payload.pantry_other is not None:
+                fields['pantry_other'] = merge_other(payload.pantry_other)
+            profile = Profile(**{**current, **fields})
             validate_profile(profile, catalog)
             return profile.model_dump()
-        state = store.write_settings(payload.version, update)
-        return {'version': state['version'], 'source': state['source'], 'items': state['profile']['pantry']}
+        return pantry_view(store.write_settings(payload.version, update))
 
     @app.get('/api/plans/week')
     def week(week_start: str, timezone: str | None = None):
