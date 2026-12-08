@@ -19,6 +19,7 @@ PROTEIN_PER_KG = {'lose_fat': 2.0, 'build_muscle': 1.8, 'maintain': 1.6, 'tone_u
 PROTEIN_LIMITS = (60, 220)
 KCAL_LIMITS = (500, 6000)  # DayTargets bounds for kcal_max
 KCAL_MIN_CAP = 5000        # DayTargets bound for kcal_min (always above any BMR the input limits allow)
+MANUAL_KCAL_MAX = 5000
 CAP_NOTE = 'Your estimate is above what this app plans for, so it was capped. Please check targets with a doctor or dietitian.'
 NOTE = 'A starting estimate, not medical advice.'
 CHECK_NOTE = 'Please check calorie goals with a doctor or dietitian.'

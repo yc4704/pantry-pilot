@@ -5,7 +5,7 @@ import { avo, avoAvatar } from './avo.js';
 import {
   GOALS, PACES, INTENSITIES, PROTEINS, DIET_STYLES, DIET_NOTES, CUISINES, DISLIKE_CHIPS, ALLERGEN_CHIPS, HEALTH_FLAGS,
   heightDisplay, weightDisplay, parseHeight, parseWeight, aboutErrors, goalSummary, explanationLines, kcalRange,
-  mergeOnboarding, toggle, allergenFromText,
+  mergeOnboarding, toggle, allergenFromText, MANUAL_KCAL_MAX, targetErrors,
 } from './profile.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -276,7 +276,7 @@ export function openModal(html, bind) {
 function openAdjust(preview, onSave) {
   const box = (key, title) => `<div class="target"><h3>${title}</h3>
     <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${preview[key].kcal_min}" min="500" max="5000" step="10">
-    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${preview[key].kcal_max}" min="500" max="6000" step="10">
+    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${Math.min(preview[key].kcal_max, MANUAL_KCAL_MAX)}" min="500" max="${MANUAL_KCAL_MAX}" step="10">
     <label for="${key}-p">Min protein (g)</label><input type="number" id="${key}-p" data-t="${key}.protein_min" value="${preview[key].protein_min}" min="0" max="300" step="5"></div>`;
   openModal(`<div class="row-between"><h2>Daily targets</h2><button type="button" class="modal-x" data-close aria-label="Close">✕</button></div>
     <p class="small muted">Manual targets: Avo plans with these numbers and won't change them on its own.</p>
@@ -289,9 +289,8 @@ function openAdjust(preview, onSave) {
     modal.querySelector('#modal-save').onclick = async () => {
       const targets = structuredClone({ training_targets: preview.training_targets, rest_targets: preview.rest_targets });
       modal.querySelectorAll('[data-t]').forEach(i => { const [k, f] = i.dataset.t.split('.'); targets[k][f] = +i.value; });
-      const bad = ['training_targets', 'rest_targets'].find(k => !(targets[k].kcal_min >= 500 && targets[k].kcal_max <= 6000
-        && targets[k].kcal_min <= targets[k].kcal_max && targets[k].protein_min >= 0 && targets[k].protein_min <= 300));
-      if (bad) { modal.querySelector('#modal-err').textContent = 'Check the numbers: min must be at most max, 500–6,000 kcal.'; return; }
+      const [error] = targetErrors(targets);
+      if (error) { modal.querySelector('#modal-err').textContent = error; return; }
       const ok = await onSave(targets, modal.querySelector('#modal-err'));
       if (ok) close();
     };

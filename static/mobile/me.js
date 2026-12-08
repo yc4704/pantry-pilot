@@ -8,7 +8,7 @@ import { openModal, clearOnboarding, SECTIONS, bindAbout, bindGoal, bindIntensit
 import {
   PROTEINS, DIET_STYLES, CUISINES, ALLERGEN_CHIPS, HEALTH_FLAGS, INTENSITIES,
   heightDisplay, weightDisplay, aboutErrors, kcalRange, dayNumber, proteinPct, kcalBar, trainingExtra, cookTag, perDay,
-  goalPill, suggestionDiffers, targetErrors,
+  goalPill, suggestionDiffers, targetErrors, MANUAL_KCAL_MAX,
 } from './profile.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -190,8 +190,8 @@ function editTargets(p, suggested) {
   const d = { mode: p.targets_mode, ...structuredClone(targetsOf(p)) };
   const readInputs = box => box.querySelectorAll('[data-t]').forEach(i => { const [k, f] = i.dataset.t.split('.'); d[k][f] = +i.value; });
   const inputs = (key, label) => `<div class="me-tbox"><h3>${label}</h3>
-    <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${d[key].kcal_min}" min="500" max="6000" step="10">
-    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${d[key].kcal_max}" min="500" max="6000" step="10">
+    <label for="${key}-min">Min kcal</label><input type="number" id="${key}-min" data-t="${key}.kcal_min" value="${d[key].kcal_min}" min="500" max="${MANUAL_KCAL_MAX}" step="10">
+    <label for="${key}-max">Max kcal</label><input type="number" id="${key}-max" data-t="${key}.kcal_max" value="${d[key].kcal_max}" min="500" max="${MANUAL_KCAL_MAX}" step="10">
     <label for="${key}-p">Protein (g)</label><input type="number" id="${key}-p" data-t="${key}.protein_min" value="${d[key].protein_min}" min="0" max="300" step="5"></div>`;
   const shown = (key, label) => `<div class="me-tbox"><h3>${label}</h3><p class="me-kcal">${kcalRange(suggested[key])}</p><p class="me-unit">kcal a day</p>
     <p><b>${fmt(suggested[key].protein_min)} g</b> protein</p></div>`;
