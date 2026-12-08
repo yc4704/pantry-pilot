@@ -30,6 +30,7 @@ RETEST = {
     'S43': ('v1-dish-priority-20261208-retest-01.json', '§12.3 菜谱优先顺序回归'),
     'S44': ('v1-offplan-undo-20261208-retest-01.json', '§13.3 撤销回归'),
     'S45': ('v1-chat-intent-diagnostic-20261208-retest-01.json', 'P1-C 历史故障轮次真实意图验收'),
+    'S46': ('v1-chat-custom-dish-20261208-retest-02.json', '§12.8 英文点菜分流修复后复测'),
 }
 
 
@@ -55,7 +56,7 @@ def retest_results():
     reports = {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
                if (path := ROOT / 'artifacts' / name).exists()}
     return {sid: report for sid, report in reports.items()
-            if sid not in {'S35', 'S36', 'S45'} or 'summary' in report}
+            if sid not in {'S35', 'S36', 'S45', 'S46'} or 'summary' in report}
 
 
 def live_retest(row, sid, section):
@@ -297,7 +298,7 @@ def main():
                        f"{truncated}/{len(calls)} 返回 length", '使用修复前的估算提示词',
                        '缩短提示词，截断或空输出时重试一次。', '待全轮验收', 'S31'],
                        'v1 · ' + estimate_run['code_commit']))
-    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S36', '12.8', s12)]:
+    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S36', '12.8', s12), ('S46', '12.8', s12)]:
         if run := retest.get(sid):
             rows_for_section.append(live_retest(run, sid, section))
     new_sections = ''.join(f'<section><h2>{title}</h2>{table(rows)}</section>' for title, rows in [
@@ -341,7 +342,7 @@ def main():
         f'§4.2 修复前 {bs["model_requests"]} 次、修复后 {as_["model_requests"]} 次，估算诊断 4 次，§12.8 {cd["summary"]["model_requests"]} 次，§13.2 {le["summary"]["model_requests"]} 次；'
         '它们代码版本不同，不合计。USDA 真实调用 0 次。超时与 429 记为“未测”，不算答错。确定性用例按各节分母报告，人工项目全部“待人工”。</p>')
     current_scores = []
-    for sid, section in [('S35', '13.2'), ('S36', '12.8')]:
+    for sid, section in [('S35', '13.2'), ('S46' if 'S46' in retest else 'S36', '12.8')]:
         if report := retest.get(sid):
             result = report['summary']
             term = f"§{section} 已测 {result['passed']}/{result['measured']} 通过"
