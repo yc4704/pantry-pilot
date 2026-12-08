@@ -106,6 +106,41 @@ def test_incomplete_or_empty_response_is_error(monkeypatch, choice):
         glm().complete([], ExtractedPreferences)
 
 
+@pytest.mark.parametrize(('choice', 'finish_reason', 'output_length'), [
+    ({'finish_reason': 'length', 'message': {'content': '{"private":"text"}'}}, 'length', 18),
+    ({'finish_reason': 'stop', 'message': {'content': ''}}, 'stop', 0),
+    ({'finish_reason': 'stop', 'message': {'content': None}}, 'stop', 0),
+])
+def test_invalid_output_error_records_only_safe_response_metadata(monkeypatch, choice, finish_reason, output_length):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    monkeypatch.setattr(httpx, 'post', lambda url, **kw: httpx.Response(
+        200, request=httpx.Request('POST', url), json={'choices': [choice]}))
+
+    with pytest.raises(models.ModelError) as error:
+        glm().complete([], ExtractedPreferences)
+
+    assert error.value.code == 'model_invalid_output'
+    assert error.value.finish_reason == finish_reason
+    assert error.value.output_length == output_length
+    assert '{"private":"text"}' not in repr(vars(error.value))
+
+
+def test_single_attempt_budget_prevents_hidden_provider_retries(monkeypatch):
+    monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
+    calls = []
+
+    def post(url, **kwargs):
+        calls.append(url)
+        return httpx.Response(429, request=httpx.Request('POST', url), json={'error': {'code': '1302'}})
+
+    monkeypatch.setattr(httpx, 'post', post)
+    with pytest.raises(models.ModelError) as error:
+        models.GlmModel(max_attempts=1).complete([], ExtractedPreferences)
+
+    assert error.value.attempts == 1
+    assert len(calls) == 1
+
+
 def test_glm_generation_and_tool_feedback_revision(tmp_path, catalog, profile, meals, monkeypatch):
     monkeypatch.setenv('ZHIPU_API_KEY', 'test-secret')
     bad = [dict(m) for m in meals]

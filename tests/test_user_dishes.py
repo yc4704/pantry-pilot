@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from app.core import load_catalog, retrieve
-from app.dishes import (DishEstimate, LineEstimate, catalog_view, match_catalog, measure_grams, parse_text,
+from app.dishes import (DishEstimate, LineEstimate, catalog_view, estimate_lines, match_catalog, measure_grams, parse_text,
                         possible_allergens, reviewed_nutrition)
 from app.model import ModelError, parse_model_json
 from app.schemas import Profile
@@ -74,6 +74,31 @@ def test_diagnostic_estimates_ignore_non_allergens_without_losing_the_numbers():
     assert len(parsed) == 4
     assert all(result.lines and set(result.lines[0].allergens) <= VALID_ALLERGENS for result in parsed)
     assert [result.lines[0].allergens for result in parsed] == [['milk'], ['milk'], ['milk'], ['milk']]
+
+
+@pytest.mark.parametrize(('code', 'expected_calls'), [
+    ('model_invalid_output', 2), ('model_timeout', 1), ('model_rate_limited', 1),
+])
+def test_estimates_retry_only_invalid_provider_output(code, expected_calls):
+    model = EstimateModel()
+    original = model.complete
+    calls = []
+
+    def complete(messages, schema):
+        calls.append(messages)
+        if len(calls) == 1:
+            raise ModelError('simulated provider failure', code=code)
+        return original(messages, schema)
+
+    model.complete = complete
+    rows = [{'index': 0, 'text': '1 cookie'}]
+    if expected_calls == 2:
+        assert estimate_lines(model, rows)[0].typical_grams == 10
+        assert calls[0] != calls[1]
+    else:
+        with pytest.raises(ModelError, match='simulated provider failure'):
+            estimate_lines(model, rows)
+    assert len(calls) == expected_calls
 
 
 def test_estimate_allergen_aliases_are_normalized_deduplicated_and_stay_strict():

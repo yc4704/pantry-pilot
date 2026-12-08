@@ -69,7 +69,9 @@ class Counting:
             return out
         except ModelError as exc:
             self.calls.append({'schema': schema.__name__, 'seconds': round(time.perf_counter() - t0, 2), 'ok': False,
-                               'code': getattr(exc, 'code', None), 'status': getattr(exc, 'status', None)})
+                               'code': getattr(exc, 'code', None), 'status': getattr(exc, 'status', None),
+                               'finish_reason': getattr(exc, 'finish_reason', None),
+                               'output_length': getattr(exc, 'output_length', None)})
             raise
 
 
