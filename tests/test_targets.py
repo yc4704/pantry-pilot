@@ -167,3 +167,20 @@ def test_stale_profile_version_is_rejected_and_writes_nothing(api):
     assert stale.status_code == 409
     after = client.get('/api/profile').json()
     assert after['version'] == saved['version'] and after['profile']['budget'] == 80
+
+
+def test_very_large_body_is_capped_not_rejected():
+    # 175 cm / 180 kg / 23 / male / build muscle / hard: the training minimum came out above 5000 and failed validation.
+    result = targets(weight_kg=180, goal='build_muscle', training_intensity='hard')
+    t = result['training_targets']
+    assert t['kcal_min'] == 5000 and t['kcal_max'] <= 6000 and t['kcal_min'] <= t['kcal_max']
+    assert result['explanation']['training_day']['limit_capped']
+    assert any('capped' in n for n in result['explanation']['notes'])
+
+
+def test_every_input_at_the_limits_returns_targets():
+    import itertools
+    for h, w, age, sex, goal, intensity in itertools.product((120, 230), (30, 250), (13, 100, None), ('male', 'female', None),
+                                                            ('lose_fat', 'build_muscle', 'maintain', 'tone_up'), ('light', 'hard')):
+        result = targets(height_cm=h, weight_kg=w, age=age, sex=sex, goal=goal, training_intensity=intensity)
+        assert result['training_targets']['kcal_min'] >= result['explanation']['bmr'] - 5

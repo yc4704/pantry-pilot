@@ -15,7 +15,11 @@ def effective_type(profile, day, record):
     return 'rest' if record['result'] == 'rest' else 'training'
 
 
-def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None, past_days=(), accepted=None):
+def projected_assessment(profile, meals, catalog, day, day_types, logs, week_logs=None, past_days=(), accepted=None,
+                         carry_other_days=False):
+    """`carry_other_days`: for a change confined to `day` (one meal swapped), calorie/protein deviations on
+    other days that already have logs (in practice, today) can't be caused or fixed by it. They are reported
+    as `carried_deviations` instead of blocking, so an off-target today doesn't lock the rest of the week."""
     result = assess(profile, meals, catalog, day_types)
     recorded_days = {}
     for row in week_logs if week_logs is not None else logs:
@@ -54,7 +58,10 @@ def projected_assessment(profile, meals, catalog, day, day_types, logs, week_log
         result['days'][checked_day - 1].update(totals)
     historical = [v for v in errors if v.get('day') in past_days and v['code'] in ('calories', 'protein')]
     errors = [v for v in errors if v not in historical]
-    result.update(passed=not errors, violations=errors, historical_deviations=historical, consumption_basis='Logged snapshots plus remaining planned meals',
+    carried = [v for v in errors if carry_other_days and v['code'] in ('calories', 'protein')
+               and v.get('day') != day and v.get('day') in recorded_days]
+    errors = [v for v in errors if v not in carried]
+    result.update(passed=not errors, violations=errors, historical_deviations=historical, carried_deviations=carried, consumption_basis='Logged snapshots plus remaining planned meals',
                   projected={k: result['days'][day - 1][k] for k in NUTRIENTS})
     if result['meal_quality']:
         quality = result['meal_quality']
@@ -212,7 +219,8 @@ def assess_saved(payload, catalog, week_logs=None):
         observed = week_logs if week_logs is not None else payload.get('week_logs_snapshot', payload.get('logs_snapshot', []))
         logs = [r for r in observed if calendar.parse_date(r['date']).isoweekday() == day]
         return projected_assessment(profile, meals, catalog, day, payload.get('day_types'), logs, observed, past_days(payload),
-                                    payload.get('off_target_days'))
+                                    payload.get('off_target_days'),
+                                    carry_other_days=payload.get('kind') in ('meal_replace', 'custom_meal'))
     return apply_accepted(assess(profile, meals, catalog, payload.get('day_types')), meals, payload.get('off_target_days'))
 
 
