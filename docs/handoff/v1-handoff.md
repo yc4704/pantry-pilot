@@ -357,6 +357,12 @@ identity-and-state rule is correct, but it leaves the user stuck.
 
 The list is opened from the meal detail's **Swap** button, and from stage 6's adjustment card.
 
+**Added 2026-12-07 (Xinyue): change future meals from Week.** On a saved week, every meal in Week's day
+list is tappable and opens that day's meal detail, so Swap and the ranked list work for any day from
+today on, not only today. Past days stay read-only. Logged meals still can't be swapped. The rules don't
+change: every change is a proposal the user confirms, and `date` in `replace-options` / `replace-meal`
+is the chosen day. Regenerating a whole saved week is not in scope.
+
 **Backend:** `POST /api/proposals/replace-options` returns **every** eligible option, ranked, not just
 the top 3. Input: `{date, meal, plan_version, timezone, query?, filter?}`.
 

@@ -3,6 +3,8 @@
 Formula (v1 handoff 1b): Mifflin-St Jeor BMR, activity factors per day type, a goal adjustment with
 health guardrails, a +/-150 kcal range rounded to 10 kcal, and protein from grams per kilogram.
 """
+import math
+
 from .schemas import DayTargets
 
 SEX_TERM = {'male': 5, 'female': -161, None: -78}  # None = skipped: midpoint of the two terms
@@ -48,6 +50,8 @@ def _day(base, factor, profile, deficit_allowed):
     floor = base + HALF_RANGE
     floored = midpoint < floor
     midpoint = max(midpoint, floor)
+    if floored:  # round up, so rounding to 10 can't pull the bottom of the range under BMR
+        midpoint = math.ceil(midpoint / 10) * 10
     low = max(_round(midpoint - HALF_RANGE, 10), KCAL_LIMITS[0])
     high = min(_round(midpoint + HALF_RANGE, 10), KCAL_LIMITS[1])
     low = min(low, high)

@@ -138,6 +138,10 @@ class ProfileWrite(StrictModel):
     profile: Profile
 
 
+class FoodMatchInput(StrictModel):
+    texts: list[Annotated[str, Field(min_length=1, max_length=60)]] = Field(max_length=30)
+
+
 class TargetsPreviewInput(StrictModel):
     profile: Profile
 

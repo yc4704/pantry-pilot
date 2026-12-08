@@ -59,23 +59,31 @@ def ingredient_words(ingredient_id, catalog):
     return _words(name.replace('/', ' ')) + _words(ingredient_id.replace('_', ' '))
 
 
+def match_texts(texts, catalog):
+    """Map free text to catalog ingredient ids by whole-word match. Unmatched text maps to []."""
+    return {text: sorted(i for i in catalog['ingredients'] if _words(text) and _phrase_in(text, ingredient_words(i, catalog)))
+            for text in texts}
+
+
 def dislike_matches(profile, catalog):
-    """Map each dislike to catalog ingredient ids by whole-word match. Unmatched dislikes map to []."""
-    out = {}
-    for text in profile.dislikes:
-        if not _words(text):
-            out[text] = []
-            continue
-        out[text] = sorted(i for i in catalog['ingredients'] if _phrase_in(text, ingredient_words(i, catalog)))
-    return out
+    return match_texts(profile.dislikes, catalog)
+
+
+# Onboarding cuisine chips name a cuisine, not a dish; they match the recipe's cuisine field.
+CUISINE_KEYS = {'chinese home cooking': 'chinese', 'mexican': 'mexican', 'italian': 'italian', 'korean': 'korean'}
+
+
+def liked_food_matches(food, recipe):
+    if _phrase_in(food, _words(recipe['title'])):
+        return True
+    return _phrase_in(CUISINE_KEYS.get(food.strip().lower(), food), _words(recipe.get('cuisine', '')))
 
 
 def taste_score(recipe, profile, catalog, dislikes=None):
     ids = {row['ingredient_id'] for row in recipe['ingredients']}
     tags = _data()['protein_tags']
     score = sum(LIKED_PROTEIN_BOOST for tag in profile.liked_proteins if ids & set(tags.get(tag, [])))
-    title = _words(recipe['title'])
-    score += sum(LIKED_FOOD_BOOST for food in profile.liked_foods if _phrase_in(food, title))
+    score += sum(LIKED_FOOD_BOOST for food in profile.liked_foods if liked_food_matches(food, recipe))
     dislikes = dislike_matches(profile, catalog) if dislikes is None else dislikes
     score -= sum(DISLIKE_PENALTY for matched in dislikes.values() if ids & set(matched))
     return score

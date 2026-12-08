@@ -3,6 +3,7 @@
 // Any change to the saved menu goes through proposal -> user confirms -> /approve.
 import { api, ApiError } from './api.js';
 import { avo, avoAvatar } from './avo.js';
+import { renderWelcome } from './onboarding.js';
 import {
   foodInfo, foodName, isSpice, formatAmount, ingredientAmount, stepFor, basketLevel, mergePantry, subtractPantry,
   splitSteps, stepParts, stepEmoji, ingredientKeywords, uniqueLabels, ZONES, SECTIONS, displayRecipeTitle,
@@ -217,7 +218,7 @@ async function renderToday() {
   let mood = t.day_type === 'rest' ? 'rest' : 'training';
   if (logged === t.meals.length && !issues.length) mood = 'happy';
 
-  $view.innerHTML = `${head}${checkinSection(t, mood)}${nutritionCard(t)}
+  $view.innerHTML = `${head}${await setupCard()}${checkinSection(t, mood)}${nutritionCard(t)}
     ${issues.length ? `<div class="notice warn"><b>Heads up</b><ul>${issues.slice(0, 3).map(v => `<li>${esc(tidy(v.message))}</li>`).join('')}</ul></div>` : ''}
     <section class="card"><div class="row-between"><h2>Today's meals</h2><a href="#/week" class="small" style="font-weight:700;text-decoration:none">See week</a></div>
       <p class="sub">${t.editable ? 'Log what you ate. Tap a meal to change it or see the recipe.' : 'Logging is only open for today.'}</p>
@@ -227,6 +228,18 @@ async function renderToday() {
       <a href="#/kitchen/buy"><span class="q-icon" style="background:#FCEFD6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B5731A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg></span><strong>To buy</strong><span class="d">What's left to shop this week</span></a>
     </section>`;
   bindToday(t);
+}
+
+// Existing users (who already have a plan) get a one-time invitation instead of a forced onboarding flow.
+const SETUP_DISMISSED = 'pp-setup-dismissed';
+async function setupCard() {
+  try { if (localStorage.getItem(SETUP_DISMISSED)) return ''; } catch { /* storage unavailable */ }
+  let profile;
+  try { profile = (await api.profile()).profile; } catch { return ''; }
+  if (profile.onboarded_at) return '';
+  return `<section class="card setup-card"><div class="row-between"><div><h2>Set up your profile</h2>
+    <p class="sub" style="margin-bottom:0">About a minute. Avo works out your daily targets from your body, goal and training.</p></div>${avoAvatar(48)}</div>
+    <div class="actions"><button type="button" class="pill" id="setup-later">Not now</button><a class="pill primary" href="#/welcome" style="text-decoration:none">Set up</a></div></section>`;
 }
 
 function checkinSection(t, mood) {
@@ -301,6 +314,8 @@ function mealRow(m, t) {
 }
 
 function bindToday(t) {
+  const later = document.getElementById('setup-later');
+  if (later) later.onclick = () => { try { localStorage.setItem(SETUP_DISMISSED, '1'); } catch { /* ignore */ } later.closest('.setup-card').remove(); };
   $view.querySelectorAll('[data-checkin]').forEach(b => b.onclick = () => doCheckin(t, b.dataset.checkin));
   const change = document.getElementById('change-checkin');
   if (change) change.onclick = () => { change.parentElement.hidden = true; document.getElementById('checkin-choices').hidden = false; };
@@ -604,24 +619,17 @@ async function renderWeek() {
       ${bad ? `<p style="color:var(--coral)">${esc(tidy(badDays.get(day)))}</p>` : ''}</div></div>`;
   }).join('');
 
-  const trace = shown.trace || [];
-  const toolUsed = trace.some(x => x.tool_event || x.weekly_tool_event);
-  const how = shown.execution ? `<section class="card"><h2>How Avo built this plan</h2><p>${esc(shown.notice)}</p></section>` : trace.length ? `<section class="card"><h2>How Avo built this plan</h2><ol class="steps">
-      <li><span class="n">1</span><span>Picked 21 meals from ${(shown.candidate_ids || []).length || 'the'} reviewed recipes that fit your allergens and cooking time.</span></li>
-      <li><span class="n">2</span><span>${trace.length} draft${trace.length > 1 ? 's' : ''} checked by the nutrition and budget tools${toolUsed ? '; the portion tool resized meals to close gaps' : ''}.</span></li>
-      <li><span class="n${mood === 'worried' ? ' bad' : ''}">${mood === 'worried' ? '!' : '3'}</span><span>${mood === 'worried' ? "Some targets are still unmet. Avo won't lower your targets without asking." : (plan ? 'Every day passed, and you confirmed this plan.' : 'Every day passed. Nothing is saved until you confirm.')}</span></li></ol></section>` : '';
-
   $view.innerHTML = `${head}<div class="days" role="list">${daysStrip}</div>
     <div class="week-pet">${avo(mood, { width: 86 })}<div class="bubble left"><p class="big" style="font-size:17px">${okCount} of 7 days on target</p>
       <p class="note">${esc(tidy(firstBad) || (draft ? 'Looks good. Confirm to save this week.' : 'Nice work — your week is set.'))}</p></div></div>
     <a class="card" href="#/kitchen/buy" style="display:block;text-decoration:none;color:inherit"><div class="row-between"><h2 style="font-size:16px">Groceries to buy</h2>
       <span style="font-weight:800">${money(a.estimated_purchase_cost)}${budget ? ` <span class="muted small">of ${money(budget)}</span>` : ''}</span></div>
       <p class="sub" style="margin-bottom:0">After using your pantry · scenario prices, not store totals ›</p></a>
-    <section class="card">${rows}</section>${how}
-    ${draft ? `<div style="margin:16px">${draft.assessment?.passed
-      ? '<button class="pill primary block" type="button" id="confirm">Confirm &amp; save plan</button>'
-      : '<div class="notice warn" style="margin:0 0 10px">Avo couldn\'t meet every target with the current recipes. Try regenerating or adjust targets in Me.</div>'}
-      <button class="pill block" type="button" id="regen" style="margin-top:10px">Regenerate</button></div>` : ''}`;
+    <section class="card">${rows}</section>
+    ${draft && !draft.assessment?.passed ? '<div class="notice warn" style="margin:0 16px">Avo couldn\'t meet every target with the current recipes. Try regenerating or adjust targets in Me.</div>' : ''}
+    ${draft ? `<div class="draft-bar">
+      <button class="pill" type="button" id="regen">Regenerate</button>
+      ${draft.assessment?.passed ? '<button class="pill primary" type="button" id="confirm">Confirm &amp; save plan</button>' : ''}</div>` : ''}`;
 
   bindWeekNav();
   $view.querySelectorAll('[data-toggle]').forEach(b => b.onclick = () => {
@@ -1301,13 +1309,29 @@ $fab.setAttribute('aria-label', 'Ask Avo');
 $fab.innerHTML = avoAvatar(64);
 document.body.appendChild($fab);
 
-const ROUTES = { today: renderToday, week: renderWeek, kitchen: renderKitchen, me: renderMe, avo: renderAvo, meal: renderMeal };
+const ROUTES = { today: renderToday, week: renderWeek, kitchen: renderKitchen, me: renderMe, avo: renderAvo, meal: renderMeal,
+  welcome: renderWelcome };
+
+// First open: no profile set up and no plan yet -> onboarding. Checked once per page load.
+let firstOpenChecked = false;
+async function firstOpenRedirect() {
+  if (firstOpenChecked) return false;
+  firstOpenChecked = true;
+  try {
+    const [profile, today] = await Promise.all([api.profile(), api.today()]);
+    if (!profile.profile.onboarded_at && today.plan_status === 'none') { location.replace('#/welcome'); return true; }
+  } catch { /* fall through to the requested page */ }
+  return false;
+}
+
 async function route() {
   let [name = 'today', arg] = location.hash.replace(/^#\/?/, '').split('/');
   if (name === 'shop') { name = 'kitchen'; arg = 'buy'; }
+  if (name !== 'welcome' && await firstOpenRedirect()) return;
   const page = ROUTES[name] ? name : 'today';
+  document.body.classList.toggle('onboarding', page === 'welcome');
   drawNav(page === 'meal' ? 'today' : page === 'avo' ? '' : page);
-  $fab.hidden = page === 'avo';
+  $fab.hidden = page === 'avo' || page === 'welcome';
   try { await ROUTES[page](arg); }
   catch (e) { console.error(e); errorCard(e, route); }
 }

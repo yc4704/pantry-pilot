@@ -121,6 +121,10 @@ export const api = {
   profile: () => request('GET', '/api/profile'),
   logout: () => request('POST', '/auth/logout'),
   saveProfile: ({ version, profile }) => request('PUT', '/api/profile', { body: { version, profile } }),
+  // Onboarding: computes targets from a profile draft; writes nothing.
+  previewTargets: (profile) => request('POST', '/api/targets/preview', { body: { profile } }),
+  // Deterministic catalog-name match for typed allergies and dislikes; writes nothing.
+  matchFoods: (texts) => request('POST', '/api/foods/match', { body: { texts } }),
 
   // Ask Avo
   chat: ({ text, version, conversation_id, date }) =>

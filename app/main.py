@@ -14,7 +14,8 @@ from .presentation import english_catalog
 from .access import install_access
 from .diagnostics import install_diagnostics, event
 from .schemas import AgentInput, Approval, InterpretationInput, PlanInput, Profile, Meal, MealLogInput, CheckinInput
-from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput
+from .schemas import ProfileWrite, PantryWrite, CalendarInput, TargetsPreviewInput, FoodMatchInput
+from .diet import match_texts
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
 from .schemas import ChatInput, ChatActionInput
@@ -113,6 +114,13 @@ def create_app(catalog=None, db_path=None, model=None):
     @app.get('/api/profile')
     def get_profile():
         return with_suggestion(store.settings())
+
+    @app.post('/api/foods/match')
+    def match_foods(payload: FoodMatchInput):
+        # Deterministic name match against the verified catalog; never writes.
+        names = {k: v['name'].split(';')[0].split(' / ')[-1] for k, v in catalog['ingredients'].items()}
+        return {'matches': {text: [{'ingredient_id': i, 'name': names[i]} for i in ids]
+                            for text, ids in match_texts(payload.texts, catalog).items()}}
 
     @app.post('/api/targets/preview')
     def preview_targets(payload: TargetsPreviewInput):

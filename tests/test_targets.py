@@ -48,6 +48,13 @@ def test_range_never_drops_below_bmr():
     assert result['explanation']['rest_day']['bmr_floor_applied']
 
 
+def test_floor_rounding_does_not_dip_under_bmr():
+    # 164 cm / 50 kg / 24 / female: BMR 1244, floored rest midpoint 1394 used to round down to a 1240 minimum.
+    result = targets(height_cm=164, weight_kg=50, age=24, sex='female', goal='lose_fat', pace='standard')
+    assert result['explanation']['bmr'] == 1244
+    assert result['rest_targets']['kcal_min'] == 1250 and result['rest_targets']['kcal_max'] == 1550
+
+
 @pytest.mark.parametrize('fields', [{'health_flags': ['pregnant_or_breastfeeding']}, {'health_flags': ['chronic_condition']},
                                     {'age': 16}])
 def test_health_flags_and_minors_get_no_deficit(fields):

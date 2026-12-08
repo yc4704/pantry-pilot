@@ -76,3 +76,20 @@ def test_liked_proteins_and_foods_boost(real):
 
 def test_unknown_ingredients_are_never_assumed_plant_based():
     assert ingredient_group('not_in_catalog') == 'other'
+
+
+def test_cuisine_chip_matches_recipe_cuisine(real):
+    chinese = next(r for r in real['recipes'] if 'Chinese' in r.get('cuisine', ''))
+    assert taste_score(chinese, Profile(liked_foods=['Chinese home cooking']), real) >= 2
+    assert taste_score(chinese, Profile(liked_foods=['Korean']), real) <= taste_score(chinese, Profile(), real)
+
+
+def test_food_match_endpoint_is_deterministic_and_read_only(tmp_path):
+    from fastapi.testclient import TestClient
+    from app.main import create_app
+    client = TestClient(create_app(db_path=tmp_path / 's.db'))
+    before = client.get('/api/profile').json()['version']
+    body = client.post('/api/foods/match', json={'texts': ['mushrooms', 'kiwi']}).json()['matches']
+    assert body['mushrooms'] == [{'ingredient_id': 'mushrooms_sliced', 'name': 'Mushrooms, sliced'}]
+    assert body['kiwi'] == []
+    assert client.get('/api/profile').json()['version'] == before
