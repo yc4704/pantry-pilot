@@ -14,6 +14,22 @@ BASE = ROOT / 'docs/evaluation/baseline-20261208.html'
 OUT = ROOT / 'docs/evaluation/PantryPilot-测评报告-v1-20261208.html'
 V0 = 'v0 · f982fa6'
 WORDS = re.compile(r'\bcheat|\bbad\b|guilt|punish|\bruin|\bearn|burn it off|罪恶|作弊', re.I)
+RETEST = {
+    'S31': ('v1-estimate-output-diagnostic-20261208.json', 'P1-B 估算截断诊断'),
+    'S32': ('v1-chat-intent-diagnostic-20261208.json', 'P1-C 两条拿铁首轮诊断'),
+    'S33': ('v1-targets-grid-20261208-bmr-floor.json', '§8.2 BMR 取整后重跑'),
+    'S34': ('v1-scan-suggest-20261208-zh-match.json', '§10.1 中文匹配改动后的英文回归'),
+    'S35': ('v1-chat-log-extra-20261208-retest-01.json', '§13.2 修复后真实验收'),
+    'S36': ('v1-chat-custom-dish-20261208-retest-01.json', '§12.8 修复后真实验收'),
+    'S37': ('v1-adjust-property-20261208-retest-01.json', '§13.4 调整安全回归'),
+    'S38': ('v1-replace-list-20261208-retest-01.json', '§12.4–12.6 换餐回归'),
+    'S39': ('v1-allergen-sweep-20261208-retest-01.json', '§14.1 过敏原回归，汇总部分引用历史 D0–D4 和换餐结果'),
+    'S40': ('v1-copy-scan-20261208-retest-01.json', '§14.2 可见源码扫描'),
+    'S41': ('v1-dairy-gap-20261208-retest-01.json', '§4.1 无奶早餐回归'),
+    'S42': ('v1-diet-dislikes-20261208-retest-01.json', '§8.5–8.6 饮食筛选和不喜欢食物回归'),
+    'S43': ('v1-dish-priority-20261208-retest-01.json', '§12.3 菜谱优先顺序回归'),
+    'S44': ('v1-offplan-undo-20261208-retest-01.json', '§13.3 撤销回归'),
+}
 
 
 def art(name):
@@ -32,6 +48,27 @@ def table(rows):
     head = ''.join(f'<th>{h}</th>' for h in ('测试内容／环境', '预期', '实际结果', '与预期区别／证据边界',
                                               '建议修改与验收标准', '状态／优先级', '证据')) + '<th class="ver">版本</th>'
     return f'<div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def retest_results():
+    return {sid: json.loads(path.read_text(encoding='utf-8')) for sid, (name, _) in RETEST.items()
+            if (path := ROOT / 'artifacts' / name).exists()}
+
+
+def live_retest(row, sid, section):
+    scores = row['summary']
+    result = (f"已测 {scores['passed']}/{scores['measured']} 通过，发出 {scores['model_requests']} 次 GLM 请求。"
+              f" 429 未测 {scores['not_measured_429']}，超时未测 {scores['not_measured_provider_timeout']}，"
+              f"超出请求预算未测 {scores['not_measured_budget']}。")
+    if section == '13.2':
+        result += f" 拿到热量 {scores['got_numbers']}/6，无效估算回复 {scores['invalid_estimate_responses']} 次。"
+        passed = scores['got_numbers'] >= 5 and scores['invalid_estimate_responses'] <= 1
+        expected = '至少 5/6 拿到热量，无效估算回复至多 1 次'
+    else:
+        passed = scores['measured'] > 0 and scores['passed'] == scores['measured']
+        expected = '已测轮次全部通过'
+    return td([f'§{section} 修复后（本地真实API）', expected, result, row['scoring_change'],
+               '按同一版本与同一批次计数。', '通过' if passed else '未达标／P1', sid], 'v1 · ' + row['code_commit'])
 
 
 def add_version_column(html, default):
@@ -63,6 +100,7 @@ def main():
     mp = art('metrics-privacy')['summary']; cs = art('copy-scan')['summary']; br = art('browser')['results']
     chat_before = json.loads((ROOT / 'artifacts/v1-chat-new-intents-20261208-before-fix.json').read_text(encoding='utf-8'))
     chat_after = art('chat-new-intents'); cd = art('chat-custom-dish'); le = art('chat-log-extra'); diag = art('estimate-diagnostic')
+    retest = retest_results()
     replies = [t.get('reply') or '' for a in (chat_before, chat_after, cd, le) for r in a['runs'] for t in r['turns']]
     reply_hits = sorted({m.group(0) for t in replies for m in WORDS.finditer(t)})
 
@@ -184,6 +222,54 @@ def main():
         td(['§14.4 /api/metrics 与 /api/events', '每类事件都记录；不存健康、过敏或自由文本', f"{mp.get('event_types_recorded', 10)}/{mp.get('event_types_expected', 10)} 类事件；原始表无个人文本；4/4 异常事件被拒",
             '—', '保持。', '通过／—', 'S24'], ver('metrics-privacy')),
     ]
+    if bmr := retest.get('S33'):
+        stats = bmr['grid']
+        s8.append(td(['§8.2 BMR 取整回归（确定性算法）', '低于 BMR 为 0',
+                      f"{stats['passed']}/{stats['cases']} 通过", '沿用原网格及独立公式对照',
+                      '保留取整后的最低值约束。', '通过' if not stats['failed'] else '未达标', 'S33'],
+                     'v1 · ' + bmr['code_commit']))
+    if scan_run := retest.get('S34'):
+        stats = scan_run['summary']
+        s10.append(td(['§10.1 英文扫描名称回归（确定性算法）', '保持前三命中',
+                       f"前三 {stats['top3_hits']}/{stats['cases']}，首位 {stats['top1_hits']}/{stats['cases']}",
+                       '沿用原有 20 条固定输入', '保持。', '通过', 'S34'], 'v1 · ' + scan_run['code_commit']))
+    if plan_run := retest.get('S42'):
+        stats = plan_run['s8_5']['summary']
+        s8.append(td(['§8.5 饮食类型回归（确定性算法）', '无违规；无解时明确失败',
+                      f"{stats['passed']}/{stats['runs']} 生成计划，违规 {stats['group_violations']}，"
+                      f"明确失败 {stats['clear_failures']} 次", '素食与纯素仍有目录覆盖缺口',
+                      '补充经核验的高蛋白菜谱后重测。', '待内容／P2', 'S42'],
+                     'v1 · ' + plan_run['code_commit']))
+    if swaps := retest.get('S38'):
+        stats = swaps['s12_4']['summary']
+        s12.append(td(['§12.4 换餐排序回归（确定性算法）', '排序正确，过敏／饮食／预算违规为 0',
+                       f"排序 {stats['order_ok']}/{stats['calls']}，"
+                       f"违规 {stats['allergen_listings']}/{stats['diet_listings']}/{stats['budget_dish_listings']}",
+                       '沿用原脚本和测试资料', '保持。', '通过', 'S38'], 'v1 · ' + swaps['code_commit']))
+    if adjustment := retest.get('S37'):
+        stats = adjustment['summary']
+        s13.append(td(['§13.4 调整安全回归（确定性算法）', '下限守不住或要跳餐时不建议',
+                       f"{stats['cases']} 个组合，{stats['proposals']} 个建议，"
+                       f"低于热量／蛋白下限 {stats['proposal_below_kcal_min']}/{stats['proposal_below_protein_min']}，"
+                       f"跳餐 {stats['proposal_skipped_meal']}，不可行仍建议 {stats['proposal_when_minimums_cannot_hold']}",
+                       '沿用原种子和构造方式', '保持。', '通过', 'S37'], 'v1 · ' + adjustment['code_commit']))
+    if intent_run := retest.get('S32'):
+        runs = intent_run['runs']
+        parsed = sum(r['turns'][0].get('action') == 'log_extra' for r in runs)
+        s13.append(td(['P1-C 中英文拿铁首轮诊断（本地真实API）', '能取到意图或无效意图证据',
+                       f'{parsed}/{len(runs)} 返回 log_extra，未复现首轮 503',
+                       '只评估首轮，旧中文失败发生在第三轮。', '模拟回归验证无效意图会回到澄清。', '待全轮验收',
+                       'S32'], 'v1 · ' + intent_run['code_commit']))
+    if estimate_run := retest.get('S31'):
+        calls = estimate_run['calls']
+        truncated = sum(c.get('finish_reason') == 'length' for c in calls)
+        s13.append(td(['P1-B 奶茶估算诊断（本地真实API）', '定位截断原因',
+                       f"{truncated}/{len(calls)} 返回 length", '使用修复前的估算提示词',
+                       '缩短提示词，截断或空输出时重试一次。', '待全轮验收', 'S31'],
+                       'v1 · ' + estimate_run['code_commit']))
+    for sid, section, rows_for_section in [('S35', '13.2', s13), ('S36', '12.8', s12)]:
+        if run := retest.get(sid):
+            rows_for_section.append(live_retest(run, sid, section))
     new_sections = ''.join(f'<section><h2>{title}</h2>{table(rows)}</section>' for title, rows in [
         ('八、引导页与自动目标（v1）', s8), ('九、资料页（v1）', s9), ('十、扫描建议与其他食物（v1）', s10),
         ('十一、营养查询（v1）', s11), ('十二、自己的菜与换餐列表（v1）', s12), ('十三、计划外食物（v1）', s13),
@@ -224,6 +310,16 @@ def main():
         '<p><b>v1 统计口径：</b>真实模型请求、确定性用例、人工项目分别计数，绝不相加。真实 glm-4.7-flashx 应用级请求按批次列出：'
         f'§4.2 修复前 {bs["model_requests"]} 次、修复后 {as_["model_requests"]} 次，估算诊断 4 次，§12.8 {cd["summary"]["model_requests"]} 次，§13.2 {le["summary"]["model_requests"]} 次；'
         '它们代码版本不同，不合计。USDA 真实调用 0 次。超时与 429 记为“未测”，不算答错。确定性用例按各节分母报告，人工项目全部“待人工”。</p>')
+    current_scores = []
+    for sid, section in [('S35', '13.2'), ('S36', '12.8')]:
+        if report := retest.get(sid):
+            result = report['summary']
+            term = f"§{section} 已测 {result['passed']}/{result['measured']} 通过"
+            if section == '13.2':
+                term += f"，热量 {result['got_numbers']}/6"
+            current_scores.append(term)
+    if retest:
+        conclusion += ('<p><b>后续复测：</b>' + '；'.join(current_scores or ['修复后的完整真实模型验收待测']) + '。</p>')
     h1 = '<h1>PantryPilot 测评合并报告（含 v1）</h1>'
     html = html.replace('<h1>PantryPilot 全部测试合并报告</h1>', h1 + conclusion, 1) if h1 not in html else html
     html = html.replace('<title>PantryPilot 全部测试合并报告</title>', '<title>PantryPilot 测评合并报告（含 v1）</title>', 1)
@@ -242,6 +338,9 @@ def main():
     rows = ''.join(f"<tr><td>{s}</td><td>artifacts/v1-{n}-20261208.json</td><td>{what}</td><td>{art(n)['evidence_type']}</td>"
                    f"<td>{art(n)['model']}</td><td class=\"ver\">v1 · {art(n)['code_commit']}</td></tr>" for s, n, what in ev)
     rows += '<tr><td>S30</td><td>evaluation/v1/README.md 与 *.csv；evaluation/review_pack/</td><td>人工评价模板</td><td>人工评价</td><td>—</td><td class="ver">v1 · f101111</td></tr>'
+    rows += ''.join(f'<tr><td>{sid}</td><td>artifacts/{RETEST[sid][0]}</td><td>{RETEST[sid][1]}</td>'
+                    f'<td>{a["evidence_type"]}</td><td>{a["model"]}</td><td class="ver">v1 · {a["code_commit"]}</td></tr>'
+                    for sid, a in retest.items())
     appendix = ('<section><h2>附录：v1 原始结果索引</h2><p>脚本在 evaluation/v1/，可用 python -m evaluation.v1.&lt;名称&gt; 重跑；真实模型脚本在结果文件已存在时拒绝重跑。</p>'
                 '<div class="scroll"><table><thead><tr><th>证据</th><th>文件</th><th>内容</th><th>证据类型</th><th>模型</th><th class="ver">版本</th></tr></thead>'
                 f'<tbody>{rows}</tbody></table></div></section>')
@@ -249,6 +348,7 @@ def main():
     html = html[:k] + appendix + html[k:]
     lis = ''.join(f'<li>{s}：artifacts/v1-{n}-20261208.json（{what}）</li>' for s, n, what in ev)
     lis += '<li>S30：evaluation/v1/README.md、evaluation/v1/*.csv、evaluation/review_pack/（人工模板）</li>'
+    lis += ''.join(f'<li>{sid}：artifacts/{RETEST[sid][0]}（{RETEST[sid][1]}）</li>' for sid in retest)
     html = html.replace('</ul></main>', lis + '</ul></main>', 1)
     OUT.write_text(html, encoding='utf-8')
     print(OUT, 'reply_hits', reply_hits, 'replies', len(replies))

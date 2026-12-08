@@ -127,8 +127,16 @@ with the code commit, catalog hash, UTC times, model and evidence type.
 Browser checks (§8.3–8.4, §9.1–9.2, §10.2, §14.3) were done by hand on a local server with temporary
 databases; they're recorded in `artifacts/v1-browser-20261208.json`.
 
-## Still to run (real model or USDA calls, each batch approved first)
+## Live reruns after the v1 fixes
 
-§4.2 new chat intents, §11.1 nutrition accuracy, §11.3 label photos, §12.8 custom dish in chat, §13.1
-off-plan estimates, §13.2 `log_extra` in chat. §11.1, §12.1 and §13.1 need the reference CSVs above filled
-in first.
+Check each batch with `--dry-run` first. For example:
+
+```bash
+python -m evaluation.v1.chat_live_runs --section=13.2 --request-budget=24 --dry-run
+```
+
+For a live run, get approval for that batch and its request budget. Use the approved
+`--request-budget` and a new `--output` filename. The script pauses between requests, uses temporary
+databases, and disables USDA. The dry-run scores use a mock and are not live acceptance evidence.
+
+§11.1, §12.1 and §13.1 require the reference CSVs above. §11.3 requires label photos.

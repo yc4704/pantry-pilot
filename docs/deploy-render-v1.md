@@ -34,6 +34,14 @@ New in v1: onboarding, My dishes, a ranked change-meal list, custom dishes from 
 USDA nutrition lookup, usage metrics, and a **Demo data / My data** switch (Me → ⚙️ Settings). A new browser
 lands in the demo, which is seeded automatically. "My data" starts empty and asks the setup questions.
 
+| Follow-up release | Changes to verify |
+|---|---|
+| Existing local fixes awaiting deployment | Auto targets for large profiles no longer return 422. A day outside its targets leaves future meal swaps available. The planner avoids disliked foods when alternatives exist and flags any exception. Off-plan chat reads quantities spoken in words and asks at most twice. |
+| New local fixes | Estimate allergen aliases use the nine supported labels. Truncated or empty estimates get one retry. Invalid chat intents ask for clarification. Chinese dish names can match the catalog. Named swaps explain rejected constraints. Point estimates display ranges. Static assets revalidate. Rest targets respect the BMR floor and new manual targets cap at 5,000 kcal. Profile dialogs close on version conflicts. Bag amounts and follow-up wording are handled. |
+
+The local code candidate is `0de4540`. Record the approved `feature/v1` merge commit here before deployment, after
+§13.2 and §12.8 have been checked. Confirm the actual Live commit in Render Events.
+
 ---
 
 ## Steps
@@ -92,6 +100,12 @@ Then, in a phone-sized browser window at `/mobile`, after entering the passcode:
 - [ ] Kitchen → Other food → search "banana" returns a **USDA FoodData Central** result. If it doesn't,
   `FDC_API_KEY` is missing.
 - [ ] Today → "＋ Log something off-plan" → "1 banana" → Check shows a kcal range. Log, then **Undo**.
+- [ ] In Ask Avo, log a bag of chips. Verify that the card shows a calorie range, uses at most two clarification
+  questions, and waits for confirmation before logging. This calls GLM and can also call USDA.
+- [ ] In a temporary demo session, set a dislike and generate a week. Verify the plan avoids that food where
+  alternatives exist and identifies any exception in the draft. This can call GLM.
+- [ ] In Ask Avo, enter “今晚想吃番茄炒蛋”. Verify it offers the matching catalog dish first when it is eligible
+  and the meal is still editable. This calls GLM.
 - [ ] Ask Avo replies. "Avo is busy" means GLM is rate-limited (HTTP 429); wait and retry. This is not a deploy problem.
 - [ ] In demo mode, Me → ⚙️ → **Reset demo data** puts the sample week back.
 
@@ -111,4 +125,4 @@ vars can stay; the old code ignores them.
 | No USDA results; nutrition shows "estimate" | `FDC_API_KEY` is not set or invalid |
 | Chat, scan or "Plan this week" fail with 503 | `ZHIPU_API_KEY` is not set or invalid |
 | Chat says "Avo is busy" | BigModel rate limit (429); not a deploy problem |
-| Old screens still show | The browser cached the old JS; hard-reload, or check that the Live commit is from `feature/v1` |
+| Old screens still show | Check the Live commit and the static asset response. Updated builds serve `Cache-Control: no-cache` on `/static/*`. |

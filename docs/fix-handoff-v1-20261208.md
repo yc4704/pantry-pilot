@@ -26,23 +26,27 @@
 ## 2. 待修清单
 
 ### P1-A 估算因过敏原字段被整条丢弃（最高优先）
+- 状态：已提交本地修复 · `e921619`。历史回复离线重放 4/4 解析通过，§13.2 真实验收待测。
 - 证据：`artifacts/v1-estimate-diagnostic-20261208.json`，4/4 被拒；`v1-chat-new-intents-20261208.json` 中 7 次估算被丢弃。
 - 原因：`app/dishes.py:281` `LineEstimate.allergens: list[Allergen]`，`Allergen` 为严格 Literal（`app/schemas.py:8`）。模型常写 “tea”“sugar”“dairy”“nuts” 等，整条 JSON 校验失败。模型给的热量本身合理（45–65 kcal/100 g，350–500 g）。
 - 修法：给 `allergens` 加 `field_validator(mode='before')`：小写、同义词映射（dairy/cheese/butter/cream→milk，nuts/almond/walnut/cashew→tree_nut，gluten/flour/bread→wheat，shrimp/crab/prawn/lobster→shellfish，soybean/tofu→soy，peanuts→peanut，eggs→egg），无法映射的词丢弃，去重。不要放宽到任意字符串。
 - 验收：新增单元测试，用诊断文件里的 4 条原始回复构造输入，全部解析成功且 allergens 只含九类；`pytest` 全绿；（经同意后）重跑 §13.2 的 6 轮，拿到热量 ≥5/6。
 
 ### P1-B 估算回复截断或为空（model_invalid_output）
+- 状态：已提交本地修复 · `795aaf5`。四次诊断记录到三次 `length`，见 S31。缩短提示并对截断或空输出重试一次，修复后真实验收待测。
 - 证据：`v1-chat-log-extra-20261208.json`（cookies 3 次、latte 1 次），`v1-chat-new-intents-20261208.json` 2 次；每次 34–65 秒。
 - 可能原因：输出 token 上限不够或模型思考占满。先在 `GlmModel` 出错时把 `finish_reason` 与输出长度（不含内容中的个人数据）记到结果文件里确认。
 - 修法候选：提高估算调用的 max_tokens；缩短 schema（只要求 per_100g_range、typical_grams、allergens）；失败重试 1 次。
 - 验收：诊断中能看到 finish_reason；同一批 6 轮里无效输出 ≤1。
 
 ### P1-C ChatIntent 被判无效返回 503
+- 状态：已提交本地修复 · `12dafc3`。两条拿铁首轮均返回 `log_extra`，见 S32。旧中文失败发生在第三轮，完整重跑待测。测试覆盖无法解析的意图安全回到澄清。
 - 证据：`v1-chat-log-extra-20261208.json`，EN/ZH 大杯拿铁 2 次；`app/chat.py:74`。原始回复没有保存，原因未知。
 - 修法：出错时把模型原始输出（截断 2,000 字）写进服务端日志／测评结果（不写进用户可见内容），然后看是哪个字段不合 schema；视情况放宽或加 before-validator。
 - 验收：复现后有原始输出；修复后“a grande latte”“一杯大杯拿铁”两轮不再 503。
 
 ### P1（待定）中文菜名匹配不到中文目录菜
+- 状态：已提交本地修复 · `914db58`、`7023034`。三个中文输入通过本地匹配回归，英文扫描建议前三命中 20/20，§12.8 真实验收待测。
 - 证据：`v1-chat-custom-dish-20261208.json`、`v1-chat-new-intents-20261208.json`：“番茄炒蛋”没匹配“番茄炒蛋饭”，“西兰花炒牛肉”没匹配目录里的牛肉西兰花，3/3。
 - 修法：`close_match` 对中文标题做子串／字符 n-gram 匹配（或用目录里的中文名字段），阈值单测覆盖。
 - 验收：这 3 个中文名都先推荐目录菜；英文 20 个建议用例（`evaluation/v1/scan_suggest.py`）不回退。
@@ -55,10 +59,14 @@
 5. 引导页手动 kcal 上限 6000（`static/mobile/onboarding.js:279,292`），服务端上限 5000。验收：两边一致为 5000。
 6. 素食／纯素高蛋白菜谱不足（§8.5 5 次失败）。属于目录内容，不是代码 bug。
 
+本地进度：1 已修 · `e2dc568`，2 已修 · `a70716e`，3 已修 · `317c2ae`，4 已修 · `66ece9a`，5 已修 · `35ef671`。第 6 项待补充经核验的菜谱，回归仍有 5 个明确失败的场景，饮食违规为 0。
+
 ### P3
 1. 解析器不认 “bag/包” 为容器，出现 “bag bag of potato chips”（`app/extras.py` `CONTAINERS`）。
 2. 资料页 409 冲突后弹窗不关闭。
 3. 用户答 “I don't know” 后，第二个问题与第一个一字不差，建议换说法。
+
+本地进度：1 已修 · `f9376e0`，2 已修 · `8b43adb`（无头 Chrome 与临时数据库验证通过），3 已修 · `3a41dd4`。
 
 ### 需产品决定
 - “可能含过敏原”在 My dishes 里可以取消勾选后保存（煎蛋、虾、花生酱、芝麻酱）。是否允许？若允许，保存前二次确认。
