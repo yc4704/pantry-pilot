@@ -127,6 +127,23 @@ def _matches(recipe, query, catalog):
 GROUPS = ('mine', 'other', 'off')
 
 
+def option_fit(target, assessment, meal_kcal, slot, catalog):
+    """How the day lands after one meal change: fits, or over/under (kcal, protein, or this meal's share)."""
+    day_kcal, day_protein = round(assessment['projected']['kcal'], 1), round(assessment['projected']['protein_g'], 1)
+    over = max(0.0, day_kcal - target.kcal_max)
+    under = max(0.0, target.kcal_min - day_kcal)
+    short = max(0.0, target.protein_min - day_protein)
+    low, high = (.15, .40) if slot == 'breakfast' else (.25, .50)
+    share = None
+    if 'meal_quality_policy' in catalog:
+        share = 'low' if meal_kcal < target.kcal_min * low - 1e-6 else 'high' if meal_kcal > target.kcal_max * high + 1e-6 else None
+    status = 'over' if over > 1e-6 else 'under' if under > 1e-6 or short > 1e-6 else \
+        ('over' if share == 'high' else 'under' if share == 'low' else 'fits')
+    return {'day_kcal': day_kcal, 'day_protein_g': day_protein, 'status': status,
+            'over_kcal': round(over) if over > 1e-6 else None, 'under_kcal': round(under) if under > 1e-6 else None,
+            'protein_short': round(short) if short > 1e-6 else None, 'meal_share': share}
+
+
 def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_id=None):
     """Every eligible dish for one meal, each at its best serving size, grouped and ranked (stage 5d).
 
@@ -139,8 +156,6 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
     pantry = {p['ingredient_id']: p['quantity'] for p in (settings or {}).get('pantry', [])}
     prices = (settings or {}).get('prices') or {}
     dislikes = dislike_matches(profile, catalog)
-    low, high = (.15, .40) if old.meal == 'breakfast' else (.25, .50)
-    share_min, share_max = target.kcal_min * low, target.kcal_max * high
     out = []
     for recipe in retrieve(profile, catalog):
         if old.meal not in recipe['meal_types'] or recipe['id'] == old.recipe_id or (recipe_id and recipe['id'] != recipe_id):
@@ -153,23 +168,14 @@ def ranked_options(ctx, catalog, settings=None, query=None, filter=None, recipe_
         if any(not (v.get('day') == old.day and v['code'] in ACCEPTABLE) for v in assessment['violations']):
             continue
         meal = _meal_nutrition(recipe, servings)
-        day_kcal, day_protein = round(assessment['projected']['kcal'], 1), round(assessment['projected']['protein_g'], 1)
-        over = max(0.0, day_kcal - target.kcal_max)
-        under = max(0.0, target.kcal_min - day_kcal)
-        short = max(0.0, target.protein_min - day_protein)
-        share = 'low' if meal['kcal'] < share_min - 1e-6 else 'high' if meal['kcal'] > share_max + 1e-6 else None
-        if 'meal_quality_policy' not in catalog:
-            share = None
-        status = 'over' if over > 1e-6 else 'under' if under > 1e-6 or short > 1e-6 else \
-            ('over' if share == 'high' else 'under' if share == 'low' else 'fits')
+        fit = option_fit(target, assessment, meal['kcal'], old.meal, catalog)
+        status = fit['status']
         coverage, cost = _coverage(recipe, servings, catalog, pantry, prices)
         disliked = disliked_in(recipe, profile, catalog, dislikes)
         source = recipe.get('source', 'catalog')
         group = 'off' if status != 'fits' or disliked else 'mine' if source == 'user' else 'other'
         out.append({'recipe_id': recipe['id'], 'title': recipe['title'], 'source': 'user' if source == 'user' else 'catalog',
-                    'servings': servings, **meal, 'day_kcal': day_kcal, 'day_protein_g': day_protein, 'status': status,
-                    'over_kcal': round(over) if over > 1e-6 else None, 'under_kcal': round(under) if under > 1e-6 else None,
-                    'protein_short': round(short) if short > 1e-6 else None, 'meal_share': share, 'disliked': disliked,
+                    'servings': servings, **meal, **fit, 'disliked': disliked,
                     'minutes': recipe.get('minutes'), 'pantry_coverage': coverage, 'estimated_purchase_cost': cost,
                     'has_estimate': bool(recipe.get('has_estimate')), 'prioritized': bool(recipe.get('prioritized')),
                     'group': group, 'recommended': False, '_meals': meals, '_assessment': assessment, '_recipe': recipe})
@@ -217,7 +223,7 @@ def replacement_options(store, catalog, payload, limit=None):
         'options': [_public(o) for o in options]}
 
 
-def _reason(option, meal):
+def off_target_reason(option, meal):
     if option['over_kcal']:
         return f"{option['over_kcal']} kcal over"
     if option['under_kcal']:
@@ -247,7 +253,7 @@ def replacement(store, catalog, payload, persist=True):
     if found:
         best = chosen['_meals']
         if chosen['status'] != 'fits':
-            off_target_days[str(ctx['old'].day)] = {'date': payload.date, 'meal': payload.meal, 'reason': _reason(chosen, payload.meal),
+            off_target_days[str(ctx['old'].day)] = {'date': payload.date, 'meal': payload.meal, 'reason': off_target_reason(chosen, payload.meal),
                                                      'meals': day_signature(best, ctx['old'].day)}
         checked = ctx['verify'](best, off_target_days)
     else:

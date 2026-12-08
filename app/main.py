@@ -22,7 +22,8 @@ from .suggest import suggest
 from .nutrition_lookup import NutritionLookup
 from .targets import compute_targets, suggested, apply_auto
 from .schemas import ReplaceMealInput, ReplaceOptionsInput
-from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput
+from .schemas import ChatInput, ChatActionInput, DishPreviewInput, DishSave, DishDraftInput, CustomDishInput, CustomMealInput
+from .custom_meal import draft_lines, custom_meal
 from .dishes import now as dish_now, preview as preview_dish, build_record, changes_planning, catalog_view, reviewed_nutrition, USER_PREFIX
 from .chat import respond, quick_action
 from .replacements import replacement, replacement_options
@@ -282,16 +283,25 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
         def validate(proposal, logs):
             if proposal.get('kind') == 'day_adjust':
                 daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'], writing=True)
-            if proposal.get('kind') == 'meal_replace':
+            if proposal.get('kind') in ('meal_replace', 'custom_meal'):
                 if not proposal['replacement_found']:
                     raise ValueError('No verified replacement was found. Request a different meal or recipe.')
                 date, _, _ = daily_context(proposal['adjustment_date'], proposal['adjustment_timezone'])
                 from .calendar import local_today
                 if date < local_today(proposal['adjustment_timezone']):
                     raise Conflict('This replacement is now in the past. Request a fresh proposal.')
+            if proposal.get('custom_record'):
+                # The chat dish is not stored yet: check the plan with it, then save both together.
+                return assess_saved(proposal, catalog_view(catalog, store.user_recipes(include_archived=True) + [proposal['custom_record']]), logs)
             return assess_saved(proposal, cat(), logs)
         # Validate inside the same write transaction as version checks and saving.
-        return store.approve(key, validate)
+        saved = store.approve(key, validate, save_dish=payload.save_dish)
+        if saved.get('draft_id'):
+            try:
+                store.delete_dish_draft(saved['draft_id'])
+            except KeyError:
+                pass
+        return saved
 
     @app.get('/api/plans/latest')
     def latest():
@@ -366,8 +376,50 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None):
 
     @app.get('/api/user-recipes')
     def list_dishes():
+        # Chat drafts (5c) are one-off and live in the chat card, not in My dishes.
         return {'dishes': [dish_view(r) for r in store.user_recipes()],
-                'drafts': [draft_view(d) for d in store.dish_drafts()]}
+                'drafts': [draft_view(d) for d in store.dish_drafts() if d.get('origin') != 'chat']}
+
+    # ---------- Custom dish via chat (stage 5c) ----------
+    CHAT_DRAFTS_KEPT = 3
+
+    def estimate_chat_draft(key):
+        draft = store.dish_draft(key)
+        try:
+            if not model.ready():
+                raise ValueError('Avo is unavailable right now, so it can\'t work out this dish. Fill it in yourself instead.')
+            lines, servings, minutes = draft_lines(model, draft['name'], draft['chat'].get('details'), draft['chat']['meal'])
+            store.update_dish_draft(key, {'lines': [l.model_dump(exclude_none=True) for l in lines], 'servings': servings, 'minutes': minutes})
+            result = run_preview(DishPreviewInput(servings=servings, lines=lines))
+            store.update_dish_draft(key, {'status': 'ready', 'preview': result, 'error': None, 'finished_at': dish_now()})
+        except Exception as exc:  # a failed draft can be retried or filled in by hand; nothing is planned
+            event('custom_dish_failed', error=type(exc).__name__)
+            message = str(exc)[:200] if isinstance(exc, (ValueError, ModelError)) else 'Avo couldn\'t finish this dish.'
+            if getattr(exc, 'code', None) in ('model_rate_limited', 'model_timeout'):
+                message = 'Avo is busy right now. Try again in a minute, or fill it in yourself.'
+            store.update_dish_draft(key, {'status': 'failed', 'error': message, 'finished_at': dish_now()})
+
+    @app.post('/api/custom-dishes')
+    def create_custom_dish(payload: CustomDishInput, background: BackgroundTasks):
+        day, _, _ = daily_context(payload.date, payload.timezone)
+        from .calendar import local_today, zone_name
+        if day < local_today(zone_name(payload.timezone)):
+            raise Conflict('Past meals are read-only.')
+        old = [d for d in store.dish_drafts() if d.get('origin') == 'chat']
+        for d in old[:max(0, len(old) - (CHAT_DRAFTS_KEPT - 1))]:
+            store.delete_dish_draft(d['id'])
+        stamp = dish_now()
+        record = {'id': uuid.uuid4().hex[:12], 'origin': 'chat', 'name': payload.dish_name.strip(), 'servings': 1,
+                  'meal_types': [payload.meal], 'minutes': None, 'steps': '', 'emoji': None, 'prioritized': False,
+                  'lines': [], 'edit_of': None, 'chat': {'date': payload.date, 'meal': payload.meal, 'details': payload.details},
+                  'status': 'estimating', 'preview': None, 'error': None, 'created_at': stamp, 'started_at': stamp}
+        store.put_dish_draft(record)
+        background.add_task(estimate_chat_draft, record['id'])
+        return record
+
+    @app.post('/api/proposals/custom-meal')
+    def propose_custom_meal(payload: CustomMealInput):
+        return custom_meal(store, catalog, draft_view(store.dish_draft(payload.draft_id)), payload)
 
     @app.get('/api/user-recipes/{key}')
     def get_dish(key: str):

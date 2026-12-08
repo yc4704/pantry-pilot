@@ -683,3 +683,16 @@ a.me-add { text-decoration: none; color: var(--ink); }
 .pill.anyway { color: var(--coral); border-color: var(--coral); box-shadow: 0 3px 0 var(--coral); }
 .wmeal { display: flex; justify-content: space-between; gap: 8px; color: inherit; text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .wmeal span { color: var(--green); font-weight: 900; }
+
+/* ---------- Custom dish card in chat (5c) ---------- */
+.ccard { margin-top: 8px; }
+.ccard.est { background: linear-gradient(90deg, #fff 0%, var(--mint-2) 50%, #fff 100%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+.clines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.clines li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.clines li > span:last-child { white-space: nowrap; font-weight: 700; }
+.csave { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; font-weight: 700; }
+.csave input { width: 18px; height: 18px; accent-color: var(--green); }
+@keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.ccard .cstat { white-space: nowrap; flex: none; }
+.cacts .pill:first-child { flex: none; }
+.cacts .pill:last-child { flex: 1; }

@@ -219,6 +219,7 @@ class ExtractedPreferences(StrictModel):
 
 class Approval(StrictModel):
     confirm: Literal[True]
+    save_dish: bool = False   # custom_meal only: also keep the dish in My dishes
 
 
 # Share of the planned meal actually eaten. Above 1 records eating more than planned: the log is the
@@ -328,10 +329,13 @@ class ChatActionInput(StrictModel):
 
 
 class ChatIntent(StrictModel):
-    action: Literal['summary', 'replace', 'clarify']
+    action: Literal['summary', 'replace', 'clarify', 'custom_dish']
     date: str | None
     meal: Literal['breakfast', 'lunch', 'dinner'] | None
     recipe_id: str | None = Field(max_length=120)
+    # custom_dish (5c): a dish the user wants to eat that isn't a plain catalog swap.
+    dish_name: str | None = Field(default=None, max_length=80)
+    details: str | None = Field(default=None, max_length=300)
 
     @field_validator('date')
     @classmethod
@@ -423,3 +427,36 @@ class DishDraftInput(StrictModel):
     lines: list[DishLineIn] = Field(min_length=1, max_length=40)
     edit_of: str | None = Field(default=None, max_length=40)              # a saved dish being changed
     replaces: str | None = Field(default=None, max_length=40)             # an older draft this one supersedes
+
+
+# ---------- Custom dish via chat (v1 stage 5c) ----------
+class CustomDishInput(StrictModel):
+    """Ask Avo to draft and estimate a dish named in chat; runs in the background as a hidden draft."""
+    dish_name: str = Field(min_length=1, max_length=80)
+    details: str | None = Field(default=None, max_length=300)
+    date: str
+    meal: MealSlot
+    timezone: str | None = Field(default=None, max_length=100)
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value
+
+
+class CustomMealInput(StrictModel):
+    """Put a ready chat draft into one meal of the saved plan, as a proposal the user confirms."""
+    draft_id: str = Field(min_length=1, max_length=40)
+    date: str
+    meal: MealSlot
+    plan_version: int = Field(ge=1, strict=True)
+    timezone: str | None = Field(default=None, max_length=100)
+    week_start: str | None = None
+    accept_off_target: bool = False
+
+    @field_validator('date')
+    @classmethod
+    def valid_date(cls, value):
+        parse_date(value)
+        return value

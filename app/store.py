@@ -134,7 +134,7 @@ class Store:
             plan = {**json.loads(row['payload']), 'version': row['version'], 'id': row['proposal_id']}
             return plan, self._week_logs(db, plan['week_start']) if plan.get('week_start') else []
 
-    def approve(self, key, validate=None):
+    def approve(self, key, validate=None, save_dish=False):
         with closing(self.connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
             previous = db.execute('SELECT * FROM plans WHERE proposal_id=?', (key,)).fetchone()
@@ -144,7 +144,7 @@ class Store:
             if row is None:
                 raise KeyError(key)
             payload = json.loads(row['payload'])
-            if payload.get('kind') in ('day_adjust', 'meal_replace'):
+            if payload.get('kind') in ('day_adjust', 'meal_replace', 'custom_meal'):
                 revision = db.execute('SELECT revision FROM activity_state WHERE id=1').fetchone()[0]
                 current = self._week_plan(db, payload['week_start'])
                 if revision != payload['activity_revision'] or current is None or current['version'] != payload['source_plan_version']:
@@ -163,6 +163,12 @@ class Store:
             version = db.execute('SELECT COALESCE(MAX(version),0) FROM plans').fetchone()[0]
             if version != row['base_version']:
                 raise Conflict('Another plan was approved. Review a new proposal before replacing it.')
+            if payload.get('custom_record'):
+                # Chat dish (5c): saved with the plan. One-off dishes stay hidden from My dishes and planning.
+                record = {**payload['custom_record'], 'archived': not save_dish, 'one_off': not save_dish, 'prioritized': False}
+                payload['custom_record'] = record
+                db.execute('INSERT INTO user_recipes VALUES (?,?,?) ON CONFLICT(id) DO NOTHING',
+                           (record['id'], json.dumps(record, allow_nan=False), record['created_at']))
             result = db.execute('INSERT INTO plans(proposal_id,payload) VALUES (?,?)', (key, json.dumps(payload, allow_nan=False)))
             return {**payload, 'version': result.lastrowid, 'id': key}
 

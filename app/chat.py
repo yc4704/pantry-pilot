@@ -8,6 +8,8 @@ from .daily import today_view
 from .model import parse_model_json, ModelError
 from .schemas import ChatInput, ChatIntent, ReplaceMealInput
 from .replacements import replacement
+from .custom_meal import close_match
+from .schemas import Profile
 from .store import Conflict
 
 
@@ -40,10 +42,15 @@ def respond(store, catalog, model, payload, *, intent=None):
     view = today_view(store, catalog, date, zone)
     history = (previous or {}).get('messages', [])[-8:]
     if intent is None:
-        recipes = [{'id': r['id'], 'title': r['title']} for r in catalog['recipes']]
+        recipes = [{'id': r['id'], 'title': r['title']} for r in catalog['recipes'] if not r.get('archived')]
         messages = [{'role': 'system', 'content':
             'Interpret the latest user message in this meal-planning conversation. Return a structured intent only. '
-            'Supported actions: summary of a dated meal plan; replace ONE meal in an existing approved plan; clarify. '
+            'Supported actions: summary of a dated meal plan; replace ONE meal in an existing approved plan; '
+            'custom_dish when the user wants to eat a particular dish (by name, e.g. "I want tomato egg stir-fry tonight") '
+            'that may not be in the catalog; clarify. '
+            'For custom_dish set dish_name to the dish as the user named it, details to any amounts or notes they gave '
+            '(else null), the meal slot if stated (tonight = dinner), and recipe_id to a catalog ID only if one is clearly '
+            'the same dish, else null. '
             'Never approve, invent recipes, change targets, or claim a plan was saved. For unsupported requests use clarify. '
             'Resolve today/tomorrow/yesterday against the actual today field, not the selected context date. '
             'For a follow-up without a date use the selected context_date. '
@@ -64,6 +71,7 @@ def respond(store, catalog, model, payload, *, intent=None):
     date = intent.date or date
     view = today_view(store, catalog, date, zone)
     proposal = None
+    custom = None
     action = intent.action
     if action == 'replace' and view['plan_version'] is None:
         action, text = 'clarify', 'There is no approved plan for this date. Generate and confirm a weekly plan first.'
@@ -74,6 +82,8 @@ def respond(store, catalog, model, payload, *, intent=None):
                                recipe_id=intent.recipe_id, plan_version=view['plan_version']), persist=False)
         text = ('A verified replacement is ready for your review. It has not been saved.' if proposal['replacement_found'] else
                 'No verified replacement was found in the bounded catalog search. Your saved plan is unchanged.')
+    elif action == 'custom_dish':
+        action, text, custom = custom_reply(store, catalog, view, intent, date, today)
     elif action == 'summary':
         text = 'Here is the saved plan and recorded intake for ' + date + '.' if view['plan_version'] else 'No approved plan exists for this date.'
     else:
@@ -84,5 +94,32 @@ def respond(store, catalog, model, payload, *, intent=None):
     saved = store.save_conversation(payload.conversation_id or uuid.uuid4().hex, payload.version, state, token, proposal)
     proposal = saved.pop('proposal', None)
     return {**saved, 'action': action, 'text': text, 'context': view, 'proposal': proposal,
-            'requires_confirmation': proposal is not None, 'model': model.name if model else None,
+            'requires_confirmation': proposal is not None, 'custom': custom, 'model': model.name if model else None,
             'execution': 'model' if model else 'direct'}
+
+
+def custom_reply(store, catalog, view, intent, date, today):
+    """custom_dish: check the slot, then offer a close existing dish or hand the name to the background draft."""
+    name = (intent.dish_name or '').strip()
+    if not name:
+        return 'clarify', 'Which dish would you like? Tell me its name, and any amounts you know.', None
+    if view['plan_version'] is None:
+        return 'clarify', 'There is no saved plan for this date yet. Plan the week first, then add your dish.', None
+    if date < today:
+        return 'clarify', 'Past meals are read-only. Which meal today or later should it go in?', None
+    if intent.meal is None:
+        return 'clarify', f'Which meal should {name} go in: breakfast, lunch or dinner?', None
+    slot = next((m for m in view['meals'] if m['meal'] == intent.meal), None)
+    if slot is None:
+        return 'clarify', f'There is no {intent.meal} in the saved plan for {date}.', None
+    if slot.get('log'):
+        return 'clarify', f'{intent.meal.capitalize()} on {date} is already logged. Pick another meal.', None
+    profile = Profile(**store.settings()['profile'])
+    match = close_match(name, catalog, profile, intent.meal, intent.recipe_id, exclude=slot['recipe_id'])
+    custom = {'dish_name': name, 'details': intent.details, 'date': date, 'meal': intent.meal,
+              'plan_version': view['plan_version'], 'match': match}
+    if match:
+        text = f"We have {match['title']}" + (' in your dishes' if match['source'] == 'user' else '') + ' — use that?'
+    else:
+        text = f'Avo is working out {name}: its lines and numbers. Nothing is saved until you confirm.'
+    return 'custom_dish', text, custom

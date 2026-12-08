@@ -157,9 +157,9 @@ function proposalBody(p) {
   </div>`;
 }
 
-async function approveProposal(p) {
+async function approveProposal(p, extra = {}) {
   try {
-    await api.approve(p.id);
+    await api.approve(p.id, extra);
     return true;
   } catch (e) {
     if (e.conflict) toast('Your plan or logs changed since this was suggested. Refreshing — please try again.', { error: true, ms: 6000 });
@@ -501,11 +501,12 @@ async function renderMeal(arg) {
 
 // Change meal (stage 5d, PNG 12/13): every eligible dish, ranked into three groups, with a live day footer.
 // t is the day view (today or a future day), m the planned meal. Nothing is saved until Confirm / Save anyway.
-async function openSwapSheet(t, m) {
+// preset {query, pick}: open already searched and selected (chat's "Use that", 5c).
+async function openSwapSheet(t, m, preset = {}) {
   const slot = m.meal;
   const isToday = t.editable;
   const dayLabel = isToday ? 'Today' : DAY_LONG[t.day - 1];
-  let query = '', filter = null, res = null, picked = null, seq = 0, timer = null;
+  let query = preset.query || '', filter = null, res = null, picked = preset.pick || null, seq = 0, timer = null;
   let open = null;
   const more = { mine: false, other: false, off: false };
   const load = async () => {
@@ -540,7 +541,7 @@ async function openSwapSheet(t, m) {
 
   openSheet(`<div class="cwrap">
       <div class="ctop"><div class="row-between"><h2>Change ${esc(isToday ? slot : `${DAY_LONG[t.day - 1]} ${slot}`)}</h2><button class="ghost" type="button" id="change-cancel">Cancel</button></div>
-        <label class="csearch"><span aria-hidden="true">🔍</span><input id="change-q" type="search" placeholder="Search dishes or ingredients" maxlength="80" autocomplete="off"></label>
+        <label class="csearch"><span aria-hidden="true">🔍</span><input id="change-q" type="search" placeholder="Search dishes or ingredients" maxlength="80" autocomplete="off" value="${esc(query)}"></label>
         <div class="cfilters">${FILTERS.map(([v, l]) => `<button type="button" class="cfilter" data-filter="${v ?? ''}" aria-pressed="${v === filter}">${esc(l)}</button>`).join('')}</div>
         <p class="small muted" style="margin:6px 0 0">Now: ${esc(cleanTitle(res.current.title))} · ${num(res.current.kcal)} kcal · ${num(res.current.protein_g)} g protein</p></div>
       <div class="clist" id="clist"></div>
@@ -1056,7 +1057,7 @@ async function openAddManual() {
 setOtherFoodDeps({ openSheet, closeSheet, toast, toastError, changePantry, route: () => route(), prepareImage });
 async function refreshCatalog() { state.catalog = null; state.recipes = {}; await ensureCatalog(); }
 const pageCtx = () => ({ toast, toastError, catalog: async () => { await ensureCatalog(); return state; }, refreshCatalog,
-  ingredients: () => state.ingredients });
+  ingredients: () => state.ingredients, takePrefill: () => { const p = state.dishPrefill; state.dishPrefill = null; return p; } });
 const renderMe = () => renderProfile(pageCtx());
 const renderDish = async arg => { await ensureCatalog(); return renderDishPage(arg, pageCtx()); };
 
@@ -1268,11 +1269,12 @@ function drawChat(scroll = true) {
   const box = document.getElementById('chat');
   if (!box) return;
   const c = state.chat;
-  const intro = `<div class="msg">${avoAvatar(32)}<div class="text">Hi! I can show what's on your menu or swap one meal for a verified alternative. Every swap is re-checked against your targets, and nothing is saved until you confirm.</div></div>`;
+  const intro = `<div class="msg">${avoAvatar(32)}<div class="text">Hi! I can show what's on your menu, swap one meal for a verified alternative, or work out a dish you feel like — try “tomato egg stir-fry tonight”. Every change is re-checked against your targets, and nothing is saved until you confirm.</div></div>`;
   box.innerHTML = intro + c.messages.map((m, i) => {
     if (m.who === 'me') return m.image ? `<div class="msg me"><img class="photo" src="${m.image}" alt="Your photo"></div>` : `<div class="msg me"><div class="text">${esc(m.text)}</div></div>`;
     return `<div class="msg${m.error ? ' err' : ''}">${avoAvatar(32)}<div style="min-width:0;flex:1"><div class="text">${esc(m.text)}</div>
       ${m.scan ? scanCard(m, i) : ''}
+      ${m.custom ? customCard(m.custom, i) : ''}
       ${m.summary ? summaryCard(m.summary) : ''}${m.proposal ? `<div style="margin-top:8px">${proposalBody(m.proposal)}
         ${m.proposal.assessment?.passed && m.proposal.replacement_found !== false && !m.done ? `<div class="actions"><button class="pill" type="button" data-skip="${i}">Not now</button><button class="pill primary" type="button" data-approve="${i}">Confirm &amp; save</button></div>` : ''}
         ${m.done ? `<p class="small muted" style="margin:6px 0 0">${esc(m.done)}</p>` : ''}</div>` : ''}</div></div>`;
@@ -1295,7 +1297,123 @@ function drawChat(scroll = true) {
     if (ok && !document.querySelector('.ctx-chip')) drawChat(); else renderAvo();
   });
   box.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => { c.messages[+b.dataset.skip].done = 'Kept your current menu.'; drawChat(); });
+  bindCustomCards(box);
   if (scroll) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+// ---------- Custom dish via chat (5c) ----------
+// Stages: offer (a close dish exists) → estimating (hidden background draft) → ready (custom_meal proposal) → done;
+// or failed / blocked with a way out. Cards are client-side; the draft and proposal live on the server.
+const SOURCE_LABEL = { catalog: 'Catalog', usda: 'USDA', estimate: '≈ Avo', manual: 'Typed' };
+const SOURCE_CLASS = { catalog: 'cat', usda: 'usda', estimate: 'est', manual: 'you', none: 'none' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const customDay = cm => (cm.date === (state.today?.date || isoDate(new Date())) ? 'Today' : DAY_LONG[(parseDate(cm.date).getDay() + 6) % 7]);
+const customWhere = cm => (customDay(cm) === 'Today' ? `today's ${cm.meal}` : `${customDay(cm)} ${cm.meal}`);
+
+async function runCustom(cm) {
+  Object.assign(cm, { stage: 'estimating', error: null, proposal: null, done: null });
+  drawChat(false);
+  try {
+    const draft = await api.createCustomDish({ dish_name: cm.dish_name, details: cm.details, date: cm.date, meal: cm.meal });
+    cm.draftId = draft.id;
+    for (let n = 0; n < 160; n++) {  // the server marks a stuck draft failed after 7 minutes
+      await sleep(3000);
+      const d = await api.dishDraft(cm.draftId);
+      if (d.status === 'failed') { Object.assign(cm, { stage: 'failed', error: d.error }); break; }
+      if (d.status === 'ready') { await proposeCustom(cm, false); break; }
+    }
+  } catch (e) { Object.assign(cm, { stage: 'failed', error: e.message || 'Avo couldn\'t finish this dish.' }); }
+  drawChat(false);
+}
+
+async function proposeCustom(cm, accept) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      cm.proposal = await api.customMeal({ draft_id: cm.draftId, date: cm.date, meal: cm.meal, plan_version: cm.plan_version, accept_off_target: accept });
+      cm.stage = cm.proposal.blocked ? 'blocked' : 'ready';
+      cm.error = cm.proposal.blocked ? cm.proposal.search?.reason : null;
+      return;
+    } catch (e) {
+      if (e.conflict && attempt === 0) { cm.plan_version = (await api.today(cm.date)).plan_version; continue; }
+      Object.assign(cm, { stage: 'blocked', error: e.message, proposal: null });
+      return;
+    }
+  }
+}
+
+function customCard(cm, i) {
+  const name = esc(cm.dish_name);
+  if (cm.stage === 'offer') return `<div class="proposal ccard"><div class="actions" style="margin-top:0">
+      <button class="pill" type="button" data-cmine="${i}">No, make mine</button>
+      <button class="pill primary" type="button" data-cuse="${i}">Use that</button></div></div>`;
+  if (cm.stage === 'estimating') return `<div class="proposal ccard est"><p style="margin:0">⏳ <b>${name}</b></p>
+      <p class="small muted" style="margin:6px 0 0">Avo is drafting the lines and adding up the numbers. This can take a minute.</p></div>`;
+  const editLink = cm.draftId && (cm.stage === 'ready' || cm.stage === 'blocked') ? `<a class="small" href="#/dish/d-${esc(cm.draftId)}">Edit lines</a>` : '';
+  if (cm.stage === 'failed' || cm.stage === 'blocked') return `<div class="proposal ccard"><p class="small" style="margin:0;color:var(--coral)">${esc(cm.error || 'Avo couldn\'t finish this dish.')}</p>
+      <div class="actions">${cm.stage === 'failed' ? `<button class="pill" type="button" data-cretry="${i}">Try again</button>` : editLink}
+        <button class="pill" type="button" data-cself="${i}">Fill it in myself</button></div></div>`;
+  if (cm.stage === 'done') return `<p class="small muted" style="margin:6px 0 0">${esc(cm.done)}</p>`;
+  const p = cm.proposal, rec = p.custom_record, n = rec.nutrition_per_serving, f = p.fit, t = p.day_target;
+  const kcal = rec.kcal_range_per_serving ? `≈ ${num(rec.kcal_range_per_serving[0])}–${num(rec.kcal_range_per_serving[1])}` : num(n.kcal);
+  const chip = f.status === 'fits' ? '<span class="cstat ok">✓ In range</span>'
+    : f.over_kcal ? `<span class="cstat over">▲ ${num(f.over_kcal)} over</span>`
+    : f.under_kcal ? `<span class="cstat under">▼ ${num(f.under_kcal)} under</span>`
+    : f.protein_short ? `<span class="cstat under">Protein short ${num(f.protein_short)} g</span>`
+    : `<span class="cstat ${f.meal_share === 'high' ? 'over' : 'under'}">${f.meal_share === 'high' ? 'Large' : 'Small'} for ${esc(cm.meal)}</span>`;
+  const reason = f.over_kcal ? `${num(f.over_kcal)} kcal over` : f.under_kcal ? `${num(f.under_kcal)} kcal under`
+    : f.protein_short ? `protein short ${num(f.protein_short)} g` : f.meal_share === 'high' ? 'large portion' : 'small portion';
+  const ok = p.replacement_found && p.assessment?.passed;
+  const where = customWhere(cm);
+  return `<div class="proposal ccard">
+    <div class="row-between"><b style="font-size:16px">🍳 ${name}</b><span class="small muted">per serving</span></div>
+    <p class="small" style="margin:2px 0 8px"><b>${kcal} kcal</b> · ${num(n.protein_g)} g protein · ${num(n.carbs_g)} g carbs · ${num(n.fat_g)} g fat</p>
+    <ul class="clines">${rec.lines.map(l => `<li><span>${esc(l.name)} <span class="muted">${l.quantity ? `${num(l.quantity, 2)} ${esc(l.unit || '')}` : ''}${l.grams && l.unit !== 'g' ? ` · ${num(l.grams)} g` : ''}</span></span>
+      <span><span class="src ${SOURCE_CLASS[l.source] || 'none'}">${SOURCE_LABEL[l.source] || l.source}</span> ${num(l.nutrition?.kcal)} kcal</span></li>`).join('')}</ul>
+    <div class="row-between" style="margin-top:8px"><span class="small">${customDay(cm)} after it: <b>${num(f.day_kcal)}</b> kcal · target ${num(t.kcal_min)}–${num(t.kcal_max)}</span>${chip}</div>
+    <label class="csave"><input type="checkbox" data-csave="${i}" ${cm.save ? 'checked' : ''}> Also save to My dishes</label>
+    <div class="actions cacts"><button class="pill" type="button" data-cskip="${i}">Not now</button>
+      ${ok ? `<button class="pill primary" type="button" data-cput="${i}">Put in ${esc(where)}</button>`
+        : `<button class="pill anyway" type="button" data-canyway="${i}">Put in anyway · ${esc(reason)}</button>`}</div>
+    <p class="small muted" style="margin:6px 0 0">${editLink ? `${editLink} · ` : ''}Nothing is saved until you confirm.</p></div>`;
+}
+
+function bindCustomCards(box) {
+  const c = state.chat;
+  const at = el => c.messages[+Object.values(el.dataset)[0]].custom;
+  box.querySelectorAll('[data-cmine],[data-cretry]').forEach(b => b.onclick = () => runCustom(at(b)));
+  box.querySelectorAll('[data-cuse]').forEach(b => b.onclick = async () => {
+    const cm = at(b);
+    try {
+      const t = await api.today(cm.date);
+      const meal = t.meals.find(x => x.meal === cm.meal);
+      if (!meal) throw new ApiError(409, 'That meal is no longer in your plan.');
+      await ensureCatalog();
+      openSwapSheet(t, meal, { query: cleanTitle(cm.match.title), pick: cm.match.recipe_id });
+    } catch (e) { toastError(e); }
+  });
+  box.querySelectorAll('[data-cself]').forEach(b => b.onclick = () => {
+    const cm = at(b);
+    state.dishPrefill = { name: cm.dish_name, meal: cm.meal };
+    location.hash = '#/dish/new';
+  });
+  box.querySelectorAll('[data-csave]').forEach(b => b.onchange = () => { at(b).save = b.checked; });
+  box.querySelectorAll('[data-cskip]').forEach(b => b.onclick = () => { Object.assign(at(b), { stage: 'done', done: 'Kept your current menu.' }); drawChat(false); });
+  const put = async (b, accept) => {
+    const cm = at(b);
+    b.disabled = true; b.textContent = 'Saving…';
+    if (accept) await proposeCustom(cm, true);
+    const p = cm.proposal;
+    if (!p || !p.replacement_found || !p.assessment?.passed) { drawChat(false); return; }
+    const ok = await approveProposal(p, { save_dish: cm.save });
+    if (ok) {
+      await refreshCatalog();
+      state.today = null;
+      Object.assign(cm, { stage: 'done', done: `Saved. ${cap(customWhere(cm))} is now ${cm.dish_name}${accept ? ' · off target by your choice' : ''}${cm.save ? ' · also in My dishes' : ''}.` });
+    } else await proposeCustom(cm, accept);
+    drawChat(false);
+  };
+  box.querySelectorAll('[data-cput]').forEach(b => b.onclick = () => put(b, false));
+  box.querySelectorAll('[data-canyway]').forEach(b => b.onclick = () => put(b, true));
 }
 
 function summaryCard(ctx) {
@@ -1326,7 +1444,9 @@ async function sendChat(text, retryPayload = null, action = null) {
     // A swap started from a meal page names that meal and date, so Avo changes the right slot.
     const r = await (action ? api.chatAction(payload) : api.chat(payload));
     c.id = r.conversation_id; c.version = r.version; storeChatId(r.conversation_id);
-    c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null });
+    const custom = r.action === 'custom_dish' && r.custom ? { ...r.custom, stage: r.custom.match ? 'offer' : 'estimating', save: false } : null;
+    c.messages.push({ who: 'avo', text: r.text, proposal: r.proposal, summary: r.action === 'summary' ? r.context : null, custom });
+    if (custom && custom.stage === 'estimating') runCustom(custom);
   } catch (e) {
     c.failed = true;
     let msg = e instanceof ApiError ? e.message : 'Something went wrong.';

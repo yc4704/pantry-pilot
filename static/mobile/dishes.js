@@ -121,6 +121,9 @@ export async function renderDish(arg, context) {
   result = null;
   if (arg && arg.startsWith('d-')) return openDraft(arg.slice(2));
   d = arg && arg !== 'new' ? dishToForm(await api.dish(arg)) : emptyDish();
+  // "Fill it in myself" from a chat dish Avo couldn't work out: start from its name and meal.
+  const pre = arg === 'new' ? context.takePrefill?.() : null;
+  if (pre) Object.assign(d, { name: pre.name, meal_types: [pre.meal], servings: 1 });
   drawForm();
 }
 
