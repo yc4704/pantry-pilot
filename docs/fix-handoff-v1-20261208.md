@@ -1,20 +1,27 @@
-# PantryPilot v1 待修问题交接（2026-12-08）
+# PantryPilot v1 完整接手文档（2026-12-08）
 
-给接手的开发者或 AI 代理（例如 Antigravity）。先读完“规则”再动代码。
+给接手的 AI 代理（Antigravity）。**Antigravity 负责后续全部工作**：修 bug、重跑测评、更新报告、推送、上线到 Render、更新 Render 部署文档。先读完第 0、1 节再动代码。
 
-## 0. 当前代码状态
-- 分支：`eval/v1`。HEAD = `f101111`（不喜欢的食物修复）。
-- **未提交的应用修复**（已真实验证，需要提交）：`app/extras.py`、`app/chat.py`、`tests/test_extras.py`——计划外食物数量解析（“a bag of”“两包”“1 medium …”）＋同一食物最多问 2 次“多少”。
-- **未跟踪的测评文件**：`evaluation/v1/`、`artifacts/v1-*.json`、`docs/evaluation/`、`docs/evaluation-v1-20261208.md`、本文件、`evaluation/review_pack/` 的改动。按约定由 Xinyue 审阅报告后再提交。
-- `.claude/launch.json` 是临时文件，不要提交。
-- Render 从 `feature/v1` 部署：**推送 feature/v1 就会上线**。
+## 0. 当前状态（2026-12-08 交接时）
+
+| 分支 | 提交 | 说明 |
+|---|---|---|
+| `origin/feature/v1` | `195c034` | **Render 线上正在跑的版本**。不含下面任何修复 |
+| 本地 `feature/v1` | `eb8c578` | 比远端多 1 个提交（目标 422、换餐锁死两个 P1 修复），**未推送** |
+| `eval/v1`（本地＝远端） | `b20f018` | 包含 eb8c578 ＋ `f101111` 不喜欢的食物修复 ＋ `8c1e691` 计划外食物“问多少”修复 ＋ 全部测评文件 |
+
+- 工作区干净；只有 `.claude/`（Claude Code 的临时启动配置）未跟踪，不要提交。
+- Render 服务 `pantry-pilot-demo` 从 **`feature/v1`** 自动部署：**推送 feature/v1 = 上线**。推送 `eval/v1` 不会上线。
+- Python 用 `/opt/anaconda3/bin/python`；`pytest` 当前 400 个全部通过；没有 node 测试。
+- 密钥在本机 `.env`（已被 gitignore）：`ZHIPU_API_KEY`、`FDC_API_KEY`。Render 上的密钥由 Melody 自己在 Render 网页里填。
 
 ## 1. 规则（必须遵守）
-1. 不提交 `.env`；不在代码、日志、结果文件、截图、URL、提交信息中出现 ZHIPU/FDC 密钥或演示口令。FDC 密钥只放 `X-Api-Key` 头。
-2. 每次真实模型（GLM 文本／视觉）或 USDA 调用前先问 Melody，说明调用次数；一次只跑一个。
-3. 推送前先问；不自行合并 PR。
-4. 测评口径：真实请求、确定性用例、人工项目分开计数；超时／429 记“未测”不算错；不同版本不相加；没收集的人工结果写“待人工”。
+1. 不提交 `.env`；不在代码、日志、结果文件、截图、URL、提交信息、聊天回复中出现 ZHIPU/FDC 密钥或演示口令。FDC 密钥只放 `X-Api-Key` 头。检查密钥只确认“存在”，不打印值。
+2. 每次真实模型（GLM 文本／视觉）或 USDA 调用前，先告诉 Melody 调用次数并等同意；一次只跑一个脚本。
+3. 推送：`eval/v1` 或新的修复分支可以在测试全绿后推送，推送前在对话里说一声。**推送 `feature/v1`（会上线）前必须得到 Melody 明确同意。** 不 force-push，不自行合并 PR，不改 `main`。
+4. 测评口径：真实请求、确定性用例、人工项目分开计数；超时／429 记“未测”不算错；不同版本不相加；没收集的人工结果写“待人工”；旧结果文件不覆盖。
 5. 浏览器检查用临时数据库，不碰真实数据。
+6. Render：不新建／删除服务，不改套餐（Free），保持单实例单 worker；只有 Melody 能在 Render 网页操作和填密钥。
 
 ## 2. 待修清单
 
@@ -64,7 +71,41 @@
 ```
 真实模型脚本（`chat_new_intents`、`chat_live_runs`、`estimate_diagnostic`）有 `--dry-run`；不加时会真实调用，必须先问。结果文件已存在时脚本会拒绝重跑——新一轮请用新日期或新文件名，不要覆盖旧证据。
 
-## 4. 修完之后
-1. 跑全部单元测试和受影响的确定性脚本。
-2. 经同意后重跑 §13.2 和 §12.8（各约 10–18 次请求），新结果另存文件。
-3. 更新 `evaluation/v1/build_report.py` 中对应行，重建报告；旧结果保留，新旧版本分行写，不相加。
+## 4. 完整工作流程（按顺序）
+
+### 4.1 修改
+1. 在 `eval/v1` 上工作（或从它拉 `fix/<名字>` 分支）。一次修一项，按第 2 节顺序：P1-A → P1-B → P1-C → 中文匹配 → P2 → P3。
+2. 每项先写失败的单元测试，再改代码，`pytest -q` 全绿后单独提交（提交信息说明“改了什么、为什么”）。
+3. “需产品决定”那一项先问 Melody，不要自己定。
+
+### 4.2 重写／重跑测评
+1. 受影响的确定性脚本全部重跑（`evaluation/v1/README.md` 有脚本表）。新结果文件用**新日期**命名（如 `artifacts/v1-chat-log-extra-2026MMDD.json`），旧文件保留。
+2. 真实模型重跑（每次先问）：§13.2 `chat_live_runs --section=13.2`（约 18 次请求）、§12.8 `--section=12.8`（约 10 次）、必要时 §4.2 `chat_new_intents`。先用 `--dry-run` 确认流程。
+3. 若修复涉及脚本里的评分口径，改脚本时在结果文件里记录口径变化。
+
+### 4.3 写报告
+1. 在 `evaluation/v1/build_report.py` 里给受影响的节**新增**一行（新版本、新证据编号 S31 起），不要改掉旧行；旧行状态可补“已修，见 S3x”。
+2. 运行 `python -m evaluation.v1.build_report` 重建 `docs/evaluation/PantryPilot-测评报告-v1-20261208.html`（如需新日期报告，复制一份改 `OUT`）。检查每个表格列数一致、顶部结论段的数字与结果文件一致。
+3. 同步更新 `docs/evaluation-v1-20261208.md` 和本文件第 2 节（已修项标“已修 · 提交号”）。
+4. 人工项目（第七节）只有 Melody 交回填好的 CSV 后才能写结果。
+
+### 4.4 推送与上线
+1. 推送 `eval/v1`（说一声即可）。
+2. 准备上线：把 `eval/v1` 合并进 `feature/v1`（`git checkout feature/v1 && git merge --no-ff eval/v1`），跑 `pytest -q`。注意本地 `feature/v1` 已比远端多 `eb8c578`，合并后一起带上。
+3. **问 Melody 同意后**再 `git push origin feature/v1`——这会触发 Render 部署。
+4. 部署后让 Melody 在 Render Events 页确认 Live 提交号与刚推送的一致（推送成功不等于已上线）。
+5. 按 `docs/deploy-render-v1.md` 的“Check it works”逐项检查线上；需要口令的 curl 由 Melody 在自己的终端运行，或她把口令放进 shell 变量，代理不读取、不回显。
+6. 出问题按该文档的 Roll back 回滚到上一个 Live 提交（在 Render 里选旧提交 Deploy，或 revert 后推送，先问）。
+
+### 4.5 更新 Render 部署文档 `docs/deploy-render-v1.md`
+需要改的内容：
+- “What changes” 表：注明当前 `feature/v1` 包含的修复（422、换餐锁死、不喜欢的食物、计划外“问多少”，以及本轮新修复），并写上建议上线的提交号。
+- “Check it works” 增加新行为的检查：计划外记“a bag of chips”能直接给出热量范围、最多问 2 次；不喜欢的食物不出现在周计划（或出现时有提示）；中文“番茄炒蛋”先推荐目录菜（修好后）。
+- 若修了静态文件缓存（P2-3），删掉 Troubleshooting 里“Old screens still show”的硬刷新说明或改写；若没修，保留并说明原因。
+- 环境变量若有新增（例如估算 max_tokens 配置），加到 Steps 第 3 步和表格里，只写变量名和非敏感值。
+- 文档里不出现任何密钥或口令值。改完与代码一起提交，随 `feature/v1` 上线。
+
+### 4.6 完成标准
+- 第 2 节 P1 全部“已修”或由 Melody 明确降级；`pytest` 全绿。
+- §13.2 重跑拿到热量 ≥5/6，§12.8 已测轮次全部通过（超时单独记）。
+- 报告、摘要、本文件、部署文档都已更新并推送；`feature/v1` 已上线且线上检查全部通过。
