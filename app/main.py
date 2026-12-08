@@ -78,7 +78,10 @@ def create_app(catalog=None, db_path=None, model=None, nutrition_http=None, demo
     async def workspace(request, call_next):
         token = current_mode.set(store.mode_for(request.cookies.get(MODE_COOKIE)))
         try:
-            return await call_next(request)
+            response = await call_next(request)
+            if request.url.path.startswith('/static/'):
+                response.headers['Cache-Control'] = 'no-cache'
+            return response
         finally:
             current_mode.reset(token)
 

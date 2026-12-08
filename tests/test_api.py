@@ -18,6 +18,14 @@ def client(tmp_path, catalog):
     return TestClient(create_app(catalog=catalog, db_path=tmp_path / 'api.db', model=UnavailableModel()))
 
 
+def test_static_assets_revalidate_with_the_server(client):
+    response = client.get('/static/mobile/app.js')
+    assert response.status_code == 200
+    assert response.headers.get('cache-control') == 'no-cache'
+    cached = client.get('/static/mobile/app.js', headers={'If-None-Match': response.headers['etag']})
+    assert cached.status_code == 304 and cached.headers.get('cache-control') == 'no-cache'
+
+
 def test_manual_workflow_independent_of_llm(client, profile, meals):
     assert client.get('/health').status_code == 200
     assert client.get('/api/model-status').json()['ready'] is False
