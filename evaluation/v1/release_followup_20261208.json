@@ -91,6 +91,16 @@
       "一致性通过；准确性评价待完成",
       "S59",
       "v1 · 286da1b（文档工作树）"
+    ],
+    [
+      "Swagger default planning request (2026-12-09)",
+      "Try it out / Execute without editing; retain 2300–2900 kcal, 110 g protein, budget 75 and 30-minute limit.",
+      "Before fix: missing example; Swagger placeholders caused date/timezone 422. After fix: 37 related tests passed. Real Docker request returned HTTP 200, 21 meals, 7 compliant days, assessment.passed=true in 0.409 s.",
+      "Docker used a cached build and no API key (verified_fallback); automated selection used a stub. This is API usability/constraint validation, not new model-quality evaluation. Hosted verification pending deployment.",
+      "Schema example added; week_start omitted to avoid stale dates. Targets and planner logic unchanged. Proposal remains unapproved.",
+      "Local checks passed; hosted check pending",
+      "S67",
+      "1ad3999 + Swagger example patch"
     ]
   ],
   "sources": [
@@ -133,6 +143,14 @@
       "离线数据一致性",
       "非营养准确性评价",
       "v1 · 286da1b"
+    ],
+    [
+      "S67",
+      "artifacts/swagger-example-20261209.json; tests/test_swagger_example.py",
+      "Swagger example and real Docker API regression",
+      "Automated tests + local Docker API",
+      "Stub selection / no-key fallback",
+      "1ad3999 + Swagger example patch"
     ]
   ]
 }
