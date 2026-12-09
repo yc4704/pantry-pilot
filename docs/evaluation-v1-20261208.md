@@ -109,3 +109,12 @@ S54 达到 §13.2 的功能验收门槛。相同的“两块巧克力曲奇”�
 第十七节追加目录、过敏原、形态和重量修复。新增苹果／牛油果按克参考，目录186项；原营养目标与模型不变。12张固定来源照片首轮3成功、3限流、6MPO格式拒绝；保留失败后，单帧转换及限流案例9项复测为6成功、3限流。最终五个干净背景食物均完成确认保存；三张返回成功的混合图均有漏识别或误认，三张复杂图仍被限流阻断，非食物复测返回空列表。标签不是独立人工标注，不能据此宣称真实冰箱识别准确率。
 
 新增六种食物的FlashX营养参考对照：区间覆盖4/6，中点热量平均相对误差约2.20%，蛋白平均绝对误差0.518g/100g；花生和三文鱼有偏差，花生另出现tree_nut多报。输出已合并确定性过敏原规则，不能当作模型原始过敏原评分。最终回归和发布状态见S66机器记录。
+
+
+## 2026-12-09: Runnable Swagger example (S67)
+
+The published `POST /api/proposals` example now runs without replacing Swagger placeholders. Targets remain 2300–2900 kcal/day, at least 110 g protein/day, budget 75 and a 30-minute recipe limit. The current week is resolved automatically.
+
+Before the fix, two regression cases failed because OpenAPI had no example. After the fix, 37 related tests passed. An isolated Docker API request returned HTTP 200, 21 meals and seven compliant days in 0.409 seconds, with `assessment.passed=true` and `execution=verified_fallback`. The image used cached layers; no model key was supplied. Stub-model tests cover valid selection and failure. These are API/constraint checks, not model accuracy evidence. Hosted verification is pending deployment.
+
+Evidence: `artifacts/swagger-example-20261209.json`, `tests/test_swagger_example.py`. Historical results are preserved in the combined report.
