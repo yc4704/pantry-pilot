@@ -1,0 +1,27 @@
+{
+  "release": "USDA SR Legacy April 2018",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "foods": [
+    {
+      "fdc_id": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "per_100g": {
+        "carbs_g": 13.81,
+        "kcal": 52.0,
+        "fat_g": 0.17,
+        "protein_g": 0.26
+      }
+    },
+    {
+      "fdc_id": 171705,
+      "description": "Avocados, raw, all commercial varieties",
+      "per_100g": {
+        "protein_g": 2.0,
+        "fat_g": 14.66,
+        "carbs_g": 8.53,
+        "kcal": 160.0
+      }
+    }
+  ]
+}

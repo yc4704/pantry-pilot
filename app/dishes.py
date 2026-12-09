@@ -24,7 +24,7 @@ from .core import NUTRIENTS
 from .diet import DIET_BLOCKS, DIET_LABELS
 from .model import ModelError, parse_model_json
 from .schemas import Allergen, StrictModel
-from .suggest import FORM_WORDS, MODIFIERS, display_name, score as scan_score, suggest, tokens
+from .suggest import FORM_WORDS, MODIFIERS, display_name, normalize_food_name, score as scan_score, suggest, tokens
 
 DATA_DIR = Path(__file__).resolve().parents[1] / 'data'
 USER_PREFIX = 'user:'
@@ -57,7 +57,7 @@ ALLERGEN_WORDS = {
     'tree_nut': ['almond', 'cashew', 'walnut', 'pecan', 'pistachio', 'hazelnut', 'macadamia'],
     'peanut': ['peanut'],
     'wheat': ['wheat', 'flour', 'bread', 'pasta', 'noodle', 'spaghetti', 'soy sauce', 'tortilla', 'couscous', 'breadcrumb', 'dumpling'],
-    'soy': ['soy', 'tofu', 'edamame', 'miso', 'tempeh'],
+    'soy': ['soy', 'soybean', 'soya', 'tofu', 'edamame', 'miso', 'tempeh'],
     'sesame': ['sesame', 'tahini'],
 }
 GROUP_WORDS = {
@@ -98,6 +98,7 @@ def _masked(name):
 
 
 def possible_allergens(name):
+    name = normalize_food_name(name)
     text = _masked(name)
     found = {a for a, words in ALLERGEN_WORDS.items() if any(_has_phrase(text, w) for w in words)}
     found |= {a for phrase, a in PLANT_HINTS.items() if a and _has_phrase(name.lower(), phrase)}
@@ -105,6 +106,7 @@ def possible_allergens(name):
 
 
 def free_groups(name):
+    name = normalize_food_name(name)
     text = _masked(name)
     groups = {g for g, words in GROUP_WORDS.items() if any(_has_phrase(text, w) for w in words)}
     if _has_phrase(name.lower(), 'fish sauce'):
@@ -168,6 +170,12 @@ def reviewed_nutrition(catalog):
     if cached is not None:
         return cached
     foods, out = _reference_foods(), {}
+    for iid, ingredient in catalog['ingredients'].items():
+        reference = ingredient.get('nutrition_reference')
+        if reference and (food := foods.get(reference['fdc_id'])):
+            out[iid] = {'per_100g': {k: float(food['per_100g'].get(k, 0)) for k in NUTRIENTS},
+                        'grams_per_unit': reference['grams_per_unit'],
+                        'fdc_id': food['fdc_id'], 'description': food['description']}
     for recipe in catalog['recipes']:
         for row in recipe.get('nutrition_evidence') or []:
             food = foods.get(row.get('fdc_id'))
@@ -195,13 +203,22 @@ def match_catalog(name, ingredients, unit=None, reviewed=None):
     Among those, prefer: a unit the line converts to (so groceries get an amount), no extra food
     words ("rice" is not "rice vinegar"), reviewed nutrition, then the name score.
     """
-    query = tokens(name, query=True)
+    # Suggestions may ignore annotations, but automatic matching must retain
+    # substantive qualifiers such as "avocado (oil)" and "apple; juice".
+    query = tokens(re.sub(r'[();]', ' ', name), query=True)
     alternatives = suggest(name, ingredients, limit=8)
-    if not query or not alternatives:
+    # Unknown Chinese modifiers (for example juice or cooked) must not disappear
+    # during English tokenization and silently turn a product into a raw food.
+    if not query or not alternatives or re.search(r'[\u3400-\u9fff]', normalize_food_name(name)):
         return None, alternatives[:4]
     def item(a):
         return tokens(display_name(ingredients[a['ingredient_id']]))
-    strong = [a for a in alternatives if query <= item(a)]
+    def state_fits(a):
+        requested = set(re.findall(r'\b(?:raw|uncooked|cooked)\b', normalize_food_name(name)))
+        offered = set(re.findall(r'\b(?:raw|uncooked|cooked)\b', a['name'].lower()))
+        return not (('cooked' in requested and offered & {'raw', 'uncooked'})
+                    or (requested & {'raw', 'uncooked'} and 'cooked' in offered))
+    strong = [a for a in alternatives if query <= item(a) and state_fits(a)]
     if not strong:
         return None, alternatives[:4]
     def rank(a):
@@ -342,6 +359,9 @@ def estimate_lines(model, rows):
             raise
         raw = model.complete(estimate_messages(rows, retry=True), DishEstimate)
     result = parse_model_json(raw, DishEstimate)
+    inputs = {row['index']: row['text'] for row in rows}
+    for estimate in result.lines:
+        estimate.allergens = sorted(set(estimate.allergens) | set(possible_allergens(inputs.get(estimate.index, ''))))
     wanted = {row['index'] for row in rows}
     return {e.index: e for e in result.lines if e.index in wanted and e.kcal_per_100g_low <= e.kcal_per_100g_high
             and e.protein_per_100g + e.carbs_per_100g + e.fat_per_100g <= 100.5}
@@ -395,13 +415,12 @@ def resolve_line(line, catalog, lookup):
     else:
         out['allergens'], out['allergen_basis'] = possible_allergens(name), 'possible'
         out['groups'] = free_groups(name)
-    # grams: typed > exact weight > ml as g > catalog grams per unit > USDA household measure
+    # grams: typed > exact weight > catalog grams per unit > USDA household measure.
+    # Volume alone does not establish mass; do not assume every food has water's density.
     if line.get('grams'):
         out['grams'], out['grams_basis'] = float(line['grams']), 'You entered the weight'
     elif unit in WEIGHT_G and quantity:
         out['grams'], out['grams_basis'] = quantity * WEIGHT_G[unit], None
-    elif unit in ('ml', 'l') and quantity:
-        out['grams'], out['grams_basis'] = quantity * VOLUME_ML[unit], 'ml counted as g'
     elif reviewed and quantity:
         in_catalog_unit = convert(quantity, unit, ingredients[ingredient_id]['unit'])
         if in_catalog_unit is not None:

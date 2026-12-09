@@ -18,7 +18,7 @@ def load_catalog(directory=DATA_DIR):
                for key in ('ingredients', 'recipes')}
     quality_rules = {}
     for filename in ('reviewed_supplement.json', 'quick_supplement.json', 'internal_batch2.json', 'fitness_supplement.json',
-                     'plant_supplement.json'):
+                     'plant_supplement.json', 'pantry_supplement.json'):
         supplement = Path(directory) / filename
         if not supplement.exists():
             continue

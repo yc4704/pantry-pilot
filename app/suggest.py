@@ -21,6 +21,19 @@ FORM_WORDS = {'powder', 'powdered', 'flake', 'ground', 'dried', 'extract'}
 # Colours and the like never identify a food on their own ("red" must not suggest a red apple).
 MODIFIERS = {'red', 'green', 'yellow', 'white', 'black', 'brown', 'orange', 'purple', 'sweet', 'lowfat', 'nonfat'}
 
+# Explicit aliases only; preserve surrounding words rather than guessing unknown foods.
+FOOD_ALIASES = {'牛油果': 'avocado', '鳄梨': 'avocado', '苹果': 'apple', '黄豆': 'soybean',
+                '大豆': 'soybean', '毛豆': 'edamame', '豆腐': 'tofu', '豆浆': 'soy milk',
+                '酱油': 'soy sauce', '牛奶': 'milk', '鸡蛋': 'egg', '花生': 'peanut',
+                '椰奶': 'coconut milk', '椰乳': 'coconut milk', '茄子': 'eggplant'}
+
+
+def normalize_food_name(text):
+    text = str(text).lower()
+    for phrase, replacement in FOOD_ALIASES.items():
+        text = text.replace(phrase, ' ' + replacement + ' ')
+    return text
+
 
 def _singular(word):
     if len(word) > 4 and word.endswith('oes'):
@@ -31,7 +44,7 @@ def _singular(word):
 
 
 def tokens(text, query=False):
-    text = re.sub(r'\(.*?\)', ' ', str(text).split(';')[0].lower()).replace('-', '')
+    text = re.sub(r'\(.*?\)', ' ', normalize_food_name(text).split(';')[0]).replace('-', '')
     words = [_singular(w) for w in re.findall(r'[a-z0-9]+', text)]
     joined = ' '.join(words)
     for phrase, token in PHRASES:

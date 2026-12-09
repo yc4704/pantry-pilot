@@ -1,0 +1,41 @@
+{
+  "catalog_revision": "pantry-identity-2026-12-08",
+  "ingredients": {
+    "apple_raw_g": {
+      "name": "Apple, raw with skin, edible portion",
+      "unit": "g",
+      "price_per_unit": 0.003,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+      "nutrition_reference": {
+        "fdc_id": 171688,
+        "grams_per_unit": 1
+      },
+      "food_identity": "apple_chopped"
+    },
+    "avocado_raw_g": {
+      "name": "Avocado, raw edible flesh",
+      "unit": "g",
+      "price_per_unit": 0.009,
+      "price_basis": "classroom scenario, not observed market price",
+      "allergens": [],
+      "source_url": "https://fdc.nal.usda.gov/food-details/171705/nutrients",
+      "nutrition_reference": {
+        "fdc_id": 171705,
+        "grams_per_unit": 1
+      }
+    }
+  },
+  "recipes": [],
+  "reviewed_sources": [
+    {
+      "id": "usda-pantry-fruit-20261208",
+      "decision": "ingredient_reference_only",
+      "review_notes": "Raw edible portion per 100 g; weigh food. No whole-fruit weight inferred. No recipes promoted.",
+      "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+      "source_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+      "production_ids": []
+    }
+  ]
+}
