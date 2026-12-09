@@ -166,6 +166,14 @@ class PlanInput(CalendarInput):
 
 
 class AgentInput(CalendarInput):
+    # A runnable Swagger example; omit week_start so it never becomes a stale date.
+    model_config = ConfigDict(json_schema_extra={'examples': [{
+        'profile': {'budget': 75, 'kcal_min': 2300, 'kcal_max': 2900,
+                    'protein_min': 110, 'max_minutes': 30},
+        'mode': 'agent',
+        'timezone': 'America/New_York',
+    }]})
+
     profile: Profile
     mode: Literal['one_shot', 'verify_only', 'agent'] = 'agent'
 

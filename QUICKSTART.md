@@ -17,6 +17,8 @@ Use Python 3.12 or newer. Run `./setup.ps1`, configure `.env`, then run `./start
 
 ## First workflow
 
+For a runnable API example, open `/docs`, expand `POST /api/proposals`, and click **Try it out → Execute** without editing the default body. It requests 2300–2900 kcal and at least 110 g protein per day, a weekly budget of 75, and a 30-minute recipe limit. The omitted `week_start` resolves to the current week. Inspect the actual **Server response** (not the static Responses examples): HTTP 200 plus `assessment.passed: true` indicates a checked proposal. This does not approve the plan. `execution` distinguishes model selection from a verified fallback; without a working model key, a feasible checked plan can still be returned. If access protection is enabled, sign in at `/login` first.
+
 Confirm targets, budget, restrictions and pantry quantities. Create a weekly proposal, inspect nutrition and budget checks, then approve it. A generated draft is not yet a saved plan. Log meals from Today; Kitchen reflects consumed pantry amounts and remaining purchases. Undo restores the quantities actually deducted.
 
 Photo input proposes ingredient identities only. Correct matches and enter quantities before saving. Chat can explain the plan and propose a reviewed replacement; approval remains an explicit action.
