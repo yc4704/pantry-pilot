@@ -144,3 +144,10 @@ first. The live run requires an unused `--output` path and approval for at most 
 Estimation stays simulated, so this check does not depend on estimate generation or USDA.
 
 §11.1, §12.1 and §13.1 require the reference CSVs above. §11.3 requires label photos.
+
+
+## Catalog follow-up (S63–S66)
+
+`photo_expanded.py` uses the frozen manifests beside it. Run `--download-only` to obtain hash-checked public originals without invoking a model. Add `--prepared-retest --download-only` to reproduce the first-frame JPEG exports used after the MPO validation failures. Source byte hashes must match. A different JPEG encoder may require a new manifest; do not overwrite old evidence. Run model batches only with an approved request budget and a new output path. The recorded first batch used 12 endpoint requests; the justified retest used 9, with provider retries logged separately. These are 12 distinct source photographs, not 21 independent samples.
+
+`nutrition_reference_batch.py --heldout` uses six frozen SR Legacy references not in the preceding plant comparison. This calls the production estimation pipeline, including deterministic allergen postprocessing. It is not raw-model allergen scoring. No controlled low-light photos, independent human labels, or brand-specific nutrition labels were added in this batch.

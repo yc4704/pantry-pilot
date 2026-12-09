@@ -1,0 +1,414 @@
+{
+  "base_commit": "6da76e1",
+  "status": "Local verification passed; GitHub push and hosted verification pending",
+  "scope": "Catalog and allergen follow-up; existing model and nutritional targets unchanged",
+  "historical_checks": [
+    {
+      "log": "catalog-followup-regression.log",
+      "sha256": "ab5fa87ca8bc655c6c78eef960842ed87da50be67cf0436175bf131ac90dd15e",
+      "summary": [
+        "2 failed, 470 passed, 1 warning in 195.44s (0:03:15)"
+      ]
+    },
+    {
+      "log": "catalog-followup-js.log",
+      "sha256": "533e2f41c199cbe1fa5c04b062afa14945d6a17558921bf1ea16a09eebbcb37a",
+      "summary": [
+        "\u2714 failed free text offers explicit alternatives without silently performing a different action (5.1524ms)",
+        "\u2714 failed submission keeps editable draft; success only clears the text actually sent (1.8767ms)",
+        "\u2139 tests 50",
+        "\u2139 pass 50",
+        "\u2139 fail 0"
+      ]
+    },
+    {
+      "log": "catalog-focused-final.log",
+      "sha256": "0d6677fcac104f6c2ea06a9c4ff5ef05c30a208d5f900e1202d18a4f0fe51789",
+      "summary": [
+        "63 passed, 1 warning in 66.37s (0:01:06)"
+      ]
+    },
+    {
+      "log": "photo-expanded-call.log",
+      "sha256": "f0acc50a9ca61d06a599df09f29266f425051b4a138a0dae78ef3c3d93fccff4",
+      "summary": [
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"72265098d9714a10a55294abbe7e4fd4\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"60b76f12af934902a58239217e9b6fc9\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"ebc6d3d25f6a48b99776da6cf4215f62\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"6d383e186f7f4eadab5ad7387d4226e7\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"7511f0fc759c4ddbbf7cff3ec8f340c2\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"f63a87af4bf647c491532e46f9dde728\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"d95cf57a1c73430bb9a2d5c906d424ef\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"f937df449ab642cb9025fa93755329b6\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_unavailable\", \"status\": 415, \"upstream_status\": null, \"provider_code\": null, \"attempts\": 0, \"retry_after\": null}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"f3a0d2edf1134f09915484562af1b3e0\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}"
+      ]
+    },
+    {
+      "log": "photo-expanded-retest-call.log",
+      "sha256": "40cd64d21b2d0e878b30a743a5bbc014deedc41d18e98fe9e9615ee23f82410d",
+      "summary": [
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"97651fc75e37485ba1f100f934e3b392\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"bb57786cb917420595d8bf2a1902d06e\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}",
+        "{\"event\": \"vision_request_failed\", \"request_id\": \"ac6d7f813bdf42faa5ef4a9503c4ec95\", \"path\": \"/api/pantry/recognize\", \"error_code\": \"vision_rate_limited\", \"status\": 429, \"upstream_status\": 429, \"provider_code\": \"1305\", \"attempts\": 2, \"retry_after\": 30}"
+      ]
+    }
+  ],
+  "photo_retry_events": [
+    {
+      "event": "vision_upstream_error",
+      "request_id": "72265098d9714a10a55294abbe7e4fd4",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "72265098d9714a10a55294abbe7e4fd4",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.82
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "72265098d9714a10a55294abbe7e4fd4",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "72265098d9714a10a55294abbe7e4fd4",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "60b76f12af934902a58239217e9b6fc9",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "60b76f12af934902a58239217e9b6fc9",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.88
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "60b76f12af934902a58239217e9b6fc9",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "60b76f12af934902a58239217e9b6fc9",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "02fc6416d4db4d0788acc4218be46800",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "02fc6416d4db4d0788acc4218be46800",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.08
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "ebc6d3d25f6a48b99776da6cf4215f62",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "6d383e186f7f4eadab5ad7387d4226e7",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "7511f0fc759c4ddbbf7cff3ec8f340c2",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "f63a87af4bf647c491532e46f9dde728",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "d95cf57a1c73430bb9a2d5c906d424ef",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "f937df449ab642cb9025fa93755329b6",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_unavailable",
+      "status": 415,
+      "upstream_status": null,
+      "provider_code": null,
+      "attempts": 0,
+      "retry_after": null
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "f3a0d2edf1134f09915484562af1b3e0",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "f3a0d2edf1134f09915484562af1b3e0",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.46
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "f3a0d2edf1134f09915484562af1b3e0",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "f3a0d2edf1134f09915484562af1b3e0",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "fa547ae9c06446b8a55c19a4164d1fed",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "fa547ae9c06446b8a55c19a4164d1fed",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.2
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "5346aa19065f43678edea7b7397d511d",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "5346aa19065f43678edea7b7397d511d",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.35
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "97651fc75e37485ba1f100f934e3b392",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "97651fc75e37485ba1f100f934e3b392",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.28
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "97651fc75e37485ba1f100f934e3b392",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "97651fc75e37485ba1f100f934e3b392",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "bb57786cb917420595d8bf2a1902d06e",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "bb57786cb917420595d8bf2a1902d06e",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.15
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "bb57786cb917420595d8bf2a1902d06e",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "bb57786cb917420595d8bf2a1902d06e",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "ac6d7f813bdf42faa5ef4a9503c4ec95",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 1
+    },
+    {
+      "event": "vision_retry",
+      "request_id": "ac6d7f813bdf42faa5ef4a9503c4ec95",
+      "model": "glm-4.6v-flash",
+      "attempt": 1,
+      "wait_seconds": 5.2
+    },
+    {
+      "event": "vision_upstream_error",
+      "request_id": "ac6d7f813bdf42faa5ef4a9503c4ec95",
+      "model": "glm-4.6v-flash",
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempt": 2
+    },
+    {
+      "event": "vision_request_failed",
+      "request_id": "ac6d7f813bdf42faa5ef4a9503c4ec95",
+      "path": "/api/pantry/recognize",
+      "error_code": "vision_rate_limited",
+      "status": 429,
+      "upstream_status": 429,
+      "provider_code": "1305",
+      "attempts": 2,
+      "retry_after": 30
+    }
+  ],
+  "review": {
+    "important_findings": [
+      "Product-form qualifiers stripped during matching",
+      "Volume assumed to be mass"
+    ],
+    "resolution": "Regression tests added and both fixed; independent targeted runtime recheck passed."
+  },
+  "limits": [
+    "No independent human photo labels",
+    "Controlled low-light samples remain missing",
+    "Provider rate limits remain",
+    "Nutrition ranges are not calibrated confidence intervals",
+    "No new hosted live-vision validation"
+  ],
+  "source_check": {
+    "archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+    "reference_records_matched": 8,
+    "fields": "description and all four per-100g nutrients",
+    "ingredient_count": 186,
+    "recipe_count": 64,
+    "standalone_count": 49
+  },
+  "final_regression": {
+    "python": {
+      "passed": 476,
+      "failed": 0,
+      "seconds": 264.72,
+      "warnings": 1,
+      "log_sha256": "06eadab9b5fc710e91693b2ffc5e5eee7ccfaf34d2179825219b8cb034f8a3b4"
+    },
+    "javascript": {
+      "passed": 50,
+      "failed": 0
+    },
+    "report": {
+      "historical_rows_preserved": 265,
+      "current_rows": 274,
+      "rebuild_idempotent": true
+    }
+  },
+  "application_commit": "7458925"
+}

@@ -1,0 +1,138 @@
+[
+  {
+    "label": "apple",
+    "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Apple%20Granny%20Smith%201/321_100.jpg",
+    "path": ".runtime\\photo-followup\\apple.jpg",
+    "id": "control-apple",
+    "expected": [
+      "apple"
+    ],
+    "kind": "clean control",
+    "sha256": "28a66f5006bbe3db661202346447a96d963c164eab46b69ad8ede36ac957fde8",
+    "bytes": 4031
+  },
+  {
+    "label": "avocado",
+    "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Avocado%201/45_100.jpg",
+    "path": ".runtime\\photo-followup\\avocado.jpg",
+    "id": "control-avocado",
+    "expected": [
+      "avocado"
+    ],
+    "kind": "clean control",
+    "sha256": "0109e50b122120f9e5a503bee195a85d8ec957660ab2224fdf0a17639ac17c54",
+    "bytes": 4285
+  },
+  {
+    "path": ".runtime\\vision-expanded\\apple_pepper_grapefruit_1-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/apple_pepper_grapefruit_1.jpg",
+    "name": "apple_pepper_grapefruit_1.jpg",
+    "id": "apple_pepper_grapefruit_1.jpg",
+    "expected": [
+      "apple",
+      "bell pepper",
+      "grapefruit"
+    ],
+    "kind": "natural scene",
+    "label_note": "Crates; several partially occluded objects.",
+    "sha256": "e0b9a82a1192ca612366581468be7de770dc194917cfc45ae88c0f669885691f",
+    "bytes": 2830033,
+    "original_path": ".runtime\\vision-expanded\\apple_pepper_grapefruit_1.jpg",
+    "original_sha256": "ff7797594ec4a2ba96e4a9dd9eb4327536ac4f9c9d2d8b430425d2f6a32bc808",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "path": ".runtime\\vision-expanded\\pepper_potato_1-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/pepper_potato_1.jpg",
+    "name": "pepper_potato_1.jpg",
+    "id": "pepper_potato_1.jpg",
+    "expected": [
+      "bell pepper",
+      "potato"
+    ],
+    "kind": "natural scene",
+    "label_note": "Potatoes only partially visible along the upper edge; weak-label uncertainty.",
+    "sha256": "4c62f5866b44ce06044c2304c7a473adc7d1b8336ca204f215409c2fa2f1f94a",
+    "bytes": 3687456,
+    "original_path": ".runtime\\vision-expanded\\pepper_potato_1.jpg",
+    "original_sha256": "5ad7fc54e828e71f1e5f3195d20c8f4aef04184d3cd9530f57c299e3465db892",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "path": ".runtime\\vision-expanded\\pepper_tomato_1-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/pepper_tomato_1.jpg",
+    "name": "pepper_tomato_1.jpg",
+    "id": "pepper_tomato_1.jpg",
+    "expected": [
+      "bell pepper",
+      "tomato"
+    ],
+    "kind": "natural scene",
+    "label_note": "Mixed tomatoes and central pepper.",
+    "sha256": "92a5a108789e73cf5f75d9556babc0b2013d979b2096cafb2e7e2c230df56b0d",
+    "bytes": 2027953,
+    "original_path": ".runtime\\vision-expanded\\pepper_tomato_1.jpg",
+    "original_sha256": "351e6b1dbb7b52e1ce564f642a5e346c30a9fda4bad8956342dbc1d819da62ab",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "path": ".runtime\\vision-expanded\\pepper_zucchini-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/pepper_zucchini.jpg",
+    "name": "pepper_zucchini.jpg",
+    "id": "pepper_zucchini.jpg",
+    "expected": [
+      "bell pepper",
+      "zucchini"
+    ],
+    "kind": "natural scene",
+    "label_note": "Partial peppers beside zucchini, packaging and shadows.",
+    "sha256": "92f7351fb0484e6a444e91122adc33f7fd2d89b0c522644c63fe8fdf115b7739",
+    "bytes": 3206923,
+    "original_path": ".runtime\\vision-expanded\\pepper_zucchini.jpg",
+    "original_sha256": "e6c5eb412676a7a060120dd8d077f0c2d4c4e0a4bbb43fc55de0671c6b7e1b66",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "path": ".runtime\\vision-expanded\\dates_passion_fruit-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/dates_passion_fruit.jpg",
+    "name": "dates_passion_fruit.jpg",
+    "id": "dates_passion_fruit.jpg",
+    "expected": [
+      "date",
+      "passion fruit"
+    ],
+    "kind": "natural scene",
+    "label_note": "Dates and passion fruit in a container.",
+    "sha256": "1a695cafe53b03005f315713df8e4dfa7aeb31e86baf3d7e92edcb5d4d6f5b71",
+    "bytes": 1469235,
+    "original_path": ".runtime\\vision-expanded\\dates_passion_fruit.jpg",
+    "original_sha256": "43369d4eaeb5a43c9bf7bbfdebd6fa3603b860ea7e4612f0479354c363a34596",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "path": ".runtime\\vision-expanded\\apple_100-single.jpg",
+    "url": "https://github.com/fruits-360/fruits-360-multi/blob/main/test-multiple_fruits/apple_100.JPG",
+    "name": "apple_100.JPG",
+    "id": "apple_100.JPG",
+    "expected": [
+      "apple"
+    ],
+    "kind": "natural scene",
+    "label_note": "Outdoor apple behind leaves; natural shadows, not controlled low light.",
+    "sha256": "31db6d0d8a4f34d2f2c4a6eb013c92f18ca86127795ee2f28aa54b621639a4ab",
+    "bytes": 3831439,
+    "original_path": ".runtime\\vision-expanded\\apple_100.JPG",
+    "original_sha256": "bdcd451cd1b0b59d2b93a0193c7b579356250b9b53819517017205d8eef8d747",
+    "preparation": "MPO first frame exported as JPEG; no scene alteration"
+  },
+  {
+    "url": "https://github.com/opencv/opencv/blob/5.x/samples/data/left01.jpg",
+    "path": ".runtime/vision-expanded/nonfood.jpg",
+    "id": "nonfood-chessboard",
+    "expected": [],
+    "kind": "nonfood control",
+    "label_note": "Person holding calibration board in office; visually checked before call.",
+    "sha256": "9621899098adffa1440c8264606bb7be535ccfd9ad126ae8e0bd9b0c5a5b8676",
+    "bytes": 27908
+  }
+]
