@@ -453,7 +453,7 @@ def main():
                            for row in followup['sources'])
     html = html.replace('</ul></main>', source_links + '</ul></main>', 1)
     latest_note = ('<p id="release-followup-note"><b>12月8日晚补充：</b>最新餐单提速、库存直接修改、确认换餐与新周保存的结果见'
-                   '<a href="#release-followup">第十五节</a>（S55–S57）。下面的早期结论和失败记录按原版本保留，'
+                   '<a href="#release-followup">第十五节</a>（S55–S59），新增提交前无缓存Docker构建、16项容器检查和数据源一致性复核。下面的早期结论和失败记录按原版本保留，'
                    '不是对当前版本重新测得的结论。451项Python与50项JavaScript回归通过；线上生成仍有等待，人工评估仍待完成。</p>')
     html = html.replace(h1, h1 + latest_note, 1)
     OUT.write_text(html, encoding='utf-8')

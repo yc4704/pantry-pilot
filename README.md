@@ -14,9 +14,9 @@ A weekly meal planner for students who cook for themselves and want to balance f
 
 ## Try the app
 
-The hosted demo requires a passcode supplied privately by the project team. Users do not need their own model key or a local installation. The reviewed application is on **`main`**; Render tracks **`feature/mobile-cloud-integration`**. The desktop interface is available at the same site's `/` route.
+The hosted demo requires a passcode supplied privately by the project team. Users do not need their own model key or a local installation. The current application and Render deployment use **`feature/v1`**. Older branches are development history, not the current submission. The desktop interface is available at the same site's `/` route.
 
-This is a shared demonstration workspace: all visitors see the same profile, pantry, plans and logs. Free hosting can sleep and lose local state after a restart or redeployment. Startup initializes an empty workspace with a sample week; it does not restore previous user records. See [deployment instructions](docs/render-deployment.md).
+The app offers Demo data and My data modes. These are two server-side workspaces, not individual user accounts: visitors in the same mode share its profile, pantry, plans and logs. Free hosting can sleep and lose local state after a restart or redeployment. With demo seeding enabled, startup initializes the demo workspace; My data starts empty. Seeding does not restore previous user records. See [v1 deployment instructions](docs/deploy-render-v1.md).
 
 ## Features
 
@@ -35,7 +35,7 @@ Meal-prep defaults allow a recipe or recipe family up to four times per week, no
 ```sh
 git clone https://github.com/yc4704/pantry-pilot.git
 cd pantry-pilot
-git switch main
+git switch feature/v1
 ```
 
 Copy `.env.example` to `.env` if it does not already exist. Set `ZHIPU_API_KEY` to a standard BigModel API key, then run:
@@ -52,20 +52,20 @@ Keep keys and passcodes in environment variables. They are not included in Git, 
 
 ```text
 Web UI -> FastAPI -> confirmed profile and reviewed catalog
-                  -> GLM proposes recipe IDs and servings
-                  -> Python checks and bounded repair
+                  -> bounded search -> verified candidate schedules
+                  -> GLM selects a candidate, or verified fallback
                   -> user review -> approved plan in SQLite
 ```
 
-The frontend uses plain HTML, CSS and JavaScript. `app/agent.py` implements a bounded Python workflow: one initial model proposal and at most two model revisions. Deterministic portion and recipe searches can repair a proposal within the original constraints. Search limits are explicit; an unsuccessful search is not a proof that no feasible plan exists.
+The frontend uses plain HTML, CSS and JavaScript. The default weekly workflow in `app/search_first.py` constructs and validates schedules before model selection. Chat, custom dishes and off-plan estimates have separate workflows with explicit confirmation before writes. The older model-first path is retained for comparisons, not used as the default weekly flow. Search limits are explicit; an unsuccessful search is not proof that no feasible plan exists.
 
 Text defaults to `glm-4.7-flash`; set `GLM_TEXT_MODEL=glm-4.7-flashx` to opt into paid text requests. Image recognition stays on `glm-4.6v-flash`. See [text model configuration](docs/text-model-configuration.md) for setup and billing boundaries. Provider errors and rate limits are surfaced without an automatic paid-model fallback. Model output is parsed and validated in Python. This implementation uses neither LangGraph nor FAISS and does not fine-tune a CNN or LLM.
 
 ## Data
 
-The production catalog contains **56 records, 41 standalone planning options and 167 ingredient records**. The separate archive contains **612 recipe candidates**; archive membership does not make a recipe eligible for planning.
+The production catalog contains **64 records, 49 standalone planning options and 184 ingredient records**. The separate archive contains **612 recipe candidates**; archive membership does not make a recipe eligible for planning.
 
-Production records combine reviewed MedlinePlus recipes, selected Chinese recipe variants and explicitly authored meal combinations. Published nutrition labels or documented USDA estimates support calculations. The latest eight combinations use reviewed parent recipes and weighed additions; they are not eight new published source recipes. See the [data pipeline](data_import/README.md) and [search and meal-expansion results](docs/search-and-fitness-verification.md).
+Production records combine reviewed MedlinePlus recipes, selected Chinese recipe variants and explicitly authored meal combinations. Published nutrition labels or documented USDA estimates support calculations. The latest supplement adds eight plant-based plates with weighed ingredients and archived USDA references; these are authored combinations, not eight new published source recipes. See the [data pipeline](data_import/README.md) and [search and meal-expansion results](docs/search-and-fitness-verification.md).
 
 Prices are classroom assumptions or user quotes, not observed supermarket prices. The budget estimate covers proportional ingredient quantities after pantry subtraction, not packaged checkout totals, tax or delivery. Food.com was audited but is not used for production arithmetic. USDA ERS/BLS price data are not integrated.
 
@@ -82,7 +82,7 @@ python -m data_import.verify_library
 
 [VERIFICATION.md](VERIFICATION.md) records dated test runs, live model checks and their limits. The unchanged-target regression passed 16 deterministic planning scenarios, including a 2300–2900 kcal / at least 110 g protein target. These results measure the tools and catalog, not general LLM reliability.
 
-Live checks have demonstrated GLM weekly planning and replacement proposals, but provider rate limits have also caused failures. Hosted photo recognition remains unverified. Earlier six-profile experiments are development studies, not held-out user benchmarks. Unit-test counts, deterministic scenario results and live model outcomes are reported separately.
+Live checks have demonstrated weekly planning and replacement workflows, but provider rate limits have also caused failures. Photo smoke checks include an earlier hosted success and later rate-limited requests; no diverse human-labelled accuracy benchmark has been completed. Earlier experiments are development studies, not held-out user benchmarks. Unit-test counts, deterministic scenario results and live model outcomes are reported separately. The [combined evaluation record](docs/evaluation/PantryPilot-测评报告-v1-20261208.html) preserves versioned results, including failures and subsequent retests.
 
 ## Scope and limitations
 

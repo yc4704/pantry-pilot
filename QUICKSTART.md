@@ -1,10 +1,10 @@
 # Quickstart
 
-Use `main` for the reviewed application; `feature/mobile-cloud-integration` also contains the integration and is tracked by Render. The [hosted demo](https://pantry-pilot-demo.onrender.com/mobile) needs only the privately shared team passcode. It is one shared workspace, not a separate account for each visitor.
+Use `feature/v1` for the current application and Render deployment. The [hosted demo](https://pantry-pilot-demo.onrender.com/mobile) needs only the privately shared team passcode. Demo data and My data are two shared server workspaces, not separate accounts for each visitor.
 
 ## Docker
 
-1. Clone the repository and switch to the integration branch as shown in [README.md](README.md).
+1. Clone the repository and run `git switch feature/v1`, as shown in [README.md](README.md).
 2. Copy `.env.example` to `.env` only if `.env` does not already exist. Set `ZHIPU_API_KEY` for AI features.
 3. Run `docker compose up --build -d app`.
 4. Open `http://127.0.0.1:8000/mobile` or the desktop route `/`. API schemas are at `/docs`.
@@ -29,4 +29,6 @@ The Qwen adapter and historical evaluation are retained, but model weights are n
 
 Install `requirements-dev.txt`, then run `python -m pytest -q` and `node --test tests/*.cjs`. Tests use isolated state and do not require live inference. Browser checks additionally require `python -m playwright install chromium`.
 
-Local development has no access gate unless `DEMO_PASSCODE` is configured. Follow [the Render guide](docs/render-deployment.md) before exposing the app. A local `127.0.0.1` address works only on the computer running the server.
+Local development has no access gate unless `DEMO_PASSCODE` is configured. Follow [the v1 Render guide](docs/deploy-render-v1.md) before exposing the app. A local `127.0.0.1` address works only on the computer running the server.
+
+The checked-in default text model is the free `glm-4.7-flash`. To match the hosted text configuration, explicitly set `GLM_TEXT_MODEL=glm-4.7-flashx` in your own `.env`; this makes paid requests using your account. Vision remains `glm-4.6v-flash`. Set `FDC_API_KEY` for live USDA lookup. A successful `/health` request does not establish external model availability. Do not upload `.env` with your submission.

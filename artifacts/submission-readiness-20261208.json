@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-08",
+  "baseline": "286da1b",
+  "evidence_type": "fresh no-cache Linux Docker build and local HTTP inside container",
+  "recording_method": "Transcribed from the completed container_submission_smoke.py tool output; not a new run.",
+  "external_model_calls": 0,
+  "passed": true,
+  "checks": [
+    {
+      "name": "no secrets or development state",
+      "passed": true
+    },
+    {
+      "name": "non-root user",
+      "passed": true
+    },
+    {
+      "name": "/health",
+      "passed": true
+    },
+    {
+      "name": "/mobile",
+      "passed": true
+    },
+    {
+      "name": "/",
+      "passed": true
+    },
+    {
+      "name": "/docs",
+      "passed": true
+    },
+    {
+      "name": "/openapi.json",
+      "passed": true
+    },
+    {
+      "name": "/api/catalog",
+      "passed": true
+    },
+    {
+      "name": "/api/profile",
+      "passed": true
+    },
+    {
+      "name": "/api/pantry",
+      "passed": true
+    },
+    {
+      "name": "no model key",
+      "passed": true
+    },
+    {
+      "name": "qualified fallback",
+      "passed": true
+    },
+    {
+      "name": "unchanged targets",
+      "passed": true
+    },
+    {
+      "name": "approve and reload",
+      "passed": true
+    },
+    {
+      "name": "inventory save and reload",
+      "passed": true
+    },
+    {
+      "name": "stale inventory write",
+      "passed": true
+    }
+  ],
+  "catalog": {
+    "records": 64,
+    "ingredients": 184,
+    "standalone": 49
+  },
+  "generation_seconds": 2.803,
+  "timings": {
+    "search_seconds": 2.765,
+    "model_seconds": 0.0
+  },
+  "execution": "verified_fallback",
+  "meal_count": 21,
+  "targets": {
+    "training": {
+      "kcal_min": 2300,
+      "kcal_max": 2900,
+      "protein_min": 110
+    },
+    "rest": {
+      "kcal_min": 2000,
+      "kcal_max": 2600,
+      "protein_min": 100
+    }
+  },
+  "saved_week": "2026-12-14",
+  "stale_inventory_status": 409,
+  "host_health": {
+    "status": "ok",
+    "recipes": 64,
+    "version": "0.1.0"
+  },
+  "image_id": "sha256:2ec8be9a918ac1c1586dbdf6ead687be058237859825225ce8c4e8b4848f4ecb",
+  "native_attempt": "submission-readiness-native-20261208.json (startup deadline exceeded; not counted as passed)",
+  "limits": [
+    "One local no-model case, not hosted latency.",
+    "Not a model accuracy evaluation.",
+    "Not an instructor-machine or concurrency test."
+  ]
+}

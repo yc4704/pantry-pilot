@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-08",
+  "baseline": "286da1b",
+  "evidence_type": "isolated production-file copy with existing Python environment; real local HTTP",
+  "external_model_calls": 0,
+  "checks": [
+    {
+      "name": "production-only tree",
+      "passed": true,
+      "details": "Only Docker COPY directories copied; no .env, tests, artifacts, model weights or original state."
+    }
+  ],
+  "catalog": {
+    "records": 64,
+    "ingredients": 184,
+    "standalone": 49
+  },
+  "error": "RuntimeError: Startup deadline exceeded",
+  "passed": false
+}
