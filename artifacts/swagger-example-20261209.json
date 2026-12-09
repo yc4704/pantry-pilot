@@ -2247,5 +2247,2426 @@
   "meal_count": 21,
   "status": "ready_for_review",
   "regression": "37 passed, 1 third-party deprecation warning",
-  "pre_fix": "2 tests failed: missing OpenAPI examples"
+  "pre_fix": "2 tests failed: missing OpenAPI examples",
+  "hosted": {
+    "tested_at_utc": "2026-12-09T22:56:05Z",
+    "deployment_commit": "3b50f4454531d6134f5198c4b5e9e7433bd0ffbf",
+    "render_status": "Deploy succeeded / service live",
+    "method": "Authenticated Edge Swagger UI: Try it out then Execute; default request body not edited",
+    "http_status": 200,
+    "request": {
+      "mode": "agent",
+      "profile": {
+        "budget": 75,
+        "kcal_max": 2900,
+        "kcal_min": 2300,
+        "max_minutes": 30,
+        "protein_min": 110
+      },
+      "timezone": "America/New_York"
+    },
+    "response": {
+      "profile": {
+        "budget": 75,
+        "kcal_min": 2300,
+        "kcal_max": 2900,
+        "protein_min": 110,
+        "max_minutes": 30,
+        "allergens": [],
+        "excluded_ingredients": [],
+        "cuisine_preference": "",
+        "preferences": "",
+        "pantry": [],
+        "pantry_other": [],
+        "prices": {},
+        "training_days": [],
+        "training_targets": null,
+        "rest_targets": null,
+        "name": "",
+        "height_cm": null,
+        "weight_kg": null,
+        "age": null,
+        "sex": null,
+        "goal": "maintain",
+        "pace": "standard",
+        "training_intensity": "moderate",
+        "units": "us",
+        "liked_proteins": [],
+        "diet_style": "none",
+        "liked_foods": [],
+        "dislikes": [],
+        "health_flags": [],
+        "targets_mode": "manual",
+        "onboarded_at": null
+      },
+      "meals": [
+        {
+          "day": 1,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1
+        },
+        {
+          "day": 1,
+          "meal": "lunch",
+          "recipe_id": "plant:chickpea-sweet-potato",
+          "servings": 1
+        },
+        {
+          "day": 1,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-casserole",
+          "servings": 1
+        },
+        {
+          "day": 2,
+          "meal": "breakfast",
+          "recipe_id": "plant:banana-rice-bowl",
+          "servings": 1
+        },
+        {
+          "day": 2,
+          "meal": "lunch",
+          "recipe_id": "plant:edamame-broccoli-rice",
+          "servings": 1
+        },
+        {
+          "day": 2,
+          "meal": "dinner",
+          "recipe_id": "plant:lentil-corn-soup",
+          "servings": 1
+        },
+        {
+          "day": 3,
+          "meal": "breakfast",
+          "recipe_id": "plant:blueberry-oats",
+          "servings": 1
+        },
+        {
+          "day": 3,
+          "meal": "lunch",
+          "recipe_id": "fitness:turkey-chicken-bowl",
+          "servings": 1
+        },
+        {
+          "day": 3,
+          "meal": "dinner",
+          "recipe_id": "plant:black-bean-rice",
+          "servings": 1
+        },
+        {
+          "day": 4,
+          "meal": "breakfast",
+          "recipe_id": "fitness:banana-protein-bowl",
+          "servings": 1
+        },
+        {
+          "day": 4,
+          "meal": "lunch",
+          "recipe_id": "fitness:stuffed-potato-chicken",
+          "servings": 1
+        },
+        {
+          "day": 4,
+          "meal": "dinner",
+          "recipe_id": "plant:lentil-quinoa",
+          "servings": 1
+        },
+        {
+          "day": 5,
+          "meal": "breakfast",
+          "recipe_id": "plant:sweet-potato-hash",
+          "servings": 1
+        },
+        {
+          "day": 5,
+          "meal": "lunch",
+          "recipe_id": "fitness:tomato-egg-chicken-rice",
+          "servings": 1
+        },
+        {
+          "day": 5,
+          "meal": "dinner",
+          "recipe_id": "fitness:tuna-bean-melt",
+          "servings": 1
+        },
+        {
+          "day": 6,
+          "meal": "breakfast",
+          "recipe_id": "fitness:tofu-breakfast",
+          "servings": 1
+        },
+        {
+          "day": 6,
+          "meal": "lunch",
+          "recipe_id": "plant:chickpea-sweet-potato",
+          "servings": 1
+        },
+        {
+          "day": 6,
+          "meal": "dinner",
+          "recipe_id": "plant:edamame-broccoli-rice",
+          "servings": 1
+        },
+        {
+          "day": 7,
+          "meal": "breakfast",
+          "recipe_id": "fitness:burrito-breakfast",
+          "servings": 1
+        },
+        {
+          "day": 7,
+          "meal": "lunch",
+          "recipe_id": "cn-chicken-broccoli-quick-rice",
+          "servings": 1
+        },
+        {
+          "day": 7,
+          "meal": "dinner",
+          "recipe_id": "plant:black-bean-rice",
+          "servings": 1
+        }
+      ],
+      "assessment": {
+        "passed": true,
+        "violations": [],
+        "warnings": [
+          "Nutrition uses source labels or documented USDA ingredient estimates; it is not independently measured.",
+          "Costs use classroom scenarios or your quotes, exclude package rounding, taxes and delivery.",
+          "Allergen labels cover listed ingredients; brand labels and cross-contact are not assessed.",
+          "USDA calculations use the explicit food variant and edible portions. Cooking losses, sauce brands and oil retention introduce uncertainty; sodium is not evaluated.",
+          "Combined meals are app-authored portions, not original source recipes. Follow each recipe's cooked-food prerequisites; assembly times are estimates. Unknown total preparation time fails any time-limit filter.",
+          "Meal-prep defaults limit repetition, source portions and energy distribution. These are product rules, not clinical dietary limits; taste and practicality still need your review."
+        ],
+        "meal_quality": {
+          "passed": true,
+          "violations": [],
+          "policy_version": "meal-prep-v2-breakfast-families",
+          "unique_recipes": 17,
+          "max_recipe_occurrences": 2,
+          "portion_violations": 0,
+          "meals": [
+            {
+              "day": 1,
+              "meal": "breakfast",
+              "recipe_id": "fitness:burrito-breakfast",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:breakfast-burritos",
+                "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.75,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "fitness_milk_2pct_g",
+                  "name": "Milk, 2% fat with vitamins A and D, weighed",
+                  "quantity": 244,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_banana_g",
+                  "name": "Banana, peeled edible portion, weighed",
+                  "quantity": 100,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "lunch",
+              "recipe_id": "plant:chickpea-sweet-potato",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_chickpeas_g",
+                  "name": "Unsalted chickpeas, already boiled and drained",
+                  "quantity": 240,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_sweet_potato_g",
+                  "name": "Sweet potato, already baked, flesh only",
+                  "quantity": 260,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_quinoa_g",
+                  "name": "Quinoa, already cooked, weighed",
+                  "quantity": 120,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 12,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 20,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 100,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 1,
+              "meal": "dinner",
+              "recipe_id": "fitness:tuna-bean-casserole",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:stovetop-tuna-casserole",
+                "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg_noodles_dry_oz",
+                  "name": "Egg noodles, dry",
+                  "quantity": 3.429,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "peas_frozen",
+                  "name": "Peas, frozen",
+                  "quantity": 0.857,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cream_chicken_10_5oz_can",
+                  "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+                  "quantity": 0.429,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.143,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "prepared_mustard_tbsp",
+                  "name": "Prepared mustard",
+                  "quantity": 0.429,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_bouillon_tsp",
+                  "name": "Chicken bouillon; check label",
+                  "quantity": 0.429,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "onion_powder",
+                  "name": "Onion powder",
+                  "quantity": 0.214,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.054,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "fitness_black_beans_g",
+                  "name": "Black beans, already boiled without salt, drained edible portion",
+                  "quantity": 150,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "breakfast",
+              "recipe_id": "plant:banana-rice-bowl",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 180,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_firm_tofu_g",
+                  "name": "Firm tofu, drained, weighed",
+                  "quantity": 180,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_banana_g",
+                  "name": "Banana, peeled edible portion, weighed",
+                  "quantity": 120,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_peanut_butter_g",
+                  "name": "Smooth unsalted peanut butter, weighed",
+                  "quantity": 25,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_pumpkin_seeds_g",
+                  "name": "Roasted unsalted pumpkin seed kernels",
+                  "quantity": 12,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "lunch",
+              "recipe_id": "plant:edamame-broccoli-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_edamame_g",
+                  "name": "Unsalted shelled edamame, already boiled and drained",
+                  "quantity": 170,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_firm_tofu_g",
+                  "name": "Firm tofu, drained, weighed",
+                  "quantity": 170,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 250,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_broccoli_g",
+                  "name": "Unsalted broccoli, already boiled and drained",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_shoyu_g",
+                  "name": "Lower-sodium soy sauce (shoyu), weighed",
+                  "quantity": 12,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 8,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 2,
+              "meal": "dinner",
+              "recipe_id": "plant:lentil-corn-soup",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_lentils_g",
+                  "name": "Unsalted lentils, already boiled and drained",
+                  "quantity": 280,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_corn_g",
+                  "name": "Unsalted sweet yellow corn kernels, already boiled",
+                  "quantity": 200,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_sweet_potato_g",
+                  "name": "Sweet potato, already baked, flesh only",
+                  "quantity": 200,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_spinach_g",
+                  "name": "Unsalted spinach, already boiled and drained",
+                  "quantity": 100,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 12,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 15,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "breakfast",
+              "recipe_id": "plant:blueberry-oats",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_rolled_oats_g",
+                  "name": "Rolled oats, dry, weighed",
+                  "quantity": 90,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_firm_tofu_g",
+                  "name": "Firm tofu, drained, weighed",
+                  "quantity": 180,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_blueberries_g",
+                  "name": "Blueberries, raw, weighed",
+                  "quantity": 110,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_pumpkin_seeds_g",
+                  "name": "Roasted unsalted pumpkin seed kernels",
+                  "quantity": 22,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "lunch",
+              "recipe_id": "fitness:turkey-chicken-bowl",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:vegetables-and-turkey-stir-fry",
+                "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_chopped",
+                  "name": "Broccoli, chopped",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "carrot_diced_cup",
+                  "name": "Carrot, diced",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_thin_slice",
+                  "name": "Fresh ginger, thin slice; source has no mass",
+                  "quantity": 0.75,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.188,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "turkey_cooked_diced_cup",
+                  "name": "Turkey breast, already cooked and diced",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 0.188,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "brown_rice_cooked",
+                  "name": "Brown rice, already cooked",
+                  "quantity": 1.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "fitness_chicken_roasted_g",
+                  "name": "Chicken breast meat, already roasted, skinless edible portion",
+                  "quantity": 100,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_almonds_g",
+                  "name": "Almonds, plain, weighed; no unlisted oil or toppings",
+                  "quantity": 25,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 3,
+              "meal": "dinner",
+              "recipe_id": "plant:black-bean-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "fitness_black_beans_g",
+                  "name": "Black beans, already boiled without salt, drained edible portion",
+                  "quantity": 250,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 225,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_corn_g",
+                  "name": "Unsalted sweet yellow corn kernels, already boiled",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 10,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 20,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "breakfast",
+              "recipe_id": "fitness:banana-protein-bowl",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:breakfast-banana-split",
+                "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "banana_small",
+                  "name": "Banana, small, one whole",
+                  "quantity": 1,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "granola_lowfat",
+                  "name": "Low-fat granola; check package allergens",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vanilla_yogurt_lowfat",
+                  "name": "Low-fat vanilla yogurt; check package",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "honey",
+                  "name": "Honey",
+                  "quantity": 0.167,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "pineapple_drained_cup",
+                  "name": "Canned pineapple chunks, drained",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "fitness_greek_yogurt_g",
+                  "name": "Plain nonfat Greek yogurt, weighed",
+                  "quantity": 200,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_almonds_g",
+                  "name": "Almonds, plain, weighed; no unlisted oil or toppings",
+                  "quantity": 30,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "lunch",
+              "recipe_id": "fitness:stuffed-potato-chicken",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:southwestern-stuffed-potatoes",
+                "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "potato_medium_count",
+                  "name": "Medium potato, about 5 x 2.5 inches (source size)",
+                  "quantity": 1,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "black_beans_drained_cup",
+                  "name": "Black beans, cooked/canned, drained and rinsed",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "salsa",
+                  "name": "Tomato salsa, no added cheese",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "corn",
+                  "name": "Corn kernels, cooked or thawed",
+                  "quantity": 0.5,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 1,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "fitness_chicken_roasted_g",
+                  "name": "Chicken breast meat, already roasted, skinless edible portion",
+                  "quantity": 100,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_almonds_g",
+                  "name": "Almonds, plain, weighed; no unlisted oil or toppings",
+                  "quantity": 30,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 4,
+              "meal": "dinner",
+              "recipe_id": "plant:lentil-quinoa",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_lentils_g",
+                  "name": "Unsalted lentils, already boiled and drained",
+                  "quantity": 280,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_quinoa_g",
+                  "name": "Quinoa, already cooked, weighed",
+                  "quantity": 250,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_carrots_g",
+                  "name": "Carrots, raw, weighed",
+                  "quantity": 120,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_spinach_g",
+                  "name": "Unsalted spinach, already boiled and drained",
+                  "quantity": 120,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 17,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 20,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "breakfast",
+              "recipe_id": "plant:sweet-potato-hash",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_firm_tofu_g",
+                  "name": "Firm tofu, drained, weighed",
+                  "quantity": 200,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_black_beans_g",
+                  "name": "Black beans, already boiled without salt, drained edible portion",
+                  "quantity": 130,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_sweet_potato_g",
+                  "name": "Sweet potato, already baked, flesh only",
+                  "quantity": 220,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 10,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 120,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "lunch",
+              "recipe_id": "fitness:tomato-egg-chicken-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "rice-egg-plate",
+                "note": "One complete plate uses 1 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 180,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 2,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "canola_ml",
+                  "name": "Canola oil",
+                  "quantity": 8,
+                  "unit": "ml"
+                },
+                {
+                  "ingredient_id": "salt_g",
+                  "name": "Salt",
+                  "quantity": 1.5,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 300,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_chicken_roasted_g",
+                  "name": "Chicken breast meat, already roasted, skinless edible portion",
+                  "quantity": 100,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 5,
+              "meal": "dinner",
+              "recipe_id": "fitness:tuna-bean-melt",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:tuna-veggie-melt",
+                "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "tuna_water_5oz_can",
+                  "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "celery_chopped",
+                  "name": "Celery, chopped",
+                  "quantity": 0.167,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "scallion_count",
+                  "name": "Scallion, medium stalk (15 g edible estimate)",
+                  "quantity": 0.667,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "carrot_grated_cup",
+                  "name": "Carrot, grated",
+                  "quantity": 0.333,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "mayonnaise",
+                  "name": "Regular mayonnaise; check package",
+                  "quantity": 0.042,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.167,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "wholewheat_english_muffin",
+                  "name": "Whole-wheat English muffin, one whole muffin; check label",
+                  "quantity": 2,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 1.333,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "fitness_black_beans_g",
+                  "name": "Black beans, already boiled without salt, drained edible portion",
+                  "quantity": 150,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "breakfast",
+              "recipe_id": "fitness:tofu-breakfast",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "tofu-scramble",
+                "note": "One complete plate uses 2 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "extra_firm_tofu",
+                  "name": "Extra firm tofu",
+                  "quantity": 5.6,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "onion_chopped",
+                  "name": "Onion, chopped",
+                  "quantity": 0.4,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "bell_pepper_chopped",
+                  "name": "Bell pepper, chopped",
+                  "quantity": 0.4,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.4,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "frozen_spinach",
+                  "name": "Frozen chopped spinach, thawed and drained",
+                  "quantity": 4,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "garlic_powder",
+                  "name": "Garlic powder",
+                  "quantity": 0.4,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.2,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "black_pepper",
+                  "name": "Ground black pepper",
+                  "quantity": 0.2,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.4,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "fitness_wholewheat_bread_g",
+                  "name": "Whole-wheat bread, commercially prepared, weighed",
+                  "quantity": 100,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_milk_2pct_g",
+                  "name": "Milk, 2% fat with vitamins A and D, weighed",
+                  "quantity": 244,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "lunch",
+              "recipe_id": "plant:chickpea-sweet-potato",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_chickpeas_g",
+                  "name": "Unsalted chickpeas, already boiled and drained",
+                  "quantity": 240,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_sweet_potato_g",
+                  "name": "Sweet potato, already baked, flesh only",
+                  "quantity": 260,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_quinoa_g",
+                  "name": "Quinoa, already cooked, weighed",
+                  "quantity": 120,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 12,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 20,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 100,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 6,
+              "meal": "dinner",
+              "recipe_id": "plant:edamame-broccoli-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "plant_edamame_g",
+                  "name": "Unsalted shelled edamame, already boiled and drained",
+                  "quantity": 170,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_firm_tofu_g",
+                  "name": "Firm tofu, drained, weighed",
+                  "quantity": 170,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 250,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_broccoli_g",
+                  "name": "Unsalted broccoli, already boiled and drained",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_shoyu_g",
+                  "name": "Lower-sodium soy sauce (shoyu), weighed",
+                  "quantity": 12,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 8,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "breakfast",
+              "recipe_id": "fitness:burrito-breakfast",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "medlineplus:breakfast-burritos",
+                "note": "One complete plate uses 3 parent source portions plus the listed additions; maximum one plate. Parent portion cap unchanged."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "egg",
+                  "name": "Egg",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "skim_milk",
+                  "name": "Fat-free skim milk",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "flour_tortilla_10in",
+                  "name": "Flour tortilla, 10-inch; check label",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "refried_beans_fatfree_cup",
+                  "name": "Fat-free refried beans, prepared; check label",
+                  "quantity": 0.375,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "cheddar",
+                  "name": "Cheddar cheese",
+                  "quantity": 0.75,
+                  "unit": "oz"
+                },
+                {
+                  "ingredient_id": "tomato_medium_count",
+                  "name": "Tomato, medium, one whole (selected size)",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "fitness_milk_2pct_g",
+                  "name": "Milk, 2% fat with vitamins A and D, weighed",
+                  "quantity": 244,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "fitness_banana_g",
+                  "name": "Banana, peeled edible portion, weighed",
+                  "quantity": 100,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "lunch",
+              "recipe_id": "cn-chicken-broccoli-quick-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "family": "chicken-broccoli-rice",
+                "note": "At 1 portion: about 170 g raw chicken, 3/8 head broccoli and 250 g cooked rice. No raw-rice preparation included."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "chicken_breast_raw",
+                  "name": "Boneless skinless chicken breast, raw",
+                  "quantity": 0.375,
+                  "unit": "lb"
+                },
+                {
+                  "ingredient_id": "dry_sherry_tbsp",
+                  "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "salt",
+                  "name": "Salt",
+                  "quantity": 0.281,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "cornstarch",
+                  "name": "Cornstarch",
+                  "quantity": 1.5,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "oyster_sauce_tbsp",
+                  "name": "Oyster sauce; check label",
+                  "quantity": 1.125,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "soy_sauce",
+                  "name": "Soy sauce",
+                  "quantity": 0.188,
+                  "unit": "tbsp"
+                },
+                {
+                  "ingredient_id": "chicken_broth",
+                  "name": "Reduced-sodium chicken broth; check package",
+                  "quantity": 0.094,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "sugar",
+                  "name": "Sugar",
+                  "quantity": 1.125,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "broccoli_head",
+                  "name": "Broccoli, one head; source does not specify mass",
+                  "quantity": 0.375,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "vegetable_oil",
+                  "name": "Vegetable oil",
+                  "quantity": 2.25,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "garlic_clove",
+                  "name": "Garlic clove",
+                  "quantity": 1.5,
+                  "unit": "count"
+                },
+                {
+                  "ingredient_id": "ginger_minced_tsp",
+                  "name": "Fresh ginger, minced",
+                  "quantity": 0.375,
+                  "unit": "tsp"
+                },
+                {
+                  "ingredient_id": "water",
+                  "name": "Water",
+                  "quantity": 0.125,
+                  "unit": "cup"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 250,
+                  "unit": "g"
+                }
+              ]
+            },
+            {
+              "day": 7,
+              "meal": "dinner",
+              "recipe_id": "plant:black-bean-rice",
+              "servings": 1,
+              "portion_rule": {
+                "min": 0.75,
+                "max": 1,
+                "preferred": 1,
+                "standalone": true,
+                "note": "The listed ingredients make one complete plate. Scale every ingredient together."
+              },
+              "ingredients": [
+                {
+                  "ingredient_id": "fitness_black_beans_g",
+                  "name": "Black beans, already boiled without salt, drained edible portion",
+                  "quantity": 250,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "rice_cooked_g",
+                  "name": "White rice, already cooked",
+                  "quantity": 225,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_corn_g",
+                  "name": "Unsalted sweet yellow corn kernels, already boiled",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "tomato_raw_g",
+                  "name": "Tomato, raw edible portion",
+                  "quantity": 150,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_olive_oil_g",
+                  "name": "Olive oil, weighed",
+                  "quantity": 10,
+                  "unit": "g"
+                },
+                {
+                  "ingredient_id": "plant_lemon_juice_g",
+                  "name": "Lemon juice, freshly squeezed, weighed",
+                  "quantity": 20,
+                  "unit": "g"
+                }
+              ]
+            }
+          ]
+        },
+        "days": [
+          {
+            "day": 1,
+            "kcal": 2599.08,
+            "protein_g": 115.152,
+            "carbs_g": 388.601,
+            "fat_g": 64.629,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 2,
+            "kcal": 2587.12,
+            "protein_g": 147.223,
+            "carbs_g": 340.366,
+            "fat_g": 87.037,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 3,
+            "kcal": 2525.33,
+            "protein_g": 148.315,
+            "carbs_g": 323.839,
+            "fat_g": 78.349,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 4,
+            "kcal": 2426.68,
+            "protein_g": 137.096,
+            "carbs_g": 315.12,
+            "fat_g": 76.82,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 5,
+            "kcal": 2360.237,
+            "protein_g": 158.06,
+            "carbs_g": 274.41,
+            "fat_g": 75.069,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 6,
+            "kcal": 2493.64,
+            "protein_g": 136.957,
+            "carbs_g": 330.283,
+            "fat_g": 78.544,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          },
+          {
+            "day": 7,
+            "kcal": 2421.3,
+            "protein_g": 115.075,
+            "carbs_g": 350.32,
+            "fat_g": 59.139,
+            "kcal_min": 2300,
+            "kcal_max": 2900,
+            "protein_min": 110,
+            "day_type": "rest",
+            "day_type_source": "profile"
+          }
+        ],
+        "estimated_purchase_cost": 55.2,
+        "groceries": [
+          {
+            "ingredient_id": "banana_small",
+            "name": "Banana, small, one whole",
+            "unit": "count",
+            "required": 1,
+            "pantry_used": 0,
+            "to_buy": 1,
+            "unit_price": 0.25,
+            "estimated_cost": 0.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "bell_pepper_chopped",
+            "name": "Bell pepper, chopped",
+            "unit": "cup",
+            "required": 0.4,
+            "pantry_used": 0,
+            "to_buy": 0.4,
+            "unit_price": 0.9,
+            "estimated_cost": 0.36,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "black_beans_drained_cup",
+            "name": "Black beans, cooked/canned, drained and rinsed",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.65,
+            "estimated_cost": 0.325,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "black_pepper",
+            "name": "Ground black pepper",
+            "unit": "tsp",
+            "required": 0.4202,
+            "pantry_used": 0,
+            "to_buy": 0.4202,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0336,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_chopped",
+            "name": "Broccoli, chopped",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.65,
+            "estimated_cost": 0.2438,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "broccoli_head",
+            "name": "Broccoli, one head; source does not specify mass",
+            "unit": "count",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 1.6,
+            "estimated_cost": 0.6,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "brown_rice_cooked",
+            "name": "Brown rice, already cooked",
+            "unit": "cup",
+            "required": 1.125,
+            "pantry_used": 0,
+            "to_buy": 1.125,
+            "unit_price": 0.35,
+            "estimated_cost": 0.3937,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "canola_ml",
+            "name": "Canola oil",
+            "unit": "ml",
+            "required": 8,
+            "pantry_used": 0,
+            "to_buy": 8,
+            "unit_price": 0.006,
+            "estimated_cost": 0.048,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "carrot_diced_cup",
+            "name": "Carrot, diced",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.45,
+            "estimated_cost": 0.1688,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "carrot_grated_cup",
+            "name": "Carrot, grated",
+            "unit": "cup",
+            "required": 0.3333,
+            "pantry_used": 0,
+            "to_buy": 0.3333,
+            "unit_price": 0.45,
+            "estimated_cost": 0.15,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "celery_chopped",
+            "name": "Celery, chopped",
+            "unit": "cup",
+            "required": 0.1667,
+            "pantry_used": 0,
+            "to_buy": 0.1667,
+            "unit_price": 0.45,
+            "estimated_cost": 0.075,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cheddar",
+            "name": "Cheddar cheese",
+            "unit": "oz",
+            "required": 4.2333,
+            "pantry_used": 0,
+            "to_buy": 4.2333,
+            "unit_price": 0.35,
+            "estimated_cost": 1.4817,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_bouillon_tsp",
+            "name": "Chicken bouillon; check label",
+            "unit": "tsp",
+            "required": 0.4286,
+            "pantry_used": 0,
+            "to_buy": 0.4286,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0343,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_breast_raw",
+            "name": "Boneless skinless chicken breast, raw",
+            "unit": "lb",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 3.5,
+            "estimated_cost": 1.3125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "chicken_broth",
+            "name": "Reduced-sodium chicken broth; check package",
+            "unit": "cup",
+            "required": 0.0938,
+            "pantry_used": 0,
+            "to_buy": 0.0938,
+            "unit_price": 0.45,
+            "estimated_cost": 0.0422,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "corn",
+            "name": "Corn kernels, cooked or thawed",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.6,
+            "estimated_cost": 0.3,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cornstarch",
+            "name": "Cornstarch",
+            "unit": "tsp",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.025,
+            "estimated_cost": 0.0375,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "cream_chicken_10_5oz_can",
+            "name": "Condensed cream of chicken soup, 10.5-oz can; check label",
+            "unit": "count",
+            "required": 0.4286,
+            "pantry_used": 0,
+            "to_buy": 0.4286,
+            "unit_price": 1.1,
+            "estimated_cost": 0.4714,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "dry_sherry_tbsp",
+            "name": "Dry sherry (explicit source alternative to Shaoxing wine)",
+            "unit": "tbsp",
+            "required": 1.125,
+            "pantry_used": 0,
+            "to_buy": 1.125,
+            "unit_price": 0.12,
+            "estimated_cost": 0.135,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg",
+            "name": "Egg",
+            "unit": "count",
+            "required": 5,
+            "pantry_used": 0,
+            "to_buy": 5,
+            "unit_price": 0.25,
+            "estimated_cost": 1.25,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "egg_noodles_dry_oz",
+            "name": "Egg noodles, dry",
+            "unit": "oz",
+            "required": 3.4286,
+            "pantry_used": 0,
+            "to_buy": 3.4286,
+            "unit_price": 0.15,
+            "estimated_cost": 0.5143,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "extra_firm_tofu",
+            "name": "Extra firm tofu",
+            "unit": "oz",
+            "required": 5.6,
+            "pantry_used": 0,
+            "to_buy": 5.6,
+            "unit_price": 0.19,
+            "estimated_cost": 1.064,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_almonds_g",
+            "name": "Almonds, plain, weighed; no unlisted oil or toppings",
+            "unit": "g",
+            "required": 85,
+            "pantry_used": 0,
+            "to_buy": 85,
+            "unit_price": 0.012,
+            "estimated_cost": 1.02,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_banana_g",
+            "name": "Banana, peeled edible portion, weighed",
+            "unit": "g",
+            "required": 320,
+            "pantry_used": 0,
+            "to_buy": 320,
+            "unit_price": 0.002,
+            "estimated_cost": 0.64,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_black_beans_g",
+            "name": "Black beans, already boiled without salt, drained edible portion",
+            "unit": "g",
+            "required": 930,
+            "pantry_used": 0,
+            "to_buy": 930,
+            "unit_price": 0.003,
+            "estimated_cost": 2.79,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_chicken_roasted_g",
+            "name": "Chicken breast meat, already roasted, skinless edible portion",
+            "unit": "g",
+            "required": 300,
+            "pantry_used": 0,
+            "to_buy": 300,
+            "unit_price": 0.012,
+            "estimated_cost": 3.6,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_greek_yogurt_g",
+            "name": "Plain nonfat Greek yogurt, weighed",
+            "unit": "g",
+            "required": 200,
+            "pantry_used": 0,
+            "to_buy": 200,
+            "unit_price": 0.005,
+            "estimated_cost": 1,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_milk_2pct_g",
+            "name": "Milk, 2% fat with vitamins A and D, weighed",
+            "unit": "g",
+            "required": 732,
+            "pantry_used": 0,
+            "to_buy": 732,
+            "unit_price": 0.0012,
+            "estimated_cost": 0.8784,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "fitness_wholewheat_bread_g",
+            "name": "Whole-wheat bread, commercially prepared, weighed",
+            "unit": "g",
+            "required": 100,
+            "pantry_used": 0,
+            "to_buy": 100,
+            "unit_price": 0.004,
+            "estimated_cost": 0.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "flour_tortilla_10in",
+            "name": "Flour tortilla, 10-inch; check label",
+            "unit": "count",
+            "required": 3,
+            "pantry_used": 0,
+            "to_buy": 3,
+            "unit_price": 0.35,
+            "estimated_cost": 1.05,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "frozen_spinach",
+            "name": "Frozen chopped spinach, thawed and drained",
+            "unit": "oz",
+            "required": 4,
+            "pantry_used": 0,
+            "to_buy": 4,
+            "unit_price": 0.14,
+            "estimated_cost": 0.56,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "garlic_clove",
+            "name": "Garlic clove",
+            "unit": "count",
+            "required": 1.875,
+            "pantry_used": 0,
+            "to_buy": 1.875,
+            "unit_price": 0.07,
+            "estimated_cost": 0.1313,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "garlic_powder",
+            "name": "Garlic powder",
+            "unit": "tsp",
+            "required": 0.4,
+            "pantry_used": 0,
+            "to_buy": 0.4,
+            "unit_price": 0.08,
+            "estimated_cost": 0.032,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ginger_minced_tsp",
+            "name": "Fresh ginger, minced",
+            "unit": "tsp",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.06,
+            "estimated_cost": 0.0225,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "ginger_thin_slice",
+            "name": "Fresh ginger, thin slice; source has no mass",
+            "unit": "count",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.04,
+            "estimated_cost": 0.03,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "granola_lowfat",
+            "name": "Low-fat granola; check package allergens",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 1,
+            "estimated_cost": 0.5,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "honey",
+            "name": "Honey",
+            "unit": "tbsp",
+            "required": 0.1667,
+            "pantry_used": 0,
+            "to_buy": 0.1667,
+            "unit_price": 0.12,
+            "estimated_cost": 0.02,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "mayonnaise",
+            "name": "Regular mayonnaise; check package",
+            "unit": "cup",
+            "required": 0.0417,
+            "pantry_used": 0,
+            "to_buy": 0.0417,
+            "unit_price": 0.8,
+            "estimated_cost": 0.0333,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "onion_chopped",
+            "name": "Onion, chopped",
+            "unit": "cup",
+            "required": 0.4,
+            "pantry_used": 0,
+            "to_buy": 0.4,
+            "unit_price": 0.5,
+            "estimated_cost": 0.2,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "onion_powder",
+            "name": "Onion powder",
+            "unit": "tsp",
+            "required": 0.2143,
+            "pantry_used": 0,
+            "to_buy": 0.2143,
+            "unit_price": 0.08,
+            "estimated_cost": 0.0171,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "oyster_sauce_tbsp",
+            "name": "Oyster sauce; check label",
+            "unit": "tbsp",
+            "required": 1.125,
+            "pantry_used": 0,
+            "to_buy": 1.125,
+            "unit_price": 0.12,
+            "estimated_cost": 0.135,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "peas_frozen",
+            "name": "Peas, frozen",
+            "unit": "cup",
+            "required": 0.8571,
+            "pantry_used": 0,
+            "to_buy": 0.8571,
+            "unit_price": 0.55,
+            "estimated_cost": 0.4714,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "pineapple_drained_cup",
+            "name": "Canned pineapple chunks, drained",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.7,
+            "estimated_cost": 0.35,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_blueberries_g",
+            "name": "Blueberries, raw, weighed",
+            "unit": "g",
+            "required": 110,
+            "pantry_used": 0,
+            "to_buy": 110,
+            "unit_price": 0.008,
+            "estimated_cost": 0.88,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_broccoli_g",
+            "name": "Unsalted broccoli, already boiled and drained",
+            "unit": "g",
+            "required": 300,
+            "pantry_used": 0,
+            "to_buy": 300,
+            "unit_price": 0.004,
+            "estimated_cost": 1.2,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_carrots_g",
+            "name": "Carrots, raw, weighed",
+            "unit": "g",
+            "required": 120,
+            "pantry_used": 0,
+            "to_buy": 120,
+            "unit_price": 0.002,
+            "estimated_cost": 0.24,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_chickpeas_g",
+            "name": "Unsalted chickpeas, already boiled and drained",
+            "unit": "g",
+            "required": 480,
+            "pantry_used": 0,
+            "to_buy": 480,
+            "unit_price": 0.003,
+            "estimated_cost": 1.44,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_corn_g",
+            "name": "Unsalted sweet yellow corn kernels, already boiled",
+            "unit": "g",
+            "required": 500,
+            "pantry_used": 0,
+            "to_buy": 500,
+            "unit_price": 0.003,
+            "estimated_cost": 1.5,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_edamame_g",
+            "name": "Unsalted shelled edamame, already boiled and drained",
+            "unit": "g",
+            "required": 340,
+            "pantry_used": 0,
+            "to_buy": 340,
+            "unit_price": 0.005,
+            "estimated_cost": 1.7,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_firm_tofu_g",
+            "name": "Firm tofu, drained, weighed",
+            "unit": "g",
+            "required": 900,
+            "pantry_used": 0,
+            "to_buy": 900,
+            "unit_price": 0.0038,
+            "estimated_cost": 3.42,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_lemon_juice_g",
+            "name": "Lemon juice, freshly squeezed, weighed",
+            "unit": "g",
+            "required": 115,
+            "pantry_used": 0,
+            "to_buy": 115,
+            "unit_price": 0.009,
+            "estimated_cost": 1.035,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_lentils_g",
+            "name": "Unsalted lentils, already boiled and drained",
+            "unit": "g",
+            "required": 560,
+            "pantry_used": 0,
+            "to_buy": 560,
+            "unit_price": 0.0025,
+            "estimated_cost": 1.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_olive_oil_g",
+            "name": "Olive oil, weighed",
+            "unit": "g",
+            "required": 99,
+            "pantry_used": 0,
+            "to_buy": 99,
+            "unit_price": 0.012,
+            "estimated_cost": 1.188,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_peanut_butter_g",
+            "name": "Smooth unsalted peanut butter, weighed",
+            "unit": "g",
+            "required": 25,
+            "pantry_used": 0,
+            "to_buy": 25,
+            "unit_price": 0.006,
+            "estimated_cost": 0.15,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_pumpkin_seeds_g",
+            "name": "Roasted unsalted pumpkin seed kernels",
+            "unit": "g",
+            "required": 34,
+            "pantry_used": 0,
+            "to_buy": 34,
+            "unit_price": 0.013,
+            "estimated_cost": 0.442,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_quinoa_g",
+            "name": "Quinoa, already cooked, weighed",
+            "unit": "g",
+            "required": 490,
+            "pantry_used": 0,
+            "to_buy": 490,
+            "unit_price": 0.004,
+            "estimated_cost": 1.96,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_rolled_oats_g",
+            "name": "Rolled oats, dry, weighed",
+            "unit": "g",
+            "required": 90,
+            "pantry_used": 0,
+            "to_buy": 90,
+            "unit_price": 0.0025,
+            "estimated_cost": 0.225,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_shoyu_g",
+            "name": "Lower-sodium soy sauce (shoyu), weighed",
+            "unit": "g",
+            "required": 24,
+            "pantry_used": 0,
+            "to_buy": 24,
+            "unit_price": 0.008,
+            "estimated_cost": 0.192,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_spinach_g",
+            "name": "Unsalted spinach, already boiled and drained",
+            "unit": "g",
+            "required": 220,
+            "pantry_used": 0,
+            "to_buy": 220,
+            "unit_price": 0.005,
+            "estimated_cost": 1.1,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "plant_sweet_potato_g",
+            "name": "Sweet potato, already baked, flesh only",
+            "unit": "g",
+            "required": 940,
+            "pantry_used": 0,
+            "to_buy": 940,
+            "unit_price": 0.003,
+            "estimated_cost": 2.82,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "potato_medium_count",
+            "name": "Medium potato, about 5 x 2.5 inches (source size)",
+            "unit": "count",
+            "required": 1,
+            "pantry_used": 0,
+            "to_buy": 1,
+            "unit_price": 0.45,
+            "estimated_cost": 0.45,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "prepared_mustard_tbsp",
+            "name": "Prepared mustard",
+            "unit": "tbsp",
+            "required": 0.4286,
+            "pantry_used": 0,
+            "to_buy": 0.4286,
+            "unit_price": 0.06,
+            "estimated_cost": 0.0257,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "refried_beans_fatfree_cup",
+            "name": "Fat-free refried beans, prepared; check label",
+            "unit": "cup",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.65,
+            "estimated_cost": 0.4875,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "rice_cooked_g",
+            "name": "White rice, already cooked",
+            "unit": "g",
+            "required": 1680,
+            "pantry_used": 0,
+            "to_buy": 1680,
+            "unit_price": 0.002,
+            "estimated_cost": 3.36,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salsa",
+            "name": "Tomato salsa, no added cheese",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 0.8,
+            "estimated_cost": 0.3,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt",
+            "name": "Salt",
+            "unit": "tsp",
+            "required": 0.6687,
+            "pantry_used": 0,
+            "to_buy": 0.6687,
+            "unit_price": 0.01,
+            "estimated_cost": 0.0067,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "salt_g",
+            "name": "Salt",
+            "unit": "g",
+            "required": 1.5,
+            "pantry_used": 0,
+            "to_buy": 1.5,
+            "unit_price": 0.001,
+            "estimated_cost": 0.0015,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "scallion_count",
+            "name": "Scallion, medium stalk (15 g edible estimate)",
+            "unit": "count",
+            "required": 0.6667,
+            "pantry_used": 0,
+            "to_buy": 0.6667,
+            "unit_price": 0.15,
+            "estimated_cost": 0.1,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "skim_milk",
+            "name": "Fat-free skim milk",
+            "unit": "cup",
+            "required": 0.3304,
+            "pantry_used": 0,
+            "to_buy": 0.3304,
+            "unit_price": 0.35,
+            "estimated_cost": 0.1156,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "soy_sauce",
+            "name": "Soy sauce",
+            "unit": "tbsp",
+            "required": 0.1875,
+            "pantry_used": 0,
+            "to_buy": 0.1875,
+            "unit_price": 0.08,
+            "estimated_cost": 0.015,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "sugar",
+            "name": "Sugar",
+            "unit": "tsp",
+            "required": 1.3125,
+            "pantry_used": 0,
+            "to_buy": 1.3125,
+            "unit_price": 0.015,
+            "estimated_cost": 0.0197,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_medium_count",
+            "name": "Tomato, medium, one whole (selected size)",
+            "unit": "count",
+            "required": 0.75,
+            "pantry_used": 0,
+            "to_buy": 0.75,
+            "unit_price": 0.55,
+            "estimated_cost": 0.4125,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tomato_raw_g",
+            "name": "Tomato, raw edible portion",
+            "unit": "g",
+            "required": 800,
+            "pantry_used": 0,
+            "to_buy": 800,
+            "unit_price": 0.003,
+            "estimated_cost": 2.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "tuna_water_5oz_can",
+            "name": "Tuna in water, one 5-oz can BEFORE draining; drain for recipe",
+            "unit": "count",
+            "required": 1.0952,
+            "pantry_used": 0,
+            "to_buy": 1.0952,
+            "unit_price": 1.1,
+            "estimated_cost": 1.2048,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "turkey_cooked_diced_cup",
+            "name": "Turkey breast, already cooked and diced",
+            "unit": "cup",
+            "required": 0.375,
+            "pantry_used": 0,
+            "to_buy": 0.375,
+            "unit_price": 1.8,
+            "estimated_cost": 0.675,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vanilla_yogurt_lowfat",
+            "name": "Low-fat vanilla yogurt; check package",
+            "unit": "cup",
+            "required": 0.5,
+            "pantry_used": 0,
+            "to_buy": 0.5,
+            "unit_price": 0.8,
+            "estimated_cost": 0.4,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "vegetable_oil",
+            "name": "Vegetable oil",
+            "unit": "tsp",
+            "required": 4.525,
+            "pantry_used": 0,
+            "to_buy": 4.525,
+            "unit_price": 0.035,
+            "estimated_cost": 0.1584,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "water",
+            "name": "Water",
+            "unit": "cup",
+            "required": 0.125,
+            "pantry_used": 0,
+            "to_buy": 0.125,
+            "unit_price": 0,
+            "estimated_cost": 0,
+            "price_basis": "classroom scenario, not observed market price"
+          },
+          {
+            "ingredient_id": "wholewheat_english_muffin",
+            "name": "Whole-wheat English muffin, one whole muffin; check label",
+            "unit": "count",
+            "required": 2,
+            "pantry_used": 0,
+            "to_buy": 2,
+            "unit_price": 0.5,
+            "estimated_cost": 1,
+            "price_basis": "classroom scenario, not observed market price"
+          }
+        ],
+        "unique_recipes": 17,
+        "nutrition_basis": "Published stir-fry label x 1.5 + USDA cooked-rice estimate. Approximate source label across stated alternatives; not recomputed from broccoli head weight.; Scaled reviewed parent nutrient estimates plus weighed additions from USDA SR Legacy; not independently measured.; Sum of USDA SR Legacy per-100-g nutrient values for the weighed ingredients.",
+        "budget_basis": "net ingredient amount, scenario/user prices, not checkout total"
+      },
+      "status": "ready_for_review",
+      "mode": "agent",
+      "model": "glm-4.7-flashx",
+      "execution": "model_selected",
+      "seconds": 5.974,
+      "timings": {
+        "search_seconds": 4.619,
+        "model_seconds": 1.35
+      },
+      "week_start": "2026-12-07",
+      "timezone": "America/New_York"
+    },
+    "limits": "One hosted smoke test; not a model-quality batch. No approval or inventory mutation performed."
+  }
 }
