@@ -1,0 +1,136 @@
+{
+  "code_commit": "803cfeb",
+  "model": "glm-4.6v-flash",
+  "scope": "Four 100x100 Fruits-360 photographs, source category checked visually by assistant. Local real API, not Render or independent human benchmark; no varied backgrounds or light.",
+  "runs": [
+    {
+      "label": "apple",
+      "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Apple%20Granny%20Smith%201/321_100.jpg",
+      "path": ".runtime\\photo-followup\\apple.jpg",
+      "sha256": "28a66f5006bbe3db661202346447a96d963c164eab46b69ad8ede36ac957fde8",
+      "status": 200,
+      "seconds": 7.372,
+      "response": {
+        "items": [
+          {
+            "name": "Apple",
+            "ingredient_id": null,
+            "note": "",
+            "suggestions": [
+              {
+                "ingredient_id": "apple_chopped",
+                "name": "Apple, chopped",
+                "unit": "cup"
+              },
+              {
+                "ingredient_id": "apple_red_count",
+                "name": "Red apple, whole",
+                "unit": "count"
+              }
+            ]
+          }
+        ],
+        "requires_confirmation": true,
+        "provider": "BigModel",
+        "model": "glm-4.6v-flash"
+      },
+      "no_automatic_write": true,
+      "source_label_matched": true,
+      "catalog_mapping_present": false
+    },
+    {
+      "label": "avocado",
+      "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Avocado%201/45_100.jpg",
+      "path": ".runtime\\photo-followup\\avocado.jpg",
+      "sha256": "0109e50b122120f9e5a503bee195a85d8ec957660ab2224fdf0a17639ac17c54",
+      "status": 200,
+      "seconds": 2.323,
+      "response": {
+        "items": [
+          {
+            "name": "avocado",
+            "ingredient_id": null,
+            "note": "",
+            "suggestions": []
+          }
+        ],
+        "requires_confirmation": true,
+        "provider": "BigModel",
+        "model": "glm-4.6v-flash"
+      },
+      "no_automatic_write": true,
+      "source_label_matched": true,
+      "catalog_mapping_present": false
+    },
+    {
+      "label": "carrot",
+      "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Carrot%201/r0_103_100.jpg",
+      "path": ".runtime\\photo-followup\\carrot.jpg",
+      "sha256": "613168d14763a3e64218acc5d87aa81904d66e1900795beab3901749d7c0f712",
+      "status": 200,
+      "seconds": 7.664,
+      "response": {
+        "items": [
+          {
+            "name": "Carrot, small",
+            "ingredient_id": "carrot_small",
+            "note": ""
+          }
+        ],
+        "requires_confirmation": true,
+        "provider": "BigModel",
+        "model": "glm-4.6v-flash"
+      },
+      "no_automatic_write": true,
+      "source_label_matched": true,
+      "catalog_mapping_present": true,
+      "confirmed_items": [
+        {
+          "ingredient_id": "carrot_small",
+          "quantity": 1,
+          "unit": "count"
+        }
+      ],
+      "quantity_basis": "Explicit test input, not inferred weight",
+      "save_status": 200,
+      "persisted": true
+    },
+    {
+      "label": "cauliflower",
+      "url": "https://github.com/fruits-360/fruits-360-100x100/blob/main/Test/Cauliflower%201/10_100.jpg",
+      "path": ".runtime\\photo-followup\\cauliflower.jpg",
+      "sha256": "98c4a3a0c3f70d3e7990aac1679dddee20952ec96a9473479df75341822635d6",
+      "status": 200,
+      "seconds": 4.783,
+      "response": {
+        "items": [
+          {
+            "name": "Cauliflower, raw edible florets",
+            "ingredient_id": "cauliflower_raw_g",
+            "note": ""
+          }
+        ],
+        "requires_confirmation": true,
+        "provider": "BigModel",
+        "model": "glm-4.6v-flash"
+      },
+      "no_automatic_write": true,
+      "source_label_matched": true,
+      "catalog_mapping_present": true,
+      "confirmed_items": [
+        {
+          "ingredient_id": "cauliflower_raw_g",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "quantity_basis": "Explicit test input, not inferred weight",
+      "save_status": 200,
+      "persisted": true
+    }
+  ],
+  "observed_provider_logs": {
+    "apple": "Initial upstream 429 / 1305, retry after 5.16 seconds, final 200",
+    "carrot": "Initial upstream 429 / 1305, retry after 5.0 seconds, final 200"
+  }
+}
