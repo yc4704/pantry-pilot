@@ -56,7 +56,7 @@ def main():
     cases = json.loads(manifest.read_text(encoding='utf-8'))
     report = {'code_commit': '6da76e1 plus catalog/allergen working changes',
               'model': 'glm-4.6v-flash', 'manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(),
-              'scope': 'Public photographs; assistant/source weak labels fixed before calls. Prepared retest exports first MPO frame to single JPEG and retries the two rate-limited fruit controls; original failures retained. Not independent new photos, controlled dark-room samples, human annotation, or Render verification.',
+              'scope': 'Public photographs; assistant/source weak labels fixed before calls. Prepared retest exports first MPO frame to single JPEG and retries the three rate-limited controls; original failures retained. Not independent new photos, controlled dark-room samples, human annotation, or Render verification.',
               'runs': []}
     out.write_text(json.dumps(report, indent=2), encoding='utf-8')
     for case in cases:
