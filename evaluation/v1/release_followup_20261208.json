@@ -95,12 +95,12 @@
     [
       "Swagger default planning request (2026-12-09)",
       "Try it out / Execute without editing; retain 2300–2900 kcal, 110 g protein, budget 75 and 30-minute limit.",
-      "Before fix: missing example; Swagger placeholders caused date/timezone 422. After fix: 37 related tests passed. Real Docker request returned HTTP 200, 21 meals, 7 compliant days, assessment.passed=true in 0.409 s.",
-      "Docker used a cached build and no API key (verified_fallback); automated selection used a stub. This is API usability/constraint validation, not new model-quality evaluation. Hosted verification pending deployment.",
+      "Before fix: missing example; Swagger placeholders caused date/timezone 422. After fix: 37 related tests passed. Real Docker request returned HTTP 200, 21 meals, 7 compliant days, assessment.passed=true in 0.409 s. Hosted Swagger unchanged default: HTTP 200, 21 meals, assessment.passed=true; GLM-4.7-FlashX model_selected, 5.974 s (search 4.619 s; model 1.350 s).",
+      "Docker used a cached build and no API key (verified_fallback); automated selection used a stub. This is API usability/constraint validation, not new model-quality evaluation. One hosted smoke test only; not a model accuracy estimate. Hosted time is server-reported, not browser wall time.",
       "Schema example added; week_start omitted to avoid stale dates. Targets and planner logic unchanged. Proposal remains unapproved.",
-      "Local checks passed; hosted check pending",
+      "Local and hosted checks passed; Render deployment verified",
       "S67",
-      "1ad3999 + Swagger example patch"
+      "Code 868e83b; hosted deployment 3b50f44"
     ]
   ],
   "sources": [
@@ -147,10 +147,10 @@
     [
       "S67",
       "artifacts/swagger-example-20261209.json; tests/test_swagger_example.py",
-      "Swagger example and real Docker API regression",
-      "Automated tests + local Docker API",
-      "Stub selection / no-key fallback",
-      "1ad3999 + Swagger example patch"
+      "Swagger example, real Docker API regression, and authenticated hosted Swagger response",
+      "Automated tests + local Docker + hosted browser API",
+      "Local stub/no-key fallback; hosted real GLM-4.7-FlashX model_selected",
+      "Code 868e83b; hosted deployment 3b50f44"
     ]
   ]
 }
