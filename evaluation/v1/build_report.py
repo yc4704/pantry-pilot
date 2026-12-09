@@ -465,6 +465,17 @@ def main():
     extra_sources = ''.join(td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in extra['sources'])
     html = html[:appendix_end] + extra_sources + html[appendix_end:]
     html = html.replace(h1, h1 + '<p><b>最新补测：</b><a href="#nonhuman-followup">第十六节 S60–S62</a>含四张新增识图、六种营养参考和三轮线上生成。人工评分未开展。</p>', 1)
+    catalog_followup = Path(__file__).with_name('catalog_followup_20261208.json')
+    if catalog_followup.exists():
+        extra = json.loads(catalog_followup.read_text(encoding='utf-8'))
+        extra_rows = [td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in extra['rows']]
+        section = ('<section id="catalog-followup"><h2>' + escape(extra['title']) + '</h2><p>'
+                   + escape(extra['note']) + '</p>' + table(extra_rows) + '</section>')
+        html = html.replace('<section><h2>附录：v1 原始结果索引</h2>', section + '<section><h2>附录：v1 原始结果索引</h2>', 1)
+        index = html.index('</tbody>', html.index('<section><h2>附录：v1 原始结果索引</h2>'))
+        sources = ''.join(td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in extra['sources'])
+        html = html[:index] + sources + html[index:]
+        html = html.replace(h1, h1 + '<p><b>目录与规则补测：</b><a href="#catalog-followup">第十七节 S63–S66</a>包含新增食材、过敏原检查、复杂照片和独立食材参考对照；失败与局限均保留。</p>', 1)
     OUT.write_text(html, encoding='utf-8')
     print(OUT, 'reply_hits', reply_hits, 'replies', len(replies))
 

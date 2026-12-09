@@ -1,0 +1,262 @@
+{
+  "code_commit": "6da76e1 plus catalog/allergen follow-up working changes",
+  "scope": "Local production estimate_lines with real GLM; six fixed foods in one batch, not six independent calls or a population benchmark.",
+  "reference_file": "evaluation\\v1\\nutrition-heldout-reference.json",
+  "reference_sha256": "95889363afeee1951ab28dc4b8dd6346f9ff6726906f7b661c114c4c94636027",
+  "release": "USDA SR Legacy April 2018",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "model": "glm-4.7-flashx",
+  "request": [
+    {
+      "index": 0,
+      "text": "100 g Milk, whole, 3.25% milkfat, with added vitamin D"
+    },
+    {
+      "index": 1,
+      "text": "100 g Egg, whole, raw, fresh"
+    },
+    {
+      "index": 2,
+      "text": "100 g Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+      "index": 3,
+      "text": "100 g Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+      "index": 4,
+      "text": "100 g Bread, white, commercially prepared (includes soft bread crumbs)"
+    },
+    {
+      "index": 5,
+      "text": "100 g Fish, salmon, Atlantic, farmed, cooked, dry heat"
+    }
+  ],
+  "references": [
+    {
+      "fdc_id": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "per_100g": {
+        "fat_g": 3.25,
+        "carbs_g": 4.8,
+        "kcal": 61.0,
+        "protein_g": 3.15
+      }
+    },
+    {
+      "fdc_id": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "per_100g": {
+        "kcal": 143.0,
+        "protein_g": 12.56,
+        "fat_g": 9.51,
+        "carbs_g": 0.72
+      }
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "per_100g": {
+        "fat_g": 3.57,
+        "carbs_g": 0.0,
+        "kcal": 165.0,
+        "protein_g": 31.02
+      }
+    },
+    {
+      "fdc_id": 173806,
+      "description": "Peanuts, all types, dry-roasted, without salt",
+      "per_100g": {
+        "protein_g": 24.35,
+        "carbs_g": 21.26,
+        "kcal": 587.0,
+        "fat_g": 49.66
+      }
+    },
+    {
+      "fdc_id": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "per_100g": {
+        "fat_g": 3.33,
+        "carbs_g": 49.42,
+        "kcal": 266.0,
+        "protein_g": 8.85
+      }
+    },
+    {
+      "fdc_id": 175168,
+      "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "per_100g": {
+        "fat_g": 12.35,
+        "carbs_g": 0.0,
+        "protein_g": 22.1,
+        "kcal": 206.0
+      }
+    }
+  ],
+  "predefined_checks": "Kcal midpoint relative error; kcal interval coverage; absolute protein error. Descriptive pilot, no clinical accuracy threshold.",
+  "results": [
+    {
+      "fdc_id": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "reference": {
+        "fat_g": 3.25,
+        "carbs_g": 4.8,
+        "kcal": 61.0,
+        "protein_g": 3.15
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 0,
+        "kcal_per_100g_low": 60.0,
+        "kcal_per_100g_high": 65.0,
+        "protein_per_100g": 3.3,
+        "carbs_per_100g": 4.8,
+        "fat_per_100g": 3.3,
+        "typical_grams": 100.0,
+        "allergens": [
+          "milk"
+        ]
+      },
+      "kcal_midpoint": 62.5,
+      "kcal_relative_error": 0.0246,
+      "interval_covers_reference": true,
+      "protein_absolute_error": 0.15
+    },
+    {
+      "fdc_id": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "reference": {
+        "kcal": 143.0,
+        "protein_g": 12.56,
+        "fat_g": 9.51,
+        "carbs_g": 0.72
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 1,
+        "kcal_per_100g_low": 140.0,
+        "kcal_per_100g_high": 150.0,
+        "protein_per_100g": 12.6,
+        "carbs_per_100g": 1.1,
+        "fat_per_100g": 10.6,
+        "typical_grams": 100.0,
+        "allergens": [
+          "egg"
+        ]
+      },
+      "kcal_midpoint": 145.0,
+      "kcal_relative_error": 0.014,
+      "interval_covers_reference": true,
+      "protein_absolute_error": 0.04
+    },
+    {
+      "fdc_id": 171477,
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "reference": {
+        "fat_g": 3.57,
+        "carbs_g": 0.0,
+        "kcal": 165.0,
+        "protein_g": 31.02
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 2,
+        "kcal_per_100g_low": 165.0,
+        "kcal_per_100g_high": 175.0,
+        "protein_per_100g": 31.0,
+        "carbs_per_100g": 0.0,
+        "fat_per_100g": 3.6,
+        "typical_grams": 100.0,
+        "allergens": []
+      },
+      "kcal_midpoint": 170.0,
+      "kcal_relative_error": 0.0303,
+      "interval_covers_reference": true,
+      "protein_absolute_error": 0.02
+    },
+    {
+      "fdc_id": 173806,
+      "description": "Peanuts, all types, dry-roasted, without salt",
+      "reference": {
+        "protein_g": 24.35,
+        "carbs_g": 21.26,
+        "kcal": 587.0,
+        "fat_g": 49.66
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 3,
+        "kcal_per_100g_low": 570.0,
+        "kcal_per_100g_high": 580.0,
+        "protein_per_100g": 25.0,
+        "carbs_per_100g": 20.0,
+        "fat_per_100g": 50.0,
+        "typical_grams": 100.0,
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ]
+      },
+      "kcal_midpoint": 575.0,
+      "kcal_relative_error": 0.0204,
+      "interval_covers_reference": false,
+      "protein_absolute_error": 0.65
+    },
+    {
+      "fdc_id": 174924,
+      "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+      "reference": {
+        "fat_g": 3.33,
+        "carbs_g": 49.42,
+        "kcal": 266.0,
+        "protein_g": 8.85
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 4,
+        "kcal_per_100g_low": 260.0,
+        "kcal_per_100g_high": 270.0,
+        "protein_per_100g": 9.0,
+        "carbs_per_100g": 49.0,
+        "fat_per_100g": 3.2,
+        "typical_grams": 100.0,
+        "allergens": [
+          "wheat"
+        ]
+      },
+      "kcal_midpoint": 265.0,
+      "kcal_relative_error": 0.0038,
+      "interval_covers_reference": true,
+      "protein_absolute_error": 0.15
+    },
+    {
+      "fdc_id": 175168,
+      "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "reference": {
+        "fat_g": 12.35,
+        "carbs_g": 0.0,
+        "protein_g": 22.1,
+        "kcal": 206.0
+      },
+      "status": "measured",
+      "estimate": {
+        "index": 5,
+        "kcal_per_100g_low": 208.0,
+        "kcal_per_100g_high": 220.0,
+        "protein_per_100g": 20.0,
+        "carbs_per_100g": 0.0,
+        "fat_per_100g": 13.0,
+        "typical_grams": 100.0,
+        "allergens": [
+          "fish"
+        ]
+      },
+      "kcal_midpoint": 214.0,
+      "kcal_relative_error": 0.0388,
+      "interval_covers_reference": false,
+      "protein_absolute_error": 2.1
+    }
+  ],
+  "seconds": 25.815
+}

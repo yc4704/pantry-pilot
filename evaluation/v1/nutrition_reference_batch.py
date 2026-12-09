@@ -10,20 +10,23 @@ from app.dishes import estimate_lines
 from evaluation.v1.chat_new_intents import load_key
 
 def main():
-    suffix = '-network-retry' if '--network-retry' in sys.argv else ''
+    heldout = '--heldout' in sys.argv
+    suffix = '-heldout' if heldout else '-network-retry' if '--network-retry' in sys.argv else ''
     out = Path(f'artifacts/nutrition-reference-batch-20261208{suffix}.json')
     if out.exists():
         raise SystemExit('Existing evidence preserved.')
-    source = Path('data/usda_plant_reference.json')
+    source = Path('evaluation/v1/nutrition-heldout-reference.json' if heldout else 'data/usda_plant_reference.json')
     reference = json.loads(source.read_text())
     ids = [168463, 168483, 168878, 168917, 169283, 169967]
-    foods = [next(f for f in reference['foods'] if f['fdc_id'] == i) for i in ids]
+    foods = reference['foods'] if heldout else [next(f for f in reference['foods'] if f['fdc_id'] == i) for i in ids]
     rows = [{'index': i, 'text': '100 g ' + f['description']} for i, f in enumerate(foods)]
     record = {'code_commit': '803cfeb', 'scope': 'Local production estimate_lines with real GLM; six fixed foods in one batch, not six independent calls or a population benchmark.',
               'reference_file': str(source), 'reference_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-              'release': reference['release'], 'source_url': reference['source_url'],
+              'release': reference.get('release', 'USDA SR Legacy April 2018'), 'source_url': reference.get('source_url', 'https://fdc.nal.usda.gov/download-datasets/'),
               'model': 'glm-4.7-flashx', 'request': rows, 'references': foods,
               'predefined_checks': 'Kcal midpoint relative error; kcal interval coverage; absolute protein error. Descriptive pilot, no clinical accuracy threshold.'}
+    if heldout:
+        record['code_commit'] = '6da76e1 plus catalog/allergen follow-up working changes'
     out.write_text(json.dumps(record, indent=2), encoding='utf-8')
     if not load_key():
         raise SystemExit('Missing key; no call made.')
