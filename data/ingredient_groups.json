@@ -194,7 +194,9 @@
   "wholewheat_english_muffin": "dairy",
   "wholewheat_spaghetti": "plant",
   "zucchini_medium": "plant",
-  "zucchini_raw_g": "plant"
+  "zucchini_raw_g": "plant",
+  "apple_raw_g": "plant",
+  "avocado_raw_g": "plant"
  },
  "protein_tags": {
   "chicken": [

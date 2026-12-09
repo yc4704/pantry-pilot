@@ -280,7 +280,8 @@ function drawCheck() {
       <p class="small muted" style="margin:10px 0 0">Totals are added up in code from each line — the AI only matches names and estimates lines it can't find.${est ? ' Estimated lines use the middle of their range.' : ''}</p>
       ${result.usda_configured === false ? '' : '<p class="small muted" style="margin:4px 0 0">Nutrition data: USDA FoodData Central.</p>'}</section>
     ${blocked.length ? `<div class="notice warn">Contains ${blocked.map(b => `${esc(ALLERGEN_NAMES[b.allergen] || b.allergen)} (${esc(b.line)})`).join(', ')}, which you avoid. This dish can't be saved or planned. Change that line to save it.</div>` : ''}
-    ${result.possible_allergens.length ? `<section class="card dish-allergens"><h3>Possibly contains</h3><p class="small muted">These lines aren't in our catalog, so Avo guessed. Untick any that don't apply.</p>
+    <p class="small muted">Allergens for foods outside the catalog are unverified. No flags does not mean allergen-free; check the ingredients or package label.</p>
+    ${result.possible_allergens.length ? `<section class="card dish-allergens"><h3>Possibly contains</h3><p class="small muted">Food names and AI estimates suggest these allergens. Only untick one after checking the ingredients or label.</p>
       ${result.possible_allergens.map(a => `<label class="dish-check-row"><input type="checkbox" data-allergen="${a.allergen}" ${d.confirmed[a.allergen] ? 'checked' : ''}>
         <span><b>${esc(ALLERGEN_NAMES[a.allergen] || a.allergen)}</b> <small class="muted">${esc(a.lines.join(', '))}</small></span></label>`).join('')}</section>` : ''}
     ${result.diet_conflicts ? `<div class="notice">Not ${esc(result.diet_conflicts.style)}: ${esc(result.diet_conflicts.lines.join(', '))}. You can save it, but Avo won't plan it for you.</div>` : ''}
