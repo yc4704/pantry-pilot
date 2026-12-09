@@ -7,6 +7,7 @@ Run: python -m evaluation.v1.build_report
 """
 import json
 import re
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -437,6 +438,24 @@ def main():
     lis += '<li>S30：evaluation/v1/README.md、evaluation/v1/*.csv、evaluation/review_pack/（人工模板）</li>'
     lis += ''.join(f'<li>{sid}：artifacts/{RETEST[sid][0]}（{RETEST[sid][1]}）</li>' for sid in retest)
     html = html.replace('</ul></main>', lis + '</ul></main>', 1)
+    # Keep the release follow-up reproducible when the combined report is rebuilt.
+    followup = json.loads((Path(__file__).with_name('release_followup_20261208.json')).read_text(encoding='utf-8'))
+    release_rows = [td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in followup['rows']]
+    release_section = ('<section id="release-followup"><h2>' + escape(followup['title']) + '</h2><p>'
+                       + escape(followup['note']) + '</p>' + table(release_rows) + '</section>')
+    html = html.replace('<section><h2>附录：v1 原始结果索引</h2>',
+                        release_section + '<section><h2>附录：v1 原始结果索引</h2>', 1)
+    source_rows = ''.join(td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in followup['sources'])
+    appendix_start = html.index('<section><h2>附录：v1 原始结果索引</h2>')
+    appendix_end = html.index('</tbody>', appendix_start)
+    html = html[:appendix_end] + source_rows + html[appendix_end:]
+    source_links = ''.join('<li>' + escape(row[0] + '：' + row[1] + '（' + row[2] + '）') + '</li>'
+                           for row in followup['sources'])
+    html = html.replace('</ul></main>', source_links + '</ul></main>', 1)
+    latest_note = ('<p id="release-followup-note"><b>12月8日晚补充：</b>最新餐单提速、库存直接修改、确认换餐与新周保存的结果见'
+                   '<a href="#release-followup">第十五节</a>（S55–S57）。下面的早期结论和失败记录按原版本保留，'
+                   '不是对当前版本重新测得的结论。451项Python与50项JavaScript回归通过；线上生成仍有等待，人工评估仍待完成。</p>')
+    html = html.replace(h1, h1 + latest_note, 1)
     OUT.write_text(html, encoding='utf-8')
     print(OUT, 'reply_hits', reply_hits, 'replies', len(replies))
 
