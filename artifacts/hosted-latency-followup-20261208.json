@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-08",
+  "url": "https://pantry-pilot-demo.onrender.com/mobile#/week",
+  "scope": "Three sequential UI generation requests for Dec 14-20; same profile, warm service after observed cold start. Hosted commit not reverified in this batch.",
+  "targets": {
+    "training_kcal": [
+      2300,
+      2900
+    ],
+    "training_protein_min_g": 110,
+    "rest_kcal": [
+      2000,
+      2600
+    ],
+    "rest_protein_min_g": 100,
+    "weekly_budget": 90
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "pending_observed_at_seconds": 38.093,
+      "draft_observed_by_seconds": 56.622,
+      "days_on_target": 7
+    },
+    {
+      "trial": 2,
+      "draft_observed_by_seconds": 53.353,
+      "days_on_target": 7
+    },
+    {
+      "trial": 3,
+      "draft_observed_by_seconds": 56.186,
+      "days_on_target": 7
+    }
+  ],
+  "daily_displayed_kcal_protein": [
+    [
+      2599,
+      155
+    ],
+    [
+      2298,
+      159
+    ],
+    [
+      2605,
+      114
+    ],
+    [
+      2302,
+      124
+    ],
+    [
+      2476,
+      136
+    ],
+    [
+      2466,
+      138
+    ],
+    [
+      2131,
+      105
+    ]
+  ],
+  "displayed_purchase_cost": 28.48,
+  "confirmation": "No Confirm & save action taken. Reload and navigation returned the draft with confirmation still required; not evidence that the approved week was changed.",
+  "cold_start": "Render Application loading interstitial observed before tests; duration not measured. Prior future-week saved test data was absent after recovery. This observation alone does not identify which restart or deploy cleared state.",
+  "limits": "Timings are observation bounds, not exact HTTP durations. Do not compute mean, median or p95 from them. No evidence distinguishing GLM-selected versus verified fallback for these three runs. Same outputs are not independent diverse menus. Regeneration reused an existing draft: UI observations do not independently establish that every regeneration produced a new successful backend response."
+}

@@ -1,0 +1,103 @@
+{
+  "code_commit": "803cfeb",
+  "scope": "Local production estimate_lines with real GLM; six fixed foods in one batch, not six independent calls or a population benchmark.",
+  "reference_file": "data\\usda_plant_reference.json",
+  "reference_sha256": "7a38a7baa01743ca1309b39dfd38b0ec2354961bd29858f48c7ef281a1cce6c9",
+  "release": "USDA SR Legacy April 2018",
+  "source_url": "https://fdc.nal.usda.gov/download-datasets/",
+  "model": "glm-4.7-flashx",
+  "request": [
+    {
+      "index": 0,
+      "text": "100 g Spinach, cooked, boiled, drained, without salt"
+    },
+    {
+      "index": 1,
+      "text": "100 g Sweet potato, cooked, baked in skin, flesh, without salt"
+    },
+    {
+      "index": 2,
+      "text": "100 g Rice, white, long-grain, regular, enriched, cooked"
+    },
+    {
+      "index": 3,
+      "text": "100 g Quinoa, cooked"
+    },
+    {
+      "index": 4,
+      "text": "100 g Soybeans, green, cooked, boiled, drained, without salt"
+    },
+    {
+      "index": 5,
+      "text": "100 g Broccoli, cooked, boiled, drained, without salt"
+    }
+  ],
+  "references": [
+    {
+      "fdc_id": 168463,
+      "description": "Spinach, cooked, boiled, drained, without salt",
+      "per_100g": {
+        "carbs_g": 3.75,
+        "fat_g": 0.26,
+        "protein_g": 2.97,
+        "kcal": 23.0
+      }
+    },
+    {
+      "fdc_id": 168483,
+      "description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+      "per_100g": {
+        "carbs_g": 20.71,
+        "kcal": 90.0,
+        "fat_g": 0.15,
+        "protein_g": 2.01
+      }
+    },
+    {
+      "fdc_id": 168878,
+      "description": "Rice, white, long-grain, regular, enriched, cooked",
+      "per_100g": {
+        "protein_g": 2.69,
+        "fat_g": 0.28,
+        "carbs_g": 28.17,
+        "kcal": 130.0
+      }
+    },
+    {
+      "fdc_id": 168917,
+      "description": "Quinoa, cooked",
+      "per_100g": {
+        "protein_g": 4.4,
+        "fat_g": 1.92,
+        "carbs_g": 21.3,
+        "kcal": 120.0
+      }
+    },
+    {
+      "fdc_id": 169283,
+      "description": "Soybeans, green, cooked, boiled, drained, without salt",
+      "per_100g": {
+        "fat_g": 6.4,
+        "carbs_g": 11.05,
+        "kcal": 141.0,
+        "protein_g": 12.35
+      }
+    },
+    {
+      "fdc_id": 169967,
+      "description": "Broccoli, cooked, boiled, drained, without salt",
+      "per_100g": {
+        "fat_g": 0.41,
+        "protein_g": 2.38,
+        "carbs_g": 7.18,
+        "kcal": 35.0
+      }
+    }
+  ],
+  "predefined_checks": "Kcal midpoint relative error; kcal interval coverage; absolute protein error. Descriptive pilot, no clinical accuracy threshold.",
+  "error": {
+    "code": "model_unavailable",
+    "provider_code": null
+  },
+  "seconds": 0.178
+}

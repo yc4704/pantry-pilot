@@ -456,6 +456,15 @@ def main():
                    '<a href="#release-followup">第十五节</a>（S55–S59），新增提交前无缓存Docker构建、16项容器检查和数据源一致性复核。下面的早期结论和失败记录按原版本保留，'
                    '不是对当前版本重新测得的结论。451项Python与50项JavaScript回归通过；线上生成仍有等待，人工评估仍待完成。</p>')
     html = html.replace(h1, h1 + latest_note, 1)
+    extra = json.loads(Path(__file__).with_name('nonhuman_followup_20261208.json').read_text(encoding='utf-8'))
+    extra_rows = [td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in extra['rows']]
+    extra_section = ('<section id="nonhuman-followup"><h2>' + escape(extra['title']) + '</h2><p>'
+                     + escape(extra['note']) + '</p>' + table(extra_rows) + '</section>')
+    html = html.replace('<section><h2>附录：v1 原始结果索引</h2>', extra_section + '<section><h2>附录：v1 原始结果索引</h2>', 1)
+    appendix_end = html.index('</tbody>', html.index('<section><h2>附录：v1 原始结果索引</h2>'))
+    extra_sources = ''.join(td([escape(cell) for cell in row[:-1]], escape(row[-1])) for row in extra['sources'])
+    html = html[:appendix_end] + extra_sources + html[appendix_end:]
+    html = html.replace(h1, h1 + '<p><b>最新补测：</b><a href="#nonhuman-followup">第十六节 S60–S62</a>含四张新增识图、六种营养参考和三轮线上生成。人工评分未开展。</p>', 1)
     OUT.write_text(html, encoding='utf-8')
     print(OUT, 'reply_hits', reply_hits, 'replies', len(replies))
 
