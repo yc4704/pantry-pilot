@@ -1,0 +1,16 @@
+{
+  "/health": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "status": "ok",
+      "recipes": 64,
+      "version": "0.1.0"
+    }
+  },
+  "/static/mobile/dishes.js": {
+    "status": 401,
+    "content_type": "application/json",
+    "matches_local": false
+  }
+}

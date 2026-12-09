@@ -1,6 +1,6 @@
 {
   "base_commit": "6da76e1",
-  "status": "Local verification passed; GitHub push and hosted verification pending",
+  "status": "GitHub synchronized; Render deployment and authenticated catalog/inventory smoke verified",
   "scope": "Catalog and allergen follow-up; existing model and nutritional targets unchanged",
   "historical_checks": [
     {
@@ -14,11 +14,11 @@
       "log": "catalog-followup-js.log",
       "sha256": "533e2f41c199cbe1fa5c04b062afa14945d6a17558921bf1ea16a09eebbcb37a",
       "summary": [
-        "\u2714 failed free text offers explicit alternatives without silently performing a different action (5.1524ms)",
-        "\u2714 failed submission keeps editable draft; success only clears the text actually sent (1.8767ms)",
-        "\u2139 tests 50",
-        "\u2139 pass 50",
-        "\u2139 fail 0"
+        "✔ failed free text offers explicit alternatives without silently performing a different action (5.1524ms)",
+        "✔ failed submission keeps editable draft; success only clears the text actually sent (1.8767ms)",
+        "ℹ tests 50",
+        "ℹ pass 50",
+        "ℹ fail 0"
       ]
     },
     {
@@ -410,5 +410,29 @@
       "rebuild_idempotent": true
     }
   },
-  "application_commit": "7458925"
+  "application_commit": "7458925",
+  "github": {
+    "feature_v1": "04d3486",
+    "eval_v1": "6bc25e8",
+    "pushes_confirmed": true
+  },
+  "hosted": {
+    "previous_live_commit": "113dd5e566e13e1da7c468ea256e7213db6b1a93",
+    "requested_commit": "04d3486447c23baf03825a4a4f1003cfe5adce3c",
+    "deploy_id": "dep-dccb2pbm8hqs739vtmjg",
+    "trigger": "Manual Deploy latest commit",
+    "status": "Live verified",
+    "note": "GitHub pushes had not updated the live application; manual deploy triggered after checking current service and branch.",
+    "live_commit": "04d3486447c23baf03825a4a4f1003cfe5adce3c",
+    "live_at": "2026-12-08T20:40:37-05:00",
+    "checks": [
+      "Render deploy succeeded and Live at 04d3486",
+      "Authenticated week: 7/7 days on target; training 2300-2900 kcal /110g, rest 2000-2600 kcal /100g unchanged",
+      "Avocado raw edible flesh available in grams",
+      "Saved avocado 100g; full reload showed 100g in Kitchen",
+      "Restored test-only avocado quantity to original 0g; UI confirmed Saved 0g Avocado",
+      "Apple raw with skin edible portion available in grams"
+    ],
+    "scope": "Authenticated catalog and inventory smoke only; no new hosted model call"
+  }
 }
