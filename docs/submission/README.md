@@ -1,9 +1,11 @@
-# Final report draft
+# Final report
 
-English report for team review, updated December 8, 2026 with combined evaluation section 17 (S63-S66).
+[Download the final report (Word)](PantryPilot_Final_Report.docx).
 
-The Word and PDF reports include the current 186-ingredient catalog, 476 Python / 50 JavaScript regression results, the 12-source photo pilot and its nine targeted retests, the six-food USDA comparison, and authenticated Render catalog/inventory verification at 04d3486. Historical results retain their original scope and versions. Mixed-scene errors, rate limits, non-independent labels, missing controlled low-light cases, incomplete human meal review, and uncalibrated nutrition ranges remain explicit limitations.
+This is the team-provided final report uploaded on December 9, 2026. The file is preserved exactly as supplied, without content or formatting changes.
 
-Rebuild Word with `python docs/submission/build_final_report.py` using python-docx. The delivered PDF was exported with Microsoft Word and all 11 pages visually inspected. Rebuilding Word alone does not regenerate the PDF. No new model requests or application changes were made during this report update.
+The earlier Word and PDF drafts were removed from this directory to avoid confusing them with the final report. They remain available in Git history.
 
-Authoritative detailed evidence remains in the combined report and its rebuild inputs; the report is a synthesis, not an additional test batch.
+`build_final_report.py` is the historical draft generator. It does not reproduce this manually revised final report and should not be used to replace it.
+
+Detailed, versioned test evidence remains in the combined evaluation record under `docs/evaluation/`, including S67, and its rebuild inputs. Uploading the final report does not constitute a new test run.

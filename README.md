@@ -10,11 +10,11 @@ search returns an unapproved draft and never silently relaxes targets. The
 
 A weekly meal planner for students who cook for themselves and want to balance fitness targets, a grocery budget and available ingredients.
 
-[Live demo](https://pantry-pilot-demo.onrender.com/mobile) · [Quickstart](QUICKSTART.md) · [Verification](VERIFICATION.md) · [Data card](data/DATA_CARD.md) · [API contracts](docs/backend-workflows-api.md)
+[Final report](docs/submission/PantryPilot_Final_Report.docx) · [Live demo](https://pantry-pilot-demo.onrender.com/mobile) · [Quickstart](QUICKSTART.md) · [Verification](VERIFICATION.md) · [Data card](data/DATA_CARD.md) · [API contracts](docs/backend-workflows-api.md)
 
 ## Try the app
 
-The hosted demo requires a passcode supplied privately by the project team. Users do not need their own model key or a local installation. The current application and Render deployment use **`feature/v1`**. Older branches are development history, not the current submission. The desktop interface is available at the same site's `/` route.
+The hosted demo requires a passcode supplied privately by the project team. Users do not need their own model key or a local installation. The current submission is on **`main`**; the same application code is maintained on **`feature/v1`**, which Render tracks. Other development branches retain project history. The desktop interface is available at the same site's `/` route.
 
 The app offers Demo data and My data modes. These are two server-side workspaces, not individual user accounts: visitors in the same mode share its profile, pantry, plans and logs. Free hosting can sleep and lose local state after a restart or redeployment. With demo seeding enabled, startup initializes the demo workspace; My data starts empty. Seeding does not restore previous user records. See [v1 deployment instructions](docs/deploy-render-v1.md).
 
